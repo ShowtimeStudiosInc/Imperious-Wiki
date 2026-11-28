@@ -12,7 +12,7 @@
 # `unrest` (0 to 100) is the Gempire-wide Unrest meter. High Unrest unlocks worse events.
 # Diamonds without a page yet need a `name:`.
 updated: '2026-11-28'
-unrest: 48
+unrest: 47
 deity:
   - slug: alpha-black
     score: 47
@@ -28,7 +28,7 @@ deity:
     votes: 44814
 ruling:
   - slug: saturn-light
-    score: 77
+    score: 76
     previous: 80
     votes: 37555
   - slug: nightshade-violet
@@ -44,11 +44,11 @@ ruling:
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 69
-    previous: 68
+    previous: 69
     votes: 31546
 regents:
   - slug: antton
-    score: 69
+    score: 67
     previous: 74
     votes: 12234
   - slug: florentino
@@ -154,6 +154,21 @@ earlier_news:
       - who: ordr
         change: -4
 log:
+  - date: '2026-11-28'
+    who: antton
+    change: -1
+    kind: small
+    text: A prank on Antton's show went too far, and the contestant left in tears. Some viewers stopped watching.
+  - date: '2026-11-28'
+    who: antton
+    change: -1
+    kind: small
+    text: A Titanium asked Antton a question in public and was walked past without an answer. The moment was caught on a recording.
+  - date: '2026-11-28'
+    who: saturn-light
+    change: -1
+    kind: small
+    text: Gems are passing around a quote from Saturn that Saturn never actually said. It makes them sound cold, and it's spreading anyway.
   - date: '2026-11-28'
     who: saturn-light
     change: -2
