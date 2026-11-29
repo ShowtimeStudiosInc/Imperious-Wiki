@@ -2,6 +2,10 @@
  "flags": {},
  "recent": {
   "small": [
+   "pearl-complaint",
+   "lost-shipment-found",
+   "nightshade-no-show",
+   "lighter-load",
    "magda-quiet",
    "reassigned-story",
    "epsilon-sees-through",
@@ -17,11 +21,7 @@
    "kandy-warp-broke",
    "epsilon-long-line",
    "wall-crack",
-   "alpha-questions",
-   "magda-blunt",
-   "old-promise-kept",
-   "turned-down",
-   "holo-interview-bad"
+   "alpha-questions"
   ],
   "big": [
    "solar-flares"
@@ -1230,6 +1230,86 @@
     "ordr": 54,
     "dante": 44
    }
+  },
+  {
+   "t": 1795950449456,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 72,
+    "theta-gold": 53,
+    "saturn-light": 78,
+    "nightshade-violet": 61,
+    "maroon-red": 64,
+    "bi-colored-kandy": 69,
+    "antton": 67,
+    "florentino": 70,
+    "tethys": 42,
+    "reina": 58,
+    "magda": 61,
+    "law": 54,
+    "ordr": 54,
+    "dante": 44
+   }
+  },
+  {
+   "t": 1795957649456,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 72,
+    "theta-gold": 53,
+    "saturn-light": 78,
+    "nightshade-violet": 60,
+    "maroon-red": 64,
+    "bi-colored-kandy": 69,
+    "antton": 67,
+    "florentino": 70,
+    "tethys": 42,
+    "reina": 58,
+    "magda": 61,
+    "law": 54,
+    "ordr": 54,
+    "dante": 44
+   }
+  },
+  {
+   "t": 1795964849456,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 73,
+    "theta-gold": 53,
+    "saturn-light": 78,
+    "nightshade-violet": 60,
+    "maroon-red": 64,
+    "bi-colored-kandy": 69,
+    "antton": 67,
+    "florentino": 70,
+    "tethys": 42,
+    "reina": 58,
+    "magda": 61,
+    "law": 54,
+    "ordr": 54,
+    "dante": 44
+   }
+  },
+  {
+   "t": 1795972049456,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 73,
+    "theta-gold": 53,
+    "saturn-light": 78,
+    "nightshade-violet": 60,
+    "maroon-red": 64,
+    "bi-colored-kandy": 68,
+    "antton": 67,
+    "florentino": 70,
+    "tethys": 42,
+    "reina": 58,
+    "magda": 61,
+    "law": 54,
+    "ordr": 54,
+    "dante": 44
+   }
   }
  ],
  "lastMedium": 1795729887898,
@@ -1237,6 +1317,6 @@
  "nextMediumGap": 282807231,
  "post": null,
  "appliedNews": [],
- "lastRun": 1795938791613,
+ "lastRun": 1795972049456,
  "unrestLevel": "Uneasy"
 }
