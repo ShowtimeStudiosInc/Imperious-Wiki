@@ -24,11 +24,11 @@ deity:
     votes: 51365
   - slug: theta-gold
     score: 53
-    previous: 57
+    previous: 59
     votes: 44814
 ruling:
   - slug: saturn-light
-    score: 78
+    score: 79
     previous: 80
     votes: 37555
   - slug: nightshade-violet
@@ -155,13 +155,23 @@ earlier_news:
         change: -4
 log:
   - date: '2026-11-29'
+    who: dante
+    change: +0
+    kind: small
+    text: A gem says a HUNTER patrol with Dante's mark on it passed through her colony at night. Nobody else saw it.
+  - date: '2026-11-29'
+    who: saturn-light
+    change: +1
+    kind: small
+    text: Saturn's club offered a free round to every gem who worked through the holidays. The line went around the block.
+  - date: '2026-11-29'
     who: bi-colored-kandy
     change: -1
     kind: small
     text: A Pearl who left Kandy's court says the hours were impossible. Other Pearls are passing the story along.
   - date: '2026-11-29'
     who: epsilon-blue
-    change: +1
+    change: 1
     kind: small
     text: A shipment that went missing in Epsilon's territory turned up a week later with nothing gone. Gems were relieved.
   - date: '2026-11-29'
@@ -171,7 +181,7 @@ log:
     text: Nightshade's Pearls spoke at an event Nightshade was supposed to attend. Gems are wondering when they last saw her in person.
   - date: '2026-11-29'
     who: maroon-red
-    change: +1
+    change: 1
     kind: small
     text: Gems in Maroon's colonies say their workload got lighter this month.
   - date: '2026-11-29'

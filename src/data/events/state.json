@@ -2,6 +2,8 @@
  "flags": {},
  "recent": {
   "small": [
+   "dante-sealed",
+   "saturn-free-drinks",
    "pearl-complaint",
    "lost-shipment-found",
    "nightshade-no-show",
@@ -19,9 +21,7 @@
    "sculpture-contest",
    "gift-ignored",
    "kandy-warp-broke",
-   "epsilon-long-line",
-   "wall-crack",
-   "alpha-questions"
+   "epsilon-long-line"
   ],
   "big": [
    "solar-flares"
@@ -31,26 +31,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1795331376180,
-   "scores": {
-    "alpha-black": 48,
-    "epsilon-blue": 68,
-    "theta-gold": 57,
-    "saturn-light": 80,
-    "nightshade-violet": 57,
-    "maroon-red": 62,
-    "bi-colored-kandy": 69,
-    "antton": 74,
-    "florentino": 75,
-    "tethys": 40,
-    "reina": 61,
-    "magda": 67,
-    "law": 57,
-    "ordr": 54,
-    "dante": 44
-   }
-  },
   {
    "t": 1795367707020,
    "scores": {
@@ -1310,6 +1290,46 @@
     "ordr": 54,
     "dante": 44
    }
+  },
+  {
+   "t": 1795979891362,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 73,
+    "theta-gold": 53,
+    "saturn-light": 79,
+    "nightshade-violet": 60,
+    "maroon-red": 64,
+    "bi-colored-kandy": 68,
+    "antton": 67,
+    "florentino": 70,
+    "tethys": 42,
+    "reina": 58,
+    "magda": 61,
+    "law": 54,
+    "ordr": 54,
+    "dante": 44
+   }
+  },
+  {
+   "t": 1795987091362,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 73,
+    "theta-gold": 53,
+    "saturn-light": 79,
+    "nightshade-violet": 60,
+    "maroon-red": 64,
+    "bi-colored-kandy": 68,
+    "antton": 67,
+    "florentino": 70,
+    "tethys": 42,
+    "reina": 58,
+    "magda": 61,
+    "law": 54,
+    "ordr": 54,
+    "dante": 44
+   }
   }
  ],
  "lastMedium": 1795729887898,
@@ -1317,6 +1337,6 @@
  "nextMediumGap": 282807231,
  "post": null,
  "appliedNews": [],
- "lastRun": 1795972049456,
+ "lastRun": 1795987091362,
  "unrestLevel": "Uneasy"
 }
