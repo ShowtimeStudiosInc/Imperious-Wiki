@@ -11,7 +11,7 @@
 # and change that gem's `score` to match. `previous` is filled in by the script (score 7 days ago).
 # `unrest` (0 to 100) is the Gempire-wide Unrest meter. High Unrest unlocks worse events.
 # Diamonds without a page yet need a `name:`.
-updated: '2026-11-28'
+updated: '2026-11-29'
 unrest: 47
 deity:
   - slug: alpha-black
@@ -19,7 +19,7 @@ deity:
     previous: 48
     votes: 49083
   - slug: epsilon-blue
-    score: 71
+    score: 72
     previous: 68
     votes: 51365
   - slug: theta-gold
@@ -28,7 +28,7 @@ deity:
     votes: 44814
 ruling:
   - slug: saturn-light
-    score: 76
+    score: 78
     previous: 80
     votes: 37555
   - slug: nightshade-violet
@@ -57,14 +57,14 @@ regents:
     votes: 10389
   - slug: tethys
     score: 42
-    previous: 41
+    previous: 40
     votes: 2046
   - slug: reina
     score: 58
     previous: 61
     votes: 11334
   - slug: magda
-    score: 62
+    score: 61
     previous: 67
     votes: 9431
   - slug: law
@@ -154,6 +154,21 @@ earlier_news:
       - who: ordr
         change: -4
 log:
+  - date: '2026-11-29'
+    who: magda
+    change: -1
+    kind: small
+    text: Magda left a Court Maroon gathering early after barely talking to anyone. Some took it as a snub.
+  - date: '2026-11-29'
+    who: saturn-light
+    change: +2
+    kind: small
+    text: A Topaz told a crowd that Saturn's court once helped her get a better assignment. The story spread fast.
+  - date: '2026-11-29'
+    who: epsilon-blue
+    change: +1
+    kind: small
+    text: A gem tried to lie in Epsilon's courtroom and was caught in seconds. The story is being retold with a lot of enjoyment.
   - date: '2026-11-28'
     who: antton
     change: -1
