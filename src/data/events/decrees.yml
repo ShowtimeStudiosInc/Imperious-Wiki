@@ -87,4 +87,8 @@ players:
   florentino: ["394625411377528833"]
 
 # Keep `pending` as the last thing in this file. Astrid and the weekly run both expect it here.
-pending: []
+pending:
+  - who: "saturn-light"
+    decree: "reform"
+    by: "980092236417081347"
+    at: "2026-11-30T12:11:55.517Z"
