@@ -24,6 +24,7 @@
    "kandy-warp-broke"
   ],
   "big": [
+   "regent-summit",
    "solar-flares"
   ],
   "medium": [
@@ -1330,13 +1331,89 @@
     "ordr": 54,
     "dante": 44
    }
+  },
+  {
+   "t": 1796006135757,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 75,
+    "theta-gold": 52,
+    "saturn-light": 82,
+    "nightshade-violet": 60,
+    "maroon-red": 60,
+    "bi-colored-kandy": 70,
+    "antton": 66,
+    "florentino": 72,
+    "tethys": 48,
+    "reina": 59,
+    "magda": 64,
+    "law": 60,
+    "ordr": 60,
+    "dante": 43
+   }
   }
  ],
- "lastMedium": 1795729887898,
- "lastBig": 1795436606210,
- "nextMediumGap": 282807231,
- "post": null,
+ "lastMedium": 1796006135757,
+ "lastBig": 1796006135757,
+ "nextMediumGap": 246548203,
+ "post": {
+  "run": "46341813521",
+  "embeds": [
+   {
+    "title": "Weekly Approval Report",
+    "url": "https://showtimestudiosinc.github.io/Imperious-Wiki/approval-rating/",
+    "color": 16732067,
+    "description": "Every Grand Regent met in the same room for the first time in years. Gems are reading a lot into who sat where.\n\n**Decrees**\n◈ Decree, Lie Low: Alpha kept out of the public eye this week. (Alpha +0)\n◈ Decree, Public Appearance: Florentino made a public appearance on Homeworld. Florentino is going to be making an appearance at Club Imperious as he always does Weekly. No Wonder he is so popular, he's a man of the people. (Florentino +3)\n◈ Decree, Send Aid: Nightshade sent supplies and crews to struggling colonies. (Nightshade +1)\n◈ Decree, Public Appearance: Antton made a public appearance on Homeworld, and it didn't go the way their court hoped. Antton hosts a live shown in District 4. (Antton -2)\n◈ Decree, Festival: Theta threw a festival for their court. This is being held for the opening of his oceanic resort and research colony on 4546-b, he will be appearing with his court, hope Ariadne can get her work done in time! (Theta +1)\n◈ Decree, Public Appearance: Tethys made a public appearance on Homeworld. Tethys decided to visit the courtyard tea pavilions to enjoy a drink and discuss upcoming trials with kyanites they favor! (Tethys +2)\n◈ Decree, Public Appearance: Maroon made a public appearance on Homeworld, and it didn't go the way their court hoped. (Maroon -3)\n◈ Decree, Send Aid: Epsilon sent supplies and crews to struggling colonies. The recent outage of the outer colonies has gone on for long enough. Early crews should arrive for reconnection shortly. (Epsilon +2)\n◈ Decree, Public Appearance: Saturn made a public appearance on Homeworld. (Saturn +2)\n◈ Decree, Festival: Reina threw a festival for their court. Reina goes planet to planet and makes them into party planets for 1 day each. Hopefully this will relieve some of the unrest. (Reina +3)\n◈ Decree, Lie Low: Dante kept out of the public eye this week. (Dante +0)\n◈ Decree, Public Appearance: Law made a public appearance on Homeworld. Law makes a public appearance to address new fair policies and laws enacted. (Law +2)\n◈ Decree, Public Appearance: Ordr made a public appearance on Homeworld. Ordr  announces a new resort colony for gems who are under stress. The festival will begin soon so put in your tickets! (Ordr +3)\n\n**Deity Diamonds**\n1. Epsilon: 75 (▲ 7)\n2. Theta: 52 (▼ 7)\n3. Alpha: 47 (▼ 1)\n\n**Ruling Diamonds**\n1. Saturn: 82 (▲ 2)\n2. Kandy: 70 (▲ 1)\n3. Nightshade: 60 (▲ 3)\n4. Maroon: 60 (▼ 2)\n\n**Grand Regents**\n1. Florentino: 72 (▼ 1)\n2. Antton: 66 (▼ 8)\n3. Magda: 64 (▼ 3)\n4. Law: 60 (▲ 3)\n5. Ordr: 60 (▲ 6)\n6. Reina: 59 (▼ 2)\n7. Tethys: 48 (▲ 8)\n8. Dante: 43 (▼ 1)\n\nUnrest: **40/100** (Uneasy)"
+   }
+  ]
+ },
  "appliedNews": [],
- "lastRun": 1795999264100,
- "unrestLevel": "Uneasy"
+ "lastRun": 1796006135757,
+ "unrestLevel": "Uneasy",
+ "reforms": {},
+ "decreeUsed": {
+  "alpha-black": {
+   "lie-low": 1796006135757
+  },
+  "florentino": {
+   "appearance": 1796006135757
+  },
+  "nightshade-violet": {
+   "aid": 1796006135757
+  },
+  "antton": {
+   "appearance": 1796006135757
+  },
+  "theta-gold": {
+   "festival": 1796006135757
+  },
+  "tethys": {
+   "appearance": 1796006135757
+  },
+  "maroon-red": {
+   "appearance": 1796006135757
+  },
+  "epsilon-blue": {
+   "aid": 1796006135757
+  },
+  "saturn-light": {
+   "appearance": 1796006135757
+  },
+  "reina": {
+   "festival": 1796006135757
+  },
+  "dante": {
+   "lie-low": 1796006135757
+  },
+  "law": {
+   "appearance": 1796006135757
+  },
+  "ordr": {
+   "appearance": 1796006135757
+  }
+ },
+ "shield": {
+  "alpha-black": 1796610935757,
+  "dante": 1796610935757
+ }
 }

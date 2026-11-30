@@ -12,73 +12,73 @@
 # `unrest` (0 to 100) is the Gempire-wide Unrest meter. High Unrest unlocks worse events.
 # Diamonds without a page yet need a `name:`.
 updated: '2026-11-30'
-unrest: 47
+unrest: 40
 deity:
   - slug: alpha-black
     score: 47
     previous: 48
-    votes: 49083
+    votes: 49409
   - slug: epsilon-blue
-    score: 73
+    score: 75
     previous: 68
-    votes: 51365
+    votes: 51142
   - slug: theta-gold
-    score: 53
+    score: 52
     previous: 59
-    votes: 44814
+    votes: 43604
 ruling:
   - slug: saturn-light
-    score: 79
+    score: 82
     previous: 80
-    votes: 37555
+    votes: 38358
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 60
     previous: 57
-    votes: 28579
+    votes: 29657
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 64
+    score: 60
     previous: 62
-    votes: 31709
+    votes: 32356
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 68
+    score: 70
     previous: 69
-    votes: 31546
+    votes: 29826
 regents:
   - slug: antton
-    score: 67
+    score: 66
     previous: 74
-    votes: 12234
+    votes: 11651
   - slug: florentino
-    score: 70
+    score: 72
     previous: 73
-    votes: 10389
+    votes: 10884
   - slug: tethys
-    score: 42
+    score: 48
     previous: 40
-    votes: 2046
+    votes: 2152
   - slug: reina
-    score: 58
+    score: 59
     previous: 61
-    votes: 11334
+    votes: 10690
   - slug: magda
-    score: 60
+    score: 64
     previous: 67
-    votes: 9431
+    votes: 9755
   - slug: law
-    score: 54
+    score: 60
     previous: 57
-    votes: 6395
+    votes: 6389
   - slug: ordr
-    score: 54
+    score: 60
     previous: 54
-    votes: 5182
+    votes: 5081
   - slug: dante
-    score: 44
+    score: 43
     previous: 44
-    votes: 928
+    votes: 951
 earlier_news:
   - title: The Gugungagap Disaster
     news: gugungagap-disaster
@@ -153,7 +153,215 @@ earlier_news:
         change: 2
       - who: ordr
         change: -4
+  - title: Weekly Report, November 29, 2026
+    weekly: true
+    headline: Every Grand Regent met in the same room for the first time in years. Gems are reading a lot into who sat where.
+    unrest: 0
+    changes:
+      - who: antton
+        change: 1
+      - who: florentino
+        change: -1
+      - who: tethys
+        change: 2
+      - who: reina
+        change: -1
+      - who: magda
+        change: 3
+      - who: law
+        change: 3
+      - who: ordr
+        change: 3
+      - who: alpha-black
+        change: 0
+        text: 'Decree: Lie Low'
+      - who: florentino
+        change: 3
+        text: 'Decree: Public Appearance'
+      - who: nightshade-violet
+        change: 1
+        text: 'Decree: Send Aid'
+      - who: antton
+        change: -2
+        text: 'Decree: Public Appearance'
+      - who: theta-gold
+        change: 1
+        text: 'Decree: Festival'
+      - who: tethys
+        change: 2
+        text: 'Decree: Public Appearance'
+      - who: maroon-red
+        change: -3
+        text: 'Decree: Public Appearance'
+      - who: epsilon-blue
+        change: 2
+        text: 'Decree: Send Aid'
+      - who: saturn-light
+        change: 2
+        text: 'Decree: Public Appearance'
+      - who: reina
+        change: 3
+        text: 'Decree: Festival'
+      - who: dante
+        change: 0
+        text: 'Decree: Lie Low'
+      - who: law
+        change: 2
+        text: 'Decree: Public Appearance'
+      - who: ordr
+        change: 3
+        text: 'Decree: Public Appearance'
 log:
+  - date: '2026-11-30'
+    who: antton
+    change: +1
+    kind: big
+    text: Every Grand Regent met in the same room for the first time in years. Gems are reading a lot into who sat where.
+  - date: '2026-11-30'
+    who: florentino
+    change: -1
+    kind: big
+    text: 'Also part of this week''s headline: Every Grand Regent met in the same room for the first time in years. Gems are reading a lot into who sat where.'
+  - date: '2026-11-30'
+    who: tethys
+    change: +2
+    kind: big
+    text: 'Also part of this week''s headline: Every Grand Regent met in the same room for the first time in years. Gems are reading a lot into who sat where.'
+  - date: '2026-11-30'
+    who: reina
+    change: -1
+    kind: big
+    text: 'Also part of this week''s headline: Every Grand Regent met in the same room for the first time in years. Gems are reading a lot into who sat where.'
+  - date: '2026-11-30'
+    who: magda
+    change: +3
+    kind: big
+    text: 'Also part of this week''s headline: Every Grand Regent met in the same room for the first time in years. Gems are reading a lot into who sat where.'
+  - date: '2026-11-30'
+    who: law
+    change: +3
+    kind: big
+    text: 'Also part of this week''s headline: Every Grand Regent met in the same room for the first time in years. Gems are reading a lot into who sat where.'
+  - date: '2026-11-30'
+    who: ordr
+    change: +3
+    kind: big
+    text: 'Also part of this week''s headline: Every Grand Regent met in the same room for the first time in years. Gems are reading a lot into who sat where.'
+  - date: '2026-11-30'
+    who: alpha-black
+    change: +0
+    kind: decree
+    text: 'Decree, Lie Low: Alpha kept out of the public eye this week.'
+  - date: '2026-11-30'
+    who: florentino
+    change: +3
+    kind: decree
+    text: 'Decree, Public Appearance: Florentino made a public appearance on Homeworld. Florentino is going to be making an appearance at Club Imperious as he always does Weekly. No Wonder he is so popular, he''s a man of the people.'
+  - date: '2026-11-30'
+    who: nightshade-violet
+    change: +1
+    kind: decree
+    text: 'Decree, Send Aid: Nightshade sent supplies and crews to struggling colonies.'
+  - date: '2026-11-30'
+    who: antton
+    change: -2
+    kind: decree
+    text: 'Decree, Public Appearance: Antton made a public appearance on Homeworld, and it didn''t go the way their court hoped. Antton hosts a live shown in District 4.'
+  - date: '2026-11-30'
+    who: theta-gold
+    change: +1
+    kind: decree
+    text: 'Decree, Festival: Theta threw a festival for their court. This is being held for the opening of his oceanic resort and research colony on 4546-b, he will be appearing with his court, hope Ariadne can get her work done in time!'
+  - date: '2026-11-30'
+    who: tethys
+    change: +2
+    kind: decree
+    text: 'Decree, Public Appearance: Tethys made a public appearance on Homeworld. Tethys decided to visit the courtyard tea pavilions to enjoy a drink and discuss upcoming trials with kyanites they favor!'
+  - date: '2026-11-30'
+    who: maroon-red
+    change: -3
+    kind: decree
+    text: 'Decree, Public Appearance: Maroon made a public appearance on Homeworld, and it didn''t go the way their court hoped.'
+  - date: '2026-11-30'
+    who: epsilon-blue
+    change: +2
+    kind: decree
+    text: 'Decree, Send Aid: Epsilon sent supplies and crews to struggling colonies. The recent outage of the outer colonies has gone on for long enough. Early crews should arrive for reconnection shortly.'
+  - date: '2026-11-30'
+    who: saturn-light
+    change: +2
+    kind: decree
+    text: 'Decree, Public Appearance: Saturn made a public appearance on Homeworld.'
+  - date: '2026-11-30'
+    who: reina
+    change: +3
+    kind: decree
+    text: 'Decree, Festival: Reina threw a festival for their court. Reina goes planet to planet and makes them into party planets for 1 day each. Hopefully this will relieve some of the unrest.'
+  - date: '2026-11-30'
+    who: dante
+    change: +0
+    kind: decree
+    text: 'Decree, Lie Low: Dante kept out of the public eye this week.'
+  - date: '2026-11-30'
+    who: law
+    change: +2
+    kind: decree
+    text: 'Decree, Public Appearance: Law made a public appearance on Homeworld. Law makes a public appearance to address new fair policies and laws enacted.'
+  - date: '2026-11-30'
+    who: ordr
+    change: +3
+    kind: decree
+    text: 'Decree, Public Appearance: Ordr made a public appearance on Homeworld. Ordr  announces a new resort colony for gems who are under stress. The festival will begin soon so put in your tickets!'
+  - date: '2026-11-30'
+    who: theta-gold
+    change: -2
+    kind: roll
+    text: Their numbers dipped a little in this week's poll.
+  - date: '2026-11-30'
+    who: saturn-light
+    change: +1
+    kind: roll
+    text: Their numbers went up a little in this week's poll.
+  - date: '2026-11-30'
+    who: nightshade-violet
+    change: -1
+    kind: roll
+    text: Their numbers dipped a little in this week's poll.
+  - date: '2026-11-30'
+    who: maroon-red
+    change: -1
+    kind: roll
+    text: Their numbers dipped a little in this week's poll.
+  - date: '2026-11-30'
+    who: bi-colored-kandy
+    change: +2
+    kind: roll
+    text: Their numbers went up a little in this week's poll.
+  - date: '2026-11-30'
+    who: tethys
+    change: +2
+    kind: roll
+    text: Their numbers went up a little in this week's poll.
+  - date: '2026-11-30'
+    who: reina
+    change: -1
+    kind: roll
+    text: Their numbers dipped a little in this week's poll.
+  - date: '2026-11-30'
+    who: magda
+    change: +1
+    kind: roll
+    text: Their numbers went up a little in this week's poll.
+  - date: '2026-11-30'
+    who: law
+    change: +1
+    kind: roll
+    text: Their numbers went up a little in this week's poll.
+  - date: '2026-11-30'
+    who: dante
+    change: -1
+    kind: roll
+    text: Their numbers dipped a little in this week's poll.
   - date: '2026-11-30'
     who: magda
     change: -1
