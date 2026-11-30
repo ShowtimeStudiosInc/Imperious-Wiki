@@ -16,90 +16,183 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-11-30'
-unrest: 40
+unrest: 37
 crises:
   - id: outer-colonies-dark
     name: The Outer Colonies Are Dark
     text: The cosmic storm cut the outer colonies off from Homeworld. Gems there need crews, supplies and a working relay.
-    who: [epsilon-blue, saturn-light, maroon-red, bi-colored-kandy]
-    answered: [epsilon-blue]
-    answers: [aid, reform]
+    who:
+      - epsilon-blue
+      - saturn-light
+      - maroon-red
+      - bi-colored-kandy
+    answered:
+      - epsilon-blue
+    answers:
+      - aid
+      - reform
     opened: '2026-11-30'
     weeks: 0
+stories: []
 deity:
   - slug: alpha-black
     score: 47
-    previous: 48
+    previous: 46
     votes: 49409
+    groups:
+      workers: 5.2
+      soldiers: -4.7
+      aristocrats: -4.7
+      servants: 1.3
   - slug: epsilon-blue
-    score: 75
-    previous: 68
+    score: 77
+    previous: 70
     votes: 51142
+    groups:
+      workers: -0.7
+      soldiers: 1.3
+      aristocrats: -3.7
+      servants: 3.3
   - slug: theta-gold
     score: 52
-    previous: 58
+    previous: 60
     votes: 43604
+    groups:
+      workers: 3.1
+      soldiers: -5.8
+      aristocrats: 3.1
+      servants: -0.9
 ruling:
   - slug: saturn-light
     score: 80
     previous: 80
     votes: 38358
+    groups:
+      workers: -5.7
+      soldiers: 2.2
+      aristocrats: 3.2
+      servants: 4.2
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 59
-    previous: 57
+    previous: 56
     votes: 29657
+    groups:
+      workers: -4.4
+      soldiers: 0.5
+      aristocrats: 4.6
+      servants: 2.6
   - slug: maroon-red
     name: Maroon Red Diamond
     score: 60
-    previous: 62
+    previous: 63
     votes: 32356
+    groups:
+      workers: -3.3
+      soldiers: 2.7
+      aristocrats: -1.3
+      servants: 3.7
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 70
-    previous: 69
+    previous: 71
     votes: 29826
+    groups:
+      workers: 2.8
+      soldiers: -0.2
+      aristocrats: -3.2
+      servants: -1.2
 regents:
   - slug: antton
     score: 66
-    previous: 74
+    previous: 72
     votes: 11651
+    groups:
+      workers: 3.3
+      soldiers: -1.7
+      aristocrats: 1.3
+      servants: -4.7
   - slug: florentino
     score: 72
-    previous: 73
+    previous: 71
     votes: 10884
+    groups:
+      workers: 0.4
+      soldiers: -2.6
+      aristocrats: 3.4
+      servants: -0.6
   - slug: tethys
     score: 48
-    previous: 40
+    previous: 42
     votes: 2152
+    groups:
+      workers: 0.3
+      soldiers: 2.3
+      aristocrats: 0.3
+      servants: -3.7
   - slug: reina
     score: 59
     previous: 61
     votes: 10690
+    groups:
+      workers: 2.1
+      soldiers: 1.1
+      aristocrats: -1.9
+      servants: -2.9
   - slug: magda
     score: 64
-    previous: 67
+    previous: 63
     votes: 9755
+    groups:
+      workers: -4.3
+      soldiers: 5.6
+      aristocrats: 2.7
+      servants: -2.3
   - slug: law
-    score: 60
-    previous: 57
+    score: 59
+    previous: 58
     votes: 6389
+    groups:
+      workers: 4.8
+      soldiers: -3.2
+      aristocrats: -0.2
+      servants: -4.2
   - slug: ordr
     score: 58
-    previous: 54
+    previous: 52
     votes: 5081
+    groups:
+      workers: 4.2
+      soldiers: -2.8
+      aristocrats: -1.8
+      servants: -1.8
   - slug: cece
     score: 56
     previous: 56
     votes: 3120
+    groups:
+      workers: 0.5
+      soldiers: -0.5
+      aristocrats: 2.5
+      servants: -2.5
   - slug: cotton
     score: 54
     previous: 54
     votes: 2870
+    groups:
+      workers: -3.2
+      soldiers: 0.8
+      aristocrats: 1.8
+      servants: 2.8
   - slug: dante
     score: 43
     previous: 44
     votes: 951
+    groups:
+      workers: -0.5
+      soldiers: -2.5
+      aristocrats: 5.4
+      servants: -1.5
 earlier_news:
   - title: The Gugungagap Disaster
     news: gugungagap-disaster
@@ -232,7 +325,21 @@ earlier_news:
       - who: ordr
         change: 3
         text: 'Decree: Public Appearance'
+  - title: The Regent Summit and the Storm
+    news: regent-summit-and-reconnection
+    source: The Homeworld Times, with Vevila Dei
+    unrest: -3
+    unrest_text: Gems in the outer colonies are hearing from Homeworld again, though Vevila warned that the fights in District 4 have to stop.
+    changes:
+      - who: epsilon-blue
+        change: 2
+        text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
+  - date: '2026-11-30'
+    who: law
+    change: -1
+    kind: small
+    text: Gems who have dealt with Law say he is hard to please and harder to argue with. Not everyone means it as a compliment.
   - date: '2026-11-30'
     who: nightshade-violet
     change: -1
