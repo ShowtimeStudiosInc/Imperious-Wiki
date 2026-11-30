@@ -11,8 +11,21 @@
 # and change that gem's `score` to match. `previous` is filled in by the script (score 7 days ago).
 # `unrest` (0 to 100) is the Gempire-wide Unrest meter. High Unrest unlocks worse events.
 # Diamonds without a page yet need a `name:`.
+# `groups` on each row (added by the script) is how far Workers, Soldiers, Aristocrats and Servants sit above
+# or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
+# src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
+# answered: [], opened and weeks: 0.
 updated: '2026-11-30'
 unrest: 40
+crises:
+  - id: outer-colonies-dark
+    name: The Outer Colonies Are Dark
+    text: The cosmic storm cut the outer colonies off from Homeworld. Gems there need crews, supplies and a working relay.
+    who: [epsilon-blue, saturn-light, maroon-red, bi-colored-kandy]
+    answered: [epsilon-blue]
+    answers: [aid, reform]
+    opened: '2026-11-30'
+    weeks: 0
 deity:
   - slug: alpha-black
     score: 47
@@ -75,6 +88,14 @@ regents:
     score: 58
     previous: 54
     votes: 5081
+  - slug: cece
+    score: 56
+    previous: 56
+    votes: 3120
+  - slug: cotton
+    score: 54
+    previous: 54
+    votes: 2870
   - slug: dante
     score: 43
     previous: 44

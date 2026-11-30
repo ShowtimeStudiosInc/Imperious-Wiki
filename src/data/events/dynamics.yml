@@ -1,0 +1,226 @@
+# How the Diamond Approval Rating reacts to itself. Read by scripts/world-events.mjs and the Approval Rating page.
+#
+#   groups:   the kinds of gems the Hematite polls ask. Each figure's main score is the average of these,
+#             weighted by `share`. Events, decrees and crises can please one group and annoy another.
+#   decrees:  how each decree type lands with each group (extra points on top of the decree's own change).
+#   keywords: words in an event's text that tell the script which group the news is really about.
+#   courts:   who feels it when someone close to them has a big week.
+#   crises:   problems that stay open until a player answers them with the right decree.
+#   arcs:     stories that play out over several days, one step at a time.
+#   issues:   what the weekly poll says gems care about most, by group.
+#
+# Write everything plainly, like news. Nothing so big it changes the plot.
+
+groups:
+  - id: workers
+    name: Workers
+    about: Service Trade gems who build, haul, farm and keep things running.
+    share: 0.35
+  - id: soldiers
+    name: Soldiers
+    about: Quartzes, Rubies and the rest of the militia ranks.
+    share: 0.25
+  - id: aristocrats
+    name: Aristocrats
+    about: The authoritative ranks. Sapphires, Agates, Zircons and the courts' officials.
+    share: 0.2
+  - id: servants
+    name: Servants
+    about: Pearls and the other serving gems.
+    share: 0.2
+
+# Extra points per group when a decree is made, on top of the decree's own change.
+decrees:
+  appearance: {}
+  crackdown: { soldiers: 3, aristocrats: 2, workers: -3, servants: -2 }
+  festival: { workers: 3, servants: 2, aristocrats: -2, soldiers: 1 }
+  aid: { workers: 3, soldiers: 1, aristocrats: -2 }
+  reform: { workers: 2, servants: 2, aristocrats: -2 }
+  lie-low: {}
+
+keywords:
+  workers: [Service Trade, worker, workers, work hours, strike, walked out, Bismuth, Peridot, crews, kindergarten, mine, harvest, warehouse]
+  soldiers: [Quartz, Ruby, Rubies, soldier, soldiers, guard, guards, troops, militia, patrol, fleet, HUNTER, Colosseum]
+  aristocrats: [Sapphire, Agate, Zircon, Kyanite, court official, ball, aristocrat, nobles, hearing, Hessonite]
+  servants: [Pearl, Pearls, servant, servants]
+
+# When someone has a big week (3 or more points from one thing), the people tied to them move a little too.
+# `share` is how much of it they feel. Diamonds feel a smaller share of their Regents' news.
+courts:
+  alpha-black: [dante]
+  epsilon-blue: [tethys, law]
+  theta-gold: [ordr]
+  nightshade-violet: [reina, antton]
+  maroon-red: [magda]
+  bi-colored-kandy: [cece, cotton]
+  saturn-light: [florentino]
+court_share: { regent: 0.4, diamond: 0.25 }
+
+# Crises. A crisis opens from an event (`opens:` on a pool event), from the weekly report when Unrest is high,
+# or by hand (add it under `crises:` in popularity.yml with id, who and opened). It stays open until each gem
+# under `who` answers it with one of the decrees in `answers`. Every weekly report it stays open, the gems who
+# haven't answered lose points. After `max_weeks` it closes on its own, and whoever never answered takes a hit.
+crises:
+  - id: outer-colonies-dark
+    name: The Outer Colonies Are Dark
+    text: The cosmic storm cut the outer colonies off from Homeworld. Gems there need crews, supplies and a working relay.
+    who: diamond
+    count: 3
+    answers: [aid, reform]
+    lean: { workers: 2 }
+    open_unrest: 3
+    weekly_cost: [-3, -1]
+    weekly_unrest: 1
+    answer: [3, 5]
+    answer_unrest: -2
+    answer_text: "{short} answered the crisis in the outer colonies. Their crews are rebuilding the relays."
+    ignored: [-6, -4]
+    ignored_text: "{short} never answered the crisis in the outer colonies. The gems out there have not forgotten."
+    resolved_text: Every court has answered. The outer colonies are coming back online.
+    max_weeks: 4
+
+  - id: walkout
+    name: The Walkout
+    text: Service Trade gems in {short}'s territory have put down their tools until their court listens.
+    who: diamond
+    count: 1
+    pick: workers
+    answers: [reform, festival]
+    lean: { workers: 3 }
+    open_unrest: 3
+    weekly_cost: [-4, -2]
+    weekly_unrest: 2
+    answer: [3, 5]
+    answer_unrest: -3
+    answer_text: "{short} answered the walkout. The workers are going back, and they say they were heard."
+    ignored: [-7, -5]
+    ignored_text: "{short} let the walkout run out on its own. The workers went back, but they're still angry."
+    resolved_text: The walkout is over. The workers went back to their posts.
+    max_weeks: 3
+
+  - id: storm-cells
+    name: S.T.O.R.M. Cells
+    text: S.T.O.R.M. has started meeting in the open in {short}'s territory, and its numbers are growing.
+    who: diamond
+    count: 1
+    pick: lowest
+    min_unrest: 55
+    answers: [crackdown, appearance]
+    lean: { soldiers: 2 }
+    open_unrest: 4
+    weekly_cost: [-4, -2]
+    weekly_unrest: 2
+    answer: [3, 5]
+    answer_unrest: -4
+    answer_text: "{short} answered the S.T.O.R.M. cells. The meetings have stopped, for now."
+    ignored: [-7, -5]
+    ignored_text: "{short} never dealt with the S.T.O.R.M. cells. They've gone quiet, but nobody thinks they're gone."
+    resolved_text: The S.T.O.R.M. cells have broken up.
+    max_weeks: 3
+
+  - id: warp-failures
+    name: Warp Pad Failures
+    text: Warp pads in {short}'s territory keep failing, and gems are stuck where they are.
+    who: diamond
+    count: 2
+    pick: lowest
+    answers: [aid, reform]
+    lean: { workers: 2, soldiers: 1 }
+    open_unrest: 2
+    weekly_cost: [-3, -1]
+    weekly_unrest: 1
+    answer: [2, 4]
+    answer_unrest: -2
+    answer_text: "{short} answered the warp pad failures. Repair crews have the pads working again."
+    ignored: [-5, -3]
+    ignored_text: "{short} never fixed the warp pads. Gems in their territory found other ways around."
+    resolved_text: The warp pads are working again.
+    max_weeks: 3
+
+  - id: supply-shortage
+    name: Supply Shortage
+    text: Colonies under {short} are running short of supplies after a run of bad shipments.
+    who: diamond
+    count: 1
+    pick: lowest
+    answers: [aid]
+    lean: { workers: 2, servants: 1 }
+    open_unrest: 2
+    weekly_cost: [-3, -2]
+    weekly_unrest: 1
+    answer: [3, 4]
+    answer_unrest: -2
+    answer_text: "{short} answered the supply shortage. Shipments are reaching the colonies again."
+    ignored: [-5, -3]
+    ignored_text: "{short} never answered the supply shortage. The colonies got by on their own."
+    resolved_text: The shortage is over.
+    max_weeks: 3
+
+# Story arcs. One starts now and then in place of a medium event. Each step happens a day or two after the one
+# before, and the ending depends on how well liked the gem is when it gets there (a higher score means a
+# better chance of the good ending). Arcs never pick Alpha Black or Dante.
+arcs:
+  - id: missing-supplies
+    who: diamond
+    steps:
+      - { text: "Gems in {short}'s colonies say supplies keep going missing from the warehouses.", change: [-3, -1], unrest: 1, lean: { workers: 2 } }
+      - { text: "{short}'s court named investigators to look into the missing supplies.", change: [0, 2] }
+    good: { text: "{short}'s investigators caught the theft ring. A few guards had been trading supplies on the side.", change: [3, 5], unrest: -2, lean: { workers: 2, soldiers: -2 } }
+    bad: { text: "{short}'s investigation into the missing supplies ended with nobody caught. The warehouses are still being emptied.", change: [-5, -3], unrest: 2, lean: { workers: -2 } }
+
+  - id: small-batch
+    who: diamond
+    steps:
+      - { text: "A batch of gems from one of {short}'s kindergartens came out smaller than planned.", change: [-2, -1], lean: { workers: 1 } }
+      - { text: "{short}'s court sent Peridots to test the soil at the kindergarten.", change: [0, 1] }
+    good: { text: "The Peridots found a bad mineral pocket under {short}'s kindergarten and sealed it off. The next batch came out right.", change: [2, 4], lean: { workers: 1 } }
+    bad: { text: "The next batch from {short}'s kindergarten came out small too. The court has closed it for now.", change: [-4, -2], unrest: 1 }
+
+  - id: new-colony
+    who: diamond
+    steps:
+      - { text: "{short}'s court announced a new colony on a far planet. Crews are signing up to go.", change: [1, 2], lean: { workers: 1 } }
+      - { text: "The first crews landed on {short}'s new colony and started building.", change: [0, 2] }
+    good: { text: "{short}'s new colony is up and running, and gems are already asking to transfer there.", change: [3, 5], unrest: -1, lean: { workers: 2 } }
+    bad: { text: "{short}'s new colony ran into trouble. The planet's surface kept caving in, and the crews were called back.", change: [-5, -3], unrest: 1, lean: { workers: -2 } }
+
+  - id: regent-tour
+    who: regent
+    steps:
+      - { text: "{short} announced a tour of the colonies.", change: [1, 2] }
+      - { text: "{short}'s tour reached its third colony. The crowds have been bigger than expected.", change: [1, 2], lean: { workers: 1, servants: 1 } }
+    good: { text: "{short}'s tour ended with a packed final stop. Gems in the colonies are still talking about it.", change: [3, 5], unrest: -1 }
+    bad: { text: "{short} cut the tour short after a stop where almost nobody came.", change: [-4, -2] }
+
+  - id: work-hearing
+    who: any
+    steps:
+      - { text: "A group of gems filed a formal complaint against {short}'s court over their work hours.", change: [-2, -1], unrest: 1, lean: { workers: 2 } }
+      - { text: "The complaint against {short}'s court went to the Kyanites for a hearing.", change: [0, 0], lean: { aristocrats: 1 } }
+    good: { text: "The Kyanites ruled the complaint against {short}'s court was fair, and the court agreed to change the hours. Gems liked how it was handled.", change: [3, 4], unrest: -2, lean: { workers: 3, aristocrats: -1 } }
+    bad: { text: "{short}'s court won the hearing over work hours, but the gems who filed it say nothing will change.", change: [-4, -2], unrest: 2, lean: { workers: -3, aristocrats: 2 } }
+
+  - id: warp-network
+    who: diamond
+    steps:
+      - { text: "Warp pads in {short}'s territory have been failing more often than usual.", change: [-2, -1], lean: { workers: 1 } }
+      - { text: "{short}'s court brought in Bismuth crews to check every pad in the network.", change: [0, 1] }
+    good: { text: "{short}'s Bismuth crews found a worn relay at the heart of the warp network and replaced it. The pads are working again.", change: [3, 4], unrest: -1 }
+    bad: { text: "The Bismuth crews couldn't find what's wrong with {short}'s warp network. The pads are still failing.", change: [-4, -2], unrest: 1, opens: warp-failures }
+
+  - id: court-ball
+    who: any
+    steps:
+      - { text: "{short}'s court announced a grand ball for the end of the season.", change: [1, 2], lean: { aristocrats: 2 } }
+      - { text: "Invitations to {short}'s ball went out. Gems who didn't get one are not happy about it.", change: [-1, 1], lean: { aristocrats: 2, workers: -1 } }
+    good: { text: "{short}'s ball went off beautifully. Even the gems who weren't invited watched it on holovision.", change: [3, 4], lean: { aristocrats: 2 } }
+    bad: { text: "{short}'s ball ended early after a fight broke out on the dance floor.", change: [-4, -2], unrest: 1, lean: { aristocrats: -2 } }
+
+# The weekly poll names one issue. An open crisis comes first, then high Unrest, then whichever group is
+# least happy with the Diamonds overall.
+issues:
+  storm: Fear of S.T.O.R.M.
+  workers: Work hours and rest for working gems
+  soldiers: Safety in the colonies
+  aristocrats: Order in the courts
+  servants: Fair treatment of Pearls and serving gems

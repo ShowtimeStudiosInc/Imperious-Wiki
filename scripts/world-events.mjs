@@ -6,6 +6,15 @@
 // It edits src/data/popularity.yml and src/data/events/state.json, and saves a Discord post in the
 // state for the workflow to send after the site is deployed.
 //
+// On top of that (see src/data/events/dynamics.yml):
+//   - gem groups: each figure's score is split across Workers, Soldiers, Aristocrats and Servants,
+//   - court ripples: a big week for a Diamond or Regent spills over onto their court,
+//   - fatigue: the same event hitting the same gem again within two weeks counts for less,
+//   - crises: open problems that cost points every week until a player answers them with a decree,
+//   - story arcs: a few events in a row about the same gem, with an ending that depends on their score,
+//   - the weekly poll names the issue gems care about most,
+//   - Crystal Hour episodes can carry rating changes, like Homeworld Times broadcasts.
+//
 //   node scripts/world-events.mjs                 one tick (picks the tier by itself)
 //   node scripts/world-events.mjs --tier medium   force a tier (small, medium, big)
 //   node scripts/world-events.mjs --announce      send the saved Discord post for this run
@@ -17,6 +26,7 @@ const POP = 'src/data/popularity.yml';
 const POOL = 'src/data/events/pool.yml';
 const STATE = 'src/data/events/state.json';
 const DECREES = 'src/data/events/decrees.yml';
+const DYN = 'src/data/events/dynamics.yml';
 const SITE = 'https://showtimestudiosinc.github.io/Imperious-Wiki';
 const HOUR = 3600e3, DAY = 24 * HOUR;
 const MEDIUM_EVERY = [2.5 * DAY, 3.5 * DAY]; // "every few days"
@@ -52,6 +62,12 @@ const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 
 // ── Loading ──────────────────────────────────────────────────────────────────
 const pool = load(fs.readFileSync(POOL, 'utf8'));
+const dyn = fs.existsSync(DYN) ? load(fs.readFileSync(DYN, 'utf8')) || {} : {};
+const GROUPS = dyn.groups || [];
+const CRISES = dyn.crises || [];
+const ARCS = dyn.arcs || [];
+const FATIGUE_DAYS = 14;
+const MAX_CRISES = 2, MAX_ARCS = 2;
 const loadPop = () => load(fs.readFileSync(POP, 'utf8'));
 const loadDecrees = () => (fs.existsSync(DECREES) ? load(fs.readFileSync(DECREES, 'utf8')) || {} : {});
 const loadState = () => (fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : {});
@@ -97,6 +113,62 @@ function unrestTarget(all) {
   return clamp(Math.round((72 - avg) * 3), 0, 100);
 }
 
+// ── Gem groups ───────────────────────────────────────────────────────────────
+// Each row keeps `groups`: how far each group sits above or below the main score. The offsets always
+// average out to 0 (by share), so the main score stays the weighted average of the groups.
+const totalShare = () => GROUPS.reduce((a, g) => a + g.share, 0) || 1;
+const shareMean = (s) => GROUPS.reduce((a, g) => a + (s[g.id] || 0) * g.share, 0) / totalShare();
+const round1 = (n) => Math.round(n * 10) / 10;
+const esc = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const KEYS = Object.fromEntries(Object.entries(dyn.keywords || {}).map(([g, ws]) => [g, new RegExp(`\\b(${ws.map(esc).join('|')})\\b`, 'i')]));
+// Which group a piece of news is really about, from the words in it.
+function leanFrom(text, n) {
+  const s = {};
+  if (!n) return s;
+  for (const [g, re] of Object.entries(KEYS)) if (re.test(text || '')) s[g] = Math.sign(n) * Math.max(2, Math.abs(n));
+  return s;
+}
+function shiftGroups(row, lean) {
+  if (!GROUPS.length || !lean || !Object.keys(lean).length) return;
+  seedGroups(row);
+  const m = shareMean(lean);
+  for (const g of GROUPS) row.groups[g.id] = (row.groups[g.id] || 0) + (lean[g.id] || 0) - m;
+  centerGroups(row);
+}
+function centerGroups(row) {
+  const m = shareMean(row.groups);
+  for (const g of GROUPS) row.groups[g.id] = round1(clamp(row.groups[g.id] - m, -30, 30));
+}
+function seedGroups(row) {
+  if (!GROUPS.length || (row.groups && GROUPS.every((g) => typeof row.groups[g.id] === 'number'))) return;
+  row.groups = Object.fromEntries(GROUPS.map((g) => [g.id, row.groups?.[g.id] ?? rand(-5, 5)]));
+  centerGroups(row);
+}
+// Groups drift back toward the main score over time (about half the gap closes in a week).
+function decayGroups(all) {
+  for (const p of all) {
+    seedGroups(p.row);
+    for (const g of GROUPS) p.row.groups[g.id] = round1(p.row.groups[g.id] * 0.99);
+  }
+}
+
+// ── Court ripples ────────────────────────────────────────────────────────────
+const COURT_OF = {};
+for (const [d, regs] of Object.entries(dyn.courts || {})) for (const r of regs) COURT_OF[r] = d;
+function ripple(all, p, real, move) {
+  if (Math.abs(real) < 3 || !dyn.courts) return;
+  const share = dyn.court_share || { regent: 0.4, diamond: 0.25 };
+  const tied = p.group === 'regent'
+    ? [[COURT_OF[p.slug], share.diamond]]
+    : (dyn.courts[p.slug] || []).map((r) => [r, share.regent]);
+  for (const [slug, k] of tied) {
+    const q = all.find((x) => x.slug === slug);
+    const n = Math.trunc(real * k);
+    if (!q || !n) continue;
+    move(q, n, 'ripple', `${p.short}'s news reached ${q.short}'s side of the court too.`, true, null, true);
+  }
+}
+
 // ── One tick ─────────────────────────────────────────────────────────────────
 function tick(pop, state, now, forceTier) {
   const all = people(pop);
@@ -107,6 +179,10 @@ function tick(pop, state, now, forceTier) {
   state.lastMedium ??= now;
   state.lastBig ??= now;
   state.nextMediumGap ??= rand(MEDIUM_EVERY[0], MEDIUM_EVERY[1]);
+  state.seen ||= {};
+  state.arcs ||= [];
+  pop.crises ||= [];
+  decayGroups(all);
 
   let tier = forceTier;
   // Big: the weekly report (due Sunday from 6 AM Eastern, or as a catch-up once a full
@@ -114,6 +190,30 @@ function tick(pop, state, now, forceTier) {
   if (!tier) tier = weeklyDue(now, state.lastBig) ? 'big' : now - state.lastMedium >= state.nextMediumGap ? 'medium' : 'small';
   if (tier === 'big') state.lastBig = now;
   if (tier === 'medium' || tier === 'big') { state.lastMedium = now; state.nextMediumGap = rand(MEDIUM_EVERY[0], MEDIUM_EVERY[1]); }
+
+  const date = new Date(now).toISOString().slice(0, 10);
+  const lines = [];
+  const move = (p, n, kind, text, always = true, lean = null, noRipple = false) => {
+    const before = p.row.score;
+    p.row.score = clamp(before + n, 3, 98);
+    const real = p.row.score - before;
+    if (real || always) lines.push({ date, who: p.slug, change: real >= 0 ? `+${real}` : `${real}`, kind, text });
+    shiftGroups(p.row, lean && Object.keys(lean).length ? lean : leanFrom(text, real));
+    if (!noRipple && kind !== 'small' && kind !== 'roll') ripple(all, p, real, move);
+    return real;
+  };
+  const ctx = { pop, state, now, all, move, date, lines };
+
+  // A story arc step that's due takes this run's slot (never the weekly report's).
+  if (!forceTier && tier !== 'big') {
+    const due = (state.arcs || []).find((a) => a.next <= now);
+    if (due) return finishTick(ctx, 'arc', runArc(ctx, due));
+  }
+  // Now and then a medium slot starts a story arc instead.
+  if (tier === 'medium' && !forceTier && state.arcs.length < MAX_ARCS && Math.random() < 0.35) {
+    const started = startArc(ctx);
+    if (started) return finishTick(ctx, 'arc', started);
+  }
 
   const fits = (e) =>
     e.tier === tier &&
@@ -133,15 +233,6 @@ function tick(pop, state, now, forceTier) {
   const ev = weighted(options, (e) => (e.acts ? ACTS_WEIGHT : 1) * Math.exp(-lean(e) * (avg - 58) / 6));
   state.recent[tier] = [ev.id, ...(state.recent[tier] || [])].slice(0, tier === 'small' ? 20 : tier === 'medium' ? 8 : 4);
 
-  const date = new Date(now).toISOString().slice(0, 10);
-  const lines = [];
-  const move = (p, n, kind, text, always = true) => {
-    const before = p.row.score;
-    p.row.score = clamp(before + n, 3, 98);
-    const real = p.row.score - before;
-    if (real || always) lines.push({ date, who: p.slug, change: real >= 0 ? `+${real}` : `${real}`, kind, text });
-    return real;
-  };
   const fill = (text, p, other, gem) =>
     text
       .replaceAll('{short}', p.short).replaceAll('{name}', p.name).replaceAll('{other}', other?.short ?? '')
@@ -165,35 +256,64 @@ function tick(pop, state, now, forceTier) {
     const hit = ev.targets === 'all' ? candidates : [...candidates].sort(() => Math.random() - 0.5).slice(0, ev.targets || 3);
     // The headline goes in the log once, under the first gem it hits, with the others listed after it.
     const changes = hit.map((p) => ({ p, n: rand(ev.change[0], ev.change[1]) }));
+    if (ev.opens && hit[0]) openCrisis(ctx, ev.opens, hit[0].slug);
     const real = changes.map(({ p, n }, i) => ({ who: p.slug, change: move(p, n, 'big', i === 0 ? ev.text : `Also part of this week's headline: ${ev.text}`, i === 0) }));
     // Weekly headlines are also kept for good on the timeline, next to the Homeworld Times broadcasts.
     const when = new Date(now).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: BIG_TZ });
     pop.earlier_news = [...(pop.earlier_news || []), { title: `Weekly Report, ${when}`, weekly: true, headline: ev.text, unrest: ev.unrest || 0, changes: real.filter((c) => c.change) }];
     // Decrees from the players, and last week's Reforms paying off.
     for (const l of applyDecrees(state, all, now, move)) pop.earlier_news.at(-1).changes.push(l);
+    // Open crises: answered ones pay off, ignored ones cost points. Sometimes a new one opens.
+    weeklyCrises(ctx);
+    if (pop.crises.length < MAX_CRISES && Math.random() < (pop.unrest >= 45 ? 0.5 : 0.2)) {
+      const open = CRISES.filter((c) => !pop.crises.some((x) => x.id === c.id) && (c.min_unrest == null || pop.unrest >= c.min_unrest) && c.id !== 'outer-colonies-dark');
+      if (open.length) openCrisis(ctx, pick(open).id);
+    }
     // Then the weekly update roll for everyone.
     for (const p of all) {
       const n = weighted([-2, -1, 0, 1, 2], (k) => (k === 0 ? 1.2 : 1) * (k > 0 ? (101 - p.row.score) / 50 : k < 0 ? p.row.score / 50 : 1));
       if (n) move(p, n, 'roll', n > 0 ? 'Their numbers went up a little in this week\'s poll.' : 'Their numbers dipped a little in this week\'s poll.');
     }
     for (const p of all) if (p.row.votes) p.row.votes = Math.max(500, Math.round(p.row.votes * (0.94 + Math.random() * 0.12)));
+    pop.issue = topIssue(pop, all, date);
   } else {
     const p = weighted(candidates, (c) => tilt(c, leaning(ev)));
     let other = null;
     if (ev.other) {
-      other = ev.other_who ? all.find((o) => o.slug === ev.other_who) : pick(all.filter((o) => o.slug !== p.slug && !HIDDEN.includes(o.slug)));
+      const others = all.filter((o) => o.slug !== p.slug && !HIDDEN.includes(o.slug));
+      if (ev.other_who) other = all.find((o) => o.slug === ev.other_who);
+      else if (ev.other_pick === 'close') {
+        const same = others.filter((o) => o.group === p.group);
+        other = (same.length ? same : others).sort((a, b) => Math.abs(a.row.score - p.row.score) - Math.abs(b.row.score - p.row.score))[0];
+      } else other = pick(others);
     }
     const text = fill(ev.text, p, other, gem);
-    move(p, rand(ev.change[0], ev.change[1]), tier, text);
-    if (other) move(other, rand(ev.other[0], ev.other[1]), tier, `Also part of this: ${text}`);
+    // Fatigue: the same event about the same gem twice in two weeks counts for half.
+    let n = rand(ev.change[0], ev.change[1]);
+    const last = state.seen[p.slug]?.[ev.id];
+    if (last && now - last < FATIGUE_DAYS * DAY) n = Math.round(n / 2) || Math.sign(n);
+    (state.seen[p.slug] ||= {})[ev.id] = now;
+    move(p, n, tier, text, true, ev.lean);
+    if (other) move(other, rand(ev.other[0], ev.other[1]), tier, `Also part of this: ${text}`, true, ev.lean);
+    if (ev.opens) openCrisis(ctx, ev.opens, p.slug);
     if (ev.sets) state.flags[ev.sets] = [...new Set([...(state.flags[ev.sets] || []), p.slug])];
     if (ev.needs) state.flags[ev.needs] = (state.flags[ev.needs] || []).filter((s) => s !== p.slug);
   }
   for (const k of Object.keys(state.flags)) if (!state.flags[k].length) delete state.flags[k];
+  return finishTick(ctx, tier, ev);
+}
+
+function finishTick(ctx, tier, ev) {
+  const { pop, state, now, all, date, lines } = ctx;
+  // Forget fatigue older than two weeks.
+  for (const [slug, m] of Object.entries(state.seen || {})) {
+    for (const [id, t] of Object.entries(m)) if (now - t >= FATIGUE_DAYS * DAY) delete m[id];
+    if (!Object.keys(m).length) delete state.seen[slug];
+  }
 
   // Unrest follows how the Diamonds are doing overall, plus whatever the event did.
   const target = unrestTarget(all);
-  pop.unrest = clamp(Math.round(pop.unrest + (target - pop.unrest) * 0.05 + (ev.unrest || 0) + (state.pendingUnrest || 0)), 0, 100);
+  pop.unrest = clamp(Math.round(pop.unrest + (target - pop.unrest) * 0.05 + (ev?.unrest || 0) + (state.pendingUnrest || 0)), 0, 100);
   delete state.pendingUnrest;
 
   // "Change" on the boards = change over the last 7 days.
@@ -206,7 +326,121 @@ function tick(pop, state, now, forceTier) {
 
   pop.updated = date;
   pop.log = [...lines, ...(pop.log || [])].filter((l) => now - new Date(l.date).getTime() <= LOG_DAYS * DAY);
-  return { tier, ev, lines, all };
+  return { tier, ev, lines, all, crisisOpened: ctx.opened || [] };
+}
+
+// ── Crises ───────────────────────────────────────────────────────────────────
+const fillC = (text, names) => (text || '').replaceAll('{short}', names);
+const listNames = (ps) => ps.length <= 1 ? (ps[0]?.short ?? '') : `${ps.slice(0, -1).map((p) => p.short).join(', ')} and ${ps.at(-1).short}`;
+function openCrisis(ctx, id, hint = null) {
+  const { pop, state, all, date } = ctx;
+  const c = CRISES.find((x) => x.id === id);
+  pop.crises ||= [];
+  if (!c || pop.crises.some((x) => x.id === id) || pop.crises.length >= MAX_CRISES) return null;
+  let pool2 = all.filter((p) => inGroup(p, c.who) && !HIDDEN.includes(p.slug));
+  const order = c.pick === 'lowest' ? (a, b) => a.row.score - b.row.score
+    : c.pick === 'workers' ? (a, b) => (a.row.groups?.workers ?? 0) + a.row.score - ((b.row.groups?.workers ?? 0) + b.row.score)
+    : () => Math.random() - 0.5;
+  pool2 = [...pool2].sort(order);
+  const first = hint ? pool2.find((p) => p.slug === hint) : null;
+  const chosen = [...(first ? [first] : []), ...pool2.filter((p) => p !== first)].slice(0, c.count || 1);
+  if (!chosen.length) return null;
+  const entry = { id: c.id, name: c.name, text: fillC(c.text, listNames(chosen)), who: chosen.map((p) => p.slug), answered: [], answers: c.answers, opened: date, weeks: 0 };
+  pop.crises.push(entry);
+  state.pendingUnrest = (state.pendingUnrest || 0) + (c.open_unrest || 0);
+  (ctx.opened ||= []).push(entry);
+  return entry;
+}
+function weeklyCrises(ctx) {
+  const { pop, state, all, move, now } = ctx;
+  const decreed = state.weekDecrees || [];
+  const keep = [];
+  for (const cr of pop.crises || []) {
+    const c = CRISES.find((x) => x.id === cr.id) || {};
+    const answers = cr.answers || c.answers || [];
+    cr.weeks = (cr.weeks || 0) + 1;
+    for (const slug of cr.who) {
+      if (cr.answered.includes(slug)) continue;
+      const p = all.find((x) => x.slug === slug);
+      if (!p) { cr.answered.push(slug); continue; }
+      if (decreed.some((d) => d.who === slug && answers.includes(d.id))) {
+        cr.answered.push(slug);
+        const r = c.answer || [3, 5];
+        move(p, rand(r[0], r[1]), 'crisis', fillC(c.answer_text || `{short} answered ${cr.name}.`, p.short), true, c.lean);
+        state.pendingUnrest = (state.pendingUnrest || 0) + (c.answer_unrest || 0);
+      } else {
+        const r = c.weekly_cost || [-3, -1];
+        move(p, rand(r[0], r[1]), 'crisis', `${cr.name} is still open, and gems are waiting on ${p.short}.`, true, c.lean && Object.fromEntries(Object.entries(c.lean).map(([g, v]) => [g, -v])));
+      }
+    }
+    const left = cr.who.filter((s) => !cr.answered.includes(s));
+    if (!left.length) {
+      ctx.lines.push({ date: ctx.date, who: cr.who[0], change: '+0', kind: 'crisis', text: `${cr.name}: ${c.resolved_text || 'Resolved.'}` });
+      continue;
+    }
+    state.pendingUnrest = (state.pendingUnrest || 0) + (c.weekly_unrest || 0);
+    if (cr.weeks >= (c.max_weeks || 3)) {
+      for (const slug of left) {
+        const p = all.find((x) => x.slug === slug);
+        const r = c.ignored || [-5, -3];
+        if (p) move(p, rand(r[0], r[1]), 'crisis', fillC(c.ignored_text || `{short} never answered ${cr.name}.`, p.short), true, c.lean && Object.fromEntries(Object.entries(c.lean).map(([g, v]) => [g, -v])));
+      }
+      continue;
+    }
+    keep.push(cr);
+  }
+  pop.crises = keep;
+  delete state.weekDecrees;
+}
+
+// ── Story arcs ───────────────────────────────────────────────────────────────
+function startArc(ctx) {
+  const { state, all, now, pop } = ctx;
+  const busy = new Set(state.arcs.map((a) => a.slug));
+  const recentArcs = state.recentArcs || [];
+  const options = ARCS.filter((a) => !recentArcs.includes(a.id) && !state.arcs.some((x) => x.id === a.id));
+  if (!options.length) return null;
+  const arc = pick(options);
+  const who = all.filter((p) => inGroup(p, arc.who) && !HIDDEN.includes(p.slug) && !busy.has(p.slug));
+  if (!who.length) return null;
+  const p = pick(who);
+  const a = { id: arc.id, slug: p.slug, step: 0, next: now, story: [] };
+  state.arcs.push(a);
+  state.recentArcs = [arc.id, ...recentArcs].slice(0, 4);
+  return runArc(ctx, a);
+}
+function runArc(ctx, a) {
+  const { state, all, now, move, pop } = ctx;
+  const arc = ARCS.find((x) => x.id === a.id);
+  const p = all.find((x) => x.slug === a.slug);
+  if (!arc || !p) { state.arcs = state.arcs.filter((x) => x !== a); return { unrest: 0, text: '' }; }
+  let step;
+  const last = a.step >= arc.steps.length;
+  if (!last) step = arc.steps[a.step];
+  else step = Math.random() < clamp((p.row.score - 10) / 80, 0.15, 0.9) ? arc.good : arc.bad;
+  const text = step.text.replaceAll('{short}', p.short);
+  move(p, rand(step.change[0], step.change[1]), 'arc', text, true, step.lean);
+  a.story.push(text);
+  if (step.opens) openCrisis(ctx, step.opens, p.slug);
+  if (last) state.arcs = state.arcs.filter((x) => x !== a);
+  else { a.step++; a.next = now + rand(DAY, 2 * DAY); }
+  // A public copy for the page.
+  pop.stories = state.arcs.map((x) => ({ id: x.id, who: x.slug, story: x.story }));
+  return { unrest: step.unrest || 0, text };
+}
+
+// ── Weekly issue ─────────────────────────────────────────────────────────────
+function topIssue(pop, all, date) {
+  const issues = dyn.issues || {};
+  if (pop.crises?.length) return { text: pop.crises[0].name, date };
+  if (pop.unrest >= 60 && issues.storm) return { text: issues.storm, date };
+  const rulers = all.filter((p) => p.group !== 'regent');
+  let worst = null, low = Infinity;
+  for (const g of GROUPS) {
+    const avg = rulers.reduce((s, p) => s + p.row.score + (p.row.groups?.[g.id] || 0), 0) / rulers.length;
+    if (avg < low) { low = avg; worst = g.id; }
+  }
+  return worst && issues[worst] ? { text: issues[worst], group: worst, date } : null;
 }
 
 // ── Decrees ──────────────────────────────────────────────────────────────────
@@ -236,7 +470,8 @@ function applyDecrees(state, all, now, move) {
     const bad = t.risk && Math.random() < t.risk;
     const range = bad ? t.bad_change : t.change;
     const text = `Decree, ${t.name}: ${fillD(bad ? t.bad_text : t.text, p, d.note)}`;
-    const real = move(p, rand(range[0], range[1]), 'decree', text);
+    const real = move(p, rand(range[0], range[1]), 'decree', text, true, bad ? null : (dyn.decrees || {})[t.id]);
+    (state.weekDecrees ||= []).push({ who: p.slug, id: t.id });
     if (t.unrest) state.pendingUnrest = (state.pendingUnrest || 0) + t.unrest;
     if (t.follow) state.reforms[p.slug] = { follow: t.follow, text: t.follow_text };
     if (t.shield) (state.shield ||= {})[p.slug] = now + BIG_EVERY;
@@ -286,67 +521,100 @@ function alertEmbed(a) {
 // ── News broadcasts ──────────────────────────────────────────────────────────
 // A broadcast in src/data/news with `changes` or `unrest` is applied once, on the next run after it's
 // published, and added to the Approval Rating's "From The Homeworld Times" list.
+// Crystal Hour episodes (src/data/tv/episodes/<show>/<slug>.yml) work the same way, with their own link.
+function broadcastFiles() {
+  const out = [];
+  if (fs.existsSync('src/data/news')) for (const f of fs.readdirSync('src/data/news').filter((f) => /\.ya?ml$/.test(f)).sort()) out.push({ key: f.replace(/\.ya?ml$/, ''), path: `src/data/news/${f}`, news: f.replace(/\.ya?ml$/, '') });
+  const tv = 'src/data/tv/episodes';
+  if (fs.existsSync(tv)) for (const show of fs.readdirSync(tv).sort()) {
+    if (!fs.statSync(`${tv}/${show}`).isDirectory()) continue;
+    for (const f of fs.readdirSync(`${tv}/${show}`).filter((f) => /\.ya?ml$/.test(f)).sort()) {
+      const slug = f.replace(/\.ya?ml$/, '');
+      out.push({ key: `tv:${show}/${slug}`, path: `${tv}/${show}/${f}`, link: `tv/${show}/${slug}`, show });
+    }
+  }
+  return out;
+}
 function applyNews(pop, state) {
   state.appliedNews ||= [];
-  const dir = 'src/data/news';
-  if (!fs.existsSync(dir)) return [];
   const done = [];
   const all = people(pop);
-  for (const f of fs.readdirSync(dir).filter((f) => /\.ya?ml$/.test(f)).sort()) {
-    const slug = f.replace(/\.ya?ml$/, '');
-    if (state.appliedNews.includes(slug) || (pop.earlier_news || []).some((n) => n.news === slug)) continue;
-    const d = load(fs.readFileSync(`${dir}/${f}`, 'utf8')) || {};
+  for (const b of broadcastFiles()) {
+    const slug = b.key;
+    if (state.appliedNews.includes(slug) || (pop.earlier_news || []).some((n) => (n.news && n.news === b.news) || (n.link && n.link === b.link))) continue;
+    // Episodes published before this was added never carried changes, so they're only marked as seen.
+    const d = load(fs.readFileSync(b.path, 'utf8')) || {};
     const changes = (d.changes || []).filter((c) => c && c.who && Number(c.change)).map((c) => ({ who: c.who, change: Number(c.change), text: c.text || '' }));
     const unrest = Number(d.unrest || 0);
     state.appliedNews.push(slug);
     if (!changes.length && !unrest) continue;
     for (const c of changes) {
       const p = all.find((x) => x.slug === c.who);
-      if (p) p.row.score = clamp(p.row.score + c.change, 3, 98);
+      if (!p) continue;
+      const before = p.row.score;
+      p.row.score = clamp(p.row.score + c.change, 3, 98);
+      shiftGroups(p.row, leanFrom(c.text, p.row.score - before));
     }
     pop.unrest = clamp((pop.unrest ?? 40) + unrest, 0, 100);
-    pop.earlier_news = [...(pop.earlier_news || []), { title: d.title || slug, news: slug, source: d.anchor ? `The Homeworld Times, with ${d.anchor}` : 'The Homeworld Times', unrest, unrest_text: d.unrest_text || '', changes }];
+    const source = b.show ? `${d.show_name || 'The Crystal Hour'}${d.host ? `, with ${d.host}` : ''}` : d.anchor ? `The Homeworld Times, with ${d.anchor}` : 'The Homeworld Times';
+    pop.earlier_news = [...(pop.earlier_news || []), { title: d.title || slug, ...(b.news ? { news: b.news } : { link: b.link }), source, unrest, unrest_text: d.unrest_text || '', changes }];
     done.push(slug);
   }
   return done;
 }
 
 // ── Discord post ─────────────────────────────────────────────────────────────
+const decreeName = (id) => (loadDecrees().types || []).find((t) => t.id === id)?.name ?? id;
 const arrow = (n) => (n > 0 ? `▲ ${n}` : n < 0 ? `▼ ${-n}` : '–');
 function discordPost(pop, result) {
   const { tier, lines, all } = result;
   const byslug = Object.fromEntries(all.map((p) => [p.slug, p]));
   const link = `${SITE}/approval-rating/`;
   const unrest = `Unrest: **${pop.unrest}/100** (${unrestLevel(pop.unrest)})`;
+  const crisisEmbeds = (result.crisisOpened || []).map((c) => ({
+    title: `Crisis: ${c.name}`, url: link, color: 0xff9b5c,
+    description: `${c.text}\n\n**Must answer:** ${c.who.map((s) => byslug[s]?.short ?? s).join(', ')}\n**Answered by the decrees:** ${(c.answers || []).map((a) => decreeName(a)).join(' or ')}\nUntil they answer, it costs them points every weekly report.`,
+  }));
+  const withCrises = (post) => (crisisEmbeds.length ? { embeds: [...(post?.embeds || []), ...crisisEmbeds] } : post);
+  if (tier === 'arc') {
+    const main = lines.find((l) => l.kind === 'arc');
+    if (!main) return withCrises(null);
+    const p = byslug[main.who];
+    const extra = lines.filter((l) => l !== main && l.kind !== 'roll').map((l) => `${byslug[l.who].short} ${l.change}`).join(', ');
+    return withCrises({ embeds: [{ title: 'Gempire News', url: link, color: 0xff4fa3, description: `${main.text}\n\n**${p.short}** ${main.change}${extra ? ` · ${extra}` : ''}\n${unrest}` }] });
+  }
   if (tier === 'medium') {
-    const main = lines[0], p = byslug[main.who];
+    const main = lines.find((l) => l.kind === 'medium') || lines[0], p = byslug[main.who];
     const extra = lines.slice(1).map((l) => `${byslug[l.who].short} ${l.change}`).join(', ');
-    return {
+    return withCrises({
       embeds: [{
         title: 'Gempire News', url: link, color: 0xff4fa3,
         description: `${main.text}\n\n**${p.short}** ${main.change}${extra ? ` · ${extra}` : ''}\n${unrest}`,
       }],
-    };
+    });
   }
   if (tier === 'big') {
     const head = lines.find((l) => l.kind === 'big');
     const decrees = lines.filter((l) => l.kind === 'decree').map((l) => `◈ ${l.text} (${byslug[l.who].short} ${l.change})`);
+    const crises = lines.filter((l) => l.kind === 'crisis').map((l) => `◈ ${l.text} (${byslug[l.who].short} ${l.change})`);
+    const open = (pop.crises || []).map((c) => `◈ ${c.name}: waiting on ${c.who.filter((s) => !c.answered.includes(s)).map((s) => byslug[s]?.short ?? s).join(', ')}`);
     const board = [['Deity Diamonds', pop.deity], ['Ruling Diamonds', pop.ruling], ['Grand Regents', pop.regents]].map(([t, rows]) =>
       `**${t}**\n` + [...rows].sort((a, b) => b.score - a.score).map((r, i) => `${i + 1}. ${byslug[r.slug].short}: ${r.score} (${arrow(r.score - (r.previous ?? r.score))})`).join('\n'));
-    return {
+    const issue = pop.issue ? `\n\n**Top issue in this week's poll:** ${pop.issue.text}` : '';
+    return withCrises({
       embeds: [{
         title: 'Weekly Approval Report', url: link, color: 0xff4fa3,
-        description: `${head.text}${decrees.length ? `\n\n**Decrees**\n${decrees.join('\n')}` : ''}\n\n${board.join('\n\n')}\n\n${unrest}`,
+        description: `${head.text}${decrees.length ? `\n\n**Decrees**\n${decrees.join('\n')}` : ''}${crises.length ? `\n\n**Crises**\n${crises.join('\n')}` : ''}${open.length ? `\n\n**Still open**\n${open.join('\n')}` : ''}${issue}\n\n${board.join('\n\n')}\n\n${unrest}`.slice(0, 4000),
       }],
-    };
+    });
   }
-  return null;
+  return withCrises(null);
 }
 
 // ── Saving ───────────────────────────────────────────────────────────────────
 const HEADER = fs.readFileSync(POP, 'utf8').split('\n').filter((l) => l.startsWith('#')).join('\n');
 function save(pop, state) {
-  const ordered = { updated: pop.updated, unrest: pop.unrest, ...(pop.alert ? { alert: pop.alert } : {}), deity: pop.deity, ruling: pop.ruling, regents: pop.regents, ...(pop.earlier_news ? { earlier_news: pop.earlier_news } : {}), log: pop.log };
+  const ordered = { updated: pop.updated, unrest: pop.unrest, ...(pop.alert ? { alert: pop.alert } : {}), ...(pop.issue ? { issue: pop.issue } : {}), crises: pop.crises || [], stories: pop.stories || [], deity: pop.deity, ruling: pop.ruling, regents: pop.regents, ...(pop.earlier_news ? { earlier_news: pop.earlier_news } : {}), log: pop.log };
   fs.writeFileSync(POP, HEADER + '\n' + dump(ordered, { lineWidth: -1, quotingType: '"' }).replace(/^(\s+change: )'([+-]?\d+)'/gm, '$1$2'));
   fs.writeFileSync(STATE, JSON.stringify(state, null, 1) + '\n');
 }
@@ -366,7 +634,7 @@ if (arg('--announce')) {
   const runs = Number(arg('--dry')) || 200;
   const pop = loadPop(), state = loadState();
   let now = Date.now();
-  const tiers = { small: 0, medium: 0, big: 0 };
+  const tiers = { small: 0, medium: 0, big: 0, arc: 0 };
   for (let i = 0; i < runs; i++, now += 2 * HOUR) {
     const r = tick(pop, state, now);
     tiers[r.tier]++;
@@ -374,7 +642,7 @@ if (arg('--announce')) {
   }
   console.log(tiers, 'unrest', pop.unrest);
   for (const p of people(pop)) console.log(p.short.padEnd(12), p.row.score, 'prev', p.row.previous);
-  console.log('log entries', pop.log.length);
+  console.log("log entries", pop.log.length); console.log(JSON.stringify({issue: pop.issue, crises: pop.crises, stories: pop.stories, g: pop.ruling.map(r=>[r.slug, r.score, r.groups])}, null, 0));
 } else {
   const pop = loadPop(), state = loadState();
   const applied = applyNews(pop, state);

@@ -4,18 +4,20 @@ import fs from 'node:fs';
 import { DIAMONDS } from './diamonds';
 import { url } from './gems';
 
-type Row = { slug: string; name?: string; score: number; previous?: number; votes?: number };
-type News = { title: string; news?: string; source?: string; weekly?: boolean; headline?: string; unrest?: number; unrest_text?: string; changes?: { who: string; change: number; text?: string }[] };
-type Log = { date: string | Date; who: string; change: number; kind: 'event' | 'roll' | 'small' | 'medium' | 'big' | 'decree'; text: string };
+type Row = { slug: string; name?: string; score: number; previous?: number; votes?: number; groups?: Record<string, number> };
+type News = { title: string; news?: string; link?: string; source?: string; weekly?: boolean; headline?: string; unrest?: number; unrest_text?: string; changes?: { who: string; change: number; text?: string }[] };
+type Log = { date: string | Date; who: string; change: number; kind: 'event' | 'roll' | 'small' | 'medium' | 'big' | 'decree' | 'crisis' | 'arc' | 'ripple'; text: string };
 type Alert = { level: string; date: string | Date; text: string; hooks: string[] };
+type Crisis = { id: string; name: string; text: string; who: string[]; answered: string[]; answers?: string[]; opened: string | Date; weeks?: number };
+type Story = { id: string; who: string; story: string[] };
 const raw = load(fs.readFileSync('src/data/popularity.yml', 'utf8')) as {
-  updated: string | Date; unrest?: number; alert?: Alert; earlier_news?: News[]; deity: Row[]; ruling: Row[]; regents: Row[]; log?: Log[];
+  updated: string | Date; unrest?: number; alert?: Alert; issue?: { text: string; group?: string; date: string | Date }; crises?: Crisis[]; stories?: Story[]; earlier_news?: News[]; deity: Row[]; ruling: Row[]; regents: Row[]; log?: Log[];
 };
 
 const fmt = (d: string | Date) => new Date(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 export interface Person { slug: string; name: string; short: string; href: string | null }
-export interface Standing extends Person { score: number; change: number; votes: number | null }
+export interface Standing extends Person { score: number; change: number; votes: number | null; groups: { id: string; name: string; value: number }[] }
 
 const people = new Map<string, Person>();
 for (const d of [...raw.deity, ...raw.ruling]) {
@@ -31,9 +33,17 @@ for (const r of raw.regents) {
 /** Name and page for a Diamond or Regent slug from the boards. */
 export const personFor = (slug: string) => people.get(slug) ?? null;
 
+/** Gem groups, decree leanings, crises and arcs: src/data/events/dynamics.yml. */
+const dyn = (fs.existsSync('src/data/events/dynamics.yml') ? load(fs.readFileSync('src/data/events/dynamics.yml', 'utf8')) : {}) as {
+  groups?: { id: string; name: string; about: string; share: number }[]; decrees?: Record<string, Record<string, number>>;
+  crises?: { id: string; answers: string[]; weekly_cost?: number[]; max_weeks?: number }[];
+};
+export const gemGroups = dyn.groups ?? [];
+const groupName = (id: string) => gemGroups.find((g) => g.id === id)?.name ?? id;
+const groupValues = (r: Row) => gemGroups.map((g) => ({ id: g.id, name: g.name, value: Math.max(1, Math.min(99, Math.round(r.score + (r.groups?.[g.id] ?? 0)))) }));
 const rank = (rows: Row[]): Standing[] =>
   rows
-    .map((r) => ({ ...people.get(r.slug)!, score: r.score, change: r.score - (r.previous ?? r.score), votes: r.votes ?? null }))
+    .map((r) => ({ ...people.get(r.slug)!, score: r.score, change: r.score - (r.previous ?? r.score), votes: r.votes ?? null, groups: groupValues(r) }))
     .sort((a, b) => b.score - a.score);
 
 export const updated = fmt(raw.updated);
@@ -45,7 +55,28 @@ export const alert = raw.alert ?? null;
 const decreeFile = (fs.existsSync('src/data/events/decrees.yml') ? load(fs.readFileSync('src/data/events/decrees.yml', 'utf8')) : {}) as {
   types?: { id: string; name: string; about: string; cooldown?: number }[]; pending?: { who: string; decree: string; note?: string }[];
 };
-export const decreeTypes = decreeFile.types ?? [];
+export const decreeTypes = (decreeFile.types ?? []).map((t) => {
+  const lean = dyn.decrees?.[t.id] ?? {};
+  return { ...t, likes: Object.entries(lean).filter(([, v]) => v > 0).map(([g]) => groupName(g)), dislikes: Object.entries(lean).filter(([, v]) => v < 0).map(([g]) => groupName(g)) };
+});
+const decreeName = (id: string) => decreeTypes.find((t) => t.id === id)?.name ?? id;
+
+/** Open crises, waiting on decrees. */
+export const crises = (raw.crises ?? []).map((c) => {
+  const def = dyn.crises?.find((d) => d.id === c.id);
+  return {
+    ...c,
+    opened: fmt(c.opened),
+    answerNames: (c.answers ?? def?.answers ?? []).map(decreeName),
+    waiting: c.who.filter((s) => !c.answered.includes(s)).map((s) => people.get(s)).filter(Boolean) as Person[],
+    done: c.answered.map((s) => people.get(s)).filter(Boolean) as Person[],
+    weeksLeft: Math.max(0, (def?.max_weeks ?? 3) - (c.weeks ?? 0)),
+  };
+});
+/** Story arcs still playing out. */
+export const stories = (raw.stories ?? []).map((s) => ({ ...s, person: people.get(s.who) })).filter((s) => s.person);
+/** What the latest weekly poll says gems care about most. */
+export const issue = raw.issue ?? null;
 export const pendingDecrees = (decreeFile.pending ?? [])
   .map((d) => ({ ...d, person: people.get(d.who), type: decreeTypes.find((t) => t.id === d.decree) }))
   .filter((d) => d.person && d.type);
@@ -54,7 +85,7 @@ export const pendingDecrees = (decreeFile.pending ?? [])
 export const unrest = raw.unrest ?? null;
 export const unrestLevel = (u: number) => (u >= 75 ? 'Boiling' : u >= 50 ? 'Restless' : u >= 25 ? 'Uneasy' : 'Calm');
 export const kindLabel = (k: string) =>
-  ({ decree: 'Decree', roll: 'Weekly roll', event: 'Event', small: 'Small event', medium: 'Medium event', big: 'Weekly headline' } as Record<string, string>)[k] ?? 'Event';
+  ({ decree: 'Decree', roll: 'Weekly roll', event: 'Event', small: 'Small event', medium: 'Medium event', big: 'Weekly headline', crisis: 'Crisis', arc: 'Ongoing story', ripple: 'Court news' } as Record<string, string>)[k] ?? 'Event';
 export const groups = [
   { title: 'Deity Diamonds', rows: rank(raw.deity) },
   { title: 'Ruling Diamonds', rows: rank(raw.ruling) },

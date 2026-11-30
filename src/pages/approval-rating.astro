@@ -1,7 +1,7 @@
 ---
 import Site from '../layouts/Site.astro';
 import { url } from '../lib/gems';
-import { groups, updated, logByDate, changeLabel, changeClass, votesLabel, unrest, unrestLevel, kindLabel, earlierNews, alert, decreeTypes, pendingDecrees } from '../lib/popularity';
+import { groups, updated, logByDate, changeLabel, changeClass, votesLabel, unrest, unrestLevel, kindLabel, earlierNews, alert, decreeTypes, pendingDecrees, crises, stories, issue, gemGroups } from '../lib/popularity';
 const boards = groups;
 ---
 <Site title="Diamond Approval Rating" description="How the Gempire feels about its Diamonds and Grand Regents, and what changed it.">
@@ -18,12 +18,34 @@ const boards = groups;
         <span class="ur-bar" role="img" aria-label={`Unrest ${unrest} out of 100, ${unrestLevel(unrest)}`}><span style={`width:${unrest}%`} /><i style="left:25%" /><i style="left:50%" /><i style="left:75%" /></span>
         <div class="ur-scale"><span>Calm</span><span>Uneasy</span><span>Restless</span><span>Boiling</span></div>
         <p>How restless the Gempire is as a whole. It climbs when the Diamonds are unpopular and when bad news piles up. The higher it gets, the worse the events that can happen.</p>
+        {issue && <p class="ur-issue"><span>Top issue in the latest poll</span> {issue.text}</p>}
         {alert && (
           <div class="ur-alert">
             <strong>⚠ {alert.text}</strong>
             {alert.hooks.length > 0 && <ul>{alert.hooks.map((h) => <li>{h}</li>)}</ul>}
           </div>
         )}
+      </section>
+    )}
+
+    {crises.length > 0 && (
+      <section class="crises">
+        <h2>Open Crises</h2>
+        <p class="sub">A crisis stays open until every ruler named on it answers with one of the right decrees. Each weekly report it's still open, the ones who haven't answered lose points. Answering earns points back.</p>
+        <div class="cr-list">
+          {crises.map((c) => (
+            <article class="cr">
+              <h3>{c.name}</h3>
+              <p>{c.text}</p>
+              <dl>
+                <div><dt>Waiting on</dt><dd>{c.waiting.length ? c.waiting.map((w, i) => <>{i > 0 && ', '}{w.href ? <a href={w.href}>{w.short}</a> : w.short}</>) : 'Nobody'}</dd></div>
+                {c.done.length > 0 && <div><dt>Answered</dt><dd>{c.done.map((w) => w.short).join(', ')}</dd></div>}
+                <div><dt>Answer with</dt><dd>{c.answerNames.join(' or ')}</dd></div>
+                <div><dt>Opened</dt><dd>{c.opened} · {c.weeksLeft === 1 ? 'closes after this weekly report' : `${c.weeksLeft} weekly reports left`}</dd></div>
+              </dl>
+            </article>
+          ))}
+        </div>
       </section>
     )}
 
@@ -45,15 +67,42 @@ const boards = groups;
               </li>
             ))}
           </ol>
+          {gemGroups.length > 0 && (
+            <details class="grp">
+              <summary>By group</summary>
+              <table>
+                <thead><tr><th></th>{gemGroups.map((g) => <th title={g.about}>{g.name}</th>)}</tr></thead>
+                <tbody>
+                  {b.rows.map((r) => (
+                    <tr><th>{r.short}</th>{r.groups.map((g) => <td class={g.value >= r.score + 3 ? 'up' : g.value <= r.score - 3 ? 'down' : ''}>{g.value}</td>)}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </details>
+          )}
         </section>
       ))}
     </div>
+    {gemGroups.length > 0 && <p class="grp-note">The Hematite polls ask four kinds of gems: {gemGroups.map((g, i) => <>{i > 0 && (i === gemGroups.length - 1 ? ' and ' : ', ')}<strong title={g.about}>{g.name}</strong></>)}. Each score is the average of the four. Open "By group" on a board to see where each ruler is loved or not.</p>}
+
+    {stories.length > 0 && (
+      <section class="stories">
+        <h2>Stories in Progress</h2>
+        <p class="sub">These play out over a few days. How they end depends on how well liked the ruler is when they get there.</p>
+        {stories.map((s) => (
+          <article>
+            <h3>{s.person!.href ? <a href={s.person!.href}>{s.person!.name}</a> : s.person!.name}</h3>
+            <ol>{s.story.map((t) => <li>{t}</li>)}<li class="next">To be continued.</li></ol>
+          </article>
+        ))}
+      </section>
+    )}
 
     <section class="decrees">
       <h2>Decrees</h2>
-      <p>Once a week, the player of each Diamond or Grand Regent can issue one decree. Post it in Discord, and it takes effect with the Sunday weekly report.</p>
+      <p>Once a week, the player of each Diamond or Grand Regent can issue one decree. Post it in Discord, and it takes effect with the Sunday weekly report. Some decrees also answer an open crisis.</p>
       <ul class="dc-types">
-        {decreeTypes.map((t) => <li><strong>{t.name}</strong><span>{t.about}</span></li>)}
+        {decreeTypes.map((t) => <li><strong>{t.name}</strong><span>{t.about}</span>{(t.likes.length > 0 || t.dislikes.length > 0) && <span class="dc-lean">{t.likes.length > 0 && <>Liked by {t.likes.join(', ')}.</>}{t.dislikes.length > 0 && <> Disliked by {t.dislikes.join(', ')}.</>}</span>}</li>)}
       </ul>
       {pendingDecrees.length > 0 && <>
         <h3>Announced for this Sunday</h3>
@@ -87,10 +136,10 @@ const boards = groups;
     {earlierNews.length > 0 && (
       <section class="log earlier">
         <h2>Timeline</h2>
-        <p class="sub">Homeworld Times broadcasts and weekly headlines that moved the numbers, kept for good. <a href={url('/news/')}>Read the broadcasts in full</a>.</p>
+        <p class="sub">Homeworld Times broadcasts, Crystal Hour episodes and weekly headlines that moved the numbers, kept for good. <a href={url('/news/')}>Read the broadcasts in full</a>.</p>
         {earlierNews.map((n) => (
           <div class="day">
-            <h3>{n.news ? <a href={url(`/news/${n.news}/`)}>{n.title}</a> : n.title}</h3>
+            <h3>{n.news ? <a href={url(`/news/${n.news}/`)}>{n.title}</a> : n.link ? <a href={url(`/${n.link}/`)}>{n.title}</a> : n.title}</h3>
             {n.source && <p class="src">{n.source}</p>}
             {n.weekly && <p class="src">Weekly headline</p>}
             {n.headline && <p class="headline">{n.headline}</p>}
@@ -100,7 +149,7 @@ const boards = groups;
                   <span class={`ch badge ${changeClass(l.change)}`}>{changeLabel(l.change)}</span>
                   <div>
                     {l.person.href ? <a href={l.person.href}>{l.person.name}</a> : <span class="nolink">{l.person.name}</span>}
-                    <span class="kind">{n.weekly ? 'Weekly headline' : 'News report'}</span>
+                    <span class="kind">{n.weekly ? 'Weekly headline' : n.link ? 'On air' : 'News report'}</span>
                     {l.text && <p>{l.text}</p>}
                   </div>
                 </li>
@@ -121,7 +170,7 @@ const boards = groups;
       </section>
     )}
     <aside class="ooc">
-      <strong>Out of character:</strong> these numbers are the Gempire's opinion, not a member vote. They update on their own: a small event every 3 hours, a medium one every few days, and a weekly report with an update roll for everyone. Staff can still adjust them by hand after story events. Random events are background news. If one doesn't fit the story, staff can remove it.
+      <strong>Out of character:</strong> these numbers are the Gempire's opinion, not a member vote. They update on their own: a small event every 2 hours, a medium one every few days, short stories that play out over a few days, and a weekly report with an update roll for everyone. Big news spills over onto the rest of a ruler's court, the same news twice in two weeks counts for less, and crises stay open until a player answers them with a decree. Staff can still adjust them by hand after story events. Random events are background news. If one doesn't fit the story, staff can remove it.
     </aside>
   </main>
 </Site>
@@ -188,6 +237,32 @@ const boards = groups;
   .earlier .sub, .earlier .src { color: var(--dim); font-size: 0.85rem; margin: 0 0 0.4rem; }
   .earlier .src { margin: -0.2rem 0 0.2rem; font-style: italic; }
   .earlier .headline { margin: 0.2rem 0 0.4rem; color: var(--text); }
+  .ur-issue { color: var(--text) !important; } .ur-issue span { display: inline-block; margin-right: 0.4rem; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ur); }
+  .crises, .stories { max-width: 46rem; margin: 0 auto 1.4rem; }
+  .crises h2, .stories h2 { font-family: 'Pixelify Sans', var(--serif), monospace; color: #ff9b5c; font-size: 1.4rem; letter-spacing: 0.05em; margin: 0 0 0.3rem; }
+  .stories h2 { color: var(--pink); }
+  .crises .sub, .stories .sub { color: var(--muted); font-size: 0.88rem; margin: 0 0 0.7rem; }
+  .cr-list { display: grid; gap: 0.7rem; }
+  .cr { padding: 0.8rem 1rem; border-radius: 10px; border: 2px solid #ff9b5c; background: linear-gradient(180deg, rgba(255, 155, 92, 0.1), rgba(18, 10, 30, 0.6)); }
+  .cr h3 { margin: 0; font-family: 'Pixelify Sans', var(--serif), monospace; color: #ffd0b0; font-size: 1.05rem; letter-spacing: 0.04em; }
+  .cr p { margin: 0.3rem 0 0.5rem; color: var(--text); }
+  .cr dl { margin: 0; display: grid; gap: 0.2rem; font-size: 0.86rem; }
+  .cr dl div { display: grid; grid-template-columns: 7rem 1fr; gap: 0.5rem; }
+  .cr dt { color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; padding-top: 0.15rem; }
+  .cr dd { margin: 0; color: #f3e8ff; } .cr a { color: #f3e8ff; } .cr a:hover { color: var(--pink); }
+  .stories article { padding: 0.7rem 1rem; border-radius: 10px; border: 1px solid rgba(255, 79, 163, 0.35); background: rgba(29, 13, 46, 0.55); margin-bottom: 0.6rem; }
+  .stories h3 { margin: 0 0 0.3rem; font-size: 1rem; } .stories h3 a { color: #f3e8ff; }
+  .stories ol { margin: 0; padding-left: 1.2rem; color: var(--text); font-size: 0.9rem; }
+  .stories li + li { margin-top: 0.2rem; } .stories .next { color: var(--dim); font-style: italic; list-style: none; margin-left: -1.2rem; }
+  .grp { position: relative; z-index: 1; margin-top: 0.6rem; font-size: 0.82rem; }
+  .grp summary { cursor: pointer; color: var(--dim); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; }
+  .grp table { width: 100%; margin-top: 0.4rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .grp th, .grp td { padding: 0.25rem 0.3rem; text-align: right; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+  .grp thead th { color: var(--mint); font-weight: 600; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .grp tbody th { text-align: left; color: #f3e8ff; font-weight: 500; }
+  .grp td { color: #f3e8ff; } .grp td.up { color: var(--mint); } .grp td.down { color: #ff8a8a; }
+  .grp-note { max-width: 46rem; margin: 0.9rem auto 0; color: var(--muted); font-size: 0.86rem; text-align: center; }
+  .dc-lean { margin-top: 0.3rem !important; color: var(--dim) !important; font-size: 0.78rem !important; }
   .ooc { margin-top: 2rem; padding: 0.9rem 1rem; border-radius: 10px; border: 1px dashed rgba(201, 184, 255, 0.35); color: var(--muted); font-size: 0.9rem; }
   .ooc strong { color: var(--text); }
   @media (max-width: 820px) { .boards { grid-template-columns: 1fr; } .tv li { grid-template-columns: 1rem minmax(0, 1.4fr) 60px 2rem 2.4rem; gap: 0.45rem; } }

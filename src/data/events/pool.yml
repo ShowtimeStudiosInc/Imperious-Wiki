@@ -560,6 +560,7 @@
   targets: 4
   change: [-5, 4]
   unrest: 2
+  opens: warp-failures
   text: Solar flares knocked out warp pads across many colonies for days. Gems praised the courts that fixed theirs fast and blamed the ones that didn't.
 
 - id: holovision-special
@@ -1408,3 +1409,40 @@
   targets: all
   change: [-1, 3]
   text: Every Grand Regent met in the same room for the first time in years. Gems are reading a lot into who sat where.
+
+# ── Added with crises and rivals (2026-11-30) ────────────────────────────────
+#   opens:      starts a crisis from src/data/events/dynamics.yml, aimed at the gem this event hit.
+#   other_pick: close = the second gem is whoever is nearest in the polls on the same board.
+
+- id: walkout-start
+  tier: medium
+  who: diamond
+  min_unrest: 45
+  change: [-4, -2]
+  unrest: 2
+  opens: walkout
+  text: Service Trade gems in {short}'s territory walked off the job. They say they won't go back until the court listens.
+
+- id: poll-race
+  tier: small
+  who: any
+  other_pick: close
+  change: [1, 2]
+  other: [-1, -1]
+  text: "{short} passed {other} in one district's poll this week. Their courts are both pretending not to care."
+
+- id: same-night
+  tier: medium
+  who: any
+  other_pick: close
+  change: [2, 3]
+  other: [-3, -1]
+  text: "{short} and {other} both held events on the same night. More gems went to {short}'s."
+
+- id: borrowed-idea
+  tier: medium
+  who: any
+  other_pick: close
+  change: [-3, -1]
+  other: [1, 3]
+  text: "Gems say {short}'s court copied a plan {other}'s court announced first. {other}'s side is enjoying the attention."
