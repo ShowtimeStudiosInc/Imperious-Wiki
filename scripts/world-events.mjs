@@ -21,13 +21,18 @@ const SITE = 'https://showtimestudiosinc.github.io/Imperious-Wiki';
 const HOUR = 3600e3, DAY = 24 * HOUR;
 const MEDIUM_EVERY = [2.5 * DAY, 3.5 * DAY]; // "every few days"
 const BIG_EVERY = 7 * DAY;
-// The weekly report lands on Sunday morning, Eastern time (6 AM to noon).
+// The weekly report is due on Sunday, Eastern time, from 6 AM on. GitHub often starts
+// scheduled runs hours late (on 2026-11-29 the first run after 6 AM Eastern began at
+// 12:07 PM, past the old noon cutoff, and the report was missed), so any Sunday run
+// from 6 AM on takes it. If a whole week still passes with no report, the next run
+// catches up instead of skipping the week.
 const BIG_TZ = 'America/New_York';
-function isSundayMorning(now) {
+function weeklyDue(now, lastBig) {
+  if (now - lastBig >= BIG_EVERY) return true;
   const parts = new Intl.DateTimeFormat('en-US', { timeZone: BIG_TZ, weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date(now));
   const day = parts.find((x) => x.type === 'weekday').value;
   const hour = Number(parts.find((x) => x.type === 'hour').value);
-  return day === 'Sun' && hour >= 6 && hour < 12;
+  return day === 'Sun' && hour >= 6 && now - lastBig >= 2 * DAY;
 }
 const LOG_DAYS = 14;
 const ACTS_WEIGHT = 0.35; // events where they act themselves come up about a third as often
@@ -104,8 +109,9 @@ function tick(pop, state, now, forceTier) {
   state.nextMediumGap ??= rand(MEDIUM_EVERY[0], MEDIUM_EVERY[1]);
 
   let tier = forceTier;
-  // Big: Sunday morning, once (no other big in the last 2 days). Medium: every few days. Otherwise small.
-  if (!tier) tier = isSundayMorning(now) && now - state.lastBig >= 2 * DAY ? 'big' : now - state.lastMedium >= state.nextMediumGap ? 'medium' : 'small';
+  // Big: the weekly report (due Sunday from 6 AM Eastern, or as a catch-up once a full
+  // week has passed). Medium: every few days. Otherwise small.
+  if (!tier) tier = weeklyDue(now, state.lastBig) ? 'big' : now - state.lastMedium >= state.nextMediumGap ? 'medium' : 'small';
   if (tier === 'big') state.lastBig = now;
   if (tier === 'medium' || tier === 'big') { state.lastMedium = now; state.nextMediumGap = rand(MEDIUM_EVERY[0], MEDIUM_EVERY[1]); }
 
