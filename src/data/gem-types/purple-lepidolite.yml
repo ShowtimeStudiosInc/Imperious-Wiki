@@ -73,7 +73,7 @@ abilities:
     category: debuff
     text: >-
       Purple Lepidolite's voice fills the room and drowns out everyone else's. Every enemy who is Near resists with INT.
-      If they fail, they're Hushed for 1 turn.
+      If they fail, they get Hush for 1 turn.
     moves: []
   - section: Latent Ability
     name: Total Silence
