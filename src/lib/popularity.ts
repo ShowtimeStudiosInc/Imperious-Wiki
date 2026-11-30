@@ -112,3 +112,36 @@ export const logByDate = (() => {
 export const changeLabel = (n: number) => (n > 0 ? `▲ ${n}` : n < 0 ? `▼ ${-n}` : '–');
 export const changeClass = (n: number) => (n > 0 ? 'up' : n < 0 ? 'down' : 'same');
 export const votesLabel = (n: number | null) => (n == null ? '' : `${n.toLocaleString('en-US')} gems polled`);
+
+/** Each figure's score over the last week, from the world events history, oldest first. */
+const stateFile = 'src/data/events/state.json';
+const hist = (fs.existsSync(stateFile) ? (JSON.parse(fs.readFileSync(stateFile, 'utf8')).history ?? []) : []) as { t: number; scores: Record<string, number> }[];
+export const trend = (slug: string, now: number) => {
+  const pts = hist.filter((h) => h.scores[slug] != null).map((h) => h.scores[slug]);
+  return pts.length ? [...pts, now] : [now];
+};
+
+/** Court colors, used across the Approval Rating page. */
+export const COURT_COLOR: Record<string, string> = {
+  'alpha-black': '#bdb6d4', 'epsilon-blue': '#5b9dff', 'theta-gold': '#f2c14e', 'saturn-light': '#ff9a4d',
+  'maroon-red': '#e0434f', 'nightshade-violet': '#a26cf0', 'bi-colored-kandy': '#ff7ac8',
+};
+const courtsMap = ((dyn as { courts?: Record<string, string[]> }).courts ?? {}) as Record<string, string[]>;
+export const courtOf = (slug: string) => Object.entries(courtsMap).find(([, regs]) => regs.includes(slug))?.[0] ?? null;
+export const colorFor = (slug: string) => COURT_COLOR[slug] ?? COURT_COLOR[courtOf(slug) ?? ''] ?? '#ff4fa3';
+
+/** Diamonds with their Grand Regents tucked underneath, for the court cards. */
+const regentRows = groups[2].rows;
+export const courts = [groups[0], groups[1]].map((g) => ({
+  title: g.title,
+  rows: g.rows.map((d) => ({ ...d, color: colorFor(d.slug), regents: regentRows.filter((r) => (courtsMap[d.slug] ?? []).includes(r.slug)) })),
+}));
+export const regentBoard = regentRows.map((r) => ({ ...r, color: colorFor(r.slug), court: courtOf(r.slug) }));
+
+/** A short ticker of the latest log lines. */
+export const ticker = (raw.log ?? []).slice(0, 10).map((l) => ({ ...l, change: Number(l.change), person: people.get(l.who) })).filter((l) => l.person);
+
+/** The biggest mover this week, up and down. */
+const everyone = groups.flatMap((g) => g.rows);
+export const topRiser = [...everyone].sort((a, b) => b.change - a.change)[0] ?? null;
+export const topFaller = [...everyone].sort((a, b) => a.change - b.change)[0] ?? null;
