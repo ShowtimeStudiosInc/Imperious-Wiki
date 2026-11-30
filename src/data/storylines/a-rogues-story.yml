@@ -6,6 +6,9 @@
 #                hint     what a locked quest shows instead of its details
 #                party    who took it (for taken or done)
 #   locations  places in and around the settlement; thread links back to the Discord thread
+#                map      [x, y] where its pin sits on the Map of the Wilds, in percent (leave it off to keep it hidden)
+#                decor    a small drawing under the pin: lake, crater, wrecks, ruins, flags or shaft
+#                found    false shows a "not yet found" pin with no details, for places characters haven't reached
 #   npcs       the settlement's own gems; name can stay '' until they're revealed
 #   rogues     player characters who live at or are visiting the settlement
 #   chapters   the storyline's recaps, oldest first (each one is a page on the Timeline)
@@ -83,75 +86,95 @@ quests:
 
 locations:
   - name: Rogue Settlement - Outside
+    map: [50, 57]
     kind: Settlement
     text: >-
       A settlement made up of several buildings spread across a snowy plateau, 230 miles south-east of the city of
       Homeworld.
     thread: https://discord.com/channels/1101619639265525782/1552046885668388965/threads/1552047566424637581
   - name: The Guild Hall
+    map: [50, 46]
     kind: Settlement
     text: >-
       The tallest building in the settlement, and the only one with a proper sign out front. One whole wall is covered
       in job postings, and a Bi-Color Andean Opal works the counter, deciding who gets which job.
     thread: https://discord.com/channels/1101619639265525782/1552046885668388965/threads/1574828590439075900
   - name: The Fusion Quarter
+    map: [58, 49]
     kind: Settlement
     text: >-
       A cluster of homes built taller and wider than the rest, with doorways high enough that nobody has to duck. The
       settlement's fusions live here, including Chief Nova, and nobody looks twice.
     thread: https://discord.com/channels/1101619639265525782/1552046885668388965/threads/1574830319075459102
   - name: The Forge
+    map: [60, 58]
     kind: Settlement
     text: >-
       A row of workshops near the edge of the settlement, where the Blacksmiths turn salvage and ore into tools and plating. On cold nights the doors are left open so anyone passing by can warm up.
     thread: https://discord.com/channels/1101619639265525782/1552046885668388965/threads/1574838492070940762
   - name: Supply Depot
+    map: [40, 57]
     kind: Settlement
     text: >-
       A wide storehouse where crates from the other settlements are opened, counted, and logged by hand on a board by the door.
     thread: https://discord.com/channels/1101619639265525782/1552046885668388965/threads/1574838623134679172
   - name: The Mines
+    decor: shaft
+    map: [50, 73]
     kind: Settlement
     text: >-
       A shaft cut deep under the plateau, worked in shifts by the Snowflake Obsidians. Some of the side tunnels have been boarded up, and none of the miners agree on why.
     thread: https://discord.com/channels/1101619639265525782/1552046885668388965/threads/1574838891935047680
   - name: Infirmary
+    map: [42, 48]
     kind: Settlement
     text: >-
       Where cracked Rogues get patched up with salvaged, mismatched tools, since none of them can walk into a Gempire medbay.
     thread: https://discord.com/channels/1101619639265525782/1552046885668388965/threads/1574839021992153193
   - name: The Bunkhouse
+    map: [57, 66]
     kind: Settlement
     text: >-
       A long hall of bunks stacked three high, where new arrivals stay until they have earned a home. Almost everyone in the settlement started here.
     thread: https://discord.com/channels/1101619639265525782/1552046885668388965/threads/1574839133623423189
   - name: Trading Post
+    map: [43, 66]
     kind: Settlement
     text: >-
       A covered yard by the gates where caravans from the other settlements unload. Goods are traded, not sold, and prices change depending on who is asking.
     thread: https://discord.com/channels/1101619639265525782/1552046885668388965/threads/1574839221477310544
   - name: Scrapfield
+    decor: wrecks
+    map: [17, 42]
     kind: The Wilds
     text: >-
       A stretch of snow scattered with crashed ships nobody came back for, where most of the settlement's hull plating comes from. New wreckage still turns up every so often.
     thread: https://discord.com/channels/1101619639265525782/1552046885668388965/threads/1574839285662621747
   - name: Freezing Shrines
+    decor: ruins
+    map: [81, 15]
     kind: The Wilds
     text: >-
       Old structures half buried in the ice, older than anyone in the settlement, carved with markings nobody can read. The settlers give them a wide berth.
     thread: https://discord.com/channels/1101619639265525782/1552046885668388965/threads/1574839434514407504
   - name: Drifting Roads
+    decor: flags
+    map: [20, 84]
     kind: The Wilds
     text: >-
       Trails marked with poles and scrap flags that run to the other Rogue camps. Storms bury the markers fast, and not every caravan arrives.
     thread: https://discord.com/channels/1101619639265525782/1552046885668388965/threads/1574839538323431485
   - name: Crash Site
+    decor: crater
+    map: [84, 40]
     kind: The Wilds
     text: >-
       A fresh crater a few miles from the settlement, where Cole von Falken's ship came down. The ship is still
       there, cloaked to look like an ordinary space rock.
     thread: https://discord.com/channels/1101619639265525782/1552046885668388965/threads/1552078744368455760
   - name: Lancaster's Divot
+    decor: lake
+    map: [47, 14]
     kind: The Wilds
     text: >-
       A large crater a few miles north of the settlement, filled with a wide field of snow and ice, with a small
@@ -206,8 +229,8 @@ tools:
     status: planned
     text: Who the settlement trusts, who it doesn't, and how that changes as the story goes on.
   - name: Map of the Wilds
-    status: planned
-    text: The settlement and the places around it, unlocked as characters find them.
+    status: live
+    text: The settlement and the places around it. Places characters haven't reached yet show as unknown pins.
   - name: Bounty Board
     status: planned
     text: Gems and creatures with a price on them, posted alongside the guild hall's jobs.

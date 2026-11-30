@@ -7,7 +7,7 @@ export interface Storyline {
   lore: { title: string; paras: string[] }[];
   chapters: { slug: string; title: string; when?: string; summary: string }[];
   quests: Quest[];
-  locations: { name: string; kind: string; text: string; thread?: string }[];
+  locations: { name: string; kind: string; text: string; thread?: string; map?: [number, number]; found?: boolean; decor?: string }[];
   npcs: { role: string; gem: string; name?: string; text: string }[];
   rogues: { name: string; note: string; visitor?: boolean }[];
   tools: { name: string; status: 'live' | 'planned'; text: string }[];
