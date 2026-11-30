@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "crowd-fight-poorly",
    "dante-sealed",
    "saturn-free-drinks",
    "pearl-complaint",
@@ -20,8 +21,7 @@
    "petition-rumor",
    "sculpture-contest",
    "gift-ignored",
-   "kandy-warp-broke",
-   "epsilon-long-line"
+   "kandy-warp-broke"
   ],
   "big": [
    "solar-flares"
@@ -31,26 +31,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1795367707020,
-   "scores": {
-    "alpha-black": 48,
-    "epsilon-blue": 68,
-    "theta-gold": 59,
-    "saturn-light": 80,
-    "nightshade-violet": 57,
-    "maroon-red": 62,
-    "bi-colored-kandy": 69,
-    "antton": 74,
-    "florentino": 75,
-    "tethys": 40,
-    "reina": 61,
-    "magda": 67,
-    "law": 57,
-    "ordr": 54,
-    "dante": 44
-   }
-  },
   {
    "t": 1795390901861,
    "scores": {
@@ -1330,6 +1310,26 @@
     "ordr": 54,
     "dante": 44
    }
+  },
+  {
+   "t": 1795999264100,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 73,
+    "theta-gold": 53,
+    "saturn-light": 79,
+    "nightshade-violet": 60,
+    "maroon-red": 64,
+    "bi-colored-kandy": 68,
+    "antton": 67,
+    "florentino": 70,
+    "tethys": 42,
+    "reina": 58,
+    "magda": 60,
+    "law": 54,
+    "ordr": 54,
+    "dante": 44
+   }
   }
  ],
  "lastMedium": 1795729887898,
@@ -1337,6 +1337,6 @@
  "nextMediumGap": 282807231,
  "post": null,
  "appliedNews": [],
- "lastRun": 1795987091362,
+ "lastRun": 1795999264100,
  "unrestLevel": "Uneasy"
 }
