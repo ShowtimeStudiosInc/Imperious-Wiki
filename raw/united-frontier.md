@@ -716,3 +716,22 @@ _``Signature Ability:``_
 
 _``Interactions:``_
 ``Rubies travel to the Games on Nephrite ships, and Hematites broadcast every event to every colony. Scapolites play the opening and closing shows. Milky Quartzes look after the Rubies once the Games are over, which usually means making them rest.``
+
+
+# SARDONYX [NON-FUSION] [UNITED FRONTIER GEM-TYPE]
+_``Rank:``_ [ NONE ]
+**``BASE STATS``**
+_``HP:``_ 28
+_``ATK:``_ 4
+_``DEF:``_ 4
+_``SPD:``_ 6
+_``INT:``_ 5
+_``MAG:``_ 3
+_``Signature Ability:``_ 
+`Routine` [Base] [Enchantments] - Sardonyx runs a fight the way they run a show. They call a Routine of 3 steps, and the party performs it on their own turns. Each step is one action: <:Fight:1568035371974135940>FIGHT, SPELL, <:Act:1568035453842751618>ACT, or Defend, in any order Sardonyx chooses. A step only counts when it's done in order, and actions that don't match the next step are simply ignored. Whoever finishes a step gets +1 to their next roll. If all 3 steps are done before the end of the next round, the Finale chosen when the Routine was called goes off. Only one Routine can run at a time.
+> - `Call the Routine [3 SP]` - Sardonyx calls a Routine and picks its Finale: Encore (the party's Star Gauge gains 4 marks), Curtain Call (every ally heals 2d4), or Showstopper (every enemy who is Near resists with INT or loses their next turn).
+
+``In the United Frontier, the roulette wheel can land on a Sardonyx all on their own, no fusion needed. Frontier Sardonyxes are showrunners. A Sardonyx comes up with a show, writes it, casts it, gets the set built, and nearly always hosts it too. Most run a company of performers who rehearse together until they move as one, and a company often dresses alike on stage. Gems live a long time, and so do Frontier shows. Some of the oldest have been running every week since the first settlements, with the same Sardonyx out front, and colonies set their week by the night their show is on.``
+
+_``Interactions:``_
+``Sardonyxes book touring Scapolites as guest acts and hire Prasiolites and Amethysts to build their sets. Hematites broadcast the biggest shows to every colony, and a Sardonyx runs the opening night of every Frontier Games, with the Rubies marching in. Smaller acts start out in Chrysoberyl pubs, hoping a Sardonyx is in the crowd.``

@@ -23,6 +23,7 @@ GEMS = {
     # 1.2
     'cubic-zirconia': ('diamond', '#ece8fb', {}),
     'diamond-pearl': ('pearl', '#efe6f6', {}),
+    'sardonyx': ('cab-oval', '#d4581e', {'bands': '#f6dcc6'}),
     'deity-pearl': ('pearl', '#2e2838', {'flecks': '#e0b84a'}),
     'diamond-spinel': ('heart', '#ff5fa8', {}),
     # 2.1

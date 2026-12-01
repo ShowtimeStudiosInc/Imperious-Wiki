@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<defs><clipPath id="sdx"><path d="M100,14 C134,40 166,84 166,122 C166,160 136,186 100,186 C64,186 34,160 34,122 C34,84 66,40 100,14 Z"/></clipPath></defs>
+<g transform="rotate(-14 100 100)">
+<path d="M100,8 C138,36 172,82 172,122 C172,164 140,192 100,192 C60,192 28,164 28,122 C28,82 62,36 100,8 Z" fill="#561a0a"/>
+<g clip-path="url(#sdx)">
+<rect width="200" height="200" fill="#e8732e"/>
+<path d="M100,14 C134,40 166,84 166,122 C166,160 136,186 100,186 C64,186 34,160 34,122 C34,84 66,40 100,14 Z" fill="#d65a1f" transform="translate(96 132) rotate(-2) scale(0.36) translate(-96 -132)"/>
+<path d="M100,14 C134,40 166,84 166,122 C166,160 136,186 100,186 C64,186 34,160 34,122 C34,84 66,40 100,14 Z" fill="none" stroke="#f3a46c" stroke-width="2.4" transform="translate(96 132) rotate(-3) scale(0.84) translate(-96 -132)"/>
+<path d="M100,14 C134,40 166,84 166,122 C166,160 136,186 100,186 C64,186 34,160 34,122 C34,84 66,40 100,14 Z" fill="none" stroke="#f9e2cc" stroke-width="3.9" transform="translate(96 132) rotate(2) scale(0.76) translate(-96 -132)"/>
+<path d="M100,14 C134,40 166,84 166,122 C166,160 136,186 100,186 C64,186 34,160 34,122 C34,84 66,40 100,14 Z" fill="none" stroke="#f3a46c" stroke-width="2.3" transform="translate(96 132) rotate(4) scale(0.66) translate(-96 -132)"/>
+<path d="M100,14 C134,40 166,84 166,122 C166,160 136,186 100,186 C64,186 34,160 34,122 C34,84 66,40 100,14 Z" fill="none" stroke="#f9e2cc" stroke-width="4.5" transform="translate(96 132) rotate(-5) scale(0.56) translate(-96 -132)"/>
+<path d="M100,14 C134,40 166,84 166,122 C166,160 136,186 100,186 C64,186 34,160 34,122 C34,84 66,40 100,14 Z" fill="none" stroke="#f3a46c" stroke-width="3.4" transform="translate(96 132) rotate(5) scale(0.44) translate(-96 -132)"/>
+<path d="M100,14 C134,40 166,84 166,122 C166,160 136,186 100,186 C64,186 34,160 34,122 C34,84 66,40 100,14 Z" fill="none" stroke="#f9e2cc" stroke-width="6.1" transform="translate(96 132) rotate(-4) scale(0.33) translate(-96 -132)"/>
+<path d="M150,60 C176,100 178,150 150,182 L210,210 L210,0 Z" fill="#cf5a22"/>
+</g>
+<path d="M72,62 C80,46 92,34 102,30 C99,42 90,56 79,68 C73,73 68,68 72,62 Z" fill="#fff6ee"/>
+<circle cx="64" cy="84" r="5" fill="#fff6ee"/>
+<path d="M140,150 l3,-8 l3,8 l8,3 l-8,3 l-3,8 l-3,-8 l-8,-3 z" fill="#fff6ee"/>
+</g>
+</svg>
