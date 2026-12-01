@@ -37,7 +37,7 @@ stories: []
 deity:
   - slug: alpha-black
     score: 47
-    previous: 46
+    previous: 47
     votes: 49409
     groups:
       workers: 5
@@ -54,28 +54,28 @@ deity:
       aristocrats: -3.7
       servants: 3.3
   - slug: theta-gold
-    score: 52
-    previous: 60
+    score: 51
+    previous: 61
     votes: 43604
     groups:
       workers: 3.1
-      soldiers: -5.4
+      soldiers: -4.9
       aristocrats: 3.1
       servants: -0.9
 ruling:
   - slug: saturn-light
-    score: 80
+    score: 78
     previous: 80
     votes: 38358
     groups:
-      workers: -5.3
+      workers: -4.9
       soldiers: 2.2
       aristocrats: 3.2
       servants: 4.2
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 58
-    previous: 56
+    previous: 58
     votes: 29657
     groups:
       workers: -4.4
@@ -84,14 +84,14 @@ ruling:
       servants: 2.6
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 60
+    score: 58
     previous: 63
     votes: 32356
     groups:
-      workers: -3.3
-      soldiers: 2.7
-      aristocrats: -1.3
-      servants: 3.7
+      workers: -2.8
+      soldiers: 1.2
+      aristocrats: -0.8
+      servants: 4.2
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 70
@@ -104,17 +104,17 @@ ruling:
       servants: -1.2
 regents:
   - slug: antton
-    score: 66
+    score: 67
     previous: 72
     votes: 11651
     groups:
-      workers: 3.3
-      soldiers: -1.7
-      aristocrats: 1.3
-      servants: -4.7
+      workers: 2.8
+      soldiers: -0.2
+      aristocrats: 0.8
+      servants: -4.9
   - slug: florentino
     score: 72
-    previous: 71
+    previous: 73
     votes: 10884
     groups:
       workers: 0.4
@@ -131,8 +131,8 @@ regents:
       aristocrats: 0.3
       servants: -3.7
   - slug: reina
-    score: 59
-    previous: 61
+    score: 61
+    previous: 59
     votes: 10690
     groups:
       workers: 2.1
@@ -140,17 +140,17 @@ regents:
       aristocrats: -1.9
       servants: -2.9
   - slug: magda
-    score: 64
-    previous: 63
+    score: 66
+    previous: 62
     votes: 9755
     groups:
       workers: -4.3
-      soldiers: 5.2
+      soldiers: 5
       aristocrats: 2.7
       servants: -2.3
   - slug: law
     score: 59
-    previous: 58
+    previous: 56
     votes: 6389
     groups:
       workers: 4.8
@@ -335,6 +335,36 @@ earlier_news:
         change: 2
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
+  - date: '2026-12-01'
+    who: saturn-light
+    change: -2
+    kind: small
+    text: Gems near District 4 are complaining that the music from Saturn's venues never seems to stop.
+  - date: '2026-12-01'
+    who: maroon-red
+    change: -2
+    kind: small
+    text: Maroon's troops ran training drills next to a mining colony. The miners say the noise went on for days.
+  - date: '2026-12-01'
+    who: theta-gold
+    change: -1
+    kind: small
+    text: A defective gem from one of Theta's kindergartens was turned away from his court. Others saw it happen.
+  - date: '2026-12-01'
+    who: magda
+    change: +2
+    kind: small
+    text: Gems who trained under Magda keep getting promoted. Court Maroon has noticed the pattern.
+  - date: '2026-12-01'
+    who: reina
+    change: +2
+    kind: small
+    text: A clip of Reina's visor flashing a reply mid-meeting is going around Court Nightshade. Gems think it's funny.
+  - date: '2026-12-01'
+    who: antton
+    change: +1
+    kind: small
+    text: A fight broke out at an event in Antton's name, and their guards settled it without anyone getting poofed.
   - date: '2026-12-01'
     who: nightshade-violet
     change: -1
