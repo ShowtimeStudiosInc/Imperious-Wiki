@@ -1,0 +1,218 @@
+---
+/**
+ * The Dictionary: search every move, ability, stat line, modifier, status and item type on the wiki,
+ * and copy any of them in the server's sheet format. Built from src/lib/dictionary.ts.
+ * Links: ?q=search&kind=move&rank=3.2 open the page already filtered.
+ */
+import Site from '../layouts/Site.astro';
+import { dictionary } from '../lib/dictionary';
+import { RANKS, url } from '../lib/gems';
+
+const entries = await dictionary();
+const KINDS = [
+  { key: 'move', label: 'Moves', note: 'Single techniques with an SP cost' },
+  { key: 'ability', label: 'Abilities', note: 'Signature, Latent, ACT Bonus and Specials' },
+  { key: 'stats', label: 'Stat Lines', note: 'Every Gem-Type\'s base stats' },
+  { key: 'modifier', label: 'Modifiers', note: 'Eras, Sole Modifiers, Mixes, Cuts' },
+  { key: 'status', label: 'Statuses', note: 'What each status effect does' },
+  { key: 'weapon', label: 'Weapon Types', note: 'Hits, damage, hit and crit numbers' },
+  { key: 'consumable', label: 'Consumables', note: 'Healing, SP, cures, boosts' },
+];
+const count = (k: string) => entries.filter((e) => e.kind === k).length;
+const ranks = Object.entries(RANKS).map(([k, v]) => ({ k, name: v.name }));
+---
+<Site title="Dictionary" description="Search every move, ability, stat line, modifier, status and item type on the wiki, and copy it straight into your sheet.">
+  <main class="dict">
+    <header class="masthead">
+      <div class="mh-text">
+        <p class="kicker">Homeworld Records Terminal</p>
+        <h1>The Dictionary</h1>
+        <p class="sub">Everything already made for the server, in one place. Find a move, a stat line or a status, then copy it straight into your sheet in the server's format.</p>
+      </div>
+      <dl class="tally">
+        <div><dt>Entries</dt><dd>{entries.length}</dd></div>
+        <div><dt>Moves</dt><dd>{count('move')}</dd></div>
+        <div><dt>Abilities</dt><dd>{count('ability')}</dd></div>
+      </dl>
+    </header>
+
+    <div class="console">
+      <aside class="rail" aria-label="Filters">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><line x1="16.5" y1="16.5" x2="21" y2="21" /></svg>
+          <input id="q" type="search" placeholder="Search names and effects" autocomplete="off" />
+        </label>
+        <p class="rail-h">Show</p>
+        <div class="kinds" role="group" aria-label="Kind">
+          <button type="button" class="on" data-kind="">Everything <b>{entries.length}</b></button>
+          {KINDS.map((k) => <button type="button" data-kind={k.key} title={k.note}>{k.label} <b>{count(k.key)}</b></button>)}
+        </div>
+        <p class="rail-h">Rank</p>
+        <select id="rank" aria-label="Rank">
+          <option value="">Any rank</option>
+          {ranks.map((r) => <option value={r.k}>{r.k} · {r.name}</option>)}
+        </select>
+        <label class="check"><input id="free" type="checkbox" /> Free and passive only</label>
+        <p class="help">Copy gives you the line in sheet format. Staff still check every submission, and moves taken from a Gem-Type only work for that Gem-Type.</p>
+      </aside>
+
+      <section class="results" aria-live="polite">
+        <p class="status" id="status"></p>
+        <div class="grid" id="grid"></div>
+        <button type="button" class="more" id="more" hidden>Show more</button>
+      </section>
+    </div>
+  </main>
+  <script id="dict-data" type="application/json" set:html={JSON.stringify(entries)} />
+</Site>
+
+<script>
+  type Entry = { id: string; kind: string; name: string; label: string; from?: string; href?: string; rank?: string; cost?: number | null; tags?: string[]; text: string; stats?: Record<string, number>; copy: string };
+  const all: Entry[] = JSON.parse(document.getElementById('dict-data')!.textContent || '[]');
+  const grid = document.getElementById('grid')!;
+  const status = document.getElementById('status')!;
+  const more = document.getElementById('more') as HTMLButtonElement;
+  const q = document.getElementById('q') as HTMLInputElement;
+  const rank = document.getElementById('rank') as HTMLSelectElement;
+  const free = document.getElementById('free') as HTMLInputElement;
+  const kindBtns = [...document.querySelectorAll<HTMLButtonElement>('.kinds button')];
+  let kind = '', shown = 0, list: Entry[] = [];
+  const PAGE = 48;
+  const esc = (t = '') => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const NAMES: Record<string, string> = { move: 'Move', ability: 'Ability', stats: 'Stat Line', modifier: 'Modifier', status: 'Status', weapon: 'Weapon Type', consumable: 'Consumable' };
+
+  function card(e: Entry) {
+    const cost = e.cost === 0 ? 'Free' : e.cost != null ? `${e.cost} SP` : e.tags?.includes('PASSIVE') ? 'Passive' : '';
+    const stats = e.stats ? `<div class="stats">${Object.entries(e.stats).map(([k, v]) => `<span class="${e.kind === 'modifier' && v ? (v > 0 ? 'up' : 'down') : ''}"><i>${k}</i>${e.kind === 'modifier' && v > 0 ? '+' + v : v}</span>`).join('')}</div>` : '';
+    const text = e.kind === 'stats' ? '' : `<p class="txt">${esc(e.text)}</p>`;
+    return `<article class="card k-${e.kind}">
+      <header><span class="lab">${esc(e.label)}</span>${cost ? `<span class="cost">${cost}</span>` : ''}</header>
+      <h3>${esc(e.name)}</h3>
+      ${e.from ? `<p class="from">${e.href ? `<a href="${esc(e.href)}">${esc(e.from)}</a>` : esc(e.from)}</p>` : ''}
+      ${stats}${text}
+      <footer><span class="kind">${NAMES[e.kind]}</span><button type="button" class="copy" data-id="${e.id}">Copy</button></footer>
+    </article>`;
+  }
+
+  function run() {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    list = all.filter((e) => {
+      if (kind && e.kind !== kind) return false;
+      if (rank.value && e.rank !== rank.value) return false;
+      if (free.checked && !(e.cost === 0 || e.tags?.includes('PASSIVE'))) return false;
+      if (!words.length) return true;
+      const hay = `${e.name} ${e.from ?? ''} ${e.label} ${e.text}`.toLowerCase();
+      return words.every((w) => hay.includes(w));
+    });
+    // Name matches first.
+    if (words.length) list.sort((a, b) => Number(!words.every((w) => b.name.toLowerCase().includes(w))) - Number(!words.every((w) => a.name.toLowerCase().includes(w))) || 0);
+    shown = 0;
+    grid.innerHTML = '';
+    page();
+    status.textContent = list.length ? `${list.length} ${list.length === 1 ? 'entry' : 'entries'}` : 'Nothing matches that. Try fewer words, or a different kind.';
+    const p = new URLSearchParams();
+    if (q.value) p.set('q', q.value);
+    if (kind) p.set('kind', kind);
+    if (rank.value) p.set('rank', rank.value);
+    history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
+  }
+  function page() {
+    grid.insertAdjacentHTML('beforeend', list.slice(shown, shown + PAGE).map(card).join(''));
+    shown = Math.min(list.length, shown + PAGE);
+    more.hidden = shown >= list.length;
+    more.textContent = `Show more (${list.length - shown} left)`;
+  }
+
+  kindBtns.forEach((b) => b.addEventListener('click', () => { kind = b.dataset.kind || ''; kindBtns.forEach((o) => o.classList.toggle('on', o === b)); run(); }));
+  let t: number | undefined;
+  q.addEventListener('input', () => { clearTimeout(t); t = window.setTimeout(run, 120); });
+  rank.addEventListener('change', run);
+  free.addEventListener('change', run);
+  more.addEventListener('click', page);
+  grid.addEventListener('click', async (ev) => {
+    const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('.copy');
+    if (!b) return;
+    const e = all.find((x) => x.id === b.dataset.id);
+    if (!e) return;
+    try { await navigator.clipboard.writeText(e.copy); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Copy failed'; }
+    b.classList.add('done');
+    setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1400);
+  });
+
+  const p = new URLSearchParams(location.search);
+  q.value = p.get('q') ?? '';
+  rank.value = p.get('rank') ?? '';
+  kind = p.get('kind') ?? '';
+  kindBtns.forEach((o) => o.classList.toggle('on', (o.dataset.kind || '') === kind));
+  run();
+</script>
+
+<style>
+  .dict { max-width: 1240px; margin: 0 auto; padding: 28px 22px 80px; }
+  .masthead { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding: 30px 32px; margin-bottom: 22px; overflow: hidden;
+    border: 1px solid rgba(127, 224, 200, 0.35); border-radius: 14px;
+    background: radial-gradient(60% 120% at 0% 0%, rgba(127, 224, 200, 0.16), transparent 60%), linear-gradient(160deg, #10162a, #0a0918); }
+  .masthead::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 4px); }
+  .kicker { margin: 0 0 8px; font: 600 11px/1 var(--sans); letter-spacing: 0.3em; text-transform: uppercase; color: #7fe0c8; }
+  .masthead h1 { margin: 0 0 8px; font: 400 clamp(2rem, 4.5vw, 2.8rem)/1.1 var(--serif); color: #eef7ff; }
+  .sub { margin: 0; max-width: 60ch; color: #b8c4dc; }
+  .tally { display: flex; gap: 10px; margin: 0; }
+  .tally div { min-width: 92px; padding: 10px 14px; border: 1px solid rgba(127, 224, 200, 0.3); border-radius: 8px; background: rgba(5, 10, 20, 0.6); }
+  .tally dt { font: 600 10px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: #8aa3c4; }
+  .tally dd { margin: 6px 0 0; font: 600 1.5rem/1 var(--sans); color: #7fe0c8; font-variant-numeric: tabular-nums; }
+
+  .console { display: grid; grid-template-columns: 260px 1fr; gap: 22px; align-items: start; }
+  .rail, .rail :global(*) { box-sizing: border-box; min-width: 0; }
+  .rail { position: sticky; top: 70px; display: grid; gap: 10px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: rgba(12, 9, 26, 0.75); }
+  .search { display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid rgba(127, 224, 200, 0.35); border-radius: 8px; background: #080612; }
+  .search svg { width: 16px; height: 16px; fill: none; stroke: #7fe0c8; stroke-width: 2; flex: none; }
+  .search input { width: 100%; padding: 10px 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 0.92rem; }
+  .rail-h { margin: 6px 0 0; font: 600 10px/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+  .kinds { display: grid; gap: 4px; }
+  .kinds button { display: flex; justify-content: space-between; padding: 8px 10px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: #c9c2e4; font: inherit; font-size: 0.88rem; text-align: left; cursor: pointer; }
+  .kinds button b { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .kinds button:hover { background: rgba(255, 255, 255, 0.04); }
+  .kinds button.on { border-color: rgba(127, 224, 200, 0.45); background: rgba(127, 224, 200, 0.1); color: #eef7ff; }
+  .kinds button.on b { color: #7fe0c8; }
+  #rank { width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 7px; background: #080612; color: var(--text); font: inherit; font-size: 0.86rem; }
+  .check { display: flex; gap: 8px; align-items: center; font-size: 0.86rem; color: #c9c2e4; }
+  .help { margin: 4px 0 0; font-size: 0.78rem; line-height: 1.5; color: var(--muted); }
+
+  .status { margin: 0 0 12px; font: 600 11px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .grid :global(.card) { --k: #b69cff; position: relative; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 12px; border: 1px solid rgba(255, 255, 255, 0.08); border-left: 3px solid var(--k); border-radius: 8px; background: linear-gradient(180deg, rgba(26, 18, 48, 0.9), rgba(14, 10, 28, 0.9)); }
+  .grid :global(.k-move) { --k: #ff9ad0; }
+  .grid :global(.k-ability) { --k: #b69cff; }
+  .grid :global(.k-stats) { --k: #7fb6ff; }
+  .grid :global(.k-modifier) { --k: #f2cd6a; }
+  .grid :global(.k-status) { --k: #ff7a7a; }
+  .grid :global(.k-weapon) { --k: #c8d3e0; }
+  .grid :global(.k-consumable) { --k: #7fe0a8; }
+  .grid :global(.card header) { display: flex; justify-content: space-between; gap: 8px; }
+  .grid :global(.lab) { font: 600 10px/1.3 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--k); }
+  .grid :global(.cost) { flex: none; padding: 2px 7px; border-radius: 999px; font: 600 10px/1.3 var(--sans); letter-spacing: 0.08em; color: #0b0718; background: var(--k); }
+  .grid :global(h3) { margin: 0; font: 400 1.12rem/1.25 var(--serif); color: #f3eeff; }
+  .grid :global(.from) { margin: 0; font-size: 0.8rem; color: var(--muted); }
+  .grid :global(.from a) { color: #c9b8ff; }
+  .grid :global(.txt) { margin: 2px 0 0; font-size: 0.88rem; line-height: 1.55; color: #d4cdea; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+  .grid :global(.card:hover .txt) { -webkit-line-clamp: unset; }
+  .grid :global(.stats) { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 4px; }
+  .grid :global(.stats span) { display: grid; justify-items: center; padding: 5px 0; border-radius: 5px; background: rgba(0, 0, 0, 0.3); font: 600 0.95rem/1 var(--sans); color: #eef3ff; font-variant-numeric: tabular-nums; }
+  .grid :global(.stats i) { font: 600 9px/1 var(--sans); font-style: normal; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 4px; }
+  .grid :global(.stats .up) { color: #7fe0a8; }
+  .grid :global(.stats .down) { color: #ff8a8a; }
+  .grid :global(.card footer) { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 8px; }
+  .grid :global(.kind) { font: 600 10px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.3); }
+  .grid :global(.copy) { padding: 5px 12px; border: 1px solid var(--k); border-radius: 6px; background: transparent; color: var(--k); font: 600 11px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+  .grid :global(.copy:hover), .grid :global(.copy.done) { background: var(--k); color: #0b0718; }
+  .more { display: block; margin: 18px auto 0; padding: 10px 22px; border: 1px solid rgba(127, 224, 200, 0.45); border-radius: 8px; background: transparent; color: #7fe0c8; font: 600 12px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+  .more:hover { background: rgba(127, 224, 200, 0.1); }
+
+  @media (max-width: 860px) {
+    .console { grid-template-columns: 1fr; }
+    .rail { position: static; }
+    .kinds { grid-template-columns: repeat(2, 1fr); }
+    .masthead { padding: 22px; }
+  }
+</style>

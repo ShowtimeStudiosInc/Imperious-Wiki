@@ -1,0 +1,135 @@
+# Destinations on the home page's star map.
+# Any page on the wiki can be a destination. Hovering one opens its port: a line about it, and its main stops.
+#   id       also picks the emblem drawn on it (gems, diamonds, lore, rules, tv, start, workshop, timeline, events)
+#   x, y     where it sits on the map, in percent. Keep x between 26 and 74 so the side panels don't cover it.
+#   size     emblem size. Start Here and Gem-Types are the biggest.
+#   badge    optional small tag, like NEW. Goes away after `until` (YYYY-MM-DD), if given.
+#   links    the port's stops, shown on hover and listed under the tile on phones.
+destinations:
+  - id: start
+    name: Start Here
+    href: /start-here/welcome/
+    blurb: New to the server? Begin here, then build your first Gem.
+    x: 50
+    y: 77
+    size: 104
+    color: '#a8f0e0'
+    links:
+      - { label: Welcome, href: /start-here/welcome/ }
+      - { label: Making Things with Astrid, href: /start-here/making-things-with-astrid/ }
+      - { label: Templates, href: /rules/templates/ }
+
+  - id: gems
+    name: Gem-Types
+    href: /gem-types/
+    blurb: Every kind of Gem, by rank, with stats and powers.
+    x: 50
+    y: 21
+    size: 120
+    color: '#b69cff'
+    links:
+      - { label: Browse by rank, href: /gem-types/ }
+      - { label: Every Gem-Type on one page, href: /gem-types/all/ }
+      - { label: Height Chart, href: /lore/height-chart/ }
+
+  - id: diamonds
+    name: Know Your Diamond
+    href: /diamonds/
+    blurb: The rulers of the Gempire, their courts and their Grand Regents.
+    x: 33
+    y: 34
+    size: 104
+    color: '#f2e9ff'
+    links:
+      - { label: The Diamonds, href: /diamonds/ }
+      - { label: Approval Rating, href: /approval-rating/ }
+
+  - id: lore
+    name: The Archive
+    href: /lore/
+    blurb: How the world works, who lives in it, and what they believe.
+    x: 67
+    y: 34
+    size: 104
+    color: '#f0b27a'
+    links:
+      - { label: Factions, href: /lore/#factions }
+      - { label: Gempire Life, href: /lore/#gempire-life }
+      - { label: How Gems Work, href: /lore/#how-gems-work }
+      - { label: Glossary, href: /lore/glossary/ }
+
+  - id: rules
+    name: Rules
+    href: /rules/overview/
+    blurb: Battles, stats, items, SKILLs and everything out of character.
+    x: 26
+    y: 51
+    size: 92
+    color: '#7fb6ff'
+    links:
+      - { label: Battles, href: /rules/battles/ }
+      - { label: Stats & Leveling, href: /rules/stats/ }
+      - { label: Items, href: /rules/items/ }
+      - { label: SKILLs, href: /rules/skills/ }
+      - { label: Status Effects, href: /rules/status-effects/ }
+
+  - id: tv
+    name: Holovision
+    href: /tv/
+    blurb: Crystal Hour, the Homeworld Times, and what's on tonight.
+    x: 50
+    y: 48
+    size: 96
+    color: '#ff6fae'
+    links:
+      - { label: All shows, href: /tv/ }
+      - { label: The Homeworld Times, href: /news/ }
+
+  - id: timeline
+    name: Timeline
+    href: /timeline/
+    blurb: Every Era and every timeline, and the Imperial Library.
+    x: 74
+    y: 51
+    size: 92
+    color: '#c9b8ff'
+    links:
+      - { label: The Timeline, href: /timeline/ }
+      - { label: The Timelines, href: /timeline/#past-timelines }
+      - { label: The Imperial Library, href: /timeline/library/ }
+
+  - id: workshop
+    name: The Workshop
+    href: /gem-builder/
+    blurb: Build your character, SKILLs, items and Gem-Types, checked as you go.
+    x: 37
+    y: 65
+    size: 92
+    color: '#f2cd6a'
+    badge: NEW
+    until: '2026-12-31'
+    links:
+      - { label: Character Sheet Builder, href: /gem-builder/ }
+      - { label: SKILLs, Items & Gem-Types, href: /workshop/ }
+      - { label: The Dictionary, href: /dictionary/ }
+
+  - id: events
+    name: Events
+    href: /events/
+    blurb: Storylines running now, and the ones already told.
+    x: 63
+    y: 65
+    size: 92
+    color: '#8fe3ff'
+    links:
+      - { label: All events, href: /events/ }
+
+# The hex row along the bottom: small pages worth one click.
+quick:
+  - { name: Dictionary, href: /dictionary/, icon: search }
+  - { name: Glossary, href: /lore/glossary/, icon: book }
+  - { name: Nuggets of Lore, href: /lore/nuggets/, icon: nugget }
+  - { name: Height Chart, href: /lore/height-chart/, icon: bars }
+  - { name: Status Effects, href: /rules/status-effects/, icon: bolt }
+  - { name: Templates, href: /rules/templates/, icon: sheet }
+  - { name: Ships, href: /lore/world/ships/, icon: ship }

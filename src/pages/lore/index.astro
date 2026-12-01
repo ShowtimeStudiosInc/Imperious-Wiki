@@ -1,0 +1,199 @@
+---
+/**
+ * The Archive: the front page for all Lore. Wings from src/data/lore-wings.yml, pages from
+ * src/content/docs/lore/. Replaces the old Lore Overview page (which now redirects here).
+ */
+import Site from '../../layouts/Site.astro';
+import { url } from '../../lib/gems';
+import { wings, firstReads, articles, ICONS } from '../../lib/lore';
+
+const all = await articles();
+const byWing = (id: string) => all.filter((a) => a.wing === id);
+const first = firstReads.map((id) => all.find((a) => a.id === id)).filter(Boolean) as typeof all;
+const main = wings.filter((w) => w.id !== 'reference');
+const desk = wings.find((w) => w.id === 'reference');
+const elsewhere = [
+  { href: '/timeline/', title: 'The Timeline', text: 'Every Era, and every timeline before this one.' },
+  { href: '/timeline/library/', title: 'The Imperial Library', text: 'Records, scriptures, and lore, shelved as books.' },
+  { href: '/diamonds/', title: 'Know Your Diamond', text: 'The Diamonds, their courts, and their Grand Regents.' },
+  { href: '/gem-types/', title: 'Gem-Types', text: 'Every kind of Gem, and the job each one was made for.' },
+];
+---
+<Site title="The Archive" description="All the lore of the Imperious Authorities: factions, Gempire life, how Gems work, and the world beyond the cities.">
+  <main class="arc" data-pagefind-body>
+    <header class="hero">
+      <p class="kicker">Lore of the Imperious Authorities</p>
+      <h1>The Archive</h1>
+      <p class="sub">Everything the server knows about the world, sorted into wings. Pages marked <b>In-World</b> are things Gems themselves could know. Parts marked <b>Rules</b> are notes on how to play them.</p>
+      <label class="find">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><line x1="16.5" y1="16.5" x2="21" y2="21" /></svg>
+        <input id="find" type="search" placeholder="Find a page, like Reef or Titles" autocomplete="off" />
+      </label>
+      <nav class="wing-jump" aria-label="Wings">
+        {wings.map((w) => <a href={`#${w.id}`} style={`--c:${w.color}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[w.icon]} />{w.title}</a>)}
+      </nav>
+    </header>
+
+    {first.length > 0 && (
+      <section class="trail" aria-labelledby="trail-h">
+        <h2 id="trail-h"><span>New here?</span> Read these first, in this order</h2>
+        <ol>
+          {first.map((a, i) => {
+            const w = wings.find((x) => x.id === a.wing)!;
+            return (
+              <li style={`--c:${w.color}`}>
+                <a href={url(a.href)}>
+                  <span class="step">{i + 1}</span>
+                  <span class="t-wing">{w.title}</span>
+                  <b>{a.title}</b>
+                  <span class="t-desc">{a.description}</span>
+                  <span class="mins">{a.minutes} min read</span>
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    )}
+
+    <div class="wings">
+      {main.map((w) => {
+        const list = byWing(w.id);
+        return (
+          <section class="wing" id={w.id} style={`--c:${w.color}`}>
+            <header>
+              <span class="w-icon"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[w.icon]} /></span>
+              <div>
+                <h2>{w.title}</h2>
+                <p>{w.blurb}</p>
+              </div>
+              <span class="count">{list.length} pages</span>
+            </header>
+            <ul>
+              {list.map((a) => (
+                <li data-find={`${a.title} ${a.description}`.toLowerCase()}>
+                  <a href={url(a.href)}>
+                    <b>{a.title}</b>
+                    <span>{a.description}</span>
+                    <small>{a.minutes} min</small>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
+
+    {desk && (
+      <section class="desk" id={desk.id} style={`--c:${desk.color}`}>
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[desk.icon]} />{desk.title} <span>{desk.blurb}</span></h2>
+        <ul>
+          {byWing('reference').map((a) => (
+            <li data-find={`${a.title} ${a.description}`.toLowerCase()}><a href={url(a.href)}><b>{a.title}</b><span>{a.description}</span></a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="else" aria-labelledby="else-h">
+      <h2 id="else-h">Elsewhere in the world</h2>
+      <ul>
+        {elsewhere.map((e) => <li><a href={url(e.href)}><b>{e.title} ›</b><span>{e.text}</span></a></li>)}
+      </ul>
+    </section>
+    <p class="none" id="none" hidden>No page matches that. Try the search in the top bar, which reads every page on the wiki.</p>
+  </main>
+</Site>
+
+<script>
+  const input = document.getElementById('find') as HTMLInputElement;
+  const items = [...document.querySelectorAll<HTMLElement>('[data-find]')];
+  const none = document.getElementById('none')!;
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    items.forEach((li) => { const hit = !q || li.dataset.find!.includes(q); li.hidden = !hit; if (hit) shown++; });
+    document.querySelectorAll<HTMLElement>('.wing, .desk').forEach((s) => { s.hidden = !!q && !s.querySelector('[data-find]:not([hidden])'); });
+    document.querySelectorAll<HTMLElement>('.trail, .else').forEach((s) => { s.hidden = !!q; });
+    none.hidden = !q || shown > 0;
+  });
+</script>
+
+<style>
+  .arc { position: relative; max-width: 1180px; margin: 0 auto; padding: 30px 22px 90px; }
+  .arc::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(50% 40% at 15% 10%, rgba(240, 178, 122, 0.10), transparent 70%),
+      radial-gradient(45% 40% at 85% 30%, rgba(182, 156, 255, 0.10), transparent 70%),
+      linear-gradient(rgba(201, 184, 255, 0.045) 1px, transparent 1px) 0 0 / 56px 56px,
+      linear-gradient(90deg, rgba(201, 184, 255, 0.045) 1px, transparent 1px) 0 0 / 56px 56px; }
+
+  .hero { text-align: center; padding: 26px 0 30px; }
+  .kicker { margin: 0 0 10px; font: 600 11px/1 var(--sans); letter-spacing: 0.32em; text-transform: uppercase; color: #f0b27a; }
+  .hero h1 { margin: 0 0 12px; font: 400 clamp(2.4rem, 6vw, 3.6rem)/1.05 var(--serif); color: #fff3e4; letter-spacing: 0.02em; }
+  .sub { margin: 0 auto 20px; max-width: 62ch; color: #c9bfe0; line-height: 1.6; }
+  .sub b { color: #fff3e4; font-weight: 600; }
+  .find { display: flex; align-items: center; gap: 10px; max-width: 460px; margin: 0 auto 18px; padding: 0 14px; border: 1px solid rgba(240, 178, 122, 0.45); border-radius: 999px; background: rgba(10, 6, 20, 0.8); }
+  .find svg { width: 17px; height: 17px; fill: none; stroke: #f0b27a; stroke-width: 2; flex: none; }
+  .find input { flex: 1; min-width: 0; padding: 12px 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; }
+  .wing-jump { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+  .wing-jump a { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius: 999px; color: var(--c); font: 600 11px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; background: rgba(10, 6, 20, 0.6); }
+  .wing-jump a:hover { background: color-mix(in srgb, var(--c) 14%, transparent); }
+  .wing-jump svg, .desk h2 svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+
+  .trail { margin: 10px 0 38px; }
+  .trail h2, .else h2 { margin: 0 0 14px; font: 400 1.25rem/1.2 var(--serif); color: #efe6ff; }
+  .trail h2 span { margin-right: 8px; padding: 3px 9px; border-radius: 999px; background: #a8f0e0; color: #08140f; font: 700 10px/1.4 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; vertical-align: 0.2em; }
+  .trail ol { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .trail ol::before { content: ''; position: absolute; left: 6%; right: 6%; top: 21px; border-top: 1px dashed rgba(168, 240, 224, 0.4); }
+  .trail li a { position: relative; display: grid; gap: 6px; height: 100%; padding: 50px 16px 16px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; background: linear-gradient(180deg, rgba(26, 18, 48, 0.92), rgba(12, 8, 24, 0.92)); text-decoration: none; color: var(--text); transition: border-color 0.2s, transform 0.2s; }
+  .trail li a:hover { border-color: var(--c); transform: translateY(-3px); }
+  .step { position: absolute; top: 6px; left: 16px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #0b0718; border: 1px solid #a8f0e0; color: #a8f0e0; font: 600 0.9rem/1 var(--sans); }
+  .t-wing { font: 600 10px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--c); }
+  .trail b { font: 400 1.15rem/1.2 var(--serif); color: #fff; }
+  .t-desc { font-size: 0.84rem; line-height: 1.5; color: #c9bfe0; }
+  .mins { margin-top: auto; font-size: 0.74rem; color: var(--muted); }
+
+  .wings { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .wing { position: relative; overflow: hidden; border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); border-radius: 14px; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 9%, #120c24), #0c0818 60%); scroll-margin-top: 70px; }
+  .wing::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--c), transparent); }
+  .wing header { display: flex; gap: 14px; align-items: center; padding: 20px 20px 14px; }
+  .w-icon { display: grid; place-items: center; flex: none; width: 46px; height: 52px; color: var(--c); background: color-mix(in srgb, var(--c) 16%, #0b0718); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+  .w-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+  .wing h2 { margin: 0 0 3px; font: 400 1.4rem/1.15 var(--serif); color: #fff; }
+  .wing header p { margin: 0; font-size: 0.86rem; color: #c9bfe0; }
+  .count { margin-left: auto; align-self: flex-start; font: 600 10px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--c); white-space: nowrap; }
+  .wing ul { list-style: none; margin: 0; padding: 0 10px 12px; }
+  .wing li a { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 11px 12px; border-radius: 9px; text-decoration: none; color: var(--text); transition: background 0.15s; }
+  .wing li a:hover { background: color-mix(in srgb, var(--c) 12%, transparent); }
+  .wing li b { font: 400 1.04rem/1.3 var(--serif); color: #fff; }
+  .wing li span { grid-column: 1; font-size: 0.84rem; line-height: 1.45; color: #b9afd2; }
+  .wing li small { grid-column: 2; grid-row: 1; align-self: center; font-size: 0.72rem; color: var(--muted); }
+  .wing li + li { border-top: 1px solid rgba(255, 255, 255, 0.05); }
+
+  .desk { margin-top: 18px; padding: 18px 20px; border: 1px dashed color-mix(in srgb, var(--c) 40%, transparent); border-radius: 14px; background: rgba(12, 8, 24, 0.7); scroll-margin-top: 70px; }
+  .desk h2 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; font: 400 1.2rem/1.2 var(--serif); color: #fff; }
+  .desk h2 svg { color: var(--c); }
+  .desk h2 span { font: 400 0.86rem/1 var(--sans); color: var(--muted); }
+  .desk ul, .else ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .else ul { grid-template-columns: repeat(4, 1fr); }
+  .desk a, .else a { display: grid; gap: 4px; height: 100%; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; background: rgba(20, 14, 36, 0.8); text-decoration: none; color: var(--text); }
+  .desk a:hover, .else a:hover { border-color: rgba(240, 178, 122, 0.6); }
+  .desk b, .else b { font: 400 1rem/1.3 var(--serif); color: #fff; }
+  .desk span, .else span { font-size: 0.82rem; line-height: 1.45; color: #b9afd2; }
+  .else { margin-top: 38px; }
+  .none { text-align: center; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .trail ol { grid-template-columns: 1fr 1fr; }
+    .trail ol::before { display: none; }
+    .wings { grid-template-columns: 1fr; }
+    .else ul { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .trail ol, .desk ul, .else ul { grid-template-columns: 1fr; }
+    .wing li a { grid-template-columns: 1fr; }
+    .wing li small { grid-column: 1; grid-row: auto; }
+  }
+</style>

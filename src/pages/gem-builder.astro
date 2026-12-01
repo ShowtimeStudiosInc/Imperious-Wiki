@@ -22,6 +22,11 @@ const diamonds = [
 <Site title="Submission Builder" description="Build your character submission for a single Gem or a fusion. Stats, abilities, Facet & Cut and the full Gem Template, saved on your device as you go.">
   <link slot="head" rel="stylesheet" href={url('/gem-builder/builder.css')} />
   <main class="wrap gb" data-pagefind-body>
+    <nav class="sb-tabs" aria-label="Builders">
+      <a href={url('/gem-builder/')} aria-current="page">Character Sheet</a>
+      <a href={url('/workshop/')}>SKILLs, Items &amp; Gem-Types</a>
+      <a href={url('/dictionary/')}>Dictionary</a>
+    </nav>
     <header class="gb-head">
       <h1>Submission Builder</h1>
       <p>Build your whole character submission in one place. Pick a Gem-Type or two halves of a fusion, fill in who she is, and copy the finished Gem Template into Discord. Every list here comes from the wiki, so new Gem-Types show up as soon as they are added.</p>
@@ -226,3 +231,9 @@ const diamonds = [
   <script is:inline set:html={payload} />
   <script is:inline src={url('/gem-builder/app.js')}></script>
 </Site>
+<style>
+  .sb-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0.6rem 0 1rem; border-bottom: 1px solid var(--line); }
+  .sb-tabs a { padding: 10px 16px; border-bottom: 2px solid transparent; font: 600 12px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+  .sb-tabs a:hover { color: var(--text); }
+  .sb-tabs a[aria-current] { color: #f2cd6a; border-color: #f2cd6a; }
+</style>

@@ -1,0 +1,618 @@
+---
+/**
+ * The Workshop: builders for every submission template that isn't a character sheet
+ * (SKILLs, Weapons and Shields, Armor and Accessories, Consumables, Gem-Types).
+ * Each builder fills in the template from src/data/templates.yml as you type, checks it against
+ * the rules pages, and saves on the device. The character sheet has its own builder at /gem-builder/.
+ * Open a tab straight away with /workshop/#skill, #weapon, #armor, #consumable or #gem-type.
+ */
+import fs from 'node:fs';
+import { load } from 'js-yaml';
+import Site from '../layouts/Site.astro';
+import { RANKS, url } from '../lib/gems';
+
+const weapons = load(fs.readFileSync('src/data/weapon-types.yml', 'utf8'));
+const ranks = Object.entries(RANKS).filter(([, v]) => v.budget).map(([k, v]) => ({ k, name: v.name, budget: v.budget }));
+const data = { weapons, ranks, links: { skills: url('/rules/skills/'), items: url('/rules/items/'), templates: url('/rules/templates/'), dictionary: url('/dictionary/') } };
+const TABS = [
+  { id: 'skill', label: 'SKILL', note: 'Learned techniques and conditions' },
+  { id: 'weapon', label: 'Weapon / Shield', note: 'Anything you FIGHT or block with' },
+  { id: 'armor', label: 'Armor / Accessory', note: 'Worn gear and its bonuses' },
+  { id: 'consumable', label: 'Consumable', note: 'Healing, SP, cures, boosts' },
+  { id: 'gem-type', label: 'Gem-Type', note: 'A new kind of Gem, with its stat budget' },
+];
+---
+<Site title="The Workshop" description="Builders for SKILLs, weapons, shields, armor, accessories, consumables and Gem-Types. Fill in the form, see the rules checked as you go, and copy it into Discord.">
+  <main class="ws">
+    <nav class="sb-tabs" aria-label="Builders">
+      <a href={url('/gem-builder/')}>Character Sheet</a>
+      <a href={url('/workshop/')} aria-current="page">SKILLs, Items &amp; Gem-Types</a>
+      <a href={url('/dictionary/')}>Dictionary</a>
+    </nav>
+
+    <header class="ws-head">
+      <p class="kicker">Submission Builders</p>
+      <h1>The Workshop</h1>
+      <p class="sub">Pick what you're making. Fill in the form on the left, and the finished template builds itself on the right, checked against the rules as you type. Your work saves on this device.</p>
+    </header>
+
+    <div class="benches" role="tablist" aria-label="What are you making?">
+      {TABS.map((t, i) => (
+        <button type="button" role="tab" id={`tab-${t.id}`} aria-controls="bench" aria-selected={i === 0 ? 'true' : 'false'} data-tab={t.id}>
+          <b>{t.label}</b><span>{t.note}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="bench" id="bench" role="tabpanel">
+      <form class="form" id="form" autocomplete="off" onsubmit="return false"></form>
+      <aside class="out">
+        <div class="checks" id="checks" aria-live="polite"></div>
+        <div class="out-head">
+          <span>Discord message</span>
+          <span class="len" id="len"></span>
+        </div>
+        <pre class="code" id="code"></pre>
+        <div class="out-btns">
+          <button type="button" class="go" id="copy">Copy for Discord</button>
+          <button type="button" class="ghost" id="reset">Clear this form</button>
+        </div>
+        <p class="fine">Staff review every submission. These checks catch the common mistakes, not every one.</p>
+      </aside>
+    </div>
+  </main>
+  <script id="ws-data" type="application/json" set:html={JSON.stringify(data)} />
+</Site>
+
+<script>
+  type Weapon = { name: string; examples: string; hits: [number, number]; damage: string; hit: number; crit: number | null };
+  const D = JSON.parse(document.getElementById('ws-data')!.textContent!) as { weapons: Weapon[]; ranks: { k: string; name: string; budget: number }[]; links: Record<string, string> };
+  const form = document.getElementById('form') as HTMLFormElement;
+  const code = document.getElementById('code')!;
+  const checks = document.getElementById('checks')!;
+  const len = document.getElementById('len')!;
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.benches button')];
+
+  const esc = (t = '') => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const one = (t = '') => String(t).trim().replace(/\s*\n+\s*/g, ' ');
+  const EMOJI: Record<string, string> = {
+    skill: '<:Skill:1568035509752561876>', spell: '<:Spell:1568035570641412217>',
+    Offensive: '<:offensive:1545460315938885682>', Defensive: '<:defensive:1545460376819212298>', Buff: '<:buff:1545460423250415726>',
+    Debuff: '<:debuff:1545460459854102628>', Mobility: '<:mobility:1545460499355803688>', Utility: '<:utility:1545600013063692308>',
+  };
+  const TYPES = ['Offensive', 'Defensive', 'Buff', 'Debuff', 'Mobility', 'Utility'];
+  const EXPERTISE = ['Basic', 'Standard', 'Advanced', 'Mastered'];
+
+  // ---------- move pricing (same rules as the SP Cost Checker on the SKILLs page) ----------
+  type Move = { name: string; expertise: string; type: string; text: string; dmg: string; heal: string; targets: string; control: string; take: boolean; info: boolean; buff: string; nomiss: boolean; nodef: boolean; dur: string; setup: boolean; resist: boolean; drawback: boolean; rolling: boolean; cooldown: boolean };
+  const blankMove = (): Move => ({ name: '', expertise: 'Basic', type: 'Offensive', text: '', dmg: '0', heal: '0', targets: '0', control: '0', take: false, info: false, buff: '0', nomiss: false, nodef: false, dur: '0', setup: false, resist: false, drawback: false, rolling: false, cooldown: false });
+  function price(m: Move) {
+    let c = 1 + +m.dmg + +m.heal + +m.targets + (+m.control || 0) * 2 + (m.take ? 3 : 0) + (m.info ? 1 : 0) + Math.ceil((+m.buff || 0) / 2) + (m.nomiss ? 1 : 0) + (m.nodef ? 1 : 0) + +m.dur;
+    const disc = [m.setup, m.resist, m.drawback, m.rolling].filter(Boolean).length;
+    c -= Math.min(disc, Math.floor(c / 2));
+    const free = m.cooldown && c <= 2;
+    return { cost: free ? 0 : c, free, tooStrongForFree: m.cooldown && c > 2 };
+  }
+  const moveBlock = (m: Move, head: string) => {
+    const p = price(m);
+    const cost = p.free ? 'Costs 0 SP. Has a cooldown.' : `Costs ${p.cost} SP.`;
+    return `## ${head ? head + ' ' : ''}*${m.name || 'Move Name'}*\n> ${EMOJI[m.type] ?? ''}  ${one(m.text) || 'What the move does.'}\n\`${cost}\``;
+  };
+
+  // ---------- form helpers ----------
+  type Field = { k: string; label: string; type?: 'text' | 'area' | 'select' | 'number' | 'check'; opts?: string[]; hint?: string; ph?: string; when?: (s: any) => boolean; half?: boolean };
+  type Builder = { title: string; blank: () => any; fields: (s: any) => Field[]; lists?: { k: string; label: string; item: 'text' | 'move' | 'ability'; max: number; hint?: string; head?: string }[]; out: (s: any) => string; check: (s: any) => [string, string][] };
+
+  const STAT = ['ATK', 'DEF', 'SPD', 'INT', 'MAG'];
+  const B: Record<string, Builder> = {
+    skill: {
+      title: 'SKILL',
+      blank: () => ({ name: '', parent: '', kind: 'Learned', complexity: 'Basic', origin: '', desc: '', mechanic: '', stats: '', weak: '', passives: [''], moves: [] as Move[] }),
+      fields: () => [
+        { k: 'name', label: 'Name', ph: 'Boxing', hint: 'The SKILL itself. No skill level in the name.' },
+        { k: 'parent', label: 'Parent Ability', ph: 'N/A, or up to two SKILLs', hint: 'Learning it needs Standard Expertise in each parent.' },
+        { k: 'kind', label: 'Kind', type: 'select', opts: ['Learned', 'Condition'], half: true },
+        { k: 'complexity', label: 'Complexity', type: 'select', opts: ['Basic', 'Intermediate', 'Advanced', 'Complex'], half: true },
+        { k: 'origin', label: 'Origin', ph: 'A school, a court, a mentor, or self taught', hint: 'Condition SKILLs can leave this out.' },
+        { k: 'desc', label: 'Description', type: 'area', ph: 'What it is, how it is used, and what sets it apart.' },
+        { k: 'mechanic', label: 'Signature Mechanic (optional)', type: 'area', ph: 'A meter or resource: how it is gained, lost, its maximum, what it unlocks.' },
+        { k: 'stats', label: 'Stat Changes', ph: '+1 ATK, -1 DEF', hint: 'Must add up to 0, or +1 for Advanced and Complex SKILLs.' },
+        { k: 'weak', label: 'Weaknesses', type: 'area', ph: 'A matchup it loses, gear it needs, a situation it can\'t handle.' },
+      ],
+      lists: [
+        { k: 'passives', label: 'Passives', item: 'text', max: 8, hint: 'Always-on effects. Give each one a clear number, like +2 damage per hit.' },
+        { k: 'moves', label: 'Moves', item: 'move', max: 6, hint: 'Up to six. Tick what each move does and its SP cost works itself out.' },
+      ],
+      out: (s) => {
+        const passives = s.passives.filter((p: string) => p.trim());
+        const lines = [
+          '# *Information*',
+          `- _\`Name:\`_ ${s.name}`,
+          `- _\`Parent Ability:\`_ ${s.parent || 'N/A'}`,
+          `- _\`Kind:\`_ ${s.kind}`,
+          `- _\`Complexity:\`_ ${s.complexity}`,
+          `- _\`Origin:\`_ ${s.origin}`,
+          `- _\`Description:\`_ ${one(s.desc)}`,
+          `- _\`Passives:\`_${passives.length ? '' : ' None'}`,
+          ...passives.map((p: string) => `> - ${one(p)}`),
+          ...(s.mechanic.trim() ? [`- _\`Signature Mechanic:\`_ ${one(s.mechanic)}`] : []),
+          `- _\`Moves:\`_${s.moves.length ? '' : ' None'}`,
+          ...s.moves.map((m: Move) => `> - ${m.name || 'Move Name'} (${m.expertise})`),
+          `- _\`Stat Changes:\`_ ${s.stats || 'None'}`,
+          `- _\`Weaknesses:\`_ ${one(s.weak)}`,
+        ];
+        return [lines.join('\n'), ...s.moves.map((m: Move) => moveBlock(m, EMOJI.skill))].join('\n\n');
+      },
+      check: (s) => {
+        const r: [string, string][] = [];
+        if (!s.name.trim()) r.push(['bad', 'Give the SKILL a name.']);
+        else if (/\b(basic|standard|intermediate|advanced|complex|mastered|master|expert)\b/i.test(s.name)) r.push(['bad', 'Leave the skill level out of the name. "Advanced Swordsmanship" should just be "Swordsmanship".']);
+        const parents = s.parent.split(/,|\band\b|&|\//i).map((x: string) => x.trim()).filter((x: string) => x && !/^n\/?a$/i.test(x));
+        if (parents.length > 2) r.push(['bad', 'A SKILL can have up to two Parent Abilities.']);
+        if (!s.desc.trim()) r.push(['bad', 'Add a description.']);
+        if (!s.weak.trim()) r.push(['bad', 'Weaknesses are required.']);
+        if (s.kind === 'Learned' && !s.origin.trim()) r.push(['bad', 'Learned SKILLs need an Origin.']);
+        const passives = s.passives.filter((p: string) => p.trim());
+        if (!passives.length && !s.moves.length) r.push(['bad', 'A SKILL needs at least one passive or one move.']);
+        passives.forEach((p: string, i: number) => { if (!/\d/.test(p)) r.push(['warn', `Passive ${i + 1} has no number in it. Say exactly how much it does.`]); });
+        if (s.stats.trim()) {
+          const nums = [...s.stats.matchAll(/([+-]?\s*\d+)/g)].map((m) => Number(m[1].replace(/\s/g, '')));
+          const sum = nums.reduce((a, b) => a + b, 0);
+          const cap = ['Advanced', 'Complex'].includes(s.complexity) ? 1 : 0;
+          if (sum > cap || sum < 0) r.push(['bad', `Stat Changes add up to ${sum > 0 ? '+' : ''}${sum}. They must add up to 0${cap ? ', or +1 for an Advanced or Complex SKILL' : ''}.`]);
+          else r.push(['ok', `Stat Changes add up to ${sum > 0 ? '+' : ''}${sum}.`]);
+        }
+        s.moves.forEach((m: Move, i: number) => {
+          const p = price(m);
+          if (!m.name.trim()) r.push(['bad', `Move ${i + 1} needs a name.`]);
+          if (!m.text.trim()) r.push(['bad', `Say what ${m.name || `move ${i + 1}`} does.`]);
+          if (p.tooStrongForFree) r.push(['warn', `${m.name || `Move ${i + 1}`} has a cooldown but is too strong to be free, so it still costs ${p.cost} SP.`]);
+        });
+        if (s.moves.length) r.push(['ok', `Moves: ${s.moves.map((m: Move) => `${m.name || '?'} ${price(m).cost} SP`).join(', ')}.`]);
+        return r;
+      },
+    },
+
+    weapon: {
+      title: 'Weapon or Shield',
+      blank: () => ({ name: '', abbr: '', sig: false, owner: '', type: 'Slash', power: '1', hits: '1', weight: '', extra: '', desc: '', look: '', moves: [] as Move[] }),
+      fields: (s) => {
+        const w = D.weapons.find((x) => x.name === s.type) ?? D.weapons[0];
+        const hitOpts = Array.from({ length: w.hits[1] - w.hits[0] + 1 }, (_, i) => String(w.hits[0] + i));
+        return [
+          { k: 'name', label: 'Name', ph: 'Dawnbreaker' },
+          { k: 'abbr', label: 'Abbreviated Name', ph: 'DWNBR', half: true },
+          { k: 'type', label: 'Type', type: 'select', opts: D.weapons.map((x) => x.name), half: true, hint: `${w.examples}. ${w.damage} per hit, Hit No. ${w.hit}, Crit No. ${w.crit ?? 'none'}.` },
+          { k: 'power', label: s.type === 'Shield' ? 'DEF' : 'ATK', type: 'number', half: true, hint: s.type === 'Shield' ? 'What the shield adds to DEF.' : 'Most weapons give +1 to +3.' },
+          { k: 'hits', label: 'Hit Count', type: 'select', opts: hitOpts, half: true, hint: `One number from ${w.hits[0] === w.hits[1] ? w.hits[0] : `${w.hits[0]} to ${w.hits[1]}`}.` },
+          { k: 'sig', label: 'Signature Item or One of a Kind', type: 'check' },
+          { k: 'owner', label: 'Owner', when: (x) => x.sig },
+          { k: 'weight', label: 'Weight (optional)', type: 'number', hint: 'If the wielder\'s base ATK is lower, their FIGHTs have disadvantage.' },
+          { k: 'extra', label: 'Extra Effects (optional)', type: 'area', ph: 'A passive tied to the item. Active effects go in the moves below.' },
+          { k: 'desc', label: 'Description / Flavor Text', type: 'area' },
+          { k: 'look', label: 'Appearance (optional)', type: 'area' },
+        ];
+      },
+      lists: [{ k: 'moves', label: 'Active Extra Effects', item: 'move', max: 3, hint: 'Priced the same way as SKILL moves.' }],
+      out: (s) => {
+        const shield = s.type === 'Shield';
+        const lines = [
+          '**WEAPON / SHIELD**',
+          `- *\`Name:\`* ${s.name}`,
+          `- *\`Abbreviated Name:\`* ${s.abbr}`,
+          ...(s.sig ? [`- *\`Owner:\`* ${s.owner}`] : []),
+          `- *\`Type:\`* ${s.type}`,
+          `- *\`${shield ? 'DEF' : 'ATK'}:\`* ${s.power}`,
+          `- *\`Hit Count:\`* ${s.hits}`,
+          ...(s.weight ? [`- *\`Weight:\`* ${s.weight}`] : []),
+          ...(s.extra.trim() || s.moves.length ? [`- *\`Extra Effects:\`* ${one(s.extra) || s.moves.map((m: Move) => m.name).join(', ')}`] : []),
+          `- *\`Description/Flavor Text:\`* ${one(s.desc)}`,
+          ...(s.look.trim() ? [`- *\`Appearance:\`* ${one(s.look)}`] : []),
+        ];
+        return [lines.join('\n'), ...s.moves.map((m: Move) => moveBlock(m, ''))].join('\n\n');
+      },
+      check: (s) => {
+        const r: [string, string][] = [];
+        const w = D.weapons.find((x) => x.name === s.type)!;
+        const n = Number(s.power);
+        if (!s.name.trim()) r.push(['bad', 'Give it a name.']);
+        if (!s.abbr.trim()) r.push(['bad', 'Add an abbreviated name.']);
+        if (!s.desc.trim()) r.push(['bad', 'Add a description or flavor text.']);
+        if (s.type !== 'Shield' && (n < 1 || n > 3) && !s.sig) r.push(['bad', `ATK ${n} is outside +1 to +3. Only Signature and One of a Kind weapons go higher.`]);
+        else if (s.type !== 'Shield' && n > 3) r.push(['warn', `ATK ${n} is above the usual +1 to +3. Fine for a Signature item, but staff will look closely.`]);
+        else if (s.type !== 'Shield') r.push(['ok', `ATK +${n} is in range.`]);
+        const h = Number(s.hits);
+        if (h < w.hits[0] || h > w.hits[1]) r.push(['bad', `${s.type} weapons hit ${w.hits[0]} to ${w.hits[1]} times.`]);
+        else r.push(['ok', `Hit Count ${h} fits ${s.type}.`]);
+        if (/nat(ural)?\s*20|on a crit|crit(ical)? bonus/i.test(s.extra + s.desc)) r.push(['warn', 'Weapons never list their own crit bonus. A crit already rolls each hit\'s die twice.']);
+        if (s.sig && !s.owner.trim()) r.push(['bad', 'Signature items need an owner.']);
+        if (s.weight && Number(s.weight) > 0) r.push(['ok', `Wielders with base ATK under ${s.weight} FIGHT with disadvantage.`]);
+        return r;
+      },
+    },
+
+    armor: {
+      title: 'Armor or Accessory',
+      blank: () => ({ name: '', abbr: '', slot: 'Armor', sig: false, owner: '', hp: '0', atk: '0', def: '1', spd: '0', int: '0', mag: '0', weight: '', extra: '', desc: '', look: '', moves: [] as Move[] }),
+      fields: () => [
+        { k: 'name', label: 'Name', ph: 'Court Plate' },
+        { k: 'abbr', label: 'Abbreviated Name', half: true },
+        { k: 'slot', label: 'Slot', type: 'select', opts: ['Armor', 'Accessory'], half: true },
+        ...['hp', 'atk', 'def', 'spd', 'int', 'mag'].map((k) => ({ k, label: k.toUpperCase(), type: 'number' as const, half: true })),
+        { k: 'sig', label: 'Signature Item or One of a Kind', type: 'check' },
+        { k: 'owner', label: 'Owner', when: (x: any) => x.sig },
+        { k: 'weight', label: 'Weight (optional)', type: 'number' },
+        { k: 'extra', label: 'Extra Effects (optional)', type: 'area' },
+        { k: 'desc', label: 'Description / Flavor Text', type: 'area' },
+        { k: 'look', label: 'Appearance (optional)', type: 'area' },
+      ],
+      lists: [{ k: 'moves', label: 'Active Extra Effects', item: 'move', max: 3, hint: 'Priced the same way as SKILL moves.' }],
+      out: (s) => {
+        const st = ['hp', 'atk', 'def', 'spd', 'int', 'mag'].filter((k) => Number(s[k])).map((k) => `${Number(s[k]) > 0 ? '+' : ''}${Number(s[k])} ${k.toUpperCase()}`).join(', ');
+        const lines = [
+          '**ARMOR / ACCESSORY**',
+          `- *\`Name:\`* ${s.name}`,
+          `- *\`Abbreviated Name:\`* ${s.abbr}`,
+          ...(s.sig ? [`- *\`Owner:\`* ${s.owner}`] : []),
+          `- *\`Slot:\`* ${s.slot}`,
+          `- *\`Stats:\`* ${st || 'None'}`,
+          ...(s.weight ? [`- *\`Weight:\`* ${s.weight}`] : []),
+          ...(s.extra.trim() || s.moves.length ? [`- *\`Extra Effects:\`* ${one(s.extra) || s.moves.map((m: Move) => m.name).join(', ')}`] : []),
+          `- *\`Description/Flavor Text:\`* ${one(s.desc)}`,
+          ...(s.look.trim() ? [`- *\`Appearance:\`* ${one(s.look)}`] : []),
+        ];
+        return [lines.join('\n'), ...s.moves.map((m: Move) => moveBlock(m, ''))].join('\n\n');
+      },
+      check: (s) => {
+        const r: [string, string][] = [];
+        if (!s.name.trim()) r.push(['bad', 'Give it a name.']);
+        if (!s.desc.trim()) r.push(['bad', 'Add a description or flavor text.']);
+        const def = Number(s.def);
+        const others = ['hp', 'atk', 'spd', 'int', 'mag'].reduce((a, k) => a + Math.abs(Number(s[k]) || 0), 0);
+        if (s.slot === 'Armor') {
+          if ((def < 1 || def > 4) && !s.sig) r.push(['warn', `Armor usually adds +1 to +4 DEF. This one adds ${def}.`]);
+          else r.push(['ok', `+${def} DEF is in the usual range.`]);
+        } else {
+          if (def + others > 2 && !s.sig) r.push(['warn', 'Accessories give small bonuses. Over +2 in total will get a close look.']);
+          else r.push(['ok', 'A small bonus, as accessories should be.']);
+        }
+        if (s.sig && !s.owner.trim()) r.push(['bad', 'Signature items need an owner.']);
+        return r;
+      },
+    },
+
+    consumable: {
+      title: 'Consumable',
+      blank: () => ({ name: '', abbr: '', kind: 'Healing (standard)', usage: '', desc: '', look: '' }),
+      fields: () => [
+        { k: 'name', label: 'Name', ph: 'Quartz Tonic' },
+        { k: 'abbr', label: 'Abbreviated Name', half: true },
+        { k: 'kind', label: 'Kind', type: 'select', half: true, opts: ['Healing (small)', 'Healing (standard)', 'Healing (rare)', 'Star Points', 'Cure', 'Boost', 'Other'] },
+        { k: 'usage', label: 'Usage', type: 'area', hint: 'Leave empty to use the standard effect for its kind.' },
+        { k: 'desc', label: 'Description / Flavor Text', type: 'area' },
+        { k: 'look', label: 'Appearance (optional)', type: 'area' },
+      ],
+      out: (s) => [
+        '**CONSUMABLE**',
+        `- *\`Name:\`* ${s.name}`,
+        `- *\`Abbreviated Name:\`* ${s.abbr}`,
+        `- *\`Usage:\`* ${one(s.usage) || USAGE[s.kind] || ''}`,
+        `- *\`Description/Flavor Text:\`* ${one(s.desc)}`,
+        ...(s.look.trim() ? [`- *\`Appearance:\`* ${one(s.look)}`] : []),
+      ].join('\n'),
+      check: (s) => {
+        const r: [string, string][] = [];
+        if (!s.name.trim()) r.push(['bad', 'Give it a name.']);
+        if (!s.desc.trim()) r.push(['bad', 'Add a description or flavor text.']);
+        const u = s.usage;
+        const sp = u.match(/(\d+)\s*SP/i);
+        if (s.kind === 'Star Points' && sp && +sp[1] > 3) r.push(['bad', 'Consumables add 1 to 3 SP at most.']);
+        const dice = u.match(/(\d+)d(\d+)/i);
+        if (dice && s.kind.startsWith('Healing')) {
+          const avg = (+dice[1] * (+dice[2] + 1)) / 2;
+          const want: Record<string, number> = { 'Healing (small)': 5, 'Healing (standard)': 9, 'Healing (rare)': 18 };
+          if (avg > want[s.kind] * 1.4) r.push(['warn', `${dice[0]} averages ${avg}, strong for ${s.kind.toLowerCase()}.`]);
+        }
+        if (s.kind === 'Boost' && /[+](\d+)/.test(u) && Number(u.match(/[+](\d+)/)![1]) > 2) r.push(['warn', 'Boosts are usually +2 to one stat.']);
+        r.push(['ok', 'Items never cost SP, and a character can use one item per round.']);
+        return r;
+      },
+    },
+
+    'gem-type': {
+      title: 'Gem-Type',
+      blank: () => ({ name: '', tags: '', rank: '4.2', atk: '5', def: '5', spd: '5', int: '5', mag: '5', hpLower: '', act: '', fusion: '', look: '', job: '', sigs: [] as any[], latent: [] as any[] }),
+      fields: (s) => {
+        const budget = D.ranks.find((r) => r.k === s.rank)?.budget ?? 0;
+        return [
+          { k: 'name', label: 'Gem name', ph: 'Kunzite' },
+          { k: 'tags', label: 'Tags (optional)', ph: 'SUB-TYPE OF SPODUMENE, FUSION, ERA 0', hint: 'Only tag an Era if the type exists in that Era alone.' },
+          { k: 'rank', label: 'Rank', type: 'select', opts: D.ranks.map((r) => r.k), hint: `${D.ranks.find((r) => r.k === s.rank)?.name}. Budget ${budget}, minus Signature Ability costs.` },
+          ...STAT.map((k) => ({ k: k.toLowerCase(), label: k, type: 'number' as const, half: true })),
+          { k: 'hpLower', label: 'HP (only if lower than 20 + DEF x 2)', type: 'number', hint: 'Leave empty to use the formula. A lower HP needs a reason in the lore.' },
+          { k: 'act', label: 'ACT Bonus', ph: 'Name - an ACT this Gem-Type is especially good at', hint: 'Required if there is no Signature Ability.' },
+          { k: 'fusion', label: 'Fusion Ability (fusions only)', type: 'area' },
+          { k: 'look', label: 'Gemstone Appearance', type: 'area' },
+          { k: 'job', label: 'Job Lore Paragraph', type: 'area', hint: 'The job, the court, and where they are found.' },
+        ];
+      },
+      lists: [
+        { k: 'sigs', label: 'Signature Abilities', item: 'ability', max: 4, hint: 'Each one costs stat budget by its Rating.' },
+        { k: 'latent', label: 'Latent Abilities', item: 'ability', max: 3, hint: 'Powers this type may unlock later. They don\'t cost budget.' },
+      ],
+      out: (s) => {
+        const hp = s.hpLower !== '' ? s.hpLower : 20 + Number(s.def) * 2;
+        const ab = (a: any, latent = false) => latent ? `\`${a.name || 'Name'}\` [${a.rating}] [${a.cls}] - ${one(a.text)}` : `\`${a.name || 'Name'} [${a.passive ? 'PASSIVE' : `${a.cost || 0} SP`}]\` - ${one(a.text)} [${a.rating}] [${a.cls}]`;
+        return [
+          `# ${s.name || 'GEM NAME'}${s.tags.trim() ? ` [${s.tags.trim().toUpperCase()}]` : ''}`,
+          `_\`\`Rank:\`\`_ ${s.rank} ${D.ranks.find((r) => r.k === s.rank)?.name ?? ''}`,
+          '**``BASE STATS``**',
+          `_\`\`HP:\`\`_ ${hp}`,
+          ...STAT.map((k) => `_\`\`${k}:\`\`_ ${s[k.toLowerCase()]}`),
+          '_``Signature Ability:``_',
+          ...(s.sigs.length ? s.sigs.map((a: any) => ab(a)) : ['None']),
+          '_``Latent Ability:``_',
+          ...(s.latent.length ? s.latent.map((a: any) => ab(a, true)) : ['None']),
+          '_``ACT Bonus:``_',
+          s.act || 'None',
+          ...(s.fusion.trim() ? ['_``Fusion Ability:``_', one(s.fusion)] : []),
+          '_``Gemstone Appearance:``_',
+          one(s.look),
+          '',
+          `\`\`${one(s.job)}\`\``,
+        ].join('\n');
+      },
+      check: (s) => {
+        const r: [string, string][] = [];
+        const RATING: Record<string, number> = { Limited: 1, Minor: 2, Base: 3, Enhanced: 4, Advanced: 5, Perfect: 6 };
+        const budget = D.ranks.find((x) => x.k === s.rank)?.budget ?? 0;
+        const spent = s.sigs.reduce((a: number, x: any) => a + (RATING[x.rating] ?? 0), 0);
+        const total = STAT.reduce((a, k) => a + (Number(s[k.toLowerCase()]) || 0), 0);
+        const want = budget - spent;
+        if (!s.name.trim()) r.push(['bad', 'Give the Gem-Type a name.']);
+        if (total !== want) r.push(['bad', `ATK, DEF, SPD, INT and MAG add up to ${total}. They need to add up to ${want} (budget ${budget}${spent ? ` minus ${spent} for Signature Abilities` : ''}).`]);
+        else r.push(['ok', `Stats add up to ${total}, exactly the budget${spent ? ` after ${spent} for Signature Abilities` : ''}.`]);
+        const vals = STAT.map((k) => Number(s[k.toLowerCase()]) || 0);
+        if (Math.max(...vals) === Math.min(...vals)) r.push(['warn', 'Give it one clear strong stat and one clear weak stat.']);
+        const hpMax = 20 + Number(s.def) * 2;
+        if (s.hpLower !== '' && Number(s.hpLower) > hpMax) r.push(['bad', `HP can't be higher than 20 + DEF x 2, which is ${hpMax}.`]);
+        if (!s.sigs.length && !s.act.trim()) r.push(['bad', 'With no Signature Ability, an ACT Bonus is required.']);
+        s.sigs.forEach((a: any, i: number) => { if (!a.passive && !a.cost) r.push(['warn', `${a.name || `Signature Ability ${i + 1}`} is active but has no SP cost. Mark it passive, or give it one.`]); });
+        if (!s.job.trim()) r.push(['bad', 'Write the Job Lore Paragraph.']);
+        return r;
+      },
+    },
+  };
+  const USAGE: Record<string, string> = {
+    'Healing (small)': 'Heals 2d4 HP.', 'Healing (standard)': 'Heals 2d8 HP.', 'Healing (rare)': 'Heals 4d8 HP.',
+    'Star Points': 'Adds 2 SP to the party.', Cure: 'Removes one status effect.', Boost: '+2 to one stat for 3 turns.', Other: '',
+  };
+
+  // ---------- state ----------
+  let tab = 'skill';
+  const KEY = (t: string) => `ia-workshop-${t}`;
+  const states: Record<string, any> = {};
+  const load = (t: string) => { try { return { ...B[t].blank(), ...JSON.parse(localStorage.getItem(KEY(t)) || '{}') }; } catch { return B[t].blank(); } };
+  const save = () => { try { localStorage.setItem(KEY(tab), JSON.stringify(states[tab])); } catch {} };
+
+  // ---------- rendering ----------
+  const input = (f: Field, v: any, path: string) => {
+    const id = `f-${path}`;
+    const attrs = `id="${id}" data-path="${path}"`;
+    let el = '';
+    if (f.type === 'area') el = `<textarea ${attrs} rows="3" placeholder="${esc(f.ph)}">${esc(v)}</textarea>`;
+    else if (f.type === 'select') el = `<select ${attrs}>${f.opts!.map((o) => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+    else if (f.type === 'check') return `<label class="f tick${f.half ? ' half' : ''}"><input type="checkbox" ${attrs}${v ? ' checked' : ''} /> ${esc(f.label)}</label>`;
+    else el = `<input ${attrs} type="${f.type === 'number' ? 'number' : 'text'}" value="${esc(v)}" placeholder="${esc(f.ph)}" />`;
+    return `<label class="f${f.half ? ' half' : ''}" for="${id}"><span>${esc(f.label)}</span>${el}${f.hint ? `<small>${esc(f.hint)}</small>` : ''}</label>`;
+  };
+  const moveForm = (m: Move, path: string, i: number) => {
+    const p = price(m);
+    const sel = (k: string, opts: [string, string][]) => `<select data-path="${path}.${k}">${opts.map(([v, t]) => `<option value="${v}"${(m as any)[k] === v ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
+    const box = (k: string, t: string) => `<label class="tick"><input type="checkbox" data-path="${path}.${k}"${(m as any)[k] ? ' checked' : ''} /> ${t}</label>`;
+    const size: [string, string][] = [['0', 'None'], ['1', 'Small, avg up to 6 (+1)'], ['2', 'Medium, avg 7 to 10 (+2)'], ['3', 'Heavy, avg 11+ (+3)']];
+    return `<div class="item move">
+      <div class="item-top"><b>Move ${i + 1}</b><span class="price">${p.free ? 'Free' : `${p.cost} SP`}</span><button type="button" class="x" data-del="${path}" aria-label="Remove move">✕</button></div>
+      <div class="row">
+        <label class="f"><span>Name</span><input type="text" data-path="${path}.name" value="${esc(m.name)}" /></label>
+        <label class="f half"><span>Expertise needed</span>${sel('expertise', EXPERTISE.map((x) => [x, x]))}</label>
+        <label class="f half"><span>Type</span>${sel('type', TYPES.map((x) => [x, x]))}</label>
+        <label class="f"><span>What it does</span><textarea rows="2" data-path="${path}.text">${esc(m.text)}</textarea></label>
+      </div>
+      <div class="pricer"><p class="ptitle">Price it</p>
+        <div class="row">
+          <label class="f half"><span>Damage</span>${sel('dmg', size)}</label>
+          <label class="f half"><span>Healing</span>${sel('heal', size)}</label>
+          <label class="f half"><span>Targets</span>${sel('targets', [['0', 'One target'], ['1', '2 or 3, or everyone Near (+1)'], ['2', 'Every enemy (+2)']])}</label>
+          <label class="f half"><span>Lasts</span>${sel('dur', [['0', 'Instant or 1 turn'], ['1', '2 or 3 turns (+1)'], ['2', '4+ turns (+2)']])}</label>
+          <label class="f half"><span>Control effects (+2 each)</span><input type="number" min="0" max="6" data-path="${path}.control" value="${esc(m.control)}" /></label>
+          <label class="f half"><span>Stat points or damage per hit</span><input type="number" min="0" max="20" data-path="${path}.buff" value="${esc(m.buff)}" /></label>
+        </div>
+        <div class="ticks">${box('take', 'Takes control (+3)')}${box('info', 'Reveals all stats (+1)')}${box('nomiss', "Can't miss (+1)")}${box('nodef', 'Ignores DEF (+1)')}${box('setup', 'Needs setup (-1)')}${box('resist', 'Resist roll or can fail (-1)')}${box('drawback', 'Real drawback (-1)')}${box('rolling', 'Rolling damage (-1)')}${box('cooldown', 'Cooldown of 2+ turns')}</div>
+      </div>
+    </div>`;
+  };
+  const abilityForm = (a: any, path: string, i: number, latent: boolean) => `<div class="item">
+      <div class="item-top"><b>${latent ? 'Latent' : 'Signature'} ${i + 1}</b><button type="button" class="x" data-del="${path}" aria-label="Remove">✕</button></div>
+      <div class="row">
+        <label class="f"><span>Name</span><input type="text" data-path="${path}.name" value="${esc(a.name)}" /></label>
+        <label class="f half"><span>Rating</span><select data-path="${path}.rating">${['Limited', 'Minor', 'Base', 'Enhanced', 'Advanced', 'Perfect'].map((x, n) => `<option value="${x}"${a.rating === x ? ' selected' : ''}>${x}${latent ? '' : ` (costs ${n + 1})`}</option>`).join('')}</select></label>
+        <label class="f half"><span>Class</span><select data-path="${path}.cls">${['Physical', 'Summoning', 'Visions', 'Shapeshifting', 'Enchantments', 'Alteration', 'Entropy', 'Elements'].map((x) => `<option${a.cls === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+        ${latent ? '' : `<label class="f half"><span>SP cost</span><input type="number" min="0" data-path="${path}.cost" value="${esc(a.cost)}" /></label><label class="f half tick"><input type="checkbox" data-path="${path}.passive"${a.passive ? ' checked' : ''} /> Passive</label>`}
+        <label class="f"><span>What it does</span><textarea rows="2" data-path="${path}.text">${esc(a.text)}</textarea></label>
+      </div></div>`;
+
+  function render() {
+    const b = B[tab], s = states[tab];
+    const fields = b.fields(s).filter((f) => !f.when || f.when(s));
+    let html = `<div class="row">${fields.map((f) => input(f, s[f.k], f.k)).join('')}</div>`;
+    for (const l of b.lists || []) {
+      const items: any[] = s[l.k];
+      html += `<fieldset class="list"><legend>${esc(l.label)} <small>${items.length} of ${l.max}</small></legend>${l.hint ? `<p class="lhint">${esc(l.hint)}</p>` : ''}`;
+      html += items.map((it, i) => l.item === 'text'
+        ? `<div class="line"><input type="text" data-path="${l.k}.${i}" value="${esc(it)}" placeholder="+2 damage per hit while unarmed" /><button type="button" class="x" data-del="${l.k}.${i}" aria-label="Remove">✕</button></div>`
+        : l.item === 'move' ? moveForm(it, `${l.k}.${i}`, i) : abilityForm(it, `${l.k}.${i}`, i, l.k === 'latent')).join('');
+      if (items.length < l.max) html += `<button type="button" class="add" data-add="${l.k}" data-item="${l.item}">+ Add ${l.item === 'text' ? 'a passive' : l.item === 'move' ? (tab === 'skill' ? 'a move' : 'an effect') : 'one'}</button>`;
+      html += '</fieldset>';
+    }
+    const focus = document.activeElement as HTMLElement | null;
+    const keep = focus?.dataset?.path;
+    const pos = (focus as HTMLInputElement | null)?.selectionStart;
+    form.innerHTML = html;
+    if (keep) { const el = form.querySelector<HTMLInputElement>(`[data-path="${keep}"]`); if (el) { el.focus(); try { if (pos != null) el.setSelectionRange(pos, pos); } catch {} } }
+    output();
+  }
+  function output() {
+    const b = B[tab], s = states[tab];
+    const text = b.out(s);
+    code.textContent = text;
+    len.textContent = `${text.length} / 2000`;
+    len.classList.toggle('over', text.length > 2000);
+    const r = b.check(s);
+    if (text.length > 2000) r.unshift(['warn', 'Over 2,000 characters. Discord will need this split across two messages.']);
+    const bad = r.filter((x) => x[0] === 'bad').length;
+    checks.innerHTML = `<p class="verdict ${bad ? 'bad' : 'ok'}">${bad ? `${bad} thing${bad === 1 ? '' : 's'} to fix before submitting` : 'Ready to submit'}</p><ul>${r.map(([k, t]) => `<li class="${k}">${esc(t)}</li>`).join('')}</ul>`;
+  }
+
+  // Set a value by path like "moves.0.name".
+  const setPath = (o: any, path: string, v: any) => { const k = path.split('.'); let x = o; for (let i = 0; i < k.length - 1; i++) x = x[k[i]]; x[k[k.length - 1]] = v; };
+  form.addEventListener('input', (e) => {
+    const el = e.target as HTMLInputElement;
+    const path = el.dataset.path;
+    if (!path) return;
+    setPath(states[tab], path, el.type === 'checkbox' ? el.checked : el.value);
+    save();
+    // Selects, checkboxes and price inputs can change the form itself; text only changes the output.
+    if (el.tagName === 'SELECT' || el.type === 'checkbox' || el.type === 'number') render();
+    else output();
+  });
+  form.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const add = t.closest<HTMLElement>('[data-add]');
+    if (add) {
+      const k = add.dataset.add!, kind = add.dataset.item;
+      states[tab][k].push(kind === 'text' ? '' : kind === 'move' ? blankMove() : { name: '', rating: 'Base', cls: 'Physical', cost: '', passive: false, text: '' });
+      save(); render(); return;
+    }
+    const del = t.closest<HTMLElement>('[data-del]');
+    if (del) {
+      const [k, i] = del.dataset.del!.split('.');
+      states[tab][k].splice(Number(i), 1);
+      save(); render();
+    }
+  });
+  document.getElementById('copy')!.addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLButtonElement;
+    try { await navigator.clipboard.writeText(code.textContent || ''); b.textContent = 'Copied'; } catch { b.textContent = 'Copy failed'; }
+    setTimeout(() => (b.textContent = 'Copy for Discord'), 1400);
+  });
+  document.getElementById('reset')!.addEventListener('click', () => {
+    if (!confirmClear()) return;
+    states[tab] = B[tab].blank(); save(); render();
+  });
+  // A second press within a few seconds clears, so nothing is lost by one stray click.
+  let armed = 0;
+  function confirmClear() {
+    const btn = document.getElementById('reset')!;
+    if (Date.now() - armed < 3000) { btn.textContent = 'Clear this form'; armed = 0; return true; }
+    armed = Date.now(); btn.textContent = 'Press again to clear'; setTimeout(() => (btn.textContent = 'Clear this form'), 3000);
+    return false;
+  }
+
+  function open(t: string) {
+    if (!B[t]) t = 'skill';
+    tab = t;
+    states[t] ??= load(t);
+    tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+    history.replaceState(null, '', `#${t}`);
+    render();
+  }
+  tabs.forEach((b) => b.addEventListener('click', () => open(b.dataset.tab!)));
+  addEventListener('hashchange', () => open(location.hash.slice(1)));
+  open(location.hash.slice(1) || 'skill');
+</script>
+
+<style>
+  .ws { max-width: 1280px; margin: 0 auto; padding: 22px 22px 80px; }
+  .sb-tabs { display: flex; gap: 4px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .sb-tabs a { padding: 10px 16px; border-bottom: 2px solid transparent; font: 600 12px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+  .sb-tabs a:hover { color: var(--text); }
+  .sb-tabs a[aria-current] { color: #f2cd6a; border-color: #f2cd6a; }
+  .ws-head { margin-bottom: 20px; }
+  .kicker { margin: 0 0 8px; font: 600 11px/1 var(--sans); letter-spacing: 0.3em; text-transform: uppercase; color: #f2cd6a; }
+  .ws-head h1 { margin: 0 0 8px; font: 400 clamp(2rem, 4.5vw, 2.8rem)/1.1 var(--serif); color: #fff7e6; }
+  .sub { margin: 0; max-width: 66ch; color: var(--muted); }
+
+  .benches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 18px; }
+  .benches button { display: grid; gap: 4px; padding: 14px 14px 12px; text-align: left; border: 1px solid var(--line); border-radius: 10px; background: rgba(20, 14, 36, 0.8); color: var(--text); cursor: pointer; font: inherit; transition: border-color 0.2s, background 0.2s; }
+  .benches b { font: 400 1.05rem/1.2 var(--serif); }
+  .benches span { font-size: 0.78rem; color: var(--muted); }
+  .benches button:hover { border-color: rgba(242, 205, 106, 0.5); }
+  .benches button[aria-selected='true'] { border-color: #f2cd6a; background: linear-gradient(160deg, rgba(242, 205, 106, 0.14), rgba(20, 14, 36, 0.9)); box-shadow: inset 0 -3px 0 #f2cd6a; }
+
+  .bench { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .form { padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(160deg, rgba(34, 22, 58, 0.9), rgba(18, 12, 32, 0.9)); }
+  .form :global(*) { box-sizing: border-box; }
+  .form :global(.row) { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form :global(.f) { grid-column: 1 / -1; display: grid; gap: 5px; min-width: 0; }
+  .form :global(.f.half) { grid-column: span 1; }
+  .form :global(.f > span) { font: 600 11px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: #d9cdf5; }
+  .form :global(.f small), .form :global(.lhint) { font-size: 0.78rem; color: var(--muted); line-height: 1.4; margin: 0; }
+  .form :global(input[type='text']), .form :global(input[type='number']), .form :global(textarea), .form :global(select) { width: 100%; padding: 9px 10px; border: 1px solid #4a3f66; border-radius: 7px; background: #0c0818; color: var(--text); font: inherit; font-size: 0.92rem; }
+  .form :global(textarea) { resize: vertical; line-height: 1.5; }
+  .form :global(input:focus), .form :global(textarea:focus), .form :global(select:focus) { outline: 2px solid rgba(242, 205, 106, 0.6); outline-offset: 0; border-color: transparent; }
+  .form :global(.tick) { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; color: #d9cdf5; }
+  .form :global(.list) { margin: 18px 0 0; padding: 14px; border: 1px dashed #4a3f66; border-radius: 10px; }
+  .form :global(.list legend) { padding: 0 6px; font: 400 1.05rem/1 var(--serif); color: #fff7e6; }
+  .form :global(.list legend small) { font: 600 10px/1 var(--sans); letter-spacing: 0.14em; color: var(--muted); margin-left: 6px; }
+  .form :global(.lhint) { margin-bottom: 10px; }
+  .form :global(.line) { display: flex; gap: 6px; margin-bottom: 6px; }
+  .form :global(.item) { margin-bottom: 10px; padding: 12px; border: 1px solid #3a3054; border-radius: 9px; background: rgba(8, 5, 16, 0.5); }
+  .form :global(.item-top) { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .form :global(.item-top b) { font: 600 11px/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: #f2cd6a; }
+  .form :global(.price) { margin-left: auto; padding: 3px 9px; border-radius: 999px; background: #ff9ad0; color: #1a0a14; font: 700 11px/1.2 var(--sans); }
+  .form :global(.x) { flex: none; width: 30px; height: 30px; border: 1px solid #4a3f66; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; }
+  .form :global(.item-top .x) { margin-left: 0; }
+  .form :global(.item-top b + .x) { margin-left: auto; }
+  .form :global(.x:hover) { color: #ff8a8a; border-color: #ff8a8a; }
+  .form :global(.pricer) { margin-top: 10px; }
+  .form :global(.pricer) { padding-top: 10px; border-top: 1px solid #2e2645; }
+  .form :global(.ptitle) { margin-top: 0; font: 600 11px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: #ff9ad0; margin-bottom: 10px; }
+  .form :global(.ticks) { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 10px; }
+  .form :global(.add) { width: 100%; padding: 10px; border: 1px dashed rgba(242, 205, 106, 0.5); border-radius: 8px; background: transparent; color: #f2cd6a; font: 600 12px/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+  .form :global(.add:hover) { background: rgba(242, 205, 106, 0.08); }
+
+  .out { position: sticky; top: 70px; display: grid; gap: 10px; }
+  .checks { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: rgba(12, 9, 26, 0.85); }
+  .checks :global(.verdict) { margin: 0 0 8px; font: 600 12px/1.3 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; }
+  .checks :global(.verdict.ok) { color: #7fe0a8; }
+  .checks :global(.verdict.bad) { color: #ff8a8a; }
+  .checks :global(ul) { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .checks :global(li) { position: relative; padding-left: 20px; font-size: 0.86rem; line-height: 1.45; color: #d4cdea; }
+  .checks :global(li::before) { position: absolute; left: 0; top: 0; font-weight: 700; }
+  .checks :global(li.ok::before) { content: '✓'; color: #7fe0a8; }
+  .checks :global(li.warn::before) { content: '!'; color: #f2cd6a; left: 4px; }
+  .checks :global(li.bad::before) { content: '✕'; color: #ff8a8a; }
+  .out-head { display: flex; justify-content: space-between; font: 600 10px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .len.over { color: #ff8a8a; }
+  .code { margin: 0; max-height: 52vh; overflow: auto; padding: 14px; border: 1px solid #3a3054; border-radius: 10px; background: #313338; color: #dbdee1; font: 0.82rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-word; }
+  .out-btns { display: flex; gap: 8px; }
+  .go { flex: 1; padding: 12px; border: 0; border-radius: 8px; background: #f2cd6a; color: #1a1206; font: 700 12px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+  .go:hover { background: #ffdf8a; }
+  .ghost { padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--muted); font: 600 11px/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+  .ghost:hover { color: #ff8a8a; border-color: #ff8a8a; }
+  .fine { margin: 0; font-size: 0.78rem; color: var(--muted); }
+
+  @media (max-width: 980px) {
+    .benches { grid-template-columns: repeat(3, 1fr); }
+    .bench { grid-template-columns: 1fr; }
+    .out { position: static; }
+  }
+  @media (max-width: 560px) {
+    .benches { grid-template-columns: 1fr 1fr; }
+    .benches span { display: none; }
+    .form { padding: 14px; }
+    .form :global(.f.half) { grid-column: 1 / -1; }
+    .form :global(.ticks) { grid-template-columns: 1fr; }
+  }
+</style>

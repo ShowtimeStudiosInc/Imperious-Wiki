@@ -1,0 +1,44 @@
+# Weapon types, from the Items rules page. Used by the Dictionary and the Item builder.
+# hits: [lowest, highest] Hit Count a weapon of this type can be made with.
+- name: Slash
+  examples: Swords, greatswords, heavier blades
+  hits: [1, 1]
+  damage: 1d8
+  hit: 7
+  crit: 16
+- name: Quickslash
+  examples: Daggers, katanas, rapiers, light blades
+  hits: [1, 2]
+  damage: 1d6
+  hit: 6
+  crit: 15
+- name: Punch
+  examples: Fists, gloves, knuckles, unarmed
+  hits: [3, 4]
+  damage: 1d4
+  hit: 5
+  crit: 15
+- name: Blunt
+  examples: Bats, clubs, books, blunt objects
+  hits: [1, 4]
+  damage: 1d10
+  hit: 8
+  crit: 20
+- name: Metal-Blunt
+  examples: Frying pans, hammers, empty guns, heavy metal objects
+  hits: [4, 4]
+  damage: 1d6
+  hit: 11
+  crit: 20
+- name: Ranged
+  examples: Guns, bows, anything that strikes from a distance
+  hits: [2, 6]
+  damage: 1d6
+  hit: 12
+  crit: 17
+- name: Shield
+  examples: Shields of any kind
+  hits: [1, 1]
+  damage: 1d4
+  hit: 4
+  crit: null

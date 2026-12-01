@@ -1,0 +1,59 @@
+---
+/**
+ * Starlight page title override. Lore pages get the Archive's header: which wing they're in,
+ * the page's own line, and the other pages in the wing. Every other page keeps Starlight's plain title.
+ */
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import { articles, wings, ICONS } from '../lib/lore';
+const route = Astro.locals.starlightRoute;
+const id = route.entry.id;
+const isLore = id.startsWith('lore/');
+const all = isLore ? await articles() : [];
+const me = all.find((a) => a.id === id);
+const wing = me && wings.find((w) => w.id === me.wing);
+const siblings = me ? all.filter((a) => a.wing === me.wing) : [];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+{isLore && me && wing ? (
+  <div class="lore-head" style={`--c:${wing.color}`}>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href={`${base}/lore/`}>The Archive</a><span aria-hidden="true">›</span><a href={`${base}/lore/#${wing.id}`}>{wing.title}</a>
+    </nav>
+    <div class="lh-main">
+      <span class="lh-icon" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={ICONS[wing.icon]} /></span>
+      <div>
+        <h1 id="_top">{route.entry.data.title}</h1>
+        {route.entry.data.description && <p class="lh-desc">{route.entry.data.description}</p>}
+        <p class="lh-meta">{me.minutes} min read · {siblings.length} pages in {wing.title}</p>
+      </div>
+    </div>
+    {siblings.length > 1 && (
+      <nav class="lh-wing" aria-label={`Other pages in ${wing.title}`}>
+        {siblings.map((a) => <a href={base + a.href} aria-current={a.id === id ? 'page' : undefined}>{a.title}</a>)}
+      </nav>
+    )}
+  </div>
+) : <Default />}
+
+<style>
+  .lore-head { margin-top: 0.5rem; }
+  .crumbs { display: flex; gap: 0.5rem; align-items: center; font: 600 0.7rem/1 var(--sl-font, sans-serif); letter-spacing: 0.18em; text-transform: uppercase; }
+  .crumbs a { color: var(--c); text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; }
+  .crumbs span { color: var(--sl-color-gray-3); }
+  .lh-main { display: flex; gap: 1rem; align-items: flex-start; margin-top: 1rem; }
+  .lh-icon { display: grid; place-items: center; flex: none; width: 54px; height: 62px; margin-top: 0.3rem; color: var(--c); background: color-mix(in srgb, var(--c) 18%, #0b0718); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+  .lh-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+  h1 { margin: 0; font-size: var(--sl-text-h1); line-height: var(--sl-line-height-headings); font-weight: 400; color: var(--sl-color-white); }
+  .lh-desc { margin: 0.4rem 0 0; font-size: 1.05rem; color: var(--sl-color-gray-2); line-height: 1.5; }
+  .lh-meta { margin: 0.5rem 0 0; font-size: 0.78rem; letter-spacing: 0.06em; color: var(--sl-color-gray-3); }
+  .lh-wing { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--c) 30%, transparent); }
+  .lh-wing a { padding: 0.35rem 0.8rem; border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); border-radius: 999px; font-size: 0.8rem; color: var(--sl-color-gray-2); text-decoration: none; }
+  .lh-wing a:hover { color: var(--sl-color-white); border-color: var(--c); }
+  .lh-wing a[aria-current] { background: var(--c); border-color: var(--c); color: #0b0718; font-weight: 600; }
+</style>
+<style is:global>
+  /* Lore pages have no left sidebar, so keep the reading column a comfortable width and centered. */
+  body:has(.lore-head) { --sl-content-width: 46rem; }
+  body:has(.lore-head) .sl-container { margin-inline: auto; }
+</style>

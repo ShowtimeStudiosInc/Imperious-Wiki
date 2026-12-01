@@ -6,32 +6,26 @@
  * bottom are quick travel to smaller pages. Below 1180px the side panels move under the map;
  * on phones the destinations become a grid.
  */
+import fs from 'node:fs';
+import { load } from 'js-yaml';
 import { url } from '../lib/gems';
 import { liveEvents } from '../lib/storylines';
 
 // Limited time events get their own destination, styled by the event's look (see src/data/storylines/).
 const events = liveEvents();
 
-const dests = [
-  { id: 'gems', href: '/gem-types/', name: 'Gem-Types', x: 50, y: 23, size: 124, color: '#b69cff' },
-  { id: 'diamonds', href: '/diamonds/', name: 'Know Your Diamond', x: 31, y: 33, size: 112, color: '#f2e9ff' },
-  { id: 'lore', href: '/lore/overview/', name: 'Lore', x: 69, y: 33, size: 112, color: '#f0b27a' },
-  { id: 'rules', href: '/rules/overview/', name: 'Rules', x: 35, y: 58, size: 96, color: '#7fb6ff' },
-  { id: 'nuggets', href: '/lore/nuggets/', name: 'Nuggets of Lore', x: 65, y: 58, size: 96, color: '#f2cd6a' },
-  { id: 'start', href: '/start-here/welcome/', name: 'Start Here', x: 50, y: 71, size: 104, color: '#a8f0e0' },
-  { id: 'tv', href: '/tv/', name: 'Holovision', x: 50, y: 45, size: 100, color: '#ff6fae' },
-];
-const start = dests.find((d) => d.id === 'start')!;
+// Destinations and the quick-travel row come from src/data/destinations.yml.
+const today = new Date().toISOString().slice(0, 10);
+const destData = load(fs.readFileSync('src/data/destinations.yml', 'utf8')) as any;
+type Dest = { id: string; name: string; href: string; blurb?: string; x: number; y: number; size: number; color: string; badge?: string; until?: string; links?: { label: string; href: string }[] };
+const dests: Dest[] = destData.destinations.map((d: Dest) => ({ ...d, badge: d.badge && (!d.until || d.until >= today) ? d.badge : undefined }));
+const byId = (id: string) => dests.find((d) => d.id === id);
+const start = byId('start')!;
 const others = dests.filter((d) => d.id !== 'start');
-
-const quick = [
-  { href: '/timeline/', name: 'Timeline', icon: 'timeline' },
-  { href: '/lore/glossary/', name: 'Glossary', icon: 'book' },
-  { href: '/lore/height-chart/', name: 'Height Chart', icon: 'bars' },
-  { href: '/rules/status-effects/', name: 'Status Effects', icon: 'bolt' },
-  { href: '/rules/templates/', name: 'Templates', icon: 'sheet' },
-  { href: '/lore/world/ships/', name: 'Ships', icon: 'ship' },
-];
+// Faint lines joining neighbours, drawn only when both ends exist.
+const links = [['diamonds', 'gems'], ['gems', 'lore'], ['diamonds', 'rules'], ['lore', 'timeline'], ['rules', 'workshop'], ['timeline', 'events'], ['gems', 'tv']]
+  .map(([a, b]) => [byId(a), byId(b)]).filter(([a, b]) => a && b) as [Dest, Dest][];
+const quick: { href: string; name: string; icon: string }[] = destData.quick ?? [];
 
 let seed = 11;
 const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
@@ -50,9 +44,7 @@ const lights = Array.from({ length: 240 }, () => { const x = rnd() * 1600; const
     <div class="aurora" aria-hidden="true"></div>
 
     <svg class="routes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <polyline points={`${dests[1].x},${dests[1].y} ${dests[0].x},${dests[0].y} ${dests[2].x},${dests[2].y}`} class="route faint" />
-      <polyline points={`${dests[1].x},${dests[1].y} ${dests[3].x},${dests[3].y}`} class="route faint" />
-      <polyline points={`${dests[2].x},${dests[2].y} ${dests[4].x},${dests[4].y}`} class="route faint" />
+      {links.map(([a, b]) => <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} class="route faint" />)}
       {others.map((d) => <line x1={start.x} y1={start.y} x2={d.x} y2={d.y} class="route" />)}
       {others.map((d, i) => <line x1={start.x} y1={start.y} x2={d.x} y2={d.y} class="pulse" pathLength="100" style={`animation-delay:${-i * 0.9}s`} />)}
     </svg>
@@ -80,7 +72,8 @@ const lights = Array.from({ length: 240 }, () => { const x = rnd() * 1600; const
     </div>
 
     {dests.map((d, i) => (
-      <a class={`dest dest-${d.id}${i % 2 ? ' rev' : ''}`} href={url(d.href)} style={`--x:${d.x}%;--y:${d.y}%;--s:${d.size};--c:${d.color}`}>
+      <div class={`dest dest-${d.id}${i % 2 ? ' rev' : ''}${d.x > 50 ? ' port-left' : ''}`} style={`--x:${d.x}%;--y:${d.y}%;--s:${d.size};--c:${d.color}`}>
+       <a class="hit" href={url(d.href)}>
         <span class="emblem" aria-hidden="true">
           <svg class="ring" viewBox="0 0 100 100"><circle class="outer" cx="50" cy="50" r="48" /><circle class="dash" cx="50" cy="50" r="44" /><circle class="dot" cx="50" cy="2" r="2.2" /></svg>
           <span class="medal">
@@ -115,6 +108,20 @@ const lights = Array.from({ length: 240 }, () => { const x = rnd() * 1600; const
                 <path d="M14 8 a10 10 0 0 0 -4 6" /><path d="M50 8 a10 10 0 0 1 4 6" />
                 <line x1="22" y1="57" x2="42" y2="57" />
               </>}
+              {d.id === 'workshop' && <>
+                <path d="M12 30 H44 L50 24 H56 V34 H46 C46 40 40 42 36 42 V48 H44 V54 H20 V48 H28 V42 C20 42 14 38 12 30 Z" fill="currentColor" fill-opacity=".16" />
+                <path d="M30 8 L36 14 L26 24 L20 18 Z" fill="currentColor" fill-opacity=".3" /><line x1="23" y1="21" x2="14" y2="30" />
+                <path d="M40 10 l1.4 3 3 1.4 -3 1.4 -1.4 3 -1.4 -3 -3 -1.4 3 -1.4z" fill="currentColor" stroke="none" />
+              </>}
+              {d.id === 'timeline' && <>
+                <path d="M18 8 H46 M18 56 H46" /><path d="M20 8 C20 22 30 26 32 32 C30 38 20 42 20 56 H44 C44 42 34 38 32 32 C34 26 44 22 44 8" fill="currentColor" fill-opacity=".12" />
+                <path d="M26 50 C26 44 32 42 32 38 C32 42 38 44 38 50 Z" fill="currentColor" stroke="none" opacity=".7" /><path d="M27 16 H37" />
+              </>}
+              {d.id === 'events' && <>
+                <line x1="16" y1="8" x2="16" y2="58" /><path d="M16 10 H48 L42 20 L48 30 H16" fill="currentColor" fill-opacity=".18" />
+                <path d="M30 14 l1.6 3.4 3.6 .6 -2.6 2.6 .6 3.6 -3.2 -1.8 -3.2 1.8 .6 -3.6 -2.6 -2.6 3.6 -.6z" fill="currentColor" stroke="none" />
+                <line x1="10" y1="58" x2="24" y2="58" />
+              </>}
               {d.id === 'start' && <>
                 <path d="M14 56 V30 A18 18 0 0 1 50 30 V56" />
                 <path d="M21 56 V31 A11 11 0 0 1 43 31 V56" fill="currentColor" fill-opacity=".16" />
@@ -124,8 +131,15 @@ const lights = Array.from({ length: 240 }, () => { const x = rnd() * 1600; const
             </svg>
           </span>
         </span>
-        <span class="name">{d.name}</span>
-      </a>
+        <span class="name">{d.name}{d.badge && <em class="badge">{d.badge}</em>}</span>
+       </a>
+       {d.links?.length && (
+         <div class="port">
+           {d.blurb && <p>{d.blurb}</p>}
+           <ul>{d.links.map((l) => <li><a href={url(l.href)}>{l.label}</a></li>)}</ul>
+         </div>
+       )}
+      </div>
     ))}
 
 
@@ -170,6 +184,8 @@ const lights = Array.from({ length: 240 }, () => { const x = rnd() * 1600; const
               {q.icon === 'bars' && <><line x1="5" y1="20" x2="5" y2="12" /><line x1="10" y1="20" x2="10" y2="6" /><line x1="15" y1="20" x2="15" y2="9" /><line x1="20" y1="20" x2="20" y2="3" /></>}
               {q.icon === 'bolt' && <path d="M13 2 4 14h7l-1 8 9-12h-7z" />}
               {q.icon === 'sheet' && <><rect x="5" y="3" width="14" height="18" rx="2" /><line x1="9" y1="8" x2="15" y2="8" /><line x1="9" y1="12" x2="15" y2="12" /><line x1="9" y1="16" x2="13" y2="16" /></>}
+              {q.icon === 'search' && <><circle cx="11" cy="11" r="6.5" /><line x1="16" y1="16" x2="21" y2="21" /></>}
+              {q.icon === 'nugget' && <><polygon points="5,15 8,9 14,10 15,16 9,19" /><polygon points="13,7 17,3 21,6 20,11 15,11" /></>}
               {q.icon === 'ship' && <><path d="M12 3l6 13-6-3-6 3z" /><path d="M9 18l3 3 3-3" /></>}
             </svg>
           </span>
@@ -221,7 +237,24 @@ const lights = Array.from({ length: 240 }, () => { const x = rnd() * 1600; const
   .titlebar img { height: 34px; width: auto; filter: drop-shadow(0 0 10px var(--glow, rgba(124, 77, 255, 0.6))); }
   .titlebar h1 { margin: 0; font-size: clamp(0.95rem, 1.5vw, 1.2rem); letter-spacing: 0.3em; text-transform: uppercase; color: #efe6ff; }
 
-  .dest { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%) translate(calc(var(--px) * 14px), calc(var(--py) * 14px)); transition: transform 0.3s ease-out; color: var(--text); text-decoration: none; display: grid; justify-items: center; gap: 0.6rem; z-index: 1; }
+  .dest { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%) translate(calc(var(--px) * 14px), calc(var(--py) * 14px)); transition: transform 0.3s ease-out; z-index: 1; }
+  .hit { display: grid; justify-items: center; gap: 0.6rem; color: var(--text); text-decoration: none; }
+  .hit:focus-visible { outline: none; }
+  .badge { margin-left: 0.5em; padding: 0.12em 0.45em; border-radius: 4px; background: var(--c); color: #0b0718; font: 700 0.58rem/1.2 var(--sans); letter-spacing: 0.14em; font-style: normal; vertical-align: 0.25em; }
+  /* The port: a small panel beside a destination with its main stops. */
+  .port { position: absolute; top: 0; left: calc(100% + 6px); width: 230px; padding: 0.8rem 0.9rem 0.7rem; border-radius: 12px; z-index: 6;
+    background: linear-gradient(160deg, rgba(34, 22, 62, 0.96), rgba(12, 7, 24, 0.97)); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 22px color-mix(in srgb, var(--c) 22%, transparent);
+    opacity: 0; visibility: hidden; transform: translateX(-6px); transition: opacity 0.18s, transform 0.18s, visibility 0s 0.18s; }
+  .port::before { content: ''; position: absolute; top: 0; bottom: 0; right: 100%; width: 14px; }
+  .port-left .port { left: auto; right: calc(100% + 6px); transform: translateX(6px); }
+  .port-left .port::before { right: auto; left: 100%; }
+  .port p { margin: 0 0 0.55rem; font-size: 0.82rem; line-height: 1.45; color: #d9d0f2; }
+  .port ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .port a { display: flex; justify-content: space-between; align-items: center; padding: 0.38rem 0.5rem; border-radius: 6px; font-size: 0.84rem; color: #efe6ff; text-decoration: none; }
+  .port a::after { content: '›'; color: var(--c); }
+  .port a:hover, .port a:focus-visible { background: color-mix(in srgb, var(--c) 18%, transparent); outline: none; }
+  .dest:hover .port, .dest:focus-within .port { opacity: 1; visibility: visible; transform: none; transition: opacity 0.18s, transform 0.18s, visibility 0s; }
   .emblem { --size: clamp(calc(var(--s) * 0.8px), calc(var(--s) * 0.075vw), calc(var(--s) * 1.35px)); position: relative; display: grid; place-items: center; width: var(--size); height: var(--size); }
   .ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: spin 40s linear infinite; }
   .rev .ring { animation-direction: reverse; }
@@ -241,12 +274,12 @@ const lights = Array.from({ length: 240 }, () => { const x = rnd() * 1600; const
 
   .name { font-family: var(--serif); font-weight: 400; font-size: clamp(0.82rem, 0.95vw, 1.05rem); letter-spacing: 0.24em; text-transform: uppercase; white-space: nowrap; color: #efe6ff; text-shadow: 0 1px 10px #07040f, 0 0 2px #07040f; transition: color 0.2s, letter-spacing 0.25s; }
 
-  .dest:hover, .dest:focus-visible { z-index: 4; outline: none; }
-  .dest:hover .medal, .dest:focus-visible .medal { transform: scale(1.08); filter: drop-shadow(0 0 16px var(--c)) brightness(1.2); }
-  .dest:hover .ring, .dest:focus-visible .ring { animation-duration: 8s; }
+  .dest:hover, .dest:focus-within { z-index: 7; }
+  .dest:hover .medal, .dest:focus-within .medal { transform: scale(1.08); filter: drop-shadow(0 0 16px var(--c)) brightness(1.2); }
+  .dest:hover .ring, .dest:focus-within .ring { animation-duration: 8s; }
   /* Holovision sits where the routes cross, so its name gets a backing plate to stay readable. */
   .dest-tv .name { padding: 0.18rem 0.7rem; border-radius: 999px; background: rgba(11, 6, 22, 0.88); border: 1px solid rgba(255, 111, 174, 0.35); }
-  .dest:hover .name, .dest:focus-visible .name { color: var(--c); letter-spacing: 0.3em; }
+  .dest:hover .name, .dest:focus-within .name { color: var(--c); letter-spacing: 0.3em; }
 
   .quick { position: absolute; left: 50%; bottom: 3.5%; transform: translateX(-50%); display: flex; gap: clamp(0.5rem, 1.4vw, 1.1rem); z-index: 3; }
   .quick a { position: relative; display: grid; justify-items: center; color: var(--lav, #c9b8ff); text-decoration: none; }
@@ -286,7 +319,7 @@ const lights = Array.from({ length: 240 }, () => { const x = rnd() * 1600; const
   @media (prefers-reduced-motion: reduce) { .ltm-card, .ltm-flakes, .ltm-art .aur, .ltm-tag i { animation: none !important; }
   }
   @media (prefers-reduced-motion: reduce) { .ring, .pulse, .aurora, .dest-start .emblem::after { animation: none !important; } .pulse { display: none; } .sky, .dest, .routes, .horizon { transition: none; } }
-  @media (max-height: 780px) and (min-width: 761px) { .emblem { scale: 0.82; } .dest { gap: 0.25rem; } }
+  @media (max-height: 780px) and (min-width: 761px) { .emblem { scale: 0.82; } .hit { gap: 0.25rem; } }
 
   @media (max-width: 1180px) {
     .map-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
@@ -299,7 +332,10 @@ const lights = Array.from({ length: 240 }, () => { const x = rnd() * 1600; const
     .side-left, .side-right { margin: 0 1rem; }
     .map { height: auto; min-height: 0; padding: 4.5rem 1rem 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
     .routes, .horizon, .aurora { display: none; }
-    .dest { position: static; transform: none !important; padding: 0.8rem 0.4rem; border: 1px solid var(--line); border-radius: 12px; background: rgba(14, 9, 28, 0.6); }
+    .dest { position: static; transform: none !important; padding: 0.8rem 0.5rem 0.6rem; border: 1px solid var(--line); border-radius: 12px; background: rgba(14, 9, 28, 0.6); }
+    .port { position: static; width: auto; margin-top: 0.5rem; padding: 0; border: 0; background: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
+    .port::before, .port p { display: none; }
+    .port a { padding: 0.3rem 0.4rem; font-size: 0.72rem; color: #cfc4ee; }
     .dest-start { order: -1; grid-column: 1 / -1; }
     .ltm { position: static; transform: none !important; order: -2; grid-column: 1 / -1; margin-bottom: 0.4rem; }
     .ltm-card { width: min(100%, 320px); height: 150px; }

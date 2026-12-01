@@ -5,7 +5,7 @@ export const NAV: { href: string; label: string; short?: string; key: string }[]
   { href: '/diamonds/', label: 'Diamonds', key: 'diamonds' },
   { href: '/start-here/welcome/', label: 'Start Here', key: 'start' },
   { href: '/rules/overview/', label: 'Rules', key: 'rules' },
-  { href: '/lore/overview/', label: 'Lore', key: 'lore' },
+  { href: '/lore/', label: 'Lore', key: 'lore' },
   { href: '/events/', label: 'Events', key: 'events' },
   { href: '/gem-builder/', label: 'Submission Builder', short: 'Builder', key: 'builder' },
 ];
@@ -19,6 +19,6 @@ export function navKey(pathname: string): string | undefined {
   if (p.includes('/rules/')) return 'rules';
   if (p.includes('/lore/')) return 'lore';
   if (p.includes('/events/')) return 'events';
-  if (p.includes('/gem-builder/')) return 'builder';
+  if (p.includes('/gem-builder/') || p.includes('/workshop/') || p.includes('/dictionary/')) return 'builder';
   return undefined;
 }

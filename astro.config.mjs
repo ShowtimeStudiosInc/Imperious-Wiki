@@ -8,7 +8,7 @@ const site = process.env.SITE || 'https://showtimestudiosinc.github.io';
 const base = process.env.BASE || '/';
 
 export default defineConfig({
-  redirects: { '/popularity': '/approval-rating' },
+  redirects: { '/popularity': '/approval-rating', '/lore/overview': '/lore/' },
   site,
   base,
   trailingSlash: 'always',
@@ -24,12 +24,14 @@ export default defineConfig({
         ThemeProvider: './src/components/ThemeProvider.astro',
         ThemeSelect: './src/components/ThemeSelect.astro',
         Header: './src/components/Header.astro',
+        PageTitle: './src/components/PageTitle.astro',
       },
       head: [
         { tag: 'meta', attrs: { property: 'og:image', content: new URL((base.endsWith('/') ? base : base + '/') + 'images/brand/og-logo.png', site).href } },
         { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
         { tag: 'link', attrs: { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@400;500;600&display=swap' } },
       ],
+      routeMiddleware: './src/routeData.ts',
       sidebar: [
         { label: 'Gem-Types', link: '/gem-types/' },
         { label: 'Know Your Diamond', link: '/diamonds/' },
@@ -38,7 +40,7 @@ export default defineConfig({
         {
           label: 'Lore',
           items: [
-            { label: 'Lore Overview', link: '/lore/overview/' },
+            { label: 'The Archive', link: '/lore/' },
             { label: 'Timeline', link: '/timeline/' },
             { label: 'Factions', collapsed: false, items: [{ autogenerate: { directory: 'lore/factions' } }] },
             { label: 'Gempire Life', collapsed: false, items: [{ autogenerate: { directory: 'lore/gempire-life' } }] },

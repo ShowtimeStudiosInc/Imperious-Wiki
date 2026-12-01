@@ -1,0 +1,38 @@
+# The Archive's wings: how the Lore pages are grouped on /lore/ and on each Lore page.
+# dir is the folder under src/content/docs/lore/. Pages inside sort by their sidebar order.
+# A wing with `pages` lists its pages by id instead (for pages that sit loose in lore/).
+# icon: factions, life, gems, world, desk
+wings:
+  - id: factions
+    dir: factions
+    title: Factions
+    blurb: Who holds power, who hides from it, and who fights it.
+    color: '#ff8a8a'
+    icon: factions
+  - id: gempire-life
+    dir: gempire-life
+    title: Gempire Life
+    blurb: How Gems live, celebrate, earn their names and settle their quarrels.
+    color: '#f2cd6a'
+    icon: life
+  - id: how-gems-work
+    dir: how-gems-work
+    title: How Gems Work
+    blurb: Where Gems come from, and what makes each one what it is.
+    color: '#b69cff'
+    icon: gems
+  - id: world
+    dir: world
+    title: The World
+    blurb: The creatures and ships out past the cities.
+    color: '#7fe0c8'
+    icon: world
+  - id: reference
+    title: Reference Desk
+    blurb: Quick lookups for while you write.
+    color: '#c8d3e0'
+    icon: desk
+    pages: [lore/glossary, lore/height-chart, lore/nuggets]
+
+# "New here?" path on the Archive's front page, in reading order.
+first_reads: [lore/how-gems-work/species, lore/gempire-life/homeworld, lore/gempire-life/titles, lore/factions/rogues-and-rebels]
