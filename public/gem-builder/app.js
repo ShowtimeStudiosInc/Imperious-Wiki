@@ -489,7 +489,9 @@ function makePicker(key, root) {
     const cfg = state[key];
     if (!factions.includes(cfg.faction)) cfg.faction = factions[0];
     el('faction').value = cfg.faction;
-    const list = pickable.filter(g => g.faction === cfg.faction).sort((a, b) => a.name.localeCompare(b.name) || (a.rank || '').localeCompare(b.rank || ''));
+    // Any Gem-Type can become a Rogue, so the Rogues list shows every type, not only the
+    // ones whose home faction is Rogues.
+    const list = pickable.filter(g => cfg.faction === 'Rogues' || g.faction === cfg.faction).sort((a, b) => a.name.localeCompare(b.name) || (a.rank || '').localeCompare(b.rank || ''));
     const dupes = new Set(list.filter((g, i) => list.findIndex(o => o.name === g.name) !== i).map(g => g.name));
     choices(el('slug'), list, g => dupes.has(g.name) ? `${g.name} (${g.tags.find(t => t.startsWith('Era')) || g.rank || g.slug})` : g.name, g => g.slug);
     if (!list.some(g => g.slug === cfg.slug)) cfg.slug = list[0]?.slug || '';
