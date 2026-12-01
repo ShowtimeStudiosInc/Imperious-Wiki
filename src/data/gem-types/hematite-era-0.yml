@@ -16,40 +16,78 @@ threatClass: null
 height: 7'11"
 stats:
   hp: 32
-  atk: 6
+  atk: 5
   def: 6
-  spd: 5
+  spd: 6
   int: 7
-  mag: 9
+  mag: 6
 abilities:
   - section: Signature Ability
-    name: Push Broadcast
-    tags: []
+    name: Field Broadcast
+    tags:
+      - Enhanced
+      - Summoning
     cost: null
+    category: utility
     text: >-
-      Hematite can summon cameras, show lights, holoscreens, and holoprops, and broadcast what they record to anyone
-      across the galaxy cluster, keeping gems updated on things like rebel breakouts, space storms, and dangerous
-      weather.
+      Hematite summons up to 3 camera drones at once, each attached to one gem and following them. An enemy with a drone
+      can't be hidden or invisible, and allies get +1 to hit them. Hematite knows the HP and statuses of any ally with a
+      drone, and can reach them with spells from any position.
     moves:
-      - name: Spotlight
+      - name: Deploy Drone
         tags:
           - 1 SP
         cost: 1
+        category: utility
+        text: Hematite attaches a drone to one gem who is Near or Far.
+      - name: Breaking News
+        tags:
+          - 3 SP
+        cost: 3
         category: debuff
         text: >-
-          Hematite turns a blinding show light on one target. They resist with SPD. If they fail, they are
-          <:Blinded:1568081577429176350>Blinded for 1 turn.
+          Every drone flashes its show light at once. Every enemy with a drone resists with SPD or is
+          <:Blinded:1568081577429176350>Blinded until the end of their next turn.
+      - name: Cut to Break
+        tags:
+          - 2 SP
+          - REACTION
+        cost: 2
+        category: debuff
+        text: >-
+          When an enemy with a drone casts a SPELL, Hematite cuts the feed. The SPELL still happens, but not until the
+          end of the round.
+  - section: Latent Ability
+    name: Off the Record
+    tags:
+      - PASSIVE
+      - Minor
+      - Visions
+    cost: null
+    category: utility
+    text: >-
+      Hematite may learn to replay anything their drones recorded, even footage that was deleted. Its moves and SP costs
+      are set when it's unlocked.
+    moves: []
 role: >-
   Hematites of this line serve the empire as news anchors and reporters, covering serious events and weather seen across
   the empire. Their main job is keeping gems informed on the latest news, whether it is rebel breakouts, space storms,
   or chaotic weather on other planets. They work out of the Sagittarius Dwarf Station, where they aim to deliver the
   next big story. This class of Hematite is a Legacy from Era 0 and the only news reporting Gem-Type in the empire. Only
-  a handful were ever made, all purely from Luminous Alpha Black Diamond's essence.
+  a handful were ever made, all from Luminous Alpha Black Diamond's essence.
+
+
+  The Hematites who left with the Frontier run Frontier Broadcasting, the only news service that reaches every colony.
+  Every fold is cut off from the others, so their drones carry the news across, and most Frontier gems hear about an
+  election, a storm, or a Council scandal from a Hematite first. The Frontier's press answers to no one, and its
+  Hematites enjoy that a great deal.
 interactions: >-
-  Hematites cover stories alone or in small crews with other Hematites. They take the job of keeping gems informed very
-  seriously, but many of them have the charm to keep viewers hooked from the first line of a story to the last.
+  In the Gempire, Hematites cover stories alone or in small crews. In the Frontier, they read Cloud Quartz forecasts
+  every morning and wait outside Kyanite counting halls on election night.
 description: null
 image: /images/gem-types/hematite-era-0.webp
 gemstone: /images/gemstones/hematite-era-0.svg
 credit: null
-updated: '2026-11-18'
+alsoFactions:
+  - united-frontier
+updated: '2026-12-01'

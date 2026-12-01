@@ -1,0 +1,75 @@
+name: Chrysoberyl
+slug: chrysoberyl-uf
+rank: null
+side: null
+faction: united-frontier
+kind: standard
+parent: null
+components: null
+variant: null
+era: null
+species: gem
+status: []
+traits: []
+court: null
+threatClass: null
+height: 5'8"
+stats:
+  hp: 30
+  atk: 4
+  def: 5
+  spd: 4
+  int: 5
+  mag: 4
+abilities:
+  - section: Signature Ability
+    name: Hearth Cooking
+    tags:
+      - Base
+      - Physical
+    cost: null
+    category: buff
+    text: >-
+      Chrysoberyl's cooking works on gems the way a good meal works on anyone, only faster. Before a battle, with a
+      kitchen or a fire and a few minutes, they cook up to 3 Dishes, in any mix: Hearty Stew (heals 2d6), Strong Brew
+      (+2 ATK and -1 SPD for 3 turns), or Hot Toddy (heals 1d4 and ends Chilled,
+      <:Frightened:1568074311229644951>Frightened, and <:Asleep:1569712124043857941>Asleep). Dishes go cold when the
+      battle ends.
+    moves:
+      - name: Serve
+        tags:
+          - 2 SP
+        cost: 2
+        category: buff
+        text: Chrysoberyl gives one Dish to an ally who is Near. It doesn't count as that ally's item for the round.
+      - name: Kitchen's Open
+        tags:
+          - 2 SP
+        cost: 2
+        category: utility
+        text: Chrysoberyl cooks one fresh Dish in the middle of the fight. Once per battle.
+  - section: Latent Ability
+    name: Heat Generation
+    tags:
+      - Limited
+      - Elements
+    cost: null
+    category: utility
+    text: >-
+      Chrysoberyl may learn to heat their hands enough to cook without a stove. Its moves and SP costs are set when it's
+      unlocked.
+    moves: []
+role: >-
+  Chrysoberyls run the United Frontier's pubs. Nearly every town and colony has at least one, and most of the Frontier's
+  politics gets argued in them long before it reaches the High Council. A Chrysoberyl cooks, pours, keeps the peace, and
+  remembers every regular's order, every feud, and who still owes who a round. Crews heading somewhere dangerous stop at
+  the pub first, since a Chrysoberyl's food keeps working long after it's eaten. They also run community meals for new
+  arrivals and anyone having a rough week.
+interactions: >-
+  Chrysoberyls buy most of their food from Aventurines, and book touring Scapolites whenever one passes through. Zircons
+  rent their back rooms for campaign meetings, and Tiger's Eyes stop by at closing time.
+description: null
+image: null
+gemstone: /images/gemstones/chrysoberyl-uf.svg
+credit: null
+updated: '2026-12-01'

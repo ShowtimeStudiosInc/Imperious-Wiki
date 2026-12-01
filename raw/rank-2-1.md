@@ -118,37 +118,46 @@ _``Interactions:``_
 # HEMATITE [ERA 0] [SUB-TYPE HEMATITE]
 **``BASE STATS``**
 _``HP:``_ 32
-_``ATK:``_ 6
+_``ATK:``_ 5
 _``DEF:``_ 6
-_``SPD:``_ 5
+_``SPD:``_ 6
 _``INT:``_ 7
-_``MAG:``_ 9
+_``MAG:``_ 6
 _``Signature Ability:``_ 
-`Push Broadcast` - Hematite can summon cameras, show lights, holoscreens, and holoprops, and broadcast what they record to anyone across the galaxy cluster, keeping gems updated on things like rebel breakouts, space storms, and dangerous weather.
-> - `Spotlight [1 SP]` - Hematite turns a blinding show light on one target. They resist with SPD. If they fail, they are <:Blinded:1568081577429176350>Blinded for 1 turn.
+`Field Broadcast` [Enhanced] [Summoning] - Hematite summons up to 3 camera drones at once, each attached to one gem and following them. An enemy with a drone can't be hidden or invisible, and allies get +1 to hit them. Hematite knows the HP and statuses of any ally with a drone, and can reach them with spells from any position.
+> - `Deploy Drone [1 SP]` - Hematite attaches a drone to one gem who is Near or Far.
+> - `Breaking News [3 SP]` - Every drone flashes its show light at once. Every enemy with a drone resists with SPD or is <:Blinded:1568081577429176350>Blinded until the end of their next turn.
+> - `Cut to Break [2 SP] [REACTION]` - When an enemy with a drone casts a SPELL, Hematite cuts the feed. The SPELL still happens, but not until the end of the round.
+_``Latent Ability:``_ 
+`Off the Record [PASSIVE]` [Minor] [Visions] - Hematite may learn to replay anything their drones recorded, even footage that was deleted. Its moves and SP costs are set when it's unlocked.
 
-``Hematites of this line serve the empire as news anchors and reporters, covering serious events and weather seen across the empire. Their main job is keeping gems informed on the latest news, whether it is rebel breakouts, space storms, or chaotic weather on other planets. They work out of the Sagittarius Dwarf Station, where they aim to deliver the next big story. This class of Hematite is a Legacy from Era 0 and the only news reporting Gem-Type in the empire. Only a handful were ever made, all purely from Luminous Alpha Black Diamond's essence.``
+``Hematites of this line serve the empire as news anchors and reporters, covering serious events and weather seen across the empire. Their main job is keeping gems informed on the latest news, whether it is rebel breakouts, space storms, or chaotic weather on other planets. They work out of the Sagittarius Dwarf Station, where they aim to deliver the next big story. This class of Hematite is a Legacy from Era 0 and the only news reporting Gem-Type in the empire. Only a handful were ever made, all from Luminous Alpha Black Diamond's essence.``
+``The Hematites who left with the Frontier run Frontier Broadcasting, the only news service that reaches every colony. Every fold is cut off from the others, so their drones carry the news across, and most Frontier gems hear about an election, a storm, or a Council scandal from a Hematite first. The Frontier's press answers to no one, and its Hematites enjoy that a great deal.``
 
 _``Interactions:``_
-``Hematites cover stories alone or in small crews with other Hematites. They take the job of keeping gems informed very seriously, but many of them have the charm to keep viewers hooked from the first line of a story to the last.``
+``In the Gempire, Hematites cover stories alone or in small crews. In the Frontier, they read Cloud Quartz forecasts every morning and wait outside Kyanite counting halls on election night.``
 
 
 # HESSONITE [ERA 0] [SUB-TYPE HESSONITE]
 **``BASE STATS``**
-_``HP:``_ 34
+_``HP:``_ 32
 _``ATK:``_ 8
-_``DEF:``_ 7
+_``DEF:``_ 6
 _``SPD:``_ 6
-_``INT:``_ 6
-_``MAG:``_ 4
+_``INT:``_ 5
+_``MAG:``_ 2
 _``Signature Ability:``_ 
-`Umbrakinesis` [Base] [Elements] - Hessonite can create and control darkness around herself, useful for stealth, sneaking past guards, and staying hidden during long assignments.
-> - `Shroud [2 SP]` - Darkness wraps around her. She is hidden until she attacks or her next turn ends, and her next attack has advantage. While the Shroud lasts, the area around her counts as dim.
+`War Planning` [Enhanced] [Physical] - Before a battle, Hessonite writes up to 2 Contingencies. Each pairs one trigger with one response, and goes off on its own once per battle when its trigger happens. Triggers: an ally drops below half HP, an ally starts Flickering, an enemy moves Behind the party, or the first enemy SPELL is cast. Responses: that ally moves Behind without using their turn, every ally who is Near gains +2 DEF until the end of the round, Hessonite <:Fight:1568035371974135940>FIGHTs whoever caused the trigger, or the party's Star Gauge gains 2 marks.
+> - `Revise the Plan [2 SP]` - Hessonite rewrites one Contingency.
+> - `Hold the Line [3 SP]` - Every ally who is Near can't be moved against their will, and takes 2 less damage from each hit, until the end of the round.
+`Umbrakinesis` [Base] [Elements] - Hessonite can create and control darkness around themself, useful for stealth, sneaking past guards, and staying hidden during long assignments.
+> - `Shroud [2 SP]` - Hessonite is hidden until they attack or their next turn ends, and their next attack has advantage. The area around them counts as dim while it lasts.
 
-``Hessonites of this line serve Court Alpha as elite intelligence operatives, infiltrating rebel cells and the courts of other Diamonds for assignments that can last decades. Their main job involves gathering classified intelligence, removing security threats, and keeping watch over surveillance networks across the empire. They work out of Court Alpha's black sites, reporting directly to classified handlers on matters of imperial security. Made from Luminous Alpha Black Diamond's pure essence, a decent number of them exist, though they are still rare within Court Alpha's ranks, each one running intelligence work alongside others on the same assignment.``
+``Hessonites of this line serve Court Alpha as elite intelligence operatives, infiltrating rebel cells and the courts of other Diamonds on assignments that can last decades. Their main job involves gathering classified intelligence, removing security threats, and keeping watch over surveillance networks across the empire. They work out of Court Alpha's black sites, reporting directly to classified handlers on matters of imperial security. Made from Luminous Alpha Black Diamond's pure essence, a decent number of them exist, though they are still rare within Court Alpha's ranks.``
+``The Hessonites who left with the Frontier fought the White Devil's army, and now run its civil defence. Every city and colony has a defence plan, a shelter, and a drill schedule, and a Hessonite wrote all three. They plan for fires, floods, fold failures, and an invasion the younger Gems are fairly sure will never come. Hessonites are firmly in favour of staying hidden, and are blunt, organized, and patient teachers.``
 
 _``Interactions:``_
-``Era 0 Hessonites work in small cells with others on the same assignment, and answer only to their classified handlers in Court Alpha. Most gems who meet one never find out what she really is, and an Era 0 Hessonite can spend years beside the same soldiers without any of them knowing.``
+``Gempire Hessonites work in small cells and answer only to their handlers. Most gems who meet one never find out what they really are. Frontier Hessonites plan disasters with Almandines and Cactus Quartzes, and keep a list of every Era 0 Peridot in case of war.``
 
 
 # SARDONYX [HESSONITE VARIANT FUSION] [SUB-TYPE SARDONYX FUSION]

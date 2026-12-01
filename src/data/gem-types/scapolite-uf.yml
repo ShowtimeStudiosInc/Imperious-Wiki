@@ -1,0 +1,60 @@
+name: Scapolite
+slug: scapolite-uf
+rank: null
+side: null
+faction: united-frontier
+kind: standard
+parent: null
+components: null
+variant: null
+era: null
+species: gem
+status: []
+traits: []
+court: null
+threatClass: null
+height: 8'1"
+stats:
+  hp: 28
+  atk: 3
+  def: 4
+  spd: 5
+  int: 4
+  mag: 5
+abilities:
+  - section: Signature Ability
+    name: Stage Lights
+    tags:
+      - Enhanced
+      - Alteration
+    cost: null
+    category: buff
+    text: >-
+      Scapolite's body makes its own light in any color. While they're in the party, total darkness counts as dim for
+      the Star Gauge. They glow one color at a time and can change it once per turn without using their turn. The color
+      affects every ally who is Near, Scapolite included: Red gives +1 ATK, Blue gives +1 DEF, and Green heals 1 at the
+      start of each of their turns. If Scapolite holds the same color for 3 of their turns in a row, its effect doubles
+      until the end of that round, and the count starts over.
+    moves:
+      - name: Blacklight
+        tags:
+          - 3 SP
+        cost: 3
+        category: debuff
+        text: >-
+          Hidden and invisible enemies are revealed. Every enemy who is Near resists with INT or is
+          <:Blinded:1568081577429176350>Blinded until the end of their next turn. Scapolite's color resets.
+role: >-
+  Scapolites are the United Frontier's touring performers. Each colony sits in its own fold of space, cut off from the
+  others, so a song or a show from one colony only reaches the rest when a Scapolite carries it there. They sing and
+  light their own stage, working a crowd with color as much as with their voice, and play pubs, town halls, festivals,
+  and anywhere with a roof. A big tour can take years. Scapolites are lively and chatty, and always a little homesick
+  for wherever they played last.
+interactions: >-
+  Scapolites spend half their tours on Nephrite ships, and Chrysoberyls book them whenever one passes through. Hematites
+  interview them about life on the road. Rose Quartzes are always first on the dance floor.
+description: null
+image: null
+gemstone: /images/gemstones/scapolite-uf.svg
+credit: null
+updated: '2026-12-01'

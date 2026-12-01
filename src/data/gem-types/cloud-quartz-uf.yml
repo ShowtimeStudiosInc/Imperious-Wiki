@@ -1,0 +1,85 @@
+name: Cloud Quartz
+slug: cloud-quartz-uf
+rank: null
+side: null
+faction: united-frontier
+kind: standard
+parent: null
+components: null
+variant: null
+era: null
+species: gem
+status: []
+traits: []
+court: null
+threatClass: null
+height: 8'0"
+stats: null
+abilities:
+  - section: Signature Ability
+    name: Atmokinesis
+    tags:
+      - Base
+      - Elements
+    cost: null
+    category: utility
+    text: >-
+      Cloud Quartz reads the weather days ahead and can call it in. A called weather arrives at the start of the next
+      round and lasts 3 rounds. Only one can be active at a time, and calling a new one replaces the old. Cloud Quartz
+      never takes disadvantage from weather, including their own.
+    moves:
+      - name: Call Rain
+        tags:
+          - 2 SP
+        cost: 2
+        category: defensive
+        text: Burn can't be applied to anyone, and all Fire damage is halved.
+      - name: Call Fog
+        tags:
+          - 2 SP
+        cost: 2
+        category: defensive
+        text: Attacks against anyone who is Far have disadvantage.
+      - name: Call Gale
+        tags:
+          - 2 SP
+        cost: 2
+        category: debuff
+        text: >-
+          At the start of each round, Cloud Quartz picks one enemy. They resist with SPD or are moved to Near or Far,
+          Cloud Quartz's choice.
+  - section: Latent Ability
+    name: Storm Calling
+    tags:
+      - Advanced
+      - Elements
+    cost: null
+    category: offensive
+    text: >-
+      Cloud Quartz may learn to build a full storm over a small area, lightning and all. Its moves and SP costs are set
+      when it's unlocked.
+    moves: []
+role: >-
+  A Clear Quartz's Prism settles on Cloud Quartz when they're drawn to weather work. Cloud Quartzes run the weather
+  offices on Hades 9 and on every colony, sending out a forecast each morning so farmers, pilots, and trek crews know
+  what they're in for. A colony hidden in a fold of space gets weather that doesn't act like anyone else's, so each one
+  needs its own Cloud Quartz who knows its habits. When a harvest needs rain or a landing needs clear skies, the office
+  calls it in, within limits the High Council sets and argues about every year. Most Cloud Quartzes are soft-spoken and
+  a little dreamy, and spend long hours on weather towers watching the sky.
+interactions: >-
+  Hematites read Cloud Quartz forecasts on Frontier Broadcasting every morning. Nephrites won't open a fold without
+  one's report, and Aventurines put in requests for rain the way other gems order supplies. A Cloud Quartz with a wrong
+  forecast usually hears about it first in a Chrysoberyl's pub.
+description: null
+image: null
+gemstone: /images/gemstones/cloud-quartz-uf.svg
+credit: null
+modifiers:
+  atk: -2
+  def: -1
+  hp: -2
+  spd: -1
+  int: 0
+  mag: 1
+shiftOf: clear-quartz
+updated: '2026-12-01'

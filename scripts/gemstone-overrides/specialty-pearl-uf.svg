@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<defs><clipPath id="spc"><ellipse cx="100" cy="100" rx="64" ry="80"/></clipPath></defs>
+<ellipse cx="100" cy="100" rx="70" ry="86" fill="#050505"/>
+<g clip-path="url(#spc)">
+<ellipse cx="100" cy="100" rx="64" ry="80" fill="#cdeedf"/>
+<ellipse cx="108" cy="94" rx="64" ry="80" fill="#d6e4fb"/>
+<ellipse cx="116" cy="88" rx="64" ry="80" fill="#f6d9ec"/>
+<ellipse cx="126" cy="80" rx="66" ry="80" fill="#fffdf8"/>
+</g>
+<path d="M140,52 Q142,61 151,63 Q142,65 140,74 Q138,65 129,63 Q138,61 140,52 Z" fill="#e3d6f2"/>
+</svg>

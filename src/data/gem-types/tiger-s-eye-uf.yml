@@ -1,0 +1,79 @@
+name: Tiger's Eye
+slug: tiger-s-eye-uf
+rank: null
+side: null
+faction: united-frontier
+kind: standard
+parent: null
+components: null
+variant: null
+era: null
+species: gem
+status: []
+traits: []
+court: null
+threatClass: null
+height: 8'0"
+stats: null
+abilities:
+  - section: Signature Ability
+    name: Night Prowl
+    tags:
+      - Base
+      - Physical
+    cost: null
+    category: offensive
+    text: Tiger's Eye sees clearly in dim light and darkness, and never takes disadvantage from either.
+    moves:
+      - name: Mark Quarry
+        tags:
+          - 1 SP
+        cost: 1
+        category: utility
+        text: >-
+          Tiger's Eye picks one enemy as their Quarry. At the end of each of their turns where they didn't
+          <:Fight:1568035371974135940>FIGHT the Quarry, they gain 1 Stalk, or 2 in dim light or darkness, up to 3. Stalk
+          is lost if the Quarry changes or the battle ends.
+      - name: Collar
+        tags:
+          - 4 SP
+        cost: 4
+        category: offensive
+        text: >-
+          Tiger's Eye spends all their Stalk and <:Fight:1568035371974135940>FIGHTs the Quarry, dealing +2 damage for
+          each Stalk spent. With 3 Stalk, the <:Fight:1568035371974135940>FIGHT can't miss and the Quarry is
+          <:Stuck:1569710918638510141>Stuck until the end of their next turn.
+  - section: Latent Ability
+    name: Rooftop Runner
+    tags:
+      - PASSIVE
+      - Limited
+      - Physical
+    cost: null
+    category: mobility
+    text: Tiger's Eye may learn to move between Near and Far once per round without using their turn.
+    moves: []
+role: >-
+  A Clear Quartz's Prism settles on Tiger's Eye when they're drawn to night work and keeping the peace. Tiger's Eyes are
+  the Frontier's night constables. They walk city streets and colony walkways after dark, check that doors are locked,
+  take in lost property, and see gems home after a long night out. The Frontier has no army and very little crime, so
+  most of what they handle is noise, arguments outside pubs, and the odd theft. When they do chase someone, they wait
+  for the right moment to close in. Tiger's Eyes are proud and a bit showy, and love being called the Frontier's big
+  cats.
+interactions: >-
+  Tiger's Eyes take over the streets when the sun goes down, and Chrysoberyls know them well, since closing time is
+  their busiest hour. Labradorites help them get lost property back to its owner. Milky Quartzes running night wards are
+  always glad to see one walk past.
+description: null
+image: null
+gemstone: /images/gemstones/tiger-s-eye-uf.svg
+credit: null
+modifiers:
+  atk: 2
+  def: -1
+  hp: -2
+  spd: 1
+  int: -2
+  mag: -3
+shiftOf: clear-quartz
+updated: '2026-12-01'

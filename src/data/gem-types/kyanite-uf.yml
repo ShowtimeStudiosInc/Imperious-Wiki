@@ -1,0 +1,67 @@
+name: Kyanite
+slug: kyanite-uf
+rank: null
+side: null
+faction: united-frontier
+kind: standard
+parent: null
+components: null
+variant: null
+era: null
+species: gem
+status: []
+traits: []
+court: null
+threatClass: null
+height: 8'2"
+stats:
+  hp: 30
+  atk: 2
+  def: 5
+  spd: 3
+  int: 6
+  mag: 5
+abilities:
+  - section: Signature Ability
+    name: Oath Enforcement
+    tags:
+      - Enhanced
+      - Enchantments
+    cost: null
+    category: debuff
+    text: >-
+      An oath sworn in front of Kyanite carries weight. Breaking one hurts, and Kyanite knows the moment it happens,
+      even outside of combat.
+    moves:
+      - name: Swear In
+        tags:
+          - 4 SP
+        cost: 4
+        category: debuff
+        text: >-
+          Kyanite names one enemy and one action: <:Fight:1568035371974135940>FIGHT, SPELL, or changing position. The
+          enemy is told the oath. If they take that action before the end of their next turn, they take 3d6 damage that
+          ignores DEF and INT.
+      - name: Recess
+        tags:
+          - 4 SP
+        cost: 4
+        category: debuff
+        text: >-
+          Nobody on either side can <:Fight:1568035371974135940>FIGHT until the end of the next round. SPELLs, ACTs, and
+          items still work. Once per battle.
+role: >-
+  Kyanites are the United Frontier's returning officers. They run every election, from a city seat to the High Council,
+  setting up the polling halls, checking voters in, counting every ballot, and reading out the result. Every
+  officeholder in the Frontier takes their oath of office in front of a Kyanite, and the oath holds them to it for as
+  long as they serve. Between elections, Kyanites chair the High Council's sessions, where calling a recess is often the
+  only way to stop an argument. They are patient, formal, and very hard to lie to.
+interactions: >-
+  Kyanites work from the voter lists Labradorites keep, and spend every campaign season fielding complaints from Zircons
+  on both sides. Hematites wait outside the counting hall for the result. Sapphires are kept well away from polling
+  halls, and Kyanites check.
+description: null
+image: null
+gemstone: /images/gemstones/kyanite-uf.svg
+credit: null
+updated: '2026-12-01'

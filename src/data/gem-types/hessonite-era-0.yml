@@ -15,21 +15,50 @@ court: null
 threatClass: null
 height: 9'2"
 stats:
-  hp: 34
+  hp: 32
   atk: 8
-  def: 7
+  def: 6
   spd: 6
-  int: 6
-  mag: 4
+  int: 5
+  mag: 2
 abilities:
+  - section: Signature Ability
+    name: War Planning
+    tags:
+      - Enhanced
+      - Physical
+    cost: null
+    category: utility
+    text: >-
+      Before a battle, Hessonite writes up to 2 Contingencies. Each pairs one trigger with one response, and goes off on
+      its own once per battle when its trigger happens. Triggers: an ally drops below half HP, an ally starts
+      Flickering, an enemy moves Behind the party, or the first enemy SPELL is cast. Responses: that ally moves Behind
+      without using their turn, every ally who is Near gains +2 DEF until the end of the round, Hessonite
+      <:Fight:1568035371974135940>FIGHTs whoever caused the trigger, or the party's Star Gauge gains 2 marks.
+    moves:
+      - name: Revise the Plan
+        tags:
+          - 2 SP
+        cost: 2
+        category: utility
+        text: Hessonite rewrites one Contingency.
+      - name: Hold the Line
+        tags:
+          - 3 SP
+        cost: 3
+        category: defensive
+        text: >-
+          Every ally who is Near can't be moved against their will, and takes 2 less damage from each hit, until the end
+          of the round.
   - section: Signature Ability
     name: Umbrakinesis
     tags:
       - Base
       - Elements
     cost: null
+    category: utility
     text: >-
-      Hessonite can create and control darkness around herself, useful for stealth, sneaking past guards, and staying
+      Hessonite can create and control darkness around themself, useful for stealth, sneaking past guards, and staying
       hidden during long assignments.
     moves:
       - name: Shroud
@@ -38,21 +67,29 @@ abilities:
         cost: 2
         category: utility
         text: >-
-          Darkness wraps around her. She is hidden until she attacks or her next turn ends, and her next attack has
-          advantage. While the Shroud lasts, the area around her counts as dim.
+          Hessonite is hidden until they attack or their next turn ends, and their next attack has advantage. The area
+          around them counts as dim while it lasts.
 role: >-
   Hessonites of this line serve Court Alpha as elite intelligence operatives, infiltrating rebel cells and the courts of
-  other Diamonds for assignments that can last decades. Their main job involves gathering classified intelligence,
+  other Diamonds on assignments that can last decades. Their main job involves gathering classified intelligence,
   removing security threats, and keeping watch over surveillance networks across the empire. They work out of Court
   Alpha's black sites, reporting directly to classified handlers on matters of imperial security. Made from Luminous
   Alpha Black Diamond's pure essence, a decent number of them exist, though they are still rare within Court Alpha's
-  ranks, each one running intelligence work alongside others on the same assignment.
+  ranks.
+
+
+  The Hessonites who left with the Frontier fought the White Devil's army, and now run its civil defence. Every city and
+  colony has a defence plan, a shelter, and a drill schedule, and a Hessonite wrote all three. They plan for fires,
+  floods, fold failures, and an invasion the younger Gems are fairly sure will never come. Hessonites are firmly in
+  favour of staying hidden, and are blunt, organized, and patient teachers.
 interactions: >-
-  Era 0 Hessonites work in small cells with others on the same assignment, and answer only to their classified handlers
-  in Court Alpha. Most gems who meet one never find out what she really is, and an Era 0 Hessonite can spend years
-  beside the same soldiers without any of them knowing.
+  Gempire Hessonites work in small cells and answer only to their handlers. Most gems who meet one never find out what
+  they really are. Frontier Hessonites plan disasters with Almandines and Cactus Quartzes, and keep a list of every Era
+  0 Peridot in case of war.
 description: null
 image: null
 gemstone: /images/gemstones/hessonite-era-0.svg
 credit: null
-updated: '2026-11-18'
+alsoFactions:
+  - united-frontier
+updated: '2026-12-01'

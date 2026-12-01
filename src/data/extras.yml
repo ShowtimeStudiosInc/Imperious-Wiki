@@ -49,6 +49,20 @@ sides:
 
 # Standard heights from Nugget #10 (plus newer types once they get one).
 heights:
+  cactus-quartz-uf: 8'0"
+  cloud-quartz-uf: 8'0"
+  tiger-s-eye-uf: 8'0"
+  ocean-jasper-uf: 8'0"
+  nephrite-uf: 6'4"
+  kyanite-uf: 8'2"
+  zircon-uf: 6'1"
+  chrysoberyl-uf: 5'8"
+  rutile-uf: 5'11"
+  sapphire-uf: 3'10"
+  scapolite-uf: 8'1"
+  pearl-uf: 6'0"
+  specialty-pearl-uf: 6'0"
+  deity-pearl: 6'4"
   azurmalachite: 6'10"
   beryl: 3'2"
   black-tourmaline-schorl: 9'2"
@@ -220,6 +234,9 @@ heights:
 
 # Per-type extras: fusion halves, threat class, faction overrides, art, credits.
 types:
+  hessonite-era-0: { alsoFactions: [united-frontier] }
+  peridot-era-0: { alsoFactions: [united-frontier] }
+  deity-pearl: { alsoFactions: [united-frontier] }
   garnet-sapphire-variant: { components: [ruby, sapphire], threatClass: Champion, image: /images/gem-types/garnet-sapphire-variant.webp, credit: 'Lexariix + Lexicrista' }
   alexandrite: { components: [sapphire, quartz], threatClass: Champion, image: /images/gem-types/alexandrite.webp, credit: 'Canon + Lexariix', alsoFactions: [rogue] }
   blue-tourmaline-indicolite-era-1: { image: /images/gem-types/blue-tourmaline-indicolite-era-1.webp, credit: Lexariix }
@@ -251,7 +268,7 @@ types:
   demantoid: { image: /images/gem-types/demantoid.webp }
   zoisite: { image: /images/gem-types/zoisite.webp }
   sapphire: { image: /images/gem-types/sapphire.webp }
-  hematite-era-0: { image: /images/gem-types/hematite-era-0.webp }
+  hematite-era-0: { image: /images/gem-types/hematite-era-0.webp, alsoFactions: [united-frontier] }
   cubic-zirconia: { image: /images/gem-types/cubic-zirconia.webp }
   nacre: { image: /images/gem-types/nacre.webp }
   kyanite: { image: /images/gem-types/kyanite.webp }

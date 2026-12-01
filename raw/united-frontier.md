@@ -419,3 +419,273 @@ _``Latent Ability:``_
 
 _``Interactions:``_
 ``Melanites work with Seraphinites and Celestines when a patient can't be saved, and with Labradorites, who keep the records they write. Most gems feel uneasy around one, since their touch leaves things grey and they can tell when a gem's end is near. Families who have lost someone tend to see them very differently.``
+
+
+# CACTUS QUARTZ [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
+**``STAT MODIFIER``**
+_``ATK:``_ +1
+_``DEF:``_ +1 (HP +2)
+_``SPD:``_ -2
+_``INT:``_ -2
+_``MAG:``_ -2
+_``Signature Ability:``_ 
+`Liquid Storage` [Enhanced] [Physical] - Cactus Quartz stores water inside their form and fires it from their palms at high pressure. They hold up to 6 Water. They start a battle with 3, gain 1 at the start of each of their turns, and gain 2 more whenever they Defend. While holding 4 or more Water, their form swells: +1 DEF and -1 SPD.
+> - `Pressure Hose [2 SP, 2 Water]` - Blasts one target for 2d4 damage. The target resists with DEF or is pushed Far.
+> - `Firebreak [2 SP, 3 Water]` - Soaks every ally who is Near. Burn ends on each of them, and they take half damage from Fire for 2 turns.
+> - `Flashflood [3 SP, all Water]` - Needs 4 or more Water. Cactus Quartz empties their whole tank, dealing 1d4 damage per Water spent to every enemy who is Near. Every Burn in the battle ends.
+_``Latent Ability:``_ 
+`Thermal Absorption` [Base] [Alteration] - Cactus Quartz may learn to pull the heat out of a fire and into their own form, putting it out from the inside. Its moves and SP costs are set when it's unlocked.
+
+``A Clear Quartz's Prism settles on Cactus Quartz when they're drawn to firefighting. Cactus Quartzes make up the Frontier's fire brigades, with a station in nearly every city and a few on every colony. Because they carry their water inside their form, a Cactus Quartz can reach a fire before the hoses do, which matters most on new colonies where the water lines aren't finished yet. Their days go to drills, fire safety checks, and topping up at the station tap. When a call comes in, Almandines pull gems out of the building while the Cactus Quartzes put the fire out.``
+
+_``Interactions:``_
+``Cactus Quartzes work every fire beside Almandines. Blue Quartzes keep the water lines full so they can refill between calls. Amethyst worksites get more fire safety visits than anywhere else, since plasma torches start more fires than any Amethyst will admit.``
+
+
+# CLOUD QUARTZ [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
+**``STAT MODIFIER``**
+_``ATK:``_ -2
+_``DEF:``_ -1 (HP -2)
+_``SPD:``_ -1
+_``INT:``_ 0
+_``MAG:``_ +1
+_``Signature Ability:``_ 
+`Atmokinesis` [Base] [Elements] - Cloud Quartz reads the weather days ahead and can call it in. A called weather arrives at the start of the next round and lasts 3 rounds. Only one can be active at a time, and calling a new one replaces the old. Cloud Quartz never takes disadvantage from weather, including their own.
+> - `Call Rain [2 SP]` - Burn can't be applied to anyone, and all Fire damage is halved.
+> - `Call Fog [2 SP]` - Attacks against anyone who is Far have disadvantage.
+> - `Call Gale [2 SP]` - At the start of each round, Cloud Quartz picks one enemy. They resist with SPD or are moved to Near or Far, Cloud Quartz's choice.
+_``Latent Ability:``_ 
+`Storm Calling` [Advanced] [Elements] - Cloud Quartz may learn to build a full storm over a small area, lightning and all. Its moves and SP costs are set when it's unlocked.
+
+``A Clear Quartz's Prism settles on Cloud Quartz when they're drawn to weather work. Cloud Quartzes run the weather offices on Hades 9 and on every colony, sending out a forecast each morning so farmers, pilots, and trek crews know what they're in for. A colony hidden in a fold of space gets weather that doesn't act like anyone else's, so each one needs its own Cloud Quartz who knows its habits. When a harvest needs rain or a landing needs clear skies, the office calls it in, within limits the High Council sets and argues about every year. Most Cloud Quartzes are soft-spoken and a little dreamy, and spend long hours on weather towers watching the sky.``
+
+_``Interactions:``_
+``Hematites read Cloud Quartz forecasts on Frontier Broadcasting every morning. Nephrites won't open a fold without one's report, and Aventurines put in requests for rain the way other gems order supplies. A Cloud Quartz with a wrong forecast usually hears about it first in a Chrysoberyl's pub.``
+
+
+# TIGER'S EYE [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
+**``STAT MODIFIER``**
+_``ATK:``_ +2
+_``DEF:``_ -1 (HP -2)
+_``SPD:``_ +1
+_``INT:``_ -2
+_``MAG:``_ -3
+_``Signature Ability:``_ 
+`Night Prowl` [Base] [Physical] - Tiger's Eye sees clearly in dim light and darkness, and never takes disadvantage from either.
+> - `Mark Quarry [1 SP]` - Tiger's Eye picks one enemy as their Quarry. At the end of each of their turns where they didn't <:Fight:1568035371974135940>FIGHT the Quarry, they gain 1 Stalk, or 2 in dim light or darkness, up to 3. Stalk is lost if the Quarry changes or the battle ends.
+> - `Collar [4 SP]` - Tiger's Eye spends all their Stalk and <:Fight:1568035371974135940>FIGHTs the Quarry, dealing +2 damage for each Stalk spent. With 3 Stalk, the <:Fight:1568035371974135940>FIGHT can't miss and the Quarry is <:Stuck:1569710918638510141>Stuck until the end of their next turn.
+_``Latent Ability:``_ 
+`Rooftop Runner [PASSIVE]` [Limited] [Physical] - Tiger's Eye may learn to move between Near and Far once per round without using their turn.
+
+``A Clear Quartz's Prism settles on Tiger's Eye when they're drawn to night work and keeping the peace. Tiger's Eyes are the Frontier's night constables. They walk city streets and colony walkways after dark, check that doors are locked, take in lost property, and see gems home after a long night out. The Frontier has no army and very little crime, so most of what they handle is noise, arguments outside pubs, and the odd theft. When they do chase someone, they wait for the right moment to close in. Tiger's Eyes are proud and a bit showy, and love being called the Frontier's big cats.``
+
+_``Interactions:``_
+``Tiger's Eyes take over the streets when the sun goes down, and Chrysoberyls know them well, since closing time is their busiest hour. Labradorites help them get lost property back to its owner. Milky Quartzes running night wards are always glad to see one walk past.``
+
+
+# OCEAN JASPER [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
+**``STAT MODIFIER``**
+_``ATK:``_ +1
+_``DEF:``_ +1 (HP +2)
+_``SPD:``_ -2
+_``INT:``_ -1
+_``MAG:``_ -2
+_``Signature Ability:``_ 
+`Barokinesis` [Base] [Alteration] - Ocean Jasper feels and moves pressure, the weight of water and air pressing on everything. They can't be Knocked Down or moved to Near, Far, or Behind against their will. At the end of each of their turns where they didn't change position, they gain 1 Depth, up to 3. Each Depth gives +1 DEF. Changing position for any reason drops Depth to 0.
+> - `Crush Depth [3 SP]` - Ocean Jasper presses the weight of deep water onto one target, dealing 1d8 damage plus 1d4 for each Depth they have. This damage ignores DEF.
+> - `Pressure Seal [2 SP] [REACTION]` - When an ally who is Near would become Cracked, Ocean Jasper seals them in pressure and they stay Poofed instead. This spends all of Ocean Jasper's Depth.
+_``Latent Ability:``_ 
+`Tide Sense [PASSIVE]` [Limited] [Visions] - Ocean Jasper may learn to feel when nearby water is about to rise or fall, long before anyone can see it.
+
+``A Clear Quartz's Prism settles on Ocean Jasper when they're drawn to deep water work. Ocean Jaspers keep the Frontier's underwater colonies running, looking after sea floor domes, pipelines, power cables, and the airlocks between them. Their pressure sense lets them find a weak seal before it gives, and hold back the water around a crack long enough to fix it. Most of their day goes to checking seals, clearing silt out of intakes, and fixing whatever the current has worn down since their last visit. Ocean Jaspers are patient and easygoing, and they never rush a repair on the sea floor.``
+
+_``Interactions:``_
+``Ocean Jaspers handle anything deep while Blue Quartzes look after the water near the surface. Prasiolites build the tech they install, then complain about having to visit it. When a dome cracks, Almandines and Orca Agates call an Ocean Jasper first.``
+
+
+# NEPHRITE [UNITED FRONTIER GEM-TYPE]
+_``Rank:``_ [ NONE ]
+**``BASE STATS``**
+_``HP:``_ 26
+_``ATK:``_ 4
+_``DEF:``_ 3
+_``SPD:``_ 8
+_``INT:``_ 5
+_``MAG:``_ 2
+_``Signature Ability:``_ 
+`Space Folding` [Base] [Alteration] - Nephrite can open the seams between folds of space, which is how ships get in and out of hidden colonies. In a fight, they fold the space between gems.
+> - `Slipway [2 SP]` - Two allies, Nephrite included if they like, swap positions. Neither of them uses their turn for it. Once per round.
+> - `Fold Dodge [4 SP] [REACTION]` - When an enemy's <:Fight:1568035371974135940>FIGHT targets an ally who is Near Nephrite, Nephrite folds the space in front of it. The attack targets a different enemy who is Near the attacker instead, using the same roll. If there's no one else, it misses.
+_``Latent Ability:``_ 
+`Blind Jump` [Advanced] [Alteration] - Nephrite may learn to open a fold no one has charted yet. Its moves and SP costs are set when it's unlocked.
+
+``Nephrites are the United Frontier's fold pilots. Every colony sits in a fold of space that can't be found by normal means, and a Nephrite is the one who opens the way in. They fly passenger ships, cargo runs, and the odd emergency trip at an hour nobody enjoys. Each Nephrite trains on a set of routes charted by Rutiles, and isn't allowed to tell anyone where those routes lead, passengers included. Most of them are relaxed, chatty, and very hard to rattle, which passengers appreciate on a rough trip.``
+
+_``Interactions:``_
+``Nephrites fly the routes Rutiles chart, and won't open a fold without a Cloud Quartz's report. Yellow Tourmalines book them for big cargo runs, and touring Scapolites spend half their lives on a Nephrite's ship.``
+
+
+# KYANITE [UNITED FRONTIER GEM-TYPE]
+_``Rank:``_ [ NONE ]
+**``BASE STATS``**
+_``HP:``_ 30
+_``ATK:``_ 2
+_``DEF:``_ 5
+_``SPD:``_ 3
+_``INT:``_ 6
+_``MAG:``_ 5
+_``Signature Ability:``_ 
+`Oath Enforcement` [Enhanced] [Enchantments] - An oath sworn in front of Kyanite carries weight. Breaking one hurts, and Kyanite knows the moment it happens, even outside of combat.
+> - `Swear In [4 SP]` - Kyanite names one enemy and one action: <:Fight:1568035371974135940>FIGHT, SPELL, or changing position. The enemy is told the oath. If they take that action before the end of their next turn, they take 3d6 damage that ignores DEF and INT.
+> - `Recess [4 SP]` - Nobody on either side can <:Fight:1568035371974135940>FIGHT until the end of the next round. SPELLs, ACTs, and items still work. Once per battle.
+
+``Kyanites are the United Frontier's returning officers. They run every election, from a city seat to the High Council, setting up the polling halls, checking voters in, counting every ballot, and reading out the result. Every officeholder in the Frontier takes their oath of office in front of a Kyanite, and the oath holds them to it for as long as they serve. Between elections, Kyanites chair the High Council's sessions, where calling a recess is often the only way to stop an argument. They are patient, formal, and very hard to lie to.``
+
+_``Interactions:``_
+``Kyanites work from the voter lists Labradorites keep, and spend every campaign season fielding complaints from Zircons on both sides. Hematites wait outside the counting hall for the result. Sapphires are kept well away from polling halls, and Kyanites check.``
+
+
+# ZIRCON [UNITED FRONTIER GEM-TYPE]
+_``Rank:``_ [ NONE ]
+**``BASE STATS``**
+_``HP:``_ 28
+_``ATK:``_ 4
+_``DEF:``_ 4
+_``SPD:``_ 5
+_``INT:``_ 6
+_``MAG:``_ 3
+_``Signature Ability:``_ 
+`Campaign` [Base] [Physical] - Zircon turns every win their side gets into support. They gain 1 Vote whenever an ally lands a <:Fight:1568035371974135940>FIGHT or an ally's <:Act:1568035453842751618>ACT works, up to 5. Votes are lost when the battle ends.
+> - `Rally [3 SP]` - Zircon spends any number of Votes. Every ally who is Near gains +1 ATK for every 2 Votes spent, for 2 turns.
+> - `Heckle [2 SP]` - One enemy resists with INT or gets Hush until the end of their next turn. If it works, Zircon gains 1 Vote.
+> - `Landslide [1 SP]` - Needs 5 Votes. Zircon spends all of them, and the party's Star Gauge gains 4 marks. Once per battle.
+
+``Zircons are the United Frontier's campaign managers. Elections in the Frontier are won by whichever side can be bothered to show up, and a Zircon's job is making sure it's theirs. They write the speeches, plan the rallies, knock on doors, and argue with anyone who will stand still. Some work for the Era 0 Gems, some for the younger lot, and Zircons from opposite camps are often close friends who argue in the same pub every night. A few stand for office themselves. A good Zircon can turn one small win into a crowd that believes the whole race is already over.``
+
+_``Interactions:``_
+``Zircons hold campaign meetings in the back rooms of Chrysoberyl pubs and spend election night outside a Kyanite's counting hall. Hematites interview them every campaign season and quote them out of context. Tiger's Eyes can tell which camp won by the noise.``
+
+
+# CHRYSOBERYL [UNITED FRONTIER GEM-TYPE]
+_``Rank:``_ [ NONE ]
+**``BASE STATS``**
+_``HP:``_ 30
+_``ATK:``_ 4
+_``DEF:``_ 5
+_``SPD:``_ 4
+_``INT:``_ 5
+_``MAG:``_ 4
+_``Signature Ability:``_ 
+`Hearth Cooking` [Base] [Physical] - Chrysoberyl's cooking works on gems the way a good meal works on anyone, only faster. Before a battle, with a kitchen or a fire and a few minutes, they cook up to 3 Dishes, in any mix: Hearty Stew (heals 2d6), Strong Brew (+2 ATK and -1 SPD for 3 turns), or Hot Toddy (heals 1d4 and ends Chilled, <:Frightened:1568074311229644951>Frightened, and <:Asleep:1569712124043857941>Asleep). Dishes go cold when the battle ends.
+> - `Serve [2 SP]` - Chrysoberyl gives one Dish to an ally who is Near. It doesn't count as that ally's item for the round.
+> - `Kitchen's Open [2 SP]` - Chrysoberyl cooks one fresh Dish in the middle of the fight. Once per battle.
+_``Latent Ability:``_ 
+`Heat Generation` [Limited] [Elements] - Chrysoberyl may learn to heat their hands enough to cook without a stove. Its moves and SP costs are set when it's unlocked.
+
+``Chrysoberyls run the United Frontier's pubs. Nearly every town and colony has at least one, and most of the Frontier's politics gets argued in them long before it reaches the High Council. A Chrysoberyl cooks, pours, keeps the peace, and remembers every regular's order, every feud, and who still owes who a round. Crews heading somewhere dangerous stop at the pub first, since a Chrysoberyl's food keeps working long after it's eaten. They also run community meals for new arrivals and anyone having a rough week.``
+
+_``Interactions:``_
+``Chrysoberyls buy most of their food from Aventurines, and book touring Scapolites whenever one passes through. Zircons rent their back rooms for campaign meetings, and Tiger's Eyes stop by at closing time.``
+
+
+# RUTILE [UNITED FRONTIER GEM-TYPE]
+_``Rank:``_ [ NONE ]
+**``BASE STATS``**
+_``HP:``_ 28
+_``ATK:``_ 4
+_``DEF:``_ 4
+_``SPD:``_ 6
+_``INT:``_ 7
+_``MAG:``_ 2
+_``Signature Ability:``_ 
+`Fold Sense` [Minor] [Visions] - Rutile feels where space bends and where it's weak. Hidden and invisible enemies can't hide from them, and they can point those enemies out to allies without using their turn.
+> - `Survey [1 SP]` - Rutile maps one enemy. That enemy is Surveyed for the rest of the battle, and the party learns their HP.
+> - `Fault Line [2 SP]` - Rutile marks the weak point on one Surveyed enemy. The next 3 hits on that enemy, from anyone, ignore DEF.
+
+``Rutiles are the United Frontier's fold surveyors. Every new colony needs a fold of space to hide in, and a Rutile is the one who finds it. They fly out with a small crew, feel for folds, and measure each one for size and weak spots. Most are too small, too unstable, or already have something living in them, which is a big part of why the Frontier grows so slowly. A Rutile might survey for years before finding a fold worth building in. They also get called whenever a colony's fold starts to wear thin.``
+
+_``Interactions:``_
+``Rutiles chart the routes into new folds, then teach them to the Nephrites who will fly them. Labradorites register a colony the day a Rutile's fold is approved, and the first Cloud Quartz arrives soon after. The High Council argues over survey funding every year.``
+
+
+# SAPPHIRE [UNITED FRONTIER GEM-TYPE]
+_``Rank:``_ [ NONE ]
+**``BASE STATS``**
+_``HP:``_ 28
+_``ATK:``_ 3
+_``DEF:``_ 4
+_``SPD:``_ 4
+_``INT:``_ 8
+_``MAG:``_ 3
+_``Signature Ability:``_ 
+`Retrocognition` [Base] [Visions] - Sapphire sees the past of wherever they stand. Out of combat, they can watch the last hour of a place play back in front of them. In a fight, they see what just happened clearly enough to undo some of it.
+> - `Second Look [3 SP] [REACTION]` - When an enemy's attack hits an ally, Sapphire makes the enemy reroll the attack and use the new roll.
+> - `Reconstruction [2 SP]` - One ally heals half the damage they took last round, rounded up, up to 12.
+
+``Sapphires are the United Frontier's accident investigators. When a bridge falls, a ship goes down, or a fire starts with no clear cause, a Sapphire stands where it happened and watches it play out again. Their reports settle insurance claims, catch builders who cut corners, and now and then clear a gem who was blamed for something they didn't do. The Frontier remembers that Sapphires once saw the future, and the old laws barring them from polling halls were never taken off the books. Sapphires are calm, polite, and thorough, and take their time before giving an answer.``
+
+_``Interactions:``_
+``Sapphires and Labradorites often work a case together, one reading the place and the other reading the objects in it. Cherry Quartzes hate hearing that a Sapphire has been called to one of their sites. Kyanites still check that no Sapphire comes near a polling hall.``
+
+
+# SCAPOLITE [UNITED FRONTIER GEM-TYPE]
+_``Rank:``_ [ NONE ]
+**``BASE STATS``**
+_``HP:``_ 28
+_``ATK:``_ 3
+_``DEF:``_ 4
+_``SPD:``_ 5
+_``INT:``_ 4
+_``MAG:``_ 5
+_``Signature Ability:``_ 
+`Stage Lights` [Enhanced] [Alteration] - Scapolite's body makes its own light in any color. While they're in the party, total darkness counts as dim for the Star Gauge. They glow one color at a time and can change it once per turn without using their turn. The color affects every ally who is Near, Scapolite included: Red gives +1 ATK, Blue gives +1 DEF, and Green heals 1 at the start of each of their turns. If Scapolite holds the same color for 3 of their turns in a row, its effect doubles until the end of that round, and the count starts over.
+> - `Blacklight [3 SP]` - Hidden and invisible enemies are revealed. Every enemy who is Near resists with INT or is <:Blinded:1568081577429176350>Blinded until the end of their next turn. Scapolite's color resets.
+
+``Scapolites are the United Frontier's touring performers. Each colony sits in its own fold of space, cut off from the others, so a song or a show from one colony only reaches the rest when a Scapolite carries it there. They sing and light their own stage, working a crowd with color as much as with their voice, and play pubs, town halls, festivals, and anywhere with a roof. A big tour can take years. Scapolites are lively and chatty, and always a little homesick for wherever they played last.``
+
+_``Interactions:``_
+``Scapolites spend half their tours on Nephrite ships, and Chrysoberyls book them whenever one passes through. Hematites interview them about life on the road. Rose Quartzes are always first on the dance floor.``
+
+
+# PEARL [UNITED FRONTIER GEM-TYPE]
+_``Rank:``_ [ NONE ]
+**``BASE STATS``**
+_``HP:``_ 28
+_``ATK:``_ 3
+_``DEF:``_ 4
+_``SPD:``_ 6
+_``INT:``_ 6
+_``MAG:``_ 3
+_``Signature Ability:``_ 
+`Pocket Space` [Base] [Alteration] - Pearl keeps a pocket space inside their gemstone. Equipping an item from it doesn't use their turn. Pearl can also open it in the middle of a fight to catch an attack and keep it, holding up to 2 Stored Hits. Stored Hits are lost when the battle ends.
+> - `Catch [3 SP] [REACTION]` - When a Ranged <:Fight:1568035371974135940>FIGHT or a SPELL that hurls something targets an ally who is Near, Pearl pulls it into their pocket. It deals no damage and becomes a Stored Hit.
+> - `Return to Sender [2 SP]` - Pearl lets one Stored Hit out at any enemy. Roll its damage the way the original attacker would have.
+_``Latent Ability:``_ 
+`Self-Duplication` [Minor] [Summoning] - In rare cases, Pearl can make a short lived copy of themself out of light, called a Holo-Pearl. Its moves and SP costs are set when it's unlocked.
+`Elemental Affinity` - Depending on their coloration, Pearl may carry a power over one element tied to their color. Its moves and SP costs are set when it's unlocked.
+
+``In the United Frontier, a Pearl is just another spin of the roulette wheel. There are no Reefs, no Nacre, and nobody to serve. Most Frontier Pearls end up as secure carriers, since anything inside a Pearl's gemstone is about as safe as anything in the Frontier can be. Medicine, Council papers, sealed ballots, and family heirlooms all cross the folds in a Pearl's pocket. Pearls who leave the Gempire for the Agency usually work as personal assistants for a while, until they work out what they actually want to do now that the choice is theirs.``
+
+_``Interactions:``_
+``Pearls carry sealed ballots to Kyanite counting halls, and records between colonies for Labradorites. They ride on Nephrite ships more than anyone but Scapolites. Frontier-born Pearls get along well with Pearls who came over from the Gempire, though both sides find the other's habits a little strange.``
+
+
+# SPECIALTY PEARL [SUB-TYPE OF PEARL] [UNITED FRONTIER GEM-TYPE]
+_``Rank:``_ [ NONE ]
+**``BASE STATS``**
+_``HP:``_ 28
+_``ATK:``_ 3
+_``DEF:``_ 4
+_``SPD:``_ 5
+_``INT:``_ 5
+_``MAG:``_ 4
+_``Signature Ability:``_ 
+`Understudy` [Enhanced] [Alteration] - Specialty Pearl emerges resembling another gem-type and picks up that type's work by watching it. Their sheet names one spell from that gem-type's Signature Ability that costs 3 SP or less, and they can use it for 1 more SP than normal. Like any Pearl, they keep a pocket space in their gemstone, and equipping an item from it doesn't use their turn.
+> - `Duet [PASSIVE]` - If an ally of the gem-type Specialty Pearl resembles used that same spell earlier in the round, Specialty Pearl's copy costs 1 less SP than normal instead of 1 more.
+_``Latent Ability:``_ 
+`Elemental Affinity` - Depending on their coloration, Specialty Pearl may carry a power over one element tied to their color. Its moves and SP costs are set when it's unlocked.
+
+``Now and then, the roulette wheel lands on a Pearl who looks like a different gem-type entirely. In the Gempire, a Pearl like that would be sold at auction, which most Frontier gems find a bit grim. Here, a Specialty Pearl usually ends up learning the trade of the gem-type they resemble, often from a gem of that type who takes them under their wing. Plenty go on to do that job for life. Others try it, decide it isn't for them, and do something else entirely, which nobody minds.``
+
+_``Interactions:``_
+``Specialty Pearls tend to pair up with a gem of the type they resemble, and the two often become close friends. Iolites and Astrophyllites see a lot of them, since a Specialty Pearl has two possible paths from the day they emerge. Gempire Specialty Pearls who reach the Frontier are often surprised to learn nobody here is bidding on them.``

@@ -1,0 +1,76 @@
+name: Nephrite
+slug: nephrite-uf
+rank: null
+side: null
+faction: united-frontier
+kind: standard
+parent: null
+components: null
+variant: null
+era: null
+species: gem
+status: []
+traits: []
+court: null
+threatClass: null
+height: 6'4"
+stats:
+  hp: 26
+  atk: 4
+  def: 3
+  spd: 8
+  int: 5
+  mag: 2
+abilities:
+  - section: Signature Ability
+    name: Space Folding
+    tags:
+      - Base
+      - Alteration
+    cost: null
+    category: mobility
+    text: >-
+      Nephrite can open the seams between folds of space, which is how ships get in and out of hidden colonies. In a
+      fight, they fold the space between gems.
+    moves:
+      - name: Slipway
+        tags:
+          - 2 SP
+        cost: 2
+        category: mobility
+        text: >-
+          Two allies, Nephrite included if they like, swap positions. Neither of them uses their turn for it. Once per
+          round.
+      - name: Fold Dodge
+        tags:
+          - 4 SP
+          - REACTION
+        cost: 4
+        category: defensive
+        text: >-
+          When an enemy's <:Fight:1568035371974135940>FIGHT targets an ally who is Near Nephrite, Nephrite folds the
+          space in front of it. The attack targets a different enemy who is Near the attacker instead, using the same
+          roll. If there's no one else, it misses.
+  - section: Latent Ability
+    name: Blind Jump
+    tags:
+      - Advanced
+      - Alteration
+    cost: null
+    category: mobility
+    text: Nephrite may learn to open a fold no one has charted yet. Its moves and SP costs are set when it's unlocked.
+    moves: []
+role: >-
+  Nephrites are the United Frontier's fold pilots. Every colony sits in a fold of space that can't be found by normal
+  means, and a Nephrite is the one who opens the way in. They fly passenger ships, cargo runs, and the odd emergency
+  trip at an hour nobody enjoys. Each Nephrite trains on a set of routes charted by Rutiles, and isn't allowed to tell
+  anyone where those routes lead, passengers included. Most of them are relaxed, chatty, and very hard to rattle, which
+  passengers appreciate on a rough trip.
+interactions: >-
+  Nephrites fly the routes Rutiles chart, and won't open a fold without a Cloud Quartz's report. Yellow Tourmalines book
+  them for big cargo runs, and touring Scapolites spend half their lives on a Nephrite's ship.
+description: null
+image: null
+gemstone: /images/gemstones/nephrite-uf.svg
+credit: null
+updated: '2026-12-01'

@@ -1,0 +1,63 @@
+name: Sapphire
+slug: sapphire-uf
+rank: null
+side: null
+faction: united-frontier
+kind: standard
+parent: null
+components: null
+variant: null
+era: null
+species: gem
+status: []
+traits: []
+court: null
+threatClass: null
+height: 3'10"
+stats:
+  hp: 28
+  atk: 3
+  def: 4
+  spd: 4
+  int: 8
+  mag: 3
+abilities:
+  - section: Signature Ability
+    name: Retrocognition
+    tags:
+      - Base
+      - Visions
+    cost: null
+    category: defensive
+    text: >-
+      Sapphire sees the past of wherever they stand. Out of combat, they can watch the last hour of a place play back in
+      front of them. In a fight, they see what just happened clearly enough to undo some of it.
+    moves:
+      - name: Second Look
+        tags:
+          - 3 SP
+          - REACTION
+        cost: 3
+        category: defensive
+        text: When an enemy's attack hits an ally, Sapphire makes the enemy reroll the attack and use the new roll.
+      - name: Reconstruction
+        tags:
+          - 2 SP
+        cost: 2
+        category: defensive
+        text: One ally heals half the damage they took last round, rounded up, up to 12.
+role: >-
+  Sapphires are the United Frontier's accident investigators. When a bridge falls, a ship goes down, or a fire starts
+  with no clear cause, a Sapphire stands where it happened and watches it play out again. Their reports settle insurance
+  claims, catch builders who cut corners, and now and then clear a gem who was blamed for something they didn't do. The
+  Frontier remembers that Sapphires once saw the future, and the old laws barring them from polling halls were never
+  taken off the books. Sapphires are calm, polite, and thorough, and take their time before giving an answer.
+interactions: >-
+  Sapphires and Labradorites often work a case together, one reading the place and the other reading the objects in it.
+  Cherry Quartzes hate hearing that a Sapphire has been called to one of their sites. Kyanites still check that no
+  Sapphire comes near a polling hall.
+description: null
+image: null
+gemstone: /images/gemstones/sapphire-uf.svg
+credit: null
+updated: '2026-12-01'

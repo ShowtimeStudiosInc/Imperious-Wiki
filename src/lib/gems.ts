@@ -45,7 +45,7 @@ export const TIERS: { slug: string; name: string; blurb: string; match: (g: Gem)
   { slug: 'servants', name: 'Servants', blurb: 'Rank 5. Pearls, Spinels, and the helpers who keep everyone else working.', match: (g) => !!g.rank?.startsWith('5.') && g.faction === 'gempire' },
   { slug: 'discontinued', name: 'Discontinued Types', blurb: 'Gem-Types the empire no longer makes. Discontinued ones were stopped on purpose. Lost Lights are ones it can no longer make, because the formula is gone or can\'t be found.', match: (g) => g.faction === 'lost' },
   { slug: 'rogues', name: 'Rogues', blurb: 'Gem-Types rarely found inside the empire, outside of marriage.', match: (g) => g.faction === 'rogue' || !!g.alsoFactions?.includes('rogue') },
-  { slug: 'united-frontier', name: 'United Frontier', blurb: 'Gem-Types of the United Frontier, on Hades 9.', match: (g) => g.faction === 'united-frontier' },
+  { slug: 'united-frontier', name: 'United Frontier', blurb: 'Gem-Types of the United Frontier, on Hades 9.', match: (g) => g.faction === 'united-frontier' || !!g.alsoFactions?.includes('united-frontier') },
 ];
 
 export const FACTION_LABEL: Record<string, string> = {
@@ -152,18 +152,19 @@ export function families(all: Gem[]) {
   return [...n].filter(([, c]) => c > 1).map(([f]) => f).sort();
 }
 
+import { FRESH_DAYS, freshCutoff } from './fresh';
+export { FRESH_DAYS, freshCutoff };
+
 /**
- * Gem-Types changed recently. The most common `updated` date is the last full import, which
- * touched everything, so only dates after it count, and only within RECENT_DAYS of the newest.
+ * Gem-Types changed in the last FRESH_DAYS. The most common `updated` date is the last full
+ * import, which touched everything, so that date never counts.
  */
-export const RECENT_DAYS = 21;
 export function recentlyUpdated(all: Gem[]) {
   const dates = all.map((g) => g.updated).filter(Boolean) as string[];
   if (!dates.length) return new Set<string>();
   const count = new Map<string, number>();
   for (const d of dates) count.set(d, (count.get(d) ?? 0) + 1);
   const bulk = [...count].sort((a, b) => b[1] - a[1])[0][0];
-  const newest = dates.sort().at(-1)!;
-  const cutoff = new Date(new Date(newest).getTime() - RECENT_DAYS * 864e5).toISOString().slice(0, 10);
-  return new Set(all.filter((g) => g.updated && g.updated > bulk && g.updated >= cutoff).map((g) => g.slug));
+  const cutoff = freshCutoff();
+  return new Set(all.filter((g) => g.updated && g.updated !== bulk && g.updated >= cutoff).map((g) => g.slug));
 }

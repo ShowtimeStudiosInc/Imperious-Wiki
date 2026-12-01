@@ -1,0 +1,86 @@
+name: Pearl
+slug: pearl-uf
+rank: null
+side: null
+faction: united-frontier
+kind: standard
+parent: null
+components: null
+variant: null
+era: null
+species: gem
+status: []
+traits: []
+court: null
+threatClass: null
+height: 6'0"
+stats:
+  hp: 28
+  atk: 3
+  def: 4
+  spd: 6
+  int: 6
+  mag: 3
+abilities:
+  - section: Signature Ability
+    name: Pocket Space
+    tags:
+      - Base
+      - Alteration
+    cost: null
+    category: defensive
+    text: >-
+      Pearl keeps a pocket space inside their gemstone. Equipping an item from it doesn't use their turn. Pearl can also
+      open it in the middle of a fight to catch an attack and keep it, holding up to 2 Stored Hits. Stored Hits are lost
+      when the battle ends.
+    moves:
+      - name: Catch
+        tags:
+          - 3 SP
+          - REACTION
+        cost: 3
+        category: defensive
+        text: >-
+          When a Ranged <:Fight:1568035371974135940>FIGHT or a SPELL that hurls something targets an ally who is Near,
+          Pearl pulls it into their pocket. It deals no damage and becomes a Stored Hit.
+      - name: Return to Sender
+        tags:
+          - 2 SP
+        cost: 2
+        category: offensive
+        text: Pearl lets one Stored Hit out at any enemy. Roll its damage the way the original attacker would have.
+  - section: Latent Ability
+    name: Self-Duplication
+    tags:
+      - Minor
+      - Summoning
+    cost: null
+    category: utility
+    text: >-
+      In rare cases, Pearl can make a short lived copy of themself out of light, called a Holo-Pearl. Its moves and SP
+      costs are set when it's unlocked.
+    moves: []
+  - section: Latent Ability
+    name: Elemental Affinity
+    tags: []
+    cost: null
+    category: utility
+    text: >-
+      Depending on their coloration, Pearl may carry a power over one element tied to their color. Its moves and SP
+      costs are set when it's unlocked.
+    moves: []
+role: >-
+  In the United Frontier, a Pearl is just another spin of the roulette wheel. There are no Reefs, no Nacre, and nobody
+  to serve. Most Frontier Pearls end up as secure carriers, since anything inside a Pearl's gemstone is about as safe as
+  anything in the Frontier can be. Medicine, Council papers, sealed ballots, and family heirlooms all cross the folds in
+  a Pearl's pocket. Pearls who leave the Gempire for the Agency usually work as personal assistants for a while, until
+  they work out what they actually want to do now that the choice is theirs.
+interactions: >-
+  Pearls carry sealed ballots to Kyanite counting halls, and records between colonies for Labradorites. They ride on
+  Nephrite ships more than anyone but Scapolites. Frontier-born Pearls get along well with Pearls who came over from the
+  Gempire, though both sides find the other's habits a little strange.
+description: null
+image: null
+gemstone: /images/gemstones/pearl-uf.svg
+credit: null
+updated: '2026-12-01'

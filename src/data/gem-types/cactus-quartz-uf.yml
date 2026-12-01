@@ -1,0 +1,84 @@
+name: Cactus Quartz
+slug: cactus-quartz-uf
+rank: null
+side: null
+faction: united-frontier
+kind: standard
+parent: null
+components: null
+variant: null
+era: null
+species: gem
+status: []
+traits: []
+court: null
+threatClass: null
+height: 8'0"
+stats: null
+abilities:
+  - section: Signature Ability
+    name: Liquid Storage
+    tags:
+      - Enhanced
+      - Physical
+    cost: null
+    category: offensive
+    text: >-
+      Cactus Quartz stores water inside their form and fires it from their palms at high pressure. They hold up to 6
+      Water. They start a battle with 3, gain 1 at the start of each of their turns, and gain 2 more whenever they
+      Defend. While holding 4 or more Water, their form swells: +1 DEF and -1 SPD.
+    moves:
+      - name: Pressure Hose
+        tags:
+          - 2 SP, 2 Water
+        cost: null
+        category: offensive
+        text: Blasts one target for 2d4 damage. The target resists with DEF or is pushed Far.
+      - name: Firebreak
+        tags:
+          - 2 SP, 3 Water
+        cost: null
+        category: defensive
+        text: Soaks every ally who is Near. Burn ends on each of them, and they take half damage from Fire for 2 turns.
+      - name: Flashflood
+        tags:
+          - 3 SP, all Water
+        cost: null
+        category: offensive
+        text: >-
+          Needs 4 or more Water. Cactus Quartz empties their whole tank, dealing 1d4 damage per Water spent to every
+          enemy who is Near. Every Burn in the battle ends.
+  - section: Latent Ability
+    name: Thermal Absorption
+    tags:
+      - Base
+      - Alteration
+    cost: null
+    category: defensive
+    text: >-
+      Cactus Quartz may learn to pull the heat out of a fire and into their own form, putting it out from the inside.
+      Its moves and SP costs are set when it's unlocked.
+    moves: []
+role: >-
+  A Clear Quartz's Prism settles on Cactus Quartz when they're drawn to firefighting. Cactus Quartzes make up the
+  Frontier's fire brigades, with a station in nearly every city and a few on every colony. Because they carry their
+  water inside their form, a Cactus Quartz can reach a fire before the hoses do, which matters most on new colonies
+  where the water lines aren't finished yet. Their days go to drills, fire safety checks, and topping up at the station
+  tap. When a call comes in, Almandines pull gems out of the building while the Cactus Quartzes put the fire out.
+interactions: >-
+  Cactus Quartzes work every fire beside Almandines. Blue Quartzes keep the water lines full so they can refill between
+  calls. Amethyst worksites get more fire safety visits than anywhere else, since plasma torches start more fires than
+  any Amethyst will admit.
+description: null
+image: null
+gemstone: /images/gemstones/cactus-quartz-uf.svg
+credit: null
+modifiers:
+  atk: 1
+  def: 1
+  hp: 2
+  spd: -2
+  int: -2
+  mag: -2
+shiftOf: clear-quartz
+updated: '2026-12-01'

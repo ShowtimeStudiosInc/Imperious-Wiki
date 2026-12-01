@@ -1,0 +1,69 @@
+name: Zircon
+slug: zircon-uf
+rank: null
+side: null
+faction: united-frontier
+kind: standard
+parent: null
+components: null
+variant: null
+era: null
+species: gem
+status: []
+traits: []
+court: null
+threatClass: null
+height: 6'1"
+stats:
+  hp: 28
+  atk: 4
+  def: 4
+  spd: 5
+  int: 6
+  mag: 3
+abilities:
+  - section: Signature Ability
+    name: Campaign
+    tags:
+      - Base
+      - Physical
+    cost: null
+    category: buff
+    text: >-
+      Zircon turns every win their side gets into support. They gain 1 Vote whenever an ally lands a
+      <:Fight:1568035371974135940>FIGHT or an ally's <:Act:1568035453842751618>ACT works, up to 5. Votes are lost when
+      the battle ends.
+    moves:
+      - name: Rally
+        tags:
+          - 3 SP
+        cost: 3
+        category: buff
+        text: Zircon spends any number of Votes. Every ally who is Near gains +1 ATK for every 2 Votes spent, for 2 turns.
+      - name: Heckle
+        tags:
+          - 2 SP
+        cost: 2
+        category: debuff
+        text: One enemy resists with INT or gets Hush until the end of their next turn. If it works, Zircon gains 1 Vote.
+      - name: Landslide
+        tags:
+          - 1 SP
+        cost: 1
+        category: utility
+        text: Needs 5 Votes. Zircon spends all of them, and the party's Star Gauge gains 4 marks. Once per battle.
+role: >-
+  Zircons are the United Frontier's campaign managers. Elections in the Frontier are won by whichever side can be
+  bothered to show up, and a Zircon's job is making sure it's theirs. They write the speeches, plan the rallies, knock
+  on doors, and argue with anyone who will stand still. Some work for the Era 0 Gems, some for the younger lot, and
+  Zircons from opposite camps are often close friends who argue in the same pub every night. A few stand for office
+  themselves. A good Zircon can turn one small win into a crowd that believes the whole race is already over.
+interactions: >-
+  Zircons hold campaign meetings in the back rooms of Chrysoberyl pubs and spend election night outside a Kyanite's
+  counting hall. Hematites interview them every campaign season and quote them out of context. Tiger's Eyes can tell
+  which camp won by the noise.
+description: null
+image: null
+gemstone: /images/gemstones/zircon-uf.svg
+credit: null
+updated: '2026-12-01'

@@ -1,0 +1,82 @@
+name: Ocean Jasper
+slug: ocean-jasper-uf
+rank: null
+side: null
+faction: united-frontier
+kind: standard
+parent: null
+components: null
+variant: null
+era: null
+species: gem
+status: []
+traits: []
+court: null
+threatClass: null
+height: 8'0"
+stats: null
+abilities:
+  - section: Signature Ability
+    name: Barokinesis
+    tags:
+      - Base
+      - Alteration
+    cost: null
+    category: defensive
+    text: >-
+      Ocean Jasper feels and moves pressure, the weight of water and air pressing on everything. They can't be Knocked
+      Down or moved to Near, Far, or Behind against their will. At the end of each of their turns where they didn't
+      change position, they gain 1 Depth, up to 3. Each Depth gives +1 DEF. Changing position for any reason drops Depth
+      to 0.
+    moves:
+      - name: Crush Depth
+        tags:
+          - 3 SP
+        cost: 3
+        category: offensive
+        text: >-
+          Ocean Jasper presses the weight of deep water onto one target, dealing 1d8 damage plus 1d4 for each Depth they
+          have. This damage ignores DEF.
+      - name: Pressure Seal
+        tags:
+          - 2 SP
+          - REACTION
+        cost: 2
+        category: defensive
+        text: >-
+          When an ally who is Near would become Cracked, Ocean Jasper seals them in pressure and they stay Poofed
+          instead. This spends all of Ocean Jasper's Depth.
+  - section: Latent Ability
+    name: Tide Sense
+    tags:
+      - PASSIVE
+      - Limited
+      - Visions
+    cost: null
+    category: utility
+    text: Ocean Jasper may learn to feel when nearby water is about to rise or fall, long before anyone can see it.
+    moves: []
+role: >-
+  A Clear Quartz's Prism settles on Ocean Jasper when they're drawn to deep water work. Ocean Jaspers keep the
+  Frontier's underwater colonies running, looking after sea floor domes, pipelines, power cables, and the airlocks
+  between them. Their pressure sense lets them find a weak seal before it gives, and hold back the water around a crack
+  long enough to fix it. Most of their day goes to checking seals, clearing silt out of intakes, and fixing whatever the
+  current has worn down since their last visit. Ocean Jaspers are patient and easygoing, and they never rush a repair on
+  the sea floor.
+interactions: >-
+  Ocean Jaspers handle anything deep while Blue Quartzes look after the water near the surface. Prasiolites build the
+  tech they install, then complain about having to visit it. When a dome cracks, Almandines and Orca Agates call an
+  Ocean Jasper first.
+description: null
+image: null
+gemstone: /images/gemstones/ocean-jasper-uf.svg
+credit: null
+modifiers:
+  atk: 1
+  def: 1
+  hp: 2
+  spd: -2
+  int: -1
+  mag: -2
+shiftOf: clear-quartz
+updated: '2026-12-01'

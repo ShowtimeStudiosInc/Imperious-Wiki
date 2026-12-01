@@ -210,17 +210,19 @@ _``SPD:``_ 4
 _``INT:``_ 7
 _``MAG:``_ 2
 _``Signature Ability:``_ 
-`Technopathy` - Peridot can talk to, control, and interact with technology.
-> - `Override [2 SP]` - Peridot takes control of one machine, drone, turret, or construct for 2 turns. If a gem is controlling it, that gem resists with INT. 
-`Ferrokinesis` - Peridot can move and shape metal.
-> - `Scrap Toss [1 SP]` - Peridot flings a nearby piece of metal at one target for 1d6 + MAG damage.
+`Technopathy` [Enhanced] [Alteration] - Peridot can talk to, command, and repair machines, including the old Era 0 machines nobody else understands, many of which are still around, asleep.
+> - `Wake the Rig [3 SP]` - Peridot wakes a dormant machine nearby as their Rig. It has 15 HP and 4 DEF, and acts right after Peridot each round, doing one of these: Guard (one ally who is Near takes 2 less damage from each hit until the Rig's next action), Fire (deals 1d8 damage to one target, even if they're Far), or Mend (heals itself 1d6). Only one Rig at a time.
+> - `Hijack [3 SP]` - Peridot takes over one enemy machine, drone, turret, or construct for 2 turns. If a gem is running it, that gem resists with INT.
+> - `Patch Job [1 SP]` - Peridot repairs their Rig or any machine on their side for 2d4 HP.
 _``Latent Ability:``_ 
-`Electrical Transportation [2 SP]` - Peridot may learn to turn herself into electricity and travel through a power grid, reforming anywhere along it. In battle, she can move to Near, Far, or Behind anyone standing by a powered machine.
+`Ferrokinesis` [Minor] [Elements] - Peridot may learn to move and shape metal. Its moves and SP costs are set when it's unlocked.
+`Electrical Transportation` [Base] [Alteration] - Peridot may learn to turn themself into electricity and travel through a power grid. Its moves and SP costs are set when it's unlocked.
 
-``Era 0 Peridots are often lent out to other courts to manage projects that involve some kind of technology. In Alpha Black's Court, they keep the court's complex systems running. If you were lucky, you could find many of them working in Mint Diamond's sectors of the Gempire, since they used to be hired often for Peridot managerial jobs.``
+``Era 0 Peridots are often lent out to other courts to manage projects that involve technology. In Alpha Black's Court, they keep the court's complex systems running, and many once worked managerial jobs in Mint Diamond's sectors.``
+``The Peridots who left with the Frontier keep its oldest machines running, including the fold anchors that hide every colony. Most of those machines can't be rebuilt, only patched, and Era 0 Peridots are the only gems who know them well enough to try. There have never been enough of them, so the Frontier sends them wherever the oldest machine is closest to failing.``
 
 _``Interactions:``_
-``Era 0 Peridots work alone or in small teams, lent out from Alpha Black's Court to whoever has a tech project that needs running. Younger Peridots tend to treat them as the ones who actually know how the old systems work.``
+``Gempire Era 0 Peridots work alone or in small teams, lent out from Alpha Black's Court to whoever has a tech project that needs running, and younger Peridots treat them as the ones who know how the old systems work. In the Frontier, they work with Rutiles when a fold wears thin, and teach Prasiolites the old systems.``
 
 
 # SERPENTINE [NON-FUSION]

@@ -1,0 +1,69 @@
+name: Specialty Pearl
+slug: specialty-pearl-uf
+rank: null
+side: null
+faction: united-frontier
+kind: sub-type
+parent: pearl
+components: null
+variant: null
+era: null
+species: gem
+status: []
+traits: []
+court: null
+threatClass: null
+height: 6'0"
+stats:
+  hp: 28
+  atk: 3
+  def: 4
+  spd: 5
+  int: 5
+  mag: 4
+abilities:
+  - section: Signature Ability
+    name: Understudy
+    tags:
+      - Enhanced
+      - Alteration
+    cost: null
+    category: utility
+    text: >-
+      Specialty Pearl emerges resembling another gem-type and picks up that type's work by watching it. Their sheet
+      names one spell from that gem-type's Signature Ability that costs 3 SP or less, and they can use it for 1 more SP
+      than normal. Like any Pearl, they keep a pocket space in their gemstone, and equipping an item from it doesn't use
+      their turn.
+    moves:
+      - name: Duet
+        tags:
+          - PASSIVE
+        cost: null
+        category: utility
+        text: >-
+          If an ally of the gem-type Specialty Pearl resembles used that same spell earlier in the round, Specialty
+          Pearl's copy costs 1 less SP than normal instead of 1 more.
+  - section: Latent Ability
+    name: Elemental Affinity
+    tags: []
+    cost: null
+    category: utility
+    text: >-
+      Depending on their coloration, Specialty Pearl may carry a power over one element tied to their color. Its moves
+      and SP costs are set when it's unlocked.
+    moves: []
+role: >-
+  Now and then, the roulette wheel lands on a Pearl who looks like a different gem-type entirely. In the Gempire, a
+  Pearl like that would be sold at auction, which most Frontier gems find a bit grim. Here, a Specialty Pearl usually
+  ends up learning the trade of the gem-type they resemble, often from a gem of that type who takes them under their
+  wing. Plenty go on to do that job for life. Others try it, decide it isn't for them, and do something else entirely,
+  which nobody minds.
+interactions: >-
+  Specialty Pearls tend to pair up with a gem of the type they resemble, and the two often become close friends. Iolites
+  and Astrophyllites see a lot of them, since a Specialty Pearl has two possible paths from the day they emerge. Gempire
+  Specialty Pearls who reach the Frontier are often surprised to learn nobody here is bidding on them.
+description: null
+image: null
+gemstone: /images/gemstones/specialty-pearl-uf.svg
+credit: null
+updated: '2026-12-01'

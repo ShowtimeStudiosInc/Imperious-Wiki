@@ -1,0 +1,71 @@
+name: Deity Pearl
+slug: deity-pearl
+rank: '1.2'
+side: null
+faction: gempire
+kind: sub-type
+parent: pearl
+components: null
+variant: null
+era: null
+species: gem
+status: []
+traits: []
+court: null
+threatClass: null
+height: 6'4"
+stats:
+  hp: 34
+  atk: 5
+  def: 7
+  spd: 6
+  int: 6
+  mag: 6
+abilities:
+  - section: Signature Ability
+    name: Hammerspace
+    tags:
+      - PASSIVE
+    cost: null
+    category: utility
+    text: Deity Pearl keeps a pocket space inside their gemstone. Equipping an item from it doesn't use their turn.
+    moves: []
+  - section: Signature Ability
+    name: Maker's Mark
+    tags:
+      - PASSIVE
+      - Limited
+      - Enchantments
+    cost: null
+    category: defensive
+    text: >-
+      Deity Pearl is made from one Deity Diamond's essence and nothing else, so no one but their maker can take hold of
+      their mind. They can't be Charmed, and effects that would take control of them fail.
+    moves: []
+  - section: Signature Ability
+    name: Inheritance
+    tags:
+      - Advanced
+      - Varies
+    cost: null
+    category: utility
+    text: >-
+      Deity Pearl carries one power drawn from their maker's Pillar, Domains, or the Sub-Domains under them, unlike any
+      other gem's, including other Deity Pearls. It's written on their own sheet with up to 2 spells, priced by the
+      normal SP rules.
+    moves: []
+role: >-
+  Deity Pearls are made by a Deity Diamond alone, from nothing but that Diamond's own essence. No Nacre and no Reef has
+  any part in it, which makes them rarer than Diamond Pearls and closer to their maker than any other gem. Each one
+  carries a power drawn from their maker, and no two carry the same one. The best known are Alpha Black's three, Seraph,
+  Cherub, and Ophan. She has never once called them Pearls. To her, they are her daughters.
+interactions: >-
+  Deity Pearls stand above Diamond Pearls, and most gems treat them with the same care they would show the Diamond who
+  made them. Nacres study them closely, since no Reef has ever made anything like one.
+description: null
+image: null
+gemstone: /images/gemstones/deity-pearl.svg
+credit: null
+alsoFactions:
+  - united-frontier
+updated: '2026-12-01'
