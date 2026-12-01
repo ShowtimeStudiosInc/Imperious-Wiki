@@ -49,6 +49,7 @@ sides:
 
 # Standard heights from Nugget #10 (plus newer types once they get one).
 heights:
+  ruby-uf: 3'10"
   cactus-quartz-uf: 8'0"
   cloud-quartz-uf: 8'0"
   tiger-s-eye-uf: 8'0"

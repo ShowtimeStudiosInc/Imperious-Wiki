@@ -18,9 +18,14 @@ stats: null
 abilities:
   - section: Signature Ability
     name: Sleep Inducement
-    tags: []
+    tags:
+      - Enhanced
+      - Enchantments
     cost: null
-    text: Milky Quartz can breathe out a soft, pale mist that pulls others toward sleep.
+    category: debuff
+    text: >-
+      Milky Quartz breathes out a soft, pale mist that pulls others toward sleep. On an enemy, it stops a fight. On a
+      friend, it's the best rest they'll get all week.
     moves:
       - name: Milky Mist
         tags:
@@ -28,22 +33,30 @@ abilities:
         cost: 4
         category: debuff
         text: >-
-          Mist spreads across the battlefield. Every enemy resists with INT. Those who fail fall
-          <:Asleep:1569712124043857941>Asleep for 2 turns, and any damage wakes them. Allies in the mist don't fall
-          asleep unless they choose to, and heal 1d4 instead.
+          Mist spreads across the battlefield. Every enemy resists with INT or falls <:Asleep:1569712124043857941>Asleep
+          for 2 turns, and any damage wakes them. Allies in the mist don't fall asleep unless they choose to, and heal
+          1d4 instead.
+      - name: Power Nap
+        tags:
+          - 3 SP
+        cost: 3
+        category: defensive
+        text: >-
+          One ally who is Near falls <:Asleep:1569712124043857941>Asleep until the start of their next turn, skipping
+          it. When they wake, they heal 3d6.
 role: >-
-  A Clear Quartz shifts into a Milky Quartz when they gravitate toward caretaking, field recovery, and post-shift rest
-  management. They run recovery wards, quiet quarters, and field clinics across frontier settlements, specializing in
+  A Clear Quartz's Prism settles on Milky Quartz when they gravitate toward caretaking, field recovery, and rest after
+  long work. They run recovery wards, rest quarters, and field clinics across frontier settlements, specializing in
   helping overworked crews wind down and recover from physical exhaustion. Easygoing, patient, and deeply gentle, a
   Milky Quartz treats proper rest as a serious skill, often taking the time to guide gems who don't know how to turn
-  their minds off after a rough shift. They are legendary sleepers themselves, famous for taking nap breaks in the
-  middle of quiet work hours and sleeping through background noise that would keep anyone else awake. Once a Milky
-  Quartz goes out for the night, waking them up takes serious effort, leaving most crews to wonder why a gem built for
-  restoration needs so much downtime of their own.
+  their minds off after a rough day. They are legendary sleepers themselves, famous for taking nap breaks in the middle
+  of slow work hours and sleeping through background noise that would keep anyone else awake. Once a Milky Quartz goes
+  out for the night, waking them up takes serious effort, leaving most crews to wonder why a gem built for restoration
+  needs so much downtime of their own.
 interactions: >-
-  Milky Quartzes run recovery wards and quiet quarters, taking in overworked crews once Celestines are done healing
-  them. Carnelians and Amethysts are their most stubborn patients, since neither likes admitting they need rest. Rose
-  Quartzes often help, keeping things friendly while the Milky Quartz keeps things quiet.
+  Milky Quartzes run recovery wards and rest quarters, taking in overworked crews once Celestines are done healing them.
+  Carnelians and Amethysts are their most stubborn patients, since neither likes admitting they need rest. Rose Quartzes
+  often help, keeping things friendly while the Milky Quartz keeps the noise down.
 description: null
 image: null
 gemstone: /images/gemstones/milky-quartz-uf.svg
@@ -54,6 +67,6 @@ modifiers:
   hp: 2
   spd: -2
   int: 0
-  mag: 0
+  mag: -1
 shiftOf: clear-quartz
-updated: '2026-11-18'
+updated: '2026-12-01'

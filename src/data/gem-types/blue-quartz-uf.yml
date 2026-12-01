@@ -18,26 +18,42 @@ stats: null
 abilities:
   - section: Signature Ability
     name: Hydrokinesis
-    tags: []
+    tags:
+      - Base
+      - Elements
     cost: null
+    category: utility
     text: >-
-      Blue Quartz has a light pull over water, letting her draw it toward her, push it away, or shift its flow. She can
-      also chill water or moisture in the air down to ice, enough to freeze a puddle, coat a surface for grip, or form a
-      small shard of ice to use as a tool.
+      Blue Quartz pulls, pushes, and chills water, from a puddle to a burst pipe. They soak a target first and freeze
+      them second. Blue Quartz is never affected by being Wet.
     moves:
+      - name: Soak
+        tags:
+          - 2 SP
+        cost: 2
+        category: debuff
+        text: >-
+          One target who is Near or Far is Wet for 3 turns. A Wet target takes half damage from Fire and can't be
+          Burned, but takes +2 damage from each Ice or Electric hit.
       - name: Ice Shard
         tags:
-          - 1 SP
-        cost: 1
+          - 2 SP
+        cost: 2
         category: offensive
-        text: Blue Quartz throws a shard of ice at one target for 1d6 + MAG Ice damage.
+        text: Blue Quartz throws a shard of ice at one target for 1d6 Ice damage.
+      - name: Flash Freeze
+        tags:
+          - 2 SP
+        cost: 2
+        category: debuff
+        text: One Wet target resists with DEF or is Frozen until the end of their next turn. Their Wet ends either way.
 role: >-
-  A Clear Quartz shifts into a Blue Quartz when drawn to water systems, coastal towns, dive rescue, and planets with
-  large oceans or rivers. They manage water lines, clear out clogged drainage channels, and keep water moving smoothly
-  through frontier colonies. Most Blue Quartzes spend their time near open water or sub-surface plumbing rigs, feeling
-  right at home in high-moisture environments. Their easygoing nature makes them a calming presence in tense situations.
-  During severe rainstorms, pipe breaks, or rescue ops, a Blue Quartz can hold back rising water, patch leaks on the fly
-  with ice seals, and pull trapped gems out of deep currents.
+  A Clear Quartz's Prism settles on Blue Quartz when they're drawn to water systems, coastal towns, dive rescue, and
+  planets with large oceans or rivers. They manage water lines, clear out clogged drainage channels, and keep water
+  moving smoothly through frontier colonies. Most Blue Quartzes spend their time near open water or sub-surface plumbing
+  rigs, feeling right at home in high-moisture environments. Their easygoing nature makes them a calming presence in
+  tense situations. During severe rainstorms, pipe breaks, or rescue ops, a Blue Quartz can hold back rising water,
+  patch leaks on the fly with ice seals, and pull trapped gems out of deep currents.
 interactions: >-
   Blue Quartzes manage water systems and lead dive rescues, often working floods beside Almandines. They keep water
   flowing to Aventurine farms and every settlement around them. In a tense rescue, the rest of the crew tends to watch
@@ -52,6 +68,6 @@ modifiers:
   hp: -2
   spd: 1
   int: -1
-  mag: 0
+  mag: -1
 shiftOf: clear-quartz
-updated: '2026-11-18'
+updated: '2026-12-01'

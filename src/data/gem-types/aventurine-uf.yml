@@ -18,33 +18,52 @@ stats: null
 abilities:
   - section: Signature Ability
     name: Chlorokinesis
-    tags: []
+    tags:
+      - Enhanced
+      - Elements
     cost: null
+    category: utility
     text: >-
-      Aventurine can grow and shape plant life with her hands, coaxing crops, vines, and root systems to grow faster and
-      stronger than they would on their own.
+      Aventurine grows and shapes plants with their hands. In a fight, they plant Seeds that grow on their own. A Seed
+      blooms at the start of the round after it's planted. Aventurine can have up to 2 Seeds growing at once.
     moves:
-      - name: Bramble Field
+      - name: Sow Bramble
         tags:
           - 3 SP
         cost: 3
         category: debuff
         text: >-
-          Thorny vines burst up around her. Every enemy who is Near resists with SPD. Those who fail are
-          <:Stuck:1569710918638510141>Stuck until the end of their next turn.
+          When it blooms, thorny vines burst up. Every enemy who is Near resists with SPD or is
+          <:Stuck:1569710918638510141>Stuck for 2 turns.
+      - name: Sow Fruit
+        tags:
+          - 2 SP
+        cost: 2
+        category: defensive
+        text: >-
+          When it blooms, one ally who is Near picks the fruit and heals 2d6. It doesn't count as their item for the
+          round.
+      - name: Sow Rootwall
+        tags:
+          - 3 SP
+        cost: 3
+        category: defensive
+        text: >-
+          When it blooms, a wall of roots rises. Allies who are Near take 2 less damage from each Ranged hit until the
+          end of the next round.
 role: >-
-  A Clear Quartz shifts into an Aventurine when they get drawn toward farming, crop management, and land care. They
+  A Clear Quartz's Prism settles on Aventurine when they get drawn toward farming, crop management, and land care. They
   handle most of the food growth and green space maintenance across frontier settlements, spending their days working
   directly with crops, trees, and soil. Most Aventurines prefer working outside with their hands in the dirt over
-  staying indoors or handling heavy machinery. They tend to be patient and easygoing, usually keeping a steady pace that
+  staying indoors or handling heavy machinery. They tend to be patient and easygoing, usually keeping an even pace that
   fits the slow process of growing food. On farming settlements, they use their plant control to speed up harvest
   cycles, save dying crops, or weave heavy root walls to protect fields from bad weather and wild animals. If a
   settlement gets attacked, an Aventurine can turn thick vines and sharp thorns into quick barrier walls to keep trouble
   out until help arrives.
 interactions: >-
   Aventurines grow the Frontier's food and keep its green spaces, working with Blue Quartzes who manage the water lines.
-  They supply the mess halls where Rose Quartzes gather crews. Milky Quartzes often send overworked gems to spend a
-  quiet day on an Aventurine's farm.
+  They supply the mess halls where Rose Quartzes gather crews. Milky Quartzes often send overworked gems to spend a slow
+  day on an Aventurine's farm.
 description: null
 image: null
 gemstone: /images/gemstones/aventurine-uf.svg
@@ -53,8 +72,8 @@ modifiers:
   atk: -2
   def: 1
   hp: 2
-  spd: 0
-  int: -1
-  mag: 0
+  spd: -2
+  int: 0
+  mag: -1
 shiftOf: clear-quartz
-updated: '2026-11-18'
+updated: '2026-12-01'

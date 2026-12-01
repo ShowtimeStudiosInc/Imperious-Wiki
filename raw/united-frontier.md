@@ -175,37 +175,39 @@ _``Interactions:``_
 # AMETHYST [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
 _``ATK:``_ +2
-_``DEF:``_ -1 (HP -2)
-_``SPD:``_ 0
-_``INT:``_ -1
-_``MAG:``_ -1
+_``DEF:``_ 0
+_``SPD:``_ -1
+_``INT:``_ -2
+_``MAG:``_ -2
 _``Signature Ability:``_ 
-`Plasma Generation` - Amethyst can create small streams of superheated plasma from her hands, hot enough to cut through metal cleanly or fuse two pieces back together. Outside of combat, this lets her weld, cut, or reshape metal on the spot, no tools needed.
-> - `Plasma Torch [1 SP]` - Amethyst cuts into a target she's touching for 1d6 + MAG Fire damage. She can also cut straight through a metal barrier.
+`Plasma Generation` [Base] [Elements] - Amethyst runs a stream of superheated plasma from their hands, hot enough to cut metal or melt two pieces into one. The same heat that cuts can weld.
+> - `Torch Cut [2 SP]` - Amethyst cuts one target who is Near for 1d6 Fire damage, or 2d6 if the target is metal, a machine, a construct, or wearing armor.
+> - `Spot Weld [3 SP]` - Amethyst welds one enemy who is Near to the floor or a wall. They resist with SPD or are <:Stuck:1569710918638510141>Stuck for 2 turns.
+> - `Reinforce [3 SP]` - Amethyst welds plating onto one ally's armor. That ally gains +2 DEF for 3 turns, and their armor can't be broken while it lasts.
 
-``A Clear Quartz shifts into an Amethyst when they take a liking to welding, metalworking, and construction. They make up most of the workers in shipyards and building sites across the frontier. They take a lot of pride in what they build, often using their plasma to burn their name or a personal mark into metal beams before sealing them into walls. They are known for being loud, friendly, and easy to talk to. Work sites with Amethysts usually have music playing, people joking around, and high energy that makes long, hard shifts go by much faster. They are usually the first ones called when a ship hull breaks open or a support beam snaps, since they can patch up structural damage using just their hands on short notice.``
+``A Clear Quartz's Prism settles on Amethyst when they take a liking to welding, metalworking, and construction. They make up most of the workers in shipyards and building sites across the frontier. They take a lot of pride in what they build, often using their plasma to burn their name or a personal mark into metal beams before sealing them into walls. They are known for being loud, friendly, and easy to talk to. Work sites with Amethysts usually have music playing, people joking around, and high energy that makes long, hard days go by much faster. They are usually the first ones called when a ship hull breaks open or a support beam snaps, since they can patch up structural damage using just their hands on short notice.``
 
 _``Interactions:``_
 ``Amethysts make up most of the crews in Frontier shipyards and building sites, working beside Prasiolites who install the tech and Cherry Quartzes who inspect the welds. When a hull breaks or a beam snaps, they're the first called, often alongside Almandines. A Cherry Quartz finding fault with an Amethyst's weld is the most common argument on any site.``
-
 
 
 # AVENTURINE [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
 _``ATK:``_ -2
 _``DEF:``_ +1 (HP +2)
-_``SPD:``_ 0
-_``INT:``_ -1
-_``MAG:``_ 0
+_``SPD:``_ -2
+_``INT:``_ 0
+_``MAG:``_ -1
 _``Signature Ability:``_ 
-`Chlorokinesis` - Aventurine can grow and shape plant life with her hands, coaxing crops, vines, and root systems to grow faster and stronger than they would on their own.
-> - `Bramble Field [3 SP]` - Thorny vines burst up around her. Every enemy who is Near resists with SPD. Those who fail are <:Stuck:1569710918638510141>Stuck until the end of their next turn.
+`Chlorokinesis` [Enhanced] [Elements] - Aventurine grows and shapes plants with their hands. In a fight, they plant Seeds that grow on their own. A Seed blooms at the start of the round after it's planted. Aventurine can have up to 2 Seeds growing at once.
+> - `Sow Bramble [3 SP]` - When it blooms, thorny vines burst up. Every enemy who is Near resists with SPD or is <:Stuck:1569710918638510141>Stuck for 2 turns.
+> - `Sow Fruit [2 SP]` - When it blooms, one ally who is Near picks the fruit and heals 2d6. It doesn't count as their item for the round.
+> - `Sow Rootwall [3 SP]` - When it blooms, a wall of roots rises. Allies who are Near take 2 less damage from each Ranged hit until the end of the next round.
 
-``A Clear Quartz shifts into an Aventurine when they get drawn toward farming, crop management, and land care. They handle most of the food growth and green space maintenance across frontier settlements, spending their days working directly with crops, trees, and soil. Most Aventurines prefer working outside with their hands in the dirt over staying indoors or handling heavy machinery. They tend to be patient and easygoing, usually keeping a steady pace that fits the slow process of growing food. On farming settlements, they use their plant control to speed up harvest cycles, save dying crops, or weave heavy root walls to protect fields from bad weather and wild animals. If a settlement gets attacked, an Aventurine can turn thick vines and sharp thorns into quick barrier walls to keep trouble out until help arrives.``
+``A Clear Quartz's Prism settles on Aventurine when they get drawn toward farming, crop management, and land care. They handle most of the food growth and green space maintenance across frontier settlements, spending their days working directly with crops, trees, and soil. Most Aventurines prefer working outside with their hands in the dirt over staying indoors or handling heavy machinery. They tend to be patient and easygoing, usually keeping an even pace that fits the slow process of growing food. On farming settlements, they use their plant control to speed up harvest cycles, save dying crops, or weave heavy root walls to protect fields from bad weather and wild animals. If a settlement gets attacked, an Aventurine can turn thick vines and sharp thorns into quick barrier walls to keep trouble out until help arrives.``
 
 _``Interactions:``_
-``Aventurines grow the Frontier's food and keep its green spaces, working with Blue Quartzes who manage the water lines. They supply the mess halls where Rose Quartzes gather crews. Milky Quartzes often send overworked gems to spend a quiet day on an Aventurine's farm.``
-
+``Aventurines grow the Frontier's food and keep its green spaces, working with Blue Quartzes who manage the water lines. They supply the mess halls where Rose Quartzes gather crews. Milky Quartzes often send overworked gems to spend a slow day on an Aventurine's farm.``
 
 
 # BLUE QUARTZ [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
@@ -214,48 +216,51 @@ _``ATK:``_ -1
 _``DEF:``_ -1 (HP -2)
 _``SPD:``_ +1
 _``INT:``_ -1
-_``MAG:``_ 0
+_``MAG:``_ -1
 _``Signature Ability:``_ 
-`Hydrokinesis` - Blue Quartz has a light pull over water, letting her draw it toward her, push it away, or shift its flow. She can also chill water or moisture in the air down to ice, enough to freeze a puddle, coat a surface for grip, or form a small shard of ice to use as a tool.
-> - `Ice Shard [1 SP]` - Blue Quartz throws a shard of ice at one target for 1d6 + MAG Ice damage.
+`Hydrokinesis` [Base] [Elements] - Blue Quartz pulls, pushes, and chills water, from a puddle to a burst pipe. They soak a target first and freeze them second. Blue Quartz is never affected by being Wet.
+> - `Soak [2 SP]` - One target who is Near or Far is Wet for 3 turns. A Wet target takes half damage from Fire and can't be Burned, but takes +2 damage from each Ice or Electric hit.
+> - `Ice Shard [2 SP]` - Blue Quartz throws a shard of ice at one target for 1d6 Ice damage.
+> - `Flash Freeze [2 SP]` - One Wet target resists with DEF or is Frozen until the end of their next turn. Their Wet ends either way.
 
-``A Clear Quartz shifts into a Blue Quartz when drawn to water systems, coastal towns, dive rescue, and planets with large oceans or rivers. They manage water lines, clear out clogged drainage channels, and keep water moving smoothly through frontier colonies. Most Blue Quartzes spend their time near open water or sub-surface plumbing rigs, feeling right at home in high-moisture environments. Their easygoing nature makes them a calming presence in tense situations. During severe rainstorms, pipe breaks, or rescue ops, a Blue Quartz can hold back rising water, patch leaks on the fly with ice seals, and pull trapped gems out of deep currents.``
+``A Clear Quartz's Prism settles on Blue Quartz when they're drawn to water systems, coastal towns, dive rescue, and planets with large oceans or rivers. They manage water lines, clear out clogged drainage channels, and keep water moving smoothly through frontier colonies. Most Blue Quartzes spend their time near open water or sub-surface plumbing rigs, feeling right at home in high-moisture environments. Their easygoing nature makes them a calming presence in tense situations. During severe rainstorms, pipe breaks, or rescue ops, a Blue Quartz can hold back rising water, patch leaks on the fly with ice seals, and pull trapped gems out of deep currents.``
 
 _``Interactions:``_
 ``Blue Quartzes manage water systems and lead dive rescues, often working floods beside Almandines. They keep water flowing to Aventurine farms and every settlement around them. In a tense rescue, the rest of the crew tends to watch the Blue Quartz to see how worried they should be.``
-
 
 
 # BUMBLEBEE JASPER [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
 _``ATK:``_ +2
 _``DEF:``_ -1 (HP -2)
-_``SPD:``_ +2
+_``SPD:``_ +1
 _``INT:``_ -2
-_``MAG:``_ -2
+_``MAG:``_ -3
 _``Signature Ability:``_ 
-`Paralyzing Bite [PASSIVE]` - Bumblebee Jaspers secrete a paralyzing venom from special glands in their mouth. When threatened or utilizing this ability in combat, the glands will secrete the venom into their saliva, with which they will bite an opponent and paralyze them for anywhere between 1-3 rounds of combat (1 round for large opponents, 2 rounds for medium opponents, 3 rounds for small opponents).
+`Paralyzing Venom` [Base] [Physical] - Bumblebee Jasper's bite carries a venom that stops an animal without hurting it for good. Bigger targets need more of it. Each bite adds a Dose. When a target's Doses reach their limit, they're Paralyzed for 2 turns and their Doses reset. The limit depends on the target's Threat Class: 1 for Minion or Standard, 2 for Elite or Champion, and 3 for Titan or higher. A target with no Threat Class has a limit of 2. Doses are lost when the battle ends. Bumblebee Jasper can't be Poisoned.
+> - `Sting [2 SP]` - Bumblebee Jasper bites one target who is Near as a <:Fight:1568035371974135940>FIGHT. If it lands, the target gains 1 Dose.
 
-``A Clear Quartz shifts into a Bumblebee Jasper when they're drawn to wildlife control work. When a dangerous animal wanders into a settlement, a worksite, or a trek camp, a Bumblebee Jasper is the one called to deal with it. Her bite puts the animal down without hurting it for good, so the crew can move it somewhere safe instead of killing it. Bumblebee Jaspers are quick and bold, and they prefer to deal with a problem early instead of waiting for it to get worse.``
+``A Clear Quartz's Prism settles on Bumblebee Jasper when they're drawn to wildlife control work. When a dangerous animal wanders into a settlement, a worksite, or a trek camp, a Bumblebee Jasper is the one called to deal with it. Her bite puts the animal down without hurting it for good, so the crew can move it somewhere safe instead of killing it. Bumblebee Jaspers are quick and bold, and they prefer to deal with a problem early instead of waiting for it to get worse.``
 
 _``Interactions:``_
 ``Bumblebee Jaspers ride along on Zebra Jasper treks, handling the wildlife so the guide can keep the crew moving. Jaspers guarding remote outposts call them in when something big gets too close. Most crews are glad to have one around.``
+
 
 # CARNELIAN [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
 _``ATK:``_ +1
 _``DEF:``_ +1 (HP +2)
-_``SPD:``_ 0
-_``INT:``_ -1
+_``SPD:``_ -1
+_``INT:``_ -2
 _``MAG:``_ -2
 _``Signature Ability:``_ 
-`Heat Resistance [PASSIVE]` - Carnelian's outer form hardens under heat instead of breaking down from it. She takes half damage from Fire, and extreme heat never wears down her stats, no matter how long she works in it.
+`Desert Body` [Base] [Physical] - Carnelian's form hardens under heat and gets stronger the longer the work goes on. They take half damage from Fire. At the start of each round after the first, they gain +1 ATK, up to +3, until the battle ends.
+> - `Second Wind [2 SP]` - Carnelian heals 1d6 for every round that has passed, up to 4d6. Once per battle.
 
-``A Clear Quartz shifts into a Carnelian when drawn toward work in deserts, arid badlands, and scorched planet surfaces. They take on the outdoor labor jobs that would wear down almost any other gem, handling heavy clearing, surface drilling, and road building under harsh suns and heatwaves. While other crews have to rotate out to avoid overheating, Carnelians can stay on-site all day without losing their footing or slowing down. They tend to be tough, stubborn, and relaxed about harsh living conditions. Most Carnelians enjoy the wide-open space of desert colonies and prefer the dry heat over indoor work stations. Off the clock, many of them stick around the sand dunes to build detailed sand structures and small sculptures, taking time to carve out little temporary landmarks around their campsites just for fun.``
+``A Clear Quartz's Prism settles on Carnelian when they're drawn toward work in deserts, arid badlands, and scorched planet surfaces. They take on the outdoor labor jobs that would wear down almost any other gem, handling heavy clearing, surface drilling, and road building under harsh suns and heatwaves. While other crews have to rotate out to avoid overheating, Carnelians can stay on-site all day without losing their footing or slowing down. They tend to be tough, stubborn, and relaxed about harsh living conditions. Most Carnelians enjoy the wide-open space of desert colonies and prefer the dry heat over indoor work stations. Off the clock, many of them stick around the sand dunes to build detailed sand structures and small sculptures, taking time to carve out little temporary landmarks around their campsites just for fun.``
 
 _``Interactions:``_
 ``Carnelians work the desert jobs other crews have to rotate out of, often beside Smoky Quartzes on drilling sites and Zebra Jaspers who guide them across the badlands. Milky Quartzes worry about them, since a Carnelian rarely admits she needs a break. Most would rather finish the road first.``
-
 
 
 # CHERRY QUARTZ [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
@@ -263,16 +268,16 @@ _``Interactions:``_
 _``ATK:``_ -1
 _``DEF:``_ -1 (HP -2)
 _``SPD:``_ 0
-_``INT:``_ +3
-_``MAG:``_ -1
-_``ACT Bonus:``_ 
-`Spot the Flaw` - Cherry Quartz studies one enemy or structure for a weak point. The next hit an ally lands on it deals +3 damage.
+_``INT:``_ +2
+_``MAG:``_ -2
+_``Signature Ability:``_ 
+`Defect Sight` [Minor] [Visions] - Cherry Quartz sees the flaw in anything, from a bad weld to a lie in a disguise. Illusions, holograms, and disguises don't fool them.
+> - `Red Tag [2 SP]` - Cherry Quartz tags the weak point on one target who is Near or Far. The next hit that lands on it, from anyone, is a critical hit.
 
-``A Clear Quartz shifts into a Cherry Quartz when they show a sharp mind for catching small mistakes, flaws, and errors before anyone else notices. They handle quality assurance, safety inspections, and final reviews across Frontier shipyards, factories, and construction sites. Nothing gets put into service or handed over for public use until a Cherry Quartz has gone over it with a fine-tooth comb. They are direct, blunt, and don't bother sugarcoating their findings when pointing out a bad weld or flawed blueprint. Because of their strict standards, people can sometimes find them tough to deal with at first. However, crew members know that a Cherry Quartz's honest critique is what keeps everyone safe, and those who earn their respect have a reliable teammate who will always catch a problem before it turns into a disaster.``
+``A Clear Quartz's Prism settles on Cherry Quartz when they show a sharp mind for catching small mistakes, flaws, and errors before anyone else notices. They handle quality assurance, safety inspections, and final reviews across Frontier shipyards, factories, and construction sites. Nothing gets put into service or handed over for public use until a Cherry Quartz has gone over it with a fine-tooth comb. They are direct, blunt, and don't bother sugarcoating their findings when pointing out a bad weld or flawed blueprint. Because their standards are so high, people can sometimes find them tough to deal with at first. However, crew members know that a Cherry Quartz's honest critique is what keeps everyone safe, and those who earn their respect have a reliable teammate who will always catch a problem before it turns into a disaster.``
 
 _``Interactions:``_
 ``Cherry Quartzes inspect the work of nearly every other Quartz, from Amethyst welds to Prasiolite wiring. Plenty of crews dread seeing one walk onto a site, but buildings rarely fail after she signs off. Cherry Quartzes and Citrines get along better than most expect, since both say exactly what they think.``
-
 
 
 # CITRINE [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
@@ -281,16 +286,16 @@ _``ATK:``_ +1
 _``DEF:``_ -1 (HP -2)
 _``SPD:``_ 0
 _``INT:``_ -1
-_``MAG:``_ -1
+_``MAG:``_ -2
 _``Signature Ability:``_ 
-`Acid Generation` - Citrine's body produces a mild acid that eats through metal on contact, weakening support beams, hull plates, or wreckage fast enough to tear them apart by hand.
-> - `Acid Touch [2 SP]` - Citrine burns a target she's touching for 2d4 + MAG Corrosive damage. Their DEF drops by 1 for 2 turns, stacking up to 3 times.
+`Acid Generation` [Base] [Elements] - Citrine's body makes an acid that eats through metal, armor, and walls on contact. Citrine can't be affected by Corrosion.
+> - `Strip [4 SP]` - Citrine grabs one target who is Near. They resist with DEF. If they fail, their armor dissolves and stops giving DEF for the rest of the battle. A target with no armor loses 2 DEF for 3 turns instead.
+> - `Meltdown [2 SP]` - Citrine melts one barrier, shield, construct, or machine for 2d6 damage, or any other target for 1d6.
 
-``A Clear Quartz shifts into a Citrine when they gravitate toward demolition and salvage work. They specialize in tearing down old structures, breaking apart wreckage, and stripping usable metal out of scrap piles that would otherwise take a full crew days to clear using heavy machinery. The Prism shift gives them the exact tools for the job, letting their body produce an acid sharp enough to dissolve worked metal on the spot. Citrines are blunt, direct, and say exactly what they think without filtering it. That no-nonsense attitude works well on demolition sites, where their entire day consists of deciding a structure needs to come down and physically making sure it does. Off the job, their straightforward honesty makes them easy to read and reliable teammates who never beat around the bush.``
+``A Clear Quartz's Prism settles on Citrine when they gravitate toward demolition and salvage work. They specialize in tearing down old structures, breaking apart wreckage, and stripping usable metal out of scrap piles that would otherwise take a full crew days to clear using heavy machinery. The Prism gives them the exact tools for the job, letting their body produce an acid sharp enough to dissolve worked metal on the spot. Citrines are blunt, direct, and say exactly what they think without filtering it. That no-nonsense attitude works well on demolition sites, where their entire day consists of deciding a structure needs to come down and physically making sure it does. Off the job, their straightforward honesty makes them easy to read and reliable teammates who never dance around a point.``
 
 _``Interactions:``_
 ``Citrines tear down and salvage what other crews leave behind, handing usable metal to Amethysts for new builds. Smoky Quartzes usually prep a site before a Citrine moves in. Their bluntness clashes with Rose Quartzes, but Cherry Quartzes find it refreshing.``
-
 
 
 # JASPER [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
@@ -299,15 +304,15 @@ _``ATK:``_ +2
 _``DEF:``_ +1 (HP +2)
 _``SPD:``_ -1
 _``INT:``_ -2
-_``MAG:``_ -2
+_``MAG:``_ -3
 _``Signature Ability:``_ 
-`Body Hardening [PASSIVE]` - Jasper's form thickens and toughens, becoming dense and hard to crack. Every physical hit on her is reduced by 2 more. This doesn't apply to magic or elemental damage.
+`Body Hardening` [Base] [Physical] - Jasper's form is dense and hard to crack, and they put it between their crew and whatever is coming. Every physical hit on Jasper is reduced by 1 more.
+> - `Shoulder Check [3 SP] [REACTION]` - When an ally who is Near is hit by a <:Fight:1568035371974135940>FIGHT, Jasper takes the hit instead. Jasper's next <:Fight:1568035371974135940>FIGHT deals bonus damage equal to half the damage they took, up to +6.
 
-``A Clear Quartz shifts into a Jasper when they gravitate toward heavy physical labor, site security, and frontline protection work. They take on jobs that require raw durability and staying power, from guarding remote outposts to clearing heavy collapse hazards on dangerous worksites. Jaspers are built to take a beating and keep moving forward, serving as the physical shield for whatever crew they join. On the surface, Jaspers come across as loud, brash, and aggressive about getting the job done. Beneath that rough exterior, they carry a deep sense of responsibility for their teammates, actively putting themselves in harm's way so others don't have to take the hit. They are the ones who hold the line when an overhang gives way or a site security breach happens, ensuring everyone else makes it home in one piece.``
+``A Clear Quartz's Prism settles on Jasper when they gravitate toward heavy physical labor, site security, and frontline protection work. They take on jobs that require raw durability and staying power, from guarding remote outposts to clearing heavy collapse hazards on dangerous worksites. Jaspers are built to take a beating and keep moving forward, serving as the physical shield for whatever crew they join. On the surface, Jaspers come across as loud, brash, and aggressive about getting the job done. Beneath that rough exterior, they carry a deep sense of responsibility for their teammates, actively putting themselves in harm's way so others don't have to take the hit. They are the ones who hold the line when an overhang gives way or a site security breach happens, ensuring everyone else makes it home in one piece.``
 
 _``Interactions:``_
 ``Jaspers guard remote outposts and dangerous worksites, standing between the crew and whatever might go wrong. They work beside Almandines in collapses and protect Zebra Jasper treks through hostile land. Rose Quartzes are usually the only ones who can get a Jasper to admit she's tired.``
-
 
 
 # MILKY QUARTZ [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
@@ -316,33 +321,35 @@ _``ATK:``_ -2
 _``DEF:``_ +1 (HP +2)
 _``SPD:``_ -2
 _``INT:``_ 0
-_``MAG:``_ 0
+_``MAG:``_ -1
 _``Signature Ability:``_ 
-`Sleep Inducement` - Milky Quartz can breathe out a soft, pale mist that pulls others toward sleep.
-> - `Milky Mist [4 SP]` - Mist spreads across the battlefield. Every enemy resists with INT. Those who fail fall <:Asleep:1569712124043857941>Asleep for 2 turns, and any damage wakes them. Allies in the mist don't fall asleep unless they choose to, and heal 1d4 instead.
+`Sleep Inducement` [Enhanced] [Enchantments] - Milky Quartz breathes out a soft, pale mist that pulls others toward sleep. On an enemy, it stops a fight. On a friend, it's the best rest they'll get all week.
+> - `Milky Mist [4 SP]` - Mist spreads across the battlefield. Every enemy resists with INT or falls <:Asleep:1569712124043857941>Asleep for 2 turns, and any damage wakes them. Allies in the mist don't fall asleep unless they choose to, and heal 1d4 instead.
+> - `Power Nap [3 SP]` - One ally who is Near falls <:Asleep:1569712124043857941>Asleep until the start of their next turn, skipping it. When they wake, they heal 3d6.
 
-``A Clear Quartz shifts into a Milky Quartz when they gravitate toward caretaking, field recovery, and post-shift rest management. They run recovery wards, quiet quarters, and field clinics across frontier settlements, specializing in helping overworked crews wind down and recover from physical exhaustion. Easygoing, patient, and deeply gentle, a Milky Quartz treats proper rest as a serious skill, often taking the time to guide gems who don't know how to turn their minds off after a rough shift. They are legendary sleepers themselves, famous for taking nap breaks in the middle of quiet work hours and sleeping through background noise that would keep anyone else awake. Once a Milky Quartz goes out for the night, waking them up takes serious effort, leaving most crews to wonder why a gem built for restoration needs so much downtime of their own.``
+``A Clear Quartz's Prism settles on Milky Quartz when they gravitate toward caretaking, field recovery, and rest after long work. They run recovery wards, rest quarters, and field clinics across frontier settlements, specializing in helping overworked crews wind down and recover from physical exhaustion. Easygoing, patient, and deeply gentle, a Milky Quartz treats proper rest as a serious skill, often taking the time to guide gems who don't know how to turn their minds off after a rough day. They are legendary sleepers themselves, famous for taking nap breaks in the middle of slow work hours and sleeping through background noise that would keep anyone else awake. Once a Milky Quartz goes out for the night, waking them up takes serious effort, leaving most crews to wonder why a gem built for restoration needs so much downtime of their own.``
 
 _``Interactions:``_
-``Milky Quartzes run recovery wards and quiet quarters, taking in overworked crews once Celestines are done healing them. Carnelians and Amethysts are their most stubborn patients, since neither likes admitting they need rest. Rose Quartzes often help, keeping things friendly while the Milky Quartz keeps things quiet.``
-
+``Milky Quartzes run recovery wards and rest quarters, taking in overworked crews once Celestines are done healing them. Carnelians and Amethysts are their most stubborn patients, since neither likes admitting they need rest. Rose Quartzes often help, keeping things friendly while the Milky Quartz keeps the noise down.``
 
 
 # PRASIOLITE [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
-_``ATK:``_ -1
+_``ATK:``_ -2
 _``DEF:``_ 0
 _``SPD:``_ 0
-_``INT:``_ +2
-_``MAG:``_ -1
-_``ACT Bonus:``_ 
-`Assemble` - <:Act:1568035453842751618>ACTs that build or put together tech from parts on hand are especially effective for her. She never needs a manual or blueprint.
+_``INT:``_ +1
+_``MAG:``_ -2
+_``Signature Ability:``_ 
+`Rapid Assembly` [Base] [Physical] - Prasiolite builds working gadgets out of scrap in seconds. They start a battle with 2 Parts and gain 1 whenever a machine, construct, weapon, or barrier on the field is destroyed or Disarmed, up to 4. Each gadget is used once.
+> - `Snare [2 SP, 1 Part]` - Prasiolite sets a snare. The first enemy who moves to Near is <:Stuck:1569710918638510141>Stuck for 2 turns.
+> - `Flashbang [2 SP, 1 Part]` - Every enemy who is Near resists with SPD or is <:Blinded:1568081577429176350>Blinded until the end of their next turn.
+> - `Patch Kit [1 SP, 1 Part]` - One ally heals 2d4, or one machine on Prasiolite's side is repaired for 2d4.
 
-``A Clear Quartz shifts into a Prasiolite when she gravitates toward hands-on technical construction and assembling gem tech across the United Frontier. Instead of spending time studying schematics or measuring layouts, she works by raw instinct, assembling complex machinery straight out of the box or off the scrap pile. She is the builder crews call when an entire installation needs its tech systems put together from scratch on a tight deadline. Prasiolites are hardware enthusiasts through and through, taking clear pride in going from a mess of loose gears and wiring to a fully operational machine in record time. On breaks, she is the type to talk your ear off about new tech releases, lab prototypes, and hardware design. Her knack for seeing how individual components fit into the big picture makes her a huge asset on any job site where building things quickly and correctly matters.``
+``A Clear Quartz's Prism settles on Prasiolite when they gravitate toward hands-on technical construction and assembling gem tech across the United Frontier. Instead of spending time studying schematics or measuring layouts, she works by raw instinct, assembling complex machinery straight out of the box or off the scrap pile. She is the builder crews call when an entire installation needs its tech systems put together from scratch on a tight deadline. Prasiolites are hardware enthusiasts through and through, taking clear pride in going from a mess of loose gears and wiring to a fully operational machine in record time. On breaks, she is the type to talk your ear off about new tech releases, lab prototypes, and hardware design. Her knack for seeing how individual components fit into the big picture makes her a huge asset on any job site where building things quickly and correctly matters.``
 
 _``Interactions:``_
 ``Prasiolites put together the tech for new installations while Amethysts build the structure around it. Cherry Quartzes inspect their work, and Prasiolites are known for grumbling at how slow the inspection is. Goshenites at the Northstar Research Institute often call one in to build their equipment.``
-
 
 
 # ROSE QUARTZ [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
@@ -351,16 +358,16 @@ _``ATK:``_ -2
 _``DEF:``_ 0
 _``SPD:``_ 0
 _``INT:``_ 0
-_``MAG:``_ 0
+_``MAG:``_ -1
 _``Signature Ability:``_ 
-`Empathy` - Rose Quartz can sense and influence the emotional states of gems and organics around her.
-> - `Calm Heart [2 SP]` - Rose Quartz ends one emotion-based status, like <:Frightened:1568074311229644951>Frightened or <:Charged:1568077100014112898>Charged, on anyone, ally or enemy.
+`Empathy` [Base] [Enchantments] - Rose Quartz feels what the gems around them feel, and can take some of it on themself. Statuses on Rose Quartz last half as long, rounded down, to at least 1 turn, and they can't be <:Frightened:1568074311229644951>Frightened or Charmed.
+> - `Take It On [2 SP]` - Every negative status on one ally who is Near moves onto Rose Quartz.
+> - `Group Hug [3 SP]` - Every ally who is Near heals 1d6 and gains +1 DEF until the end of the round.
 
-``A Clear Quartz shifts into a Rose Quartz when she gravitates toward community-focused work, social support, and frontline morale management. She spends her time where people gather, working in settlement hubs, active mess halls, or housing quarters, any job that keeps her right in the middle of the group. Rose Quartzes hate being alone and thrive on group energy, making them the heart of whatever community or crew they land in. She is rowdy, open, and intensely warm, bringing a loud, welcoming presence that brings people together. Because she is constantly tuned into the emotions of those around her, she catches personal stress, hidden worries, or rising arguments long before they turn into actual problems. She is usually the first person to step in with a harsh reality check or a loud laugh to clear the tension, keeping the crew close and making sure no one gets left to struggle on their own.``
+``A Clear Quartz's Prism settles on Rose Quartz when they gravitate toward community-focused work, social support, and frontline morale management. She spends her time where people gather, working in settlement hubs, active mess halls, or housing quarters, any job that keeps her right in the middle of the group. Rose Quartzes hate being alone and thrive on group energy, making them the heart of whatever community or crew they land in. She is rowdy, open, and intensely warm, bringing a loud, welcoming presence that brings people together. Because she is constantly tuned into the emotions of those around her, she catches personal stress, hidden worries, or rising arguments long before they turn into actual problems. She is usually the first person to step in with a harsh reality check or a loud laugh to clear the tension, keeping the crew close and making sure no one gets left to struggle on their own.``
 
 _``Interactions:``_
 ``Rose Quartzes keep settlements and crews together, working in mess halls and housing hubs where everyone gathers. They're close with Milky Quartzes, and are often the only gems who can get a Jasper or a Carnelian to rest. Most new arrivals to a settlement meet a Rose Quartz before anyone else.``
-
 
 
 # SMOKY QUARTZ [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
@@ -369,30 +376,30 @@ _``ATK:``_ 0
 _``DEF:``_ +1 (HP +2)
 _``SPD:``_ -1
 _``INT:``_ -1
-_``MAG:``_ -1
+_``MAG:``_ -2
 _``Signature Ability:``_ 
-`Vibrokinesis` - Smoky Quartz can create, shape, and control vibrations from her body or through direct contact with a surface or object.
-> - `Tremor [3 SP]` - Smoky Quartz shakes the ground, dealing 1d6 + MAG damage to every enemy who is Near.
+`Vibrokinesis` [Base] [Elements] - Smoky Quartz sends vibrations through rock and soil, enough to test a foundation, loosen packed earth, or crack the floor wide open.
+> - `Fault Zone [3 SP]` - Smoky Quartz cracks the floor in front of the enemy for 3 rounds. Any enemy who moves to Near takes 1d8 damage and is Knocked Down. They resist with SPD to take half and stay standing.
+> - `Cave-In [3 SP]` - Only indoors, underground, or beside rock. One enemy who is Near resists with SPD or takes 2d6 damage and is <:Stuck:1569710918638510141>Stuck for 1 turn.
 
-``A Clear Quartz shifts into a Smoky Quartz when she gravitates toward heavy, grounded labor like excavation, demolition prep, and foundation work. She handles tasks that require a direct feel for the terrain, using her vibrations to check stone stability, loosen packed earth, or crack stubborn rock layers before heavy equipment moves in. Smoky Quartzes are right at home in deep soil, dusty worksites, and underground shafts. She is down-to-earth, relaxed, and easy to laugh with on the job. No matter how tough, dusty, or miserable a shift gets, a Smoky Quartz keeps her balance and uses her quick humor to keep everyone's spirits up. Her steady nature and physical connection to the ground make her a reliable presence on any crew, keeping the work moving without letting the stress get to her or the people working beside her.``
+``A Clear Quartz's Prism settles on Smoky Quartz when they gravitate toward heavy labor like excavation, demolition prep, and foundation work. She handles tasks that require a direct feel for the terrain, using her vibrations to check stone stability, loosen packed earth, or crack stubborn rock layers before heavy equipment moves in. Smoky Quartzes are right at home in deep soil, dusty worksites, and underground shafts. She is down-to-earth, relaxed, and easy to laugh with on the job. No matter how tough, dusty, or miserable a job gets, a Smoky Quartz keeps her balance and uses her quick humor to keep everyone's spirits up. Her calm nature and feel for the earth make her a reliable presence on any crew, keeping the work moving without letting the stress get to her or the people working beside her.``
 
 _``Interactions:``_
 ``Smoky Quartzes test and loosen the earth before Citrines tear down or Amethysts build. They often work with Carnelians on drilling sites and join Zebra Jaspers on long treks. Most crews like having one along, since she makes both the dust and the mood easier to deal with.``
-
 
 
 # ZEBRA JASPER [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
 _``ATK:``_ +2
 _``DEF:``_ 0
-_``SPD:``_ 0
-_``INT:``_ -2
-_``MAG:``_ -2
+_``SPD:``_ +1
+_``INT:``_ -3
+_``MAG:``_ -3
 _``Signature Ability:``_ 
-`Ergokinesis [PASSIVE]` - Zebra Jasper channels kinetic energy into her limbs, putting far more force behind a strike, most often a kick. Each hit of her FIGHTs deals +1 damage.
-`Herd Bond [PASSIVE]` - As long as Zebra Jasper travels and fights alongside a bonded group, she gains +1 ATK for each ally Near her, up to +2. The bonus drops the moment the group splits up or she's left on her own.
+`Trailblazer` [Base] [Physical] - Zebra Jasper knows how to get a crew through anything, and out of anything. When Zebra Jasper's party chooses to flee a battle and Zebra Jasper can still act, the escape always works and nobody is left behind.
+> - `Stampede [3 SP]` - Zebra Jasper charges straight through the enemy line, moving from Near to Behind them or back. Every enemy who is Near when the charge starts takes 1d8 damage.
 
-``A Clear Quartz shifts into a Zebra Jasper when they are drawn toward working as wilderness guides, leading crews through caves, storms, unmapped terrain, and disorienting badlands, and open-plains trek leaders. Whenever a crew needs to cross exposed badlands, sprawling savannahs, or unmapped frontier territory where hostile wildlife or sudden weather poses a threat, a Zebra Jasper leads the way. They generally like jobs where they can spend their days outdoors navigating rough country with a crew. They thrive on the open trail, matching their high physical stamina with a keen eye for terrain hazards. A Zebra Jasper stays aware of the whole group's pace, making sure nobody lags behind or gets separated in blinding dust or tall brush.``
+``A Clear Quartz's Prism settles on Zebra Jasper when they are drawn toward working as wilderness guides, leading crews through caves, storms, unmapped terrain, and disorienting badlands, and open-plains trek leaders. Whenever a crew needs to cross exposed badlands, sprawling savannahs, or unmapped frontier territory where hostile wildlife or sudden weather poses a threat, a Zebra Jasper leads the way. They generally like jobs where they can spend their days outdoors navigating rough country with a crew. They thrive on the open trail, matching their high physical stamina with a keen eye for terrain hazards. A Zebra Jasper stays aware of the whole group's pace, making sure nobody lags behind or gets separated in blinding dust or tall brush.``
 
 _``Interactions:``_
 ``Zebra Jaspers guide crews through storms, caves, and unmapped land, with Jaspers protecting the group and Carnelians handling the heat. Labradorites rely on their trail notes to map new territory. Once a crew has crossed the badlands with a Zebra Jasper, they usually ask for the same one next time.``
@@ -689,3 +696,23 @@ _``Latent Ability:``_
 
 _``Interactions:``_
 ``Specialty Pearls tend to pair up with a gem of the type they resemble, and the two often become close friends. Iolites and Astrophyllites see a lot of them, since a Specialty Pearl has two possible paths from the day they emerge. Gempire Specialty Pearls who reach the Frontier are often surprised to learn nobody here is bidding on them.``
+
+
+# RUBY [UNITED FRONTIER GEM-TYPE]
+_``Rank:``_ [ NONE ]
+**``BASE STATS``**
+_``HP:``_ 28
+_``ATK:``_ 8
+_``DEF:``_ 4
+_``SPD:``_ 5
+_``INT:``_ 2
+_``MAG:``_ 3
+_``Signature Ability:``_ 
+`Boiling Point` [Base] [Elements] - Ruby runs hot, and gets hotter the harder they push. They gain 1 Heat each time they <:Fight:1568035371974135940>FIGHT and each time they take damage, up to 5. At 3 Heat or more, they gain +1 ATK. If Ruby starts a turn at 5 Heat and doesn't Overheat on that turn, the heat vents on its own: they lose that turn and drop to 0 Heat.
+> - `Overheat [2 SP]` - Needs 5 Heat. For this turn, each hit of Ruby's <:Fight:1568035371974135940>FIGHTs deals +3 Fire damage, and Ruby takes 1d6 damage from the heat. Heat drops to 0.
+> - `Cool Down [1 SP]` - Ruby lets off steam and drops 2 Heat.
+
+``Frontier Rubies are Olympians. Every few years, the colonies send their best to the Frontier Games, the one event every fold stops to watch, and Rubies win more of them than any other gem. Between Games, they play in the city and colony leagues, train younger athletes, and run the gyms. A Ruby's heat climbs with every round they play, and the best of them know exactly how far they can push it before they have to let it out. Rubies are loud, proud, and terrible losers, though most of them are the first to shake hands afterwards.``
+
+_``Interactions:``_
+``Rubies travel to the Games on Nephrite ships, and Hematites broadcast every event to every colony. Scapolites play the opening and closing shows. Milky Quartzes look after the Rubies once the Games are over, which usually means making them rest.``

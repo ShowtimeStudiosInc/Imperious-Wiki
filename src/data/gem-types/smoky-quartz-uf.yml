@@ -18,27 +18,39 @@ stats: null
 abilities:
   - section: Signature Ability
     name: Vibrokinesis
-    tags: []
+    tags:
+      - Base
+      - Elements
     cost: null
+    category: offensive
     text: >-
-      Smoky Quartz can create, shape, and control vibrations from her body or through direct contact with a surface or
-      object.
+      Smoky Quartz sends vibrations through rock and soil, enough to test a foundation, loosen packed earth, or crack
+      the floor wide open.
     moves:
-      - name: Tremor
+      - name: Fault Zone
+        tags:
+          - 3 SP
+        cost: 3
+        category: debuff
+        text: >-
+          Smoky Quartz cracks the floor in front of the enemy for 3 rounds. Any enemy who moves to Near takes 1d8 damage
+          and is Knocked Down. They resist with SPD to take half and stay standing.
+      - name: Cave-In
         tags:
           - 3 SP
         cost: 3
         category: offensive
-        text: Smoky Quartz shakes the ground, dealing 1d6 + MAG damage to every enemy who is Near.
+        text: >-
+          Only indoors, underground, or beside rock. One enemy who is Near resists with SPD or takes 2d6 damage and is
+          <:Stuck:1569710918638510141>Stuck for 1 turn.
 role: >-
-  A Clear Quartz shifts into a Smoky Quartz when she gravitates toward heavy, grounded labor like excavation, demolition
+  A Clear Quartz's Prism settles on Smoky Quartz when they gravitate toward heavy labor like excavation, demolition
   prep, and foundation work. She handles tasks that require a direct feel for the terrain, using her vibrations to check
   stone stability, loosen packed earth, or crack stubborn rock layers before heavy equipment moves in. Smoky Quartzes
   are right at home in deep soil, dusty worksites, and underground shafts. She is down-to-earth, relaxed, and easy to
-  laugh with on the job. No matter how tough, dusty, or miserable a shift gets, a Smoky Quartz keeps her balance and
-  uses her quick humor to keep everyone's spirits up. Her steady nature and physical connection to the ground make her a
-  reliable presence on any crew, keeping the work moving without letting the stress get to her or the people working
-  beside her.
+  laugh with on the job. No matter how tough, dusty, or miserable a job gets, a Smoky Quartz keeps her balance and uses
+  her quick humor to keep everyone's spirits up. Her calm nature and feel for the earth make her a reliable presence on
+  any crew, keeping the work moving without letting the stress get to her or the people working beside her.
 interactions: >-
   Smoky Quartzes test and loosen the earth before Citrines tear down or Amethysts build. They often work with Carnelians
   on drilling sites and join Zebra Jaspers on long treks. Most crews like having one along, since she makes both the
@@ -53,6 +65,6 @@ modifiers:
   hp: 2
   spd: -1
   int: -1
-  mag: -1
+  mag: -2
 shiftOf: clear-quartz
-updated: '2026-11-18'
+updated: '2026-12-01'

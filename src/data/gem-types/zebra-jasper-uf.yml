@@ -17,25 +17,26 @@ height: 8'0"
 stats: null
 abilities:
   - section: Signature Ability
-    name: Ergokinesis
+    name: Trailblazer
     tags:
-      - PASSIVE
+      - Base
+      - Physical
     cost: null
+    category: mobility
     text: >-
-      Zebra Jasper channels kinetic energy into her limbs, putting far more force behind a strike, most often a kick.
-      Each hit of her FIGHTs deals +1 damage.
-    moves: []
-  - section: Signature Ability
-    name: Herd Bond
-    tags:
-      - PASSIVE
-    cost: null
-    text: >-
-      As long as Zebra Jasper travels and fights alongside a bonded group, she gains +1 ATK for each ally Near her, up
-      to +2. The bonus drops the moment the group splits up or she's left on her own.
-    moves: []
+      Zebra Jasper knows how to get a crew through anything, and out of anything. When Zebra Jasper's party chooses to
+      flee a battle and Zebra Jasper can still act, the escape always works and nobody is left behind.
+    moves:
+      - name: Stampede
+        tags:
+          - 3 SP
+        cost: 3
+        category: offensive
+        text: >-
+          Zebra Jasper charges straight through the enemy line, moving from Near to Behind them or back. Every enemy who
+          is Near when the charge starts takes 1d8 damage.
 role: >-
-  A Clear Quartz shifts into a Zebra Jasper when they are drawn toward working as wilderness guides, leading crews
+  A Clear Quartz's Prism settles on Zebra Jasper when they are drawn toward working as wilderness guides, leading crews
   through caves, storms, unmapped terrain, and disorienting badlands, and open-plains trek leaders. Whenever a crew
   needs to cross exposed badlands, sprawling savannahs, or unmapped frontier territory where hostile wildlife or sudden
   weather poses a threat, a Zebra Jasper leads the way. They generally like jobs where they can spend their days
@@ -53,8 +54,8 @@ credit: null
 modifiers:
   atk: 2
   def: 0
-  spd: 0
-  int: -2
-  mag: -2
+  spd: 1
+  int: -3
+  mag: -3
 shiftOf: clear-quartz
-updated: '2026-11-18'
+updated: '2026-12-01'

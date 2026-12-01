@@ -18,27 +18,45 @@ stats: null
 abilities:
   - section: Signature Ability
     name: Plasma Generation
-    tags: []
+    tags:
+      - Base
+      - Elements
     cost: null
+    category: offensive
     text: >-
-      Amethyst can create small streams of superheated plasma from her hands, hot enough to cut through metal cleanly or
-      fuse two pieces back together. Outside of combat, this lets her weld, cut, or reshape metal on the spot, no tools
-      needed.
+      Amethyst runs a stream of superheated plasma from their hands, hot enough to cut metal or melt two pieces into
+      one. The same heat that cuts can weld.
     moves:
-      - name: Plasma Torch
+      - name: Torch Cut
         tags:
-          - 1 SP
-        cost: 1
+          - 2 SP
+        cost: 2
         category: offensive
         text: >-
-          Amethyst cuts into a target she's touching for 1d6 + MAG Fire damage. She can also cut straight through a
-          metal barrier.
+          Amethyst cuts one target who is Near for 1d6 Fire damage, or 2d6 if the target is metal, a machine, a
+          construct, or wearing armor.
+      - name: Spot Weld
+        tags:
+          - 3 SP
+        cost: 3
+        category: debuff
+        text: >-
+          Amethyst welds one enemy who is Near to the floor or a wall. They resist with SPD or are
+          <:Stuck:1569710918638510141>Stuck for 2 turns.
+      - name: Reinforce
+        tags:
+          - 3 SP
+        cost: 3
+        category: buff
+        text: >-
+          Amethyst welds plating onto one ally's armor. That ally gains +2 DEF for 3 turns, and their armor can't be
+          broken while it lasts.
 role: >-
-  A Clear Quartz shifts into an Amethyst when they take a liking to welding, metalworking, and construction. They make
-  up most of the workers in shipyards and building sites across the frontier. They take a lot of pride in what they
+  A Clear Quartz's Prism settles on Amethyst when they take a liking to welding, metalworking, and construction. They
+  make up most of the workers in shipyards and building sites across the frontier. They take a lot of pride in what they
   build, often using their plasma to burn their name or a personal mark into metal beams before sealing them into walls.
   They are known for being loud, friendly, and easy to talk to. Work sites with Amethysts usually have music playing,
-  people joking around, and high energy that makes long, hard shifts go by much faster. They are usually the first ones
+  people joking around, and high energy that makes long, hard days go by much faster. They are usually the first ones
   called when a ship hull breaks open or a support beam snaps, since they can patch up structural damage using just
   their hands on short notice.
 interactions: >-
@@ -52,10 +70,9 @@ gemstone: /images/gemstones/amethyst-uf.svg
 credit: null
 modifiers:
   atk: 2
-  def: -1
-  hp: -2
-  spd: 0
-  int: -1
-  mag: -1
+  def: 0
+  spd: -1
+  int: -2
+  mag: -2
 shiftOf: clear-quartz
-updated: '2026-11-18'
+updated: '2026-12-01'

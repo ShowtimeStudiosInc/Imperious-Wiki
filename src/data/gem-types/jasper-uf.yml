@@ -19,14 +19,25 @@ abilities:
   - section: Signature Ability
     name: Body Hardening
     tags:
-      - PASSIVE
+      - Base
+      - Physical
     cost: null
+    category: defensive
     text: >-
-      Jasper's form thickens and toughens, becoming dense and hard to crack. Every physical hit on her is reduced by 2
-      more. This doesn't apply to magic or elemental damage.
-    moves: []
+      Jasper's form is dense and hard to crack, and they put it between their crew and whatever is coming. Every
+      physical hit on Jasper is reduced by 1 more.
+    moves:
+      - name: Shoulder Check
+        tags:
+          - 3 SP
+          - REACTION
+        cost: 3
+        category: defensive
+        text: >-
+          When an ally who is Near is hit by a <:Fight:1568035371974135940>FIGHT, Jasper takes the hit instead. Jasper's
+          next <:Fight:1568035371974135940>FIGHT deals bonus damage equal to half the damage they took, up to +6.
 role: >-
-  A Clear Quartz shifts into a Jasper when they gravitate toward heavy physical labor, site security, and frontline
+  A Clear Quartz's Prism settles on Jasper when they gravitate toward heavy physical labor, site security, and frontline
   protection work. They take on jobs that require raw durability and staying power, from guarding remote outposts to
   clearing heavy collapse hazards on dangerous worksites. Jaspers are built to take a beating and keep moving forward,
   serving as the physical shield for whatever crew they join. On the surface, Jaspers come across as loud, brash, and
@@ -48,6 +59,6 @@ modifiers:
   hp: 2
   spd: -1
   int: -2
-  mag: -2
+  mag: -3
 shiftOf: clear-quartz
-updated: '2026-11-18'
+updated: '2026-12-01'

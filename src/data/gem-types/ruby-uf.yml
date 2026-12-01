@@ -1,0 +1,66 @@
+name: Ruby
+slug: ruby-uf
+rank: null
+side: null
+faction: united-frontier
+kind: standard
+parent: null
+components: null
+variant: null
+era: null
+species: gem
+status: []
+traits: []
+court: null
+threatClass: null
+height: 3'10"
+stats:
+  hp: 28
+  atk: 8
+  def: 4
+  spd: 5
+  int: 2
+  mag: 3
+abilities:
+  - section: Signature Ability
+    name: Boiling Point
+    tags:
+      - Base
+      - Elements
+    cost: null
+    category: offensive
+    text: >-
+      Ruby runs hot, and gets hotter the harder they push. They gain 1 Heat each time they
+      <:Fight:1568035371974135940>FIGHT and each time they take damage, up to 5. At 3 Heat or more, they gain +1 ATK. If
+      Ruby starts a turn at 5 Heat and doesn't Overheat on that turn, the heat vents on its own: they lose that turn and
+      drop to 0 Heat.
+    moves:
+      - name: Overheat
+        tags:
+          - 2 SP
+        cost: 2
+        category: offensive
+        text: >-
+          Needs 5 Heat. For this turn, each hit of Ruby's <:Fight:1568035371974135940>FIGHTs deals +3 Fire damage, and
+          Ruby takes 1d6 damage from the heat. Heat drops to 0.
+      - name: Cool Down
+        tags:
+          - 1 SP
+        cost: 1
+        category: utility
+        text: Ruby lets off steam and drops 2 Heat.
+role: >-
+  Frontier Rubies are Olympians. Every few years, the colonies send their best to the Frontier Games, the one event
+  every fold stops to watch, and Rubies win more of them than any other gem. Between Games, they play in the city and
+  colony leagues, train younger athletes, and run the gyms. A Ruby's heat climbs with every round they play, and the
+  best of them know exactly how far they can push it before they have to let it out. Rubies are loud, proud, and
+  terrible losers, though most of them are the first to shake hands afterwards.
+interactions: >-
+  Rubies travel to the Games on Nephrite ships, and Hematites broadcast every event to every colony. Scapolites play the
+  opening and closing shows. Milky Quartzes look after the Rubies once the Games are over, which usually means making
+  them rest.
+description: null
+image: null
+gemstone: /images/gemstones/ruby-uf.svg
+credit: null
+updated: '2026-12-01'

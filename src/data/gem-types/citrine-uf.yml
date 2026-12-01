@@ -18,28 +18,37 @@ stats: null
 abilities:
   - section: Signature Ability
     name: Acid Generation
-    tags: []
+    tags:
+      - Base
+      - Elements
     cost: null
+    category: offensive
     text: >-
-      Citrine's body produces a mild acid that eats through metal on contact, weakening support beams, hull plates, or
-      wreckage fast enough to tear them apart by hand.
+      Citrine's body makes an acid that eats through metal, armor, and walls on contact. Citrine can't be affected by
+      Corrosion.
     moves:
-      - name: Acid Touch
+      - name: Strip
+        tags:
+          - 4 SP
+        cost: 4
+        category: debuff
+        text: >-
+          Citrine grabs one target who is Near. They resist with DEF. If they fail, their armor dissolves and stops
+          giving DEF for the rest of the battle. A target with no armor loses 2 DEF for 3 turns instead.
+      - name: Meltdown
         tags:
           - 2 SP
         cost: 2
         category: offensive
-        text: >-
-          Citrine burns a target she's touching for 2d4 + MAG Corrosive damage. Their DEF drops by 1 for 2 turns,
-          stacking up to 3 times.
+        text: Citrine melts one barrier, shield, construct, or machine for 2d6 damage, or any other target for 1d6.
 role: >-
-  A Clear Quartz shifts into a Citrine when they gravitate toward demolition and salvage work. They specialize in
+  A Clear Quartz's Prism settles on Citrine when they gravitate toward demolition and salvage work. They specialize in
   tearing down old structures, breaking apart wreckage, and stripping usable metal out of scrap piles that would
-  otherwise take a full crew days to clear using heavy machinery. The Prism shift gives them the exact tools for the
-  job, letting their body produce an acid sharp enough to dissolve worked metal on the spot. Citrines are blunt, direct,
-  and say exactly what they think without filtering it. That no-nonsense attitude works well on demolition sites, where
+  otherwise take a full crew days to clear using heavy machinery. The Prism gives them the exact tools for the job,
+  letting their body produce an acid sharp enough to dissolve worked metal on the spot. Citrines are blunt, direct, and
+  say exactly what they think without filtering it. That no-nonsense attitude works well on demolition sites, where
   their entire day consists of deciding a structure needs to come down and physically making sure it does. Off the job,
-  their straightforward honesty makes them easy to read and reliable teammates who never beat around the bush.
+  their straightforward honesty makes them easy to read and reliable teammates who never dance around a point.
 interactions: >-
   Citrines tear down and salvage what other crews leave behind, handing usable metal to Amethysts for new builds. Smoky
   Quartzes usually prep a site before a Citrine moves in. Their bluntness clashes with Rose Quartzes, but Cherry
@@ -54,6 +63,6 @@ modifiers:
   hp: -2
   spd: 0
   int: -1
-  mag: -1
+  mag: -2
 shiftOf: clear-quartz
-updated: '2026-11-18'
+updated: '2026-12-01'

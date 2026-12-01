@@ -16,21 +16,34 @@ threatClass: null
 height: 8'0"
 stats: null
 abilities:
-  - section: ACT Bonus
-    name: Spot the Flaw
-    tags: []
+  - section: Signature Ability
+    name: Defect Sight
+    tags:
+      - Minor
+      - Visions
     cost: null
-    text: Cherry Quartz studies one enemy or structure for a weak point. The next hit an ally lands on it deals +3 damage.
-    moves: []
+    category: utility
+    text: >-
+      Cherry Quartz sees the flaw in anything, from a bad weld to a lie in a disguise. Illusions, holograms, and
+      disguises don't fool them.
+    moves:
+      - name: Red Tag
+        tags:
+          - 2 SP
+        cost: 2
+        category: debuff
+        text: >-
+          Cherry Quartz tags the weak point on one target who is Near or Far. The next hit that lands on it, from
+          anyone, is a critical hit.
 role: >-
-  A Clear Quartz shifts into a Cherry Quartz when they show a sharp mind for catching small mistakes, flaws, and errors
-  before anyone else notices. They handle quality assurance, safety inspections, and final reviews across Frontier
-  shipyards, factories, and construction sites. Nothing gets put into service or handed over for public use until a
-  Cherry Quartz has gone over it with a fine-tooth comb. They are direct, blunt, and don't bother sugarcoating their
-  findings when pointing out a bad weld or flawed blueprint. Because of their strict standards, people can sometimes
-  find them tough to deal with at first. However, crew members know that a Cherry Quartz's honest critique is what keeps
-  everyone safe, and those who earn their respect have a reliable teammate who will always catch a problem before it
-  turns into a disaster.
+  A Clear Quartz's Prism settles on Cherry Quartz when they show a sharp mind for catching small mistakes, flaws, and
+  errors before anyone else notices. They handle quality assurance, safety inspections, and final reviews across
+  Frontier shipyards, factories, and construction sites. Nothing gets put into service or handed over for public use
+  until a Cherry Quartz has gone over it with a fine-tooth comb. They are direct, blunt, and don't bother sugarcoating
+  their findings when pointing out a bad weld or flawed blueprint. Because their standards are so high, people can
+  sometimes find them tough to deal with at first. However, crew members know that a Cherry Quartz's honest critique is
+  what keeps everyone safe, and those who earn their respect have a reliable teammate who will always catch a problem
+  before it turns into a disaster.
 interactions: >-
   Cherry Quartzes inspect the work of nearly every other Quartz, from Amethyst welds to Prasiolite wiring. Plenty of
   crews dread seeing one walk onto a site, but buildings rarely fail after she signs off. Cherry Quartzes and Citrines
@@ -44,7 +57,7 @@ modifiers:
   def: -1
   hp: -2
   spd: 0
-  int: 3
-  mag: -1
+  int: 2
+  mag: -2
 shiftOf: clear-quartz
-updated: '2026-11-18'
+updated: '2026-12-01'
