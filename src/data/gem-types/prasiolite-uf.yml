@@ -48,18 +48,15 @@ abilities:
         category: defensive
         text: One ally heals 2d4, or one machine on Prasiolite's side is repaired for 2d4.
 role: >-
-  A Clear Quartz's Prism settles on Prasiolite when they gravitate toward hands-on technical construction and assembling
-  gem tech across the United Frontier. Instead of spending time studying schematics or measuring layouts, she works by
-  raw instinct, assembling complex machinery straight out of the box or off the scrap pile. She is the builder crews
-  call when an entire installation needs its tech systems put together from scratch on a tight deadline. Prasiolites are
-  hardware enthusiasts through and through, taking clear pride in going from a mess of loose gears and wiring to a fully
-  operational machine in record time. On breaks, she is the type to talk your ear off about new tech releases, lab
-  prototypes, and hardware design. Her knack for seeing how individual components fit into the big picture makes her a
-  huge asset on any job site where building things quickly and correctly matters.
+  Prasiolites assemble gem tech. They put together the machinery for new installations from parts straight out of the
+  box or off the scrap pile, working by instinct instead of schematics. Crews call a Prasiolite when a whole
+  installation needs its systems built on a tight deadline. In a fight, the same skill lets them build one-use gadgets
+  from whatever is lying around. Most Prasiolites love hardware and will talk about new tech for as long as anyone
+  listens.
 interactions: >-
   Prasiolites put together the tech for new installations while Amethysts build the structure around it. Cherry Quartzes
-  inspect their work, and Prasiolites are known for grumbling at how slow the inspection is. Goshenites at the Northstar
-  Research Institute often call one in to build their equipment.
+  inspect their work, which Prasiolites find slow. Ocean Jaspers install their work on the sea floor, and Goshenites at
+  the Northstar Research Institute often call one in to build their equipment.
 description: null
 image: null
 gemstone: /images/gemstones/prasiolite-uf.svg

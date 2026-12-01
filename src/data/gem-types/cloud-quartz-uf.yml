@@ -60,16 +60,14 @@ abilities:
       when it's unlocked.
     moves: []
 role: >-
-  A Clear Quartz's Prism settles on Cloud Quartz when they're drawn to weather work. Cloud Quartzes run the weather
-  offices on Hades 9 and on every colony, sending out a forecast each morning so farmers, pilots, and trek crews know
-  what they're in for. A colony hidden in a fold of space gets weather that doesn't act like anyone else's, so each one
-  needs its own Cloud Quartz who knows its habits. When a harvest needs rain or a landing needs clear skies, the office
-  calls it in, within limits the High Council sets and argues about every year. Most Cloud Quartzes are soft-spoken and
-  a little dreamy, and spend long hours on weather towers watching the sky.
+  Cloud Quartzes run the weather offices on Hades 9 and on every colony. They send out a forecast each morning for
+  farmers, pilots, and trek crews, and when a harvest needs rain or a landing needs clear skies, they can call the
+  weather in, within limits the High Council sets. Each colony sits in its own fold of space and has its own weather, so
+  each needs a Cloud Quartz who knows it well. Most are soft-spoken and a little dreamy, and spend long hours on weather
+  towers watching the sky.
 interactions: >-
   Hematites read Cloud Quartz forecasts on Frontier Broadcasting every morning. Nephrites won't open a fold without
-  one's report, and Aventurines put in requests for rain the way other gems order supplies. A Cloud Quartz with a wrong
-  forecast usually hears about it first in a Chrysoberyl's pub.
+  one's report, and Aventurines send them requests for rain.
 description: null
 image: null
 gemstone: /images/gemstones/cloud-quartz-uf.svg

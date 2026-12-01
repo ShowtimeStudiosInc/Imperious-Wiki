@@ -53,15 +53,13 @@ abilities:
       and SP costs are set when it's unlocked.
     moves: []
 role: >-
-  Now and then, the roulette wheel lands on a Pearl who looks like a different gem-type entirely. In the Gempire, a
-  Pearl like that would be sold at auction, which most Frontier gems find a bit grim. Here, a Specialty Pearl usually
-  ends up learning the trade of the gem-type they resemble, often from a gem of that type who takes them under their
-  wing. Plenty go on to do that job for life. Others try it, decide it isn't for them, and do something else entirely,
-  which nobody minds.
+  Specialty Pearls are Pearls who emerge looking like another gem-type, and they can pick up that type's skills by
+  watching it work. Most learn the trade of the type they resemble, often from a gem of that type who takes them on as
+  an apprentice, and many do that job for life. Others try it, find it isn't for them, and choose something else.
 interactions: >-
-  Specialty Pearls tend to pair up with a gem of the type they resemble, and the two often become close friends. Iolites
-  and Astrophyllites see a lot of them, since a Specialty Pearl has two possible paths from the day they emerge. Gempire
-  Specialty Pearls who reach the Frontier are often surprised to learn nobody here is bidding on them.
+  Specialty Pearls usually pair with a gem of the type they resemble, and the two often become close friends. Iolites
+  and Astrophyllites see a lot of them, since a Specialty Pearl has two paths open from the start. Specialty Pearls from
+  the Gempire, where they are sold at auction, find the Frontier's way very different.
 description: null
 image: null
 gemstone: /images/gemstones/specialty-pearl-uf.svg

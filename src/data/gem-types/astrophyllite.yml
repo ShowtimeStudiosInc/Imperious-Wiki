@@ -38,14 +38,16 @@ abilities:
       <:Frightened:1568074311229644951>Frightened allies Near her shake it off at the start of their turn.
     moves: []
 role: >-
-  Astrophyllite work as career counselors across the United Frontier, meeting with young gems as they approach adulthood
-  to help them choose which school and trade path fits them best.
+  Astrophyllites are career counselors. They meet young gems as they near adulthood and help them choose which school to
+  finish in and which trade to follow. They also see adults whose path has fallen through and who need to choose a new
+  one. An Astrophyllite is good at reading what a gem is suited for, even when the gem has their heart set on something
+  else.
 interactions: >-
-  Astrophyllites take students from Iolites as they near adulthood and help them choose a school and trade. They spend
-  more time with young Clear Quartzes than with anyone else, since a Quartz's job depends on the path she picks. When a
-  path falls through, many gems end up back in an Astrophyllite's office.
+  Astrophyllites take students from Iolites as they near adulthood. They see young Clear Quartzes more than anyone,
+  since a Quartz's job depends on the path they pick. Adults whose careers fall through often end up back in an
+  Astrophyllite's office.
 description: null
 image: null
 gemstone: /images/gemstones/astrophyllite.svg
 credit: null
-updated: '2026-11-18'
+updated: '2026-12-01'

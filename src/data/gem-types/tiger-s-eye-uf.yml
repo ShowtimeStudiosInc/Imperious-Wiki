@@ -54,16 +54,15 @@ abilities:
     text: Tiger's Eye may learn to move between Near and Far once per round without using their turn.
     moves: []
 role: >-
-  A Clear Quartz's Prism settles on Tiger's Eye when they're drawn to night work and keeping the peace. Tiger's Eyes are
-  the Frontier's night constables. They walk city streets and colony walkways after dark, check that doors are locked,
-  take in lost property, and see gems home after a long night out. The Frontier has no army and very little crime, so
-  most of what they handle is noise, arguments outside pubs, and the odd theft. When they do chase someone, they wait
-  for the right moment to close in. Tiger's Eyes are proud and a bit showy, and love being called the Frontier's big
-  cats.
+  Tiger's Eyes are night constables. They walk city streets and colony walkways after dark, check that doors are locked,
+  take in lost property, and see gems home after a late night. The Frontier has no army and little crime, so most of
+  their work is noise, arguments outside pubs, and the odd theft. They see well in the dark and are patient on a chase,
+  waiting for the right moment to close in. Tiger's Eyes are proud and a bit showy, and like being called the Frontier's
+  big cats.
 interactions: >-
   Tiger's Eyes take over the streets when the sun goes down, and Chrysoberyls know them well, since closing time is
-  their busiest hour. Labradorites help them get lost property back to its owner. Milky Quartzes running night wards are
-  always glad to see one walk past.
+  their busiest hour. Labradorites help them return lost property. Milky Quartzes on night wards are glad to see one
+  walk past.
 description: null
 image: null
 gemstone: /images/gemstones/tiger-s-eye-uf.svg

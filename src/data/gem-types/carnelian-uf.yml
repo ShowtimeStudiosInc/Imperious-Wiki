@@ -34,18 +34,14 @@ abilities:
         category: defensive
         text: Carnelian heals 1d6 for every round that has passed, up to 4d6. Once per battle.
 role: >-
-  A Clear Quartz's Prism settles on Carnelian when they're drawn toward work in deserts, arid badlands, and scorched
-  planet surfaces. They take on the outdoor labor jobs that would wear down almost any other gem, handling heavy
-  clearing, surface drilling, and road building under harsh suns and heatwaves. While other crews have to rotate out to
-  avoid overheating, Carnelians can stay on-site all day without losing their footing or slowing down. They tend to be
-  tough, stubborn, and relaxed about harsh living conditions. Most Carnelians enjoy the wide-open space of desert
-  colonies and prefer the dry heat over indoor work stations. Off the clock, many of them stick around the sand dunes to
-  build detailed sand structures and small sculptures, taking time to carve out little temporary landmarks around their
-  campsites just for fun.
+  Carnelians work in deserts, badlands, and scorched planet surfaces. They take on the outdoor labor that wears other
+  gems down, from heavy clearing and surface drilling to road building under strong suns. Heat doesn't hurt them, and
+  they work harder the longer the day goes, so a Carnelian crew can stay on site long after other crews have had to
+  rotate out. They are tough and stubborn, and many spend their evenings building small sand sculptures around their
+  camps.
 interactions: >-
-  Carnelians work the desert jobs other crews have to rotate out of, often beside Smoky Quartzes on drilling sites and
-  Zebra Jaspers who guide them across the badlands. Milky Quartzes worry about them, since a Carnelian rarely admits she
-  needs a break. Most would rather finish the road first.
+  Carnelians work drilling sites beside Smoky Quartzes and cross the badlands with Zebra Jasper guides. Milky Quartzes
+  worry about them, since a Carnelian rarely admits they need a break.
 description: null
 image: null
 gemstone: /images/gemstones/carnelian-uf.svg

@@ -46,16 +46,14 @@ abilities:
           Sardonyx calls a Routine and picks its Finale: Encore (the party's Star Gauge gains 4 marks), Curtain Call
           (every ally heals 2d4), or Showstopper (every enemy who is Near resists with INT or loses their next turn).
 role: >-
-  In the United Frontier, the roulette wheel can land on a Sardonyx all on their own, no fusion needed. Frontier
   Sardonyxes are showrunners. A Sardonyx comes up with a show, writes it, casts it, gets the set built, and nearly
-  always hosts it too. Most run a company of performers who rehearse together until they move as one, and a company
-  often dresses alike on stage. Gems live a long time, and so do Frontier shows. Some of the oldest have been running
-  every week since the first settlements, with the same Sardonyx out front, and colonies set their week by the night
-  their show is on.
+  always hosts it. Most run a company of performers who rehearse together until they move as one, and the company often
+  dresses alike on stage. Gems live a long time, so Frontier shows can run for a very long time too. Some of the oldest
+  have run every week since the first settlements, with the same Sardonyx in charge.
 interactions: >-
   Sardonyxes book touring Scapolites as guest acts and hire Prasiolites and Amethysts to build their sets. Hematites
-  broadcast the biggest shows to every colony, and a Sardonyx runs the opening night of every Frontier Games, with the
-  Rubies marching in. Smaller acts start out in Chrysoberyl pubs, hoping a Sardonyx is in the crowd.
+  broadcast the biggest shows to every colony, and a Sardonyx runs the opening night of every Frontier Games. Smaller
+  acts start out in Chrysoberyl pubs, hoping a Sardonyx is in the crowd.
 description: null
 image: null
 gemstone: /images/gemstones/sardonyx.svg

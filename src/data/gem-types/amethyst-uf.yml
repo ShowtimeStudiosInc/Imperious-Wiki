@@ -52,18 +52,14 @@ abilities:
           Amethyst welds plating onto one ally's armor. That ally gains +2 DEF for 3 turns, and their armor can't be
           broken while it lasts.
 role: >-
-  A Clear Quartz's Prism settles on Amethyst when they take a liking to welding, metalworking, and construction. They
-  make up most of the workers in shipyards and building sites across the frontier. They take a lot of pride in what they
-  build, often using their plasma to burn their name or a personal mark into metal beams before sealing them into walls.
-  They are known for being loud, friendly, and easy to talk to. Work sites with Amethysts usually have music playing,
-  people joking around, and high energy that makes long, hard days go by much faster. They are usually the first ones
-  called when a ship hull breaks open or a support beam snaps, since they can patch up structural damage using just
-  their hands on short notice.
+  Amethysts weld, cut, and build. They make up most of the crews in Frontier shipyards and construction sites, and they
+  are the first ones called when a ship hull splits or a support beam snaps, since they can cut, weld, and patch metal
+  with their hands. Many burn their name or a mark into a beam before it gets sealed into a wall. Amethyst crews are
+  loud and friendly, and there is usually music playing on any site they run.
 interactions: >-
-  Amethysts make up most of the crews in Frontier shipyards and building sites, working beside Prasiolites who install
-  the tech and Cherry Quartzes who inspect the welds. When a hull breaks or a beam snaps, they're the first called,
-  often alongside Almandines. A Cherry Quartz finding fault with an Amethyst's weld is the most common argument on any
-  site.
+  Amethysts build the structures that Prasiolites fill with tech, and Cherry Quartzes inspect their welds, which they
+  argue about on most sites. When a hull breaks or a beam snaps, they work beside Almandines. Citrines bring them
+  salvaged metal for new builds.
 description: null
 image: null
 gemstone: /images/gemstones/amethyst-uf.svg

@@ -64,18 +64,18 @@ abilities:
     text: Melanite may learn to go invisible outside of combat. Gems that are close to shattering can still see them.
     moves: []
 role: >-
-  Melanites serve as funeral directors in the United Frontier. When a gem is shattered, a Melanite is called in to
-  collect the shards, keep them safe, and plan the service with the gem's family and friends. They keep a record of
-  every gem they've laid to rest, and those records are often the only full account of a gem's life once they're gone.
-  Melanites are also called to med bays when a gem is badly cracked and not expected to recover, so they can sit with
-  them and prepare their family for what comes next. Because their work puts them close to every shattering in the
-  Frontier, Melanites are often the first to notice when too many gems are being lost in one place.
+  Melanites are funeral directors. When a gem is shattered, a Melanite collects the shards, keeps them safe, and plans
+  the service with the gem's family and friends. They keep a record of every gem they have laid to rest, and those
+  records are often the only full account of a gem's life once they're gone. Melanites are also called to med bays when
+  a gem is badly cracked and not expected to recover, so they can sit with them and prepare their family for what comes
+  next. Because their work brings them close to every shattering in the Frontier, Melanites are often the first to
+  notice when too many gems are being lost in one place.
 interactions: >-
   Melanites work with Seraphinites and Celestines when a patient can't be saved, and with Labradorites, who keep the
   records they write. Most gems feel uneasy around one, since their touch leaves things grey and they can tell when a
-  gem's end is near. Families who have lost someone tend to see them very differently.
+  gem's end is near. Families who have lost someone usually think much more kindly of them.
 description: null
 image: null
 gemstone: /images/gemstones/melanite.svg
 credit: null
-updated: '2026-11-18'
+updated: '2026-12-01'

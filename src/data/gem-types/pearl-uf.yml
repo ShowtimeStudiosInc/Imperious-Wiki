@@ -70,15 +70,14 @@ abilities:
       costs are set when it's unlocked.
     moves: []
 role: >-
-  In the United Frontier, a Pearl is just another spin of the roulette wheel. There are no Reefs, no Nacre, and nobody
-  to serve. Most Frontier Pearls end up as secure carriers, since anything inside a Pearl's gemstone is about as safe as
-  anything in the Frontier can be. Medicine, Council papers, sealed ballots, and family heirlooms all cross the folds in
-  a Pearl's pocket. Pearls who leave the Gempire for the Agency usually work as personal assistants for a while, until
-  they work out what they actually want to do now that the choice is theirs.
+  Pearls are secure carriers. Anything stored inside a Pearl's gemstone is very hard to steal or damage, so medicine,
+  Council papers, sealed ballots, and family heirlooms cross the folds in a Pearl's care. Frontier Pearls choose this
+  work, or any other, the same way any gem does. Pearls who leave the Gempire and reach the Agency usually work as
+  personal assistants for a while, until they decide what they want to do now that the choice is theirs.
 interactions: >-
-  Pearls carry sealed ballots to Kyanite counting halls, and records between colonies for Labradorites. They ride on
-  Nephrite ships more than anyone but Scapolites. Frontier-born Pearls get along well with Pearls who came over from the
-  Gempire, though both sides find the other's habits a little strange.
+  Pearls carry sealed ballots to Kyanite counting halls and records between colonies for Labradorites. They travel on
+  Nephrite ships more than anyone except Scapolites. Pearls from the Gempire and Pearls born in the Frontier often find
+  each other's habits strange.
 description: null
 image: null
 gemstone: /images/gemstones/pearl-uf.svg

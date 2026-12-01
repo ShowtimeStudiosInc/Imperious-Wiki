@@ -47,19 +47,18 @@ abilities:
     tags:
       - PASSIVE
     cost: null
-    text: Seraphinite can fly. While flying, she counts as Far to anyone on the ground.
+    text: Seraphinite can fly. While flying, she counts as Far to anyone who isn't flying.
     moves: []
 role: >-
-  Seraphinites hold the absolute highest medical authority across the United Frontier, functioning as hospital chief
-  administrators. They manage the overarching hospital facility, handle medical administration, coordinate systemic
-  healthcare policy, and oversee diagnostic leads like Celestines, who in turn direct teams of Doctors. Like Celestines,
-  they were never produced in the Gempire past Era 0.
+  Seraphinites run whole hospitals. They hold the highest medical rank in the United Frontier, set hospital policy,
+  handle its administration, and oversee the Celestines who lead each department. They are also the strongest healers in
+  the Frontier, able to repair severe damage and reverse light-form instability that no other gem can. Like Celestines,
+  they were made in Era 0, and the Gempire has not produced them since.
 interactions: >-
-  Seraphinites oversee whole hospitals, setting the policy that Celestines carry out and Arch-Angelites put into
-  practice. They work with Almandines on how disaster cases come in, and with Melanites when a patient can't be saved.
-  Like Celestines, they're Era 0 gems the Gempire can no longer make.
+  Seraphinites set the policy that Celestines carry out and Arch-Angelites put into practice. They plan with Almandines
+  how disaster cases reach the hospital, and call a Melanite when a patient can't be saved.
 description: null
 image: null
 gemstone: /images/gemstones/seraphinite.svg
 credit: null
-updated: '2026-11-18'
+updated: '2026-12-01'

@@ -42,17 +42,14 @@ abilities:
         category: offensive
         text: Citrine melts one barrier, shield, construct, or machine for 2d6 damage, or any other target for 1d6.
 role: >-
-  A Clear Quartz's Prism settles on Citrine when they gravitate toward demolition and salvage work. They specialize in
-  tearing down old structures, breaking apart wreckage, and stripping usable metal out of scrap piles that would
-  otherwise take a full crew days to clear using heavy machinery. The Prism gives them the exact tools for the job,
-  letting their body produce an acid sharp enough to dissolve worked metal on the spot. Citrines are blunt, direct, and
-  say exactly what they think without filtering it. That no-nonsense attitude works well on demolition sites, where
-  their entire day consists of deciding a structure needs to come down and physically making sure it does. Off the job,
-  their straightforward honesty makes them easy to read and reliable teammates who never dance around a point.
+  Citrines do demolition and salvage. They tear down old structures, break apart wreckage, and strip usable metal out of
+  scrap piles, work that would take a full crew days with heavy machinery. Their bodies make an acid that dissolves
+  metal and armor on contact, which is all the equipment they need. Citrines are blunt and say exactly what they think,
+  which suits a job that is mostly deciding what has to come down.
 interactions: >-
-  Citrines tear down and salvage what other crews leave behind, handing usable metal to Amethysts for new builds. Smoky
-  Quartzes usually prep a site before a Citrine moves in. Their bluntness clashes with Rose Quartzes, but Cherry
-  Quartzes find it refreshing.
+  Citrines tear down and salvage what other crews leave behind, and hand usable metal to Amethysts for new builds. Smoky
+  Quartzes usually prepare a site before a Citrine moves in. Their bluntness clashes with Rose Quartzes, but Cherry
+  Quartzes like it.
 description: null
 image: null
 gemstone: /images/gemstones/citrine-uf.svg

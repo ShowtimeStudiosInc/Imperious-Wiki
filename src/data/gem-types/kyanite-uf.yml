@@ -51,15 +51,14 @@ abilities:
           Nobody on either side can <:Fight:1568035371974135940>FIGHT until the end of the next round. SPELLs, ACTs, and
           items still work. Once per battle.
 role: >-
-  Kyanites are the United Frontier's returning officers. They run every election, from a city seat to the High Council,
-  setting up the polling halls, checking voters in, counting every ballot, and reading out the result. Every
-  officeholder in the Frontier takes their oath of office in front of a Kyanite, and the oath holds them to it for as
-  long as they serve. Between elections, Kyanites chair the High Council's sessions, where calling a recess is often the
-  only way to stop an argument. They are patient, formal, and very hard to lie to.
+  Kyanites run elections. They set up polling halls, check voters in, count every ballot, and read out the result, from
+  city seats up to the High Council. Every officeholder takes their oath of office in front of a Kyanite, and the oath
+  holds them for as long as they serve. Between elections, Kyanites chair High Council sessions. They are patient,
+  formal, and very hard to lie to.
 interactions: >-
-  Kyanites work from the voter lists Labradorites keep, and spend every campaign season fielding complaints from Zircons
-  on both sides. Hematites wait outside the counting hall for the result. Sapphires are kept well away from polling
-  halls, and Kyanites check.
+  Kyanites work from the voter lists Labradorites keep and hear complaints from Zircons on both sides every campaign
+  season. Hematites wait outside the counting hall for results. An old law keeps Sapphires out of polling halls, and
+  Kyanites enforce it.
 description: null
 image: null
 gemstone: /images/gemstones/kyanite-uf.svg

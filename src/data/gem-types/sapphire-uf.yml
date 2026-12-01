@@ -47,15 +47,14 @@ abilities:
         category: defensive
         text: One ally heals half the damage they took last round, rounded up, up to 12.
 role: >-
-  Sapphires are the United Frontier's accident investigators. When a bridge falls, a ship goes down, or a fire starts
-  with no clear cause, a Sapphire stands where it happened and watches it play out again. Their reports settle insurance
-  claims, catch builders who cut corners, and now and then clear a gem who was blamed for something they didn't do. The
-  Frontier remembers that Sapphires once saw the future, and the old laws barring them from polling halls were never
-  taken off the books. Sapphires are calm, polite, and thorough, and take their time before giving an answer.
+  Sapphires investigate accidents. When a bridge falls, a ship goes down, or a fire starts with no clear cause, a
+  Sapphire stands where it happened and watches the past play out again. Their reports settle insurance claims, catch
+  builders who cut corners, and sometimes clear a gem who was wrongly blamed. Sapphires are calm and thorough, and they
+  take their time before giving an answer.
 interactions: >-
-  Sapphires and Labradorites often work a case together, one reading the place and the other reading the objects in it.
-  Cherry Quartzes hate hearing that a Sapphire has been called to one of their sites. Kyanites still check that no
-  Sapphire comes near a polling hall.
+  Sapphires often work a case with a Labradorite, one reading the place and the other the objects in it. Cherry Quartzes
+  dislike hearing that a Sapphire has been called to one of their sites. An old law from when Sapphires were known for
+  seeing the future still keeps them out of polling halls.
 description: null
 image: null
 gemstone: /images/gemstones/sapphire-uf.svg

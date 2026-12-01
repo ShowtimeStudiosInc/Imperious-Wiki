@@ -9,14 +9,11 @@ _``MAG:``_ 6
 _``Signature Ability:``_ 
 `Healing` - Celestine can heal wounds and injuries at a stronger level than a standard Angelite, including cracks.
 > - `Restore [3 SP]` - Heals one ally for 2d6 + MAG, and mends their cracks.
-`Flight [PASSIVE]` - Celestine can fly without needing wings. While flying, she counts as Far to anyone on the ground.
+`Flight [PASSIVE]` - Celestine can fly without needing wings. While flying, she counts as Far to anyone who isn't flying.
 
-``Celestines are one of the primary medical authorities within each department of hospitals across the United Frontier. They manage multiple medical teams, overseeing a structure where an Arch-Angelite leads a specific team and standard Angelites make up its members. They hold one of the two highest medical ranks in each hospital, and have never been produced in the Gempire past Era 0.``
-
+``Celestines run the departments of hospitals across the United Frontier. Each one oversees several medical teams, with an Arch-Angelite leading each team and standard Angelites making up the rest. Celestines hold one of the two highest medical ranks in a hospital and answer only to the Seraphinite who runs it. They heal at a higher level than any Angelite and can mend cracks. They were made in Era 0, and the Gempire has not produced one since.``
 _``Interactions:``_
-``Celestines answer to Seraphinites and run teams led by Arch-Angelites, with standard Angelites as members. They work with Almandines, who bring patients in from disaster sites, and Milky Quartzes, who take over recovery once the healing is done. Gempire Celestites are copies of them, which some Celestines find flattering and others find a little strange.``
-
-
+``Celestines take their orders from Seraphinites and pass them down to Arch-Angelites. Almandines bring them patients from disaster sites, and Milky Quartzes take those patients over once the healing is done. The Gempire's Celestites were made from Era 0 records of Celestines, and some Celestines are curious to meet one.``
 # ALMANDINE [ERA 0] [UNITED FRONTIER GEM-TYPE]
 **``BASE STATS``**
 _``HP:``_ 30
@@ -26,17 +23,14 @@ _``SPD:``_ 6
 _``INT:``_ 6
 _``MAG:``_ 5
 _``Signature Ability:``_ 
-`Psychokinesis` - Almandine can move debris and shift her surroundings with her mind, sense where survivors are and how they are doing from a distance, and calm down panicked gems in an emergency. She always knows the HP and statuses of her allies. These abilities grow stronger with training and time on the job.
+`Psychokinesis` - Almandine can move debris and rearrange her surroundings with her mind, sense where survivors are and how they are doing from a distance, and calm down panicked gems in an emergency. She always knows the HP and statuses of her allies. These abilities grow stronger with training and time on the job.
 > - `Pull Clear [2 SP]` - Almandine lifts one ally out of danger, moving them Behind or Far and freeing them if they're <:Stuck:1569710918638510141>Stuck.
 _``Latent Ability:``_ 
 `Fire Generation` - Almandine may learn to create and control small fires with focus, or reignite a dying one, mostly to stop fires from spreading, clear a path, or provide heat in an emergency. Its moves and SP costs are set when it's unlocked.
 
-``Almandines serve as first responders within the United Frontier's emergency services. They arrive at disaster sites, collapsed structures, and other crisis situations to rescue trapped gems and manage the chaos around them. Despite doing life saving work, Almandines are one of the less recognized garnet types, quietly handling emergencies while flashier gems get the public attention. They are a humble garnet type and don't care for recognition beyond thanks from the gems they save.``
-
+``Almandines are first responders for the Frontier's emergency services. They go into collapsed buildings, disaster sites, and accidents to find trapped gems, get them out, and keep everyone else calm while it happens. Their minds let them move debris without touching it and tell from a distance who is still alive beneath it. Almandines get far less public credit than the healers they bring patients to, and most of them would rather it stayed that way.``
 _``Interactions:``_
-``Almandines bring rescued gems to Celestine-run hospitals and work disaster sites beside Blue Quartzes in floods and Jaspers in collapses. They rarely get thanked in public, since the Seraphinites and Celestines who heal the gems get the attention. Almandines are fine with that.``
-
-
+``Almandines take rescued gems to hospitals run by Celestines and Seraphinites. They work floods beside Blue Quartzes, collapses beside Jaspers, and fires beside Cactus Quartzes. After a disaster, they call in a Labradorite to return lost belongings to their owners.``
 # YELLOW TOURMALINE (CANARY) [SUB-TYPE OF TOURMALINE] [UNITED FRONTIER GEM-TYPE]
 **``BASE STATS``**
 _``HP:``_ 28
@@ -48,12 +42,9 @@ _``MAG:``_ 4
 _``ACT Bonus:``_ 
 `Bargain` - <:Act:1568035453842751618>ACTs that negotiate, haggle, or spot a fake, including holograms and disguises, are especially effective for her.
 
-``Yellow Tourmaline works as a broker and auctioneer, handling high value trades and appraisals for gems who don't trust anyone else with the math.``
-
+``Yellow Tourmalines are brokers and auctioneers. They handle large trades, value goods, and run auctions, and they are very good at spotting a fake, a forged record, or a disguise. Most gems with something valuable to buy or sell go through one, since a Yellow Tourmaline gets the price right and catches anything that isn't what it claims to be.``
 _``Interactions:``_
-``Yellow Tourmalines handle trades and appraisals for gems who don't trust anyone else with the math. Labradorites help them trace who owns what, and Cherry Quartzes check the goods before a big sale. Most large trades in the Frontier pass through one at some point.``
-
-
+``Yellow Tourmalines ask Labradorites to read the history of valuable goods before a sale, and Cherry Quartzes to check anything built before it goes up for auction. They book Nephrites to fly cargo between colonies. When a shipment arrives damaged, they call a Sapphire to find out what happened to it.``
 # SERAPHINITE [ERA 0] [UNITED FRONTIER GEM-TYPE]
 **``BASE STATS``**
 _``HP:``_ 34
@@ -66,14 +57,11 @@ _``Signature Ability:``_
 `Healing` - Seraphinite can heal wounds, repair severe physical trauma, and reverse light-form instability at an absolute masterclass level, surpassing even Celestines.
 > - `Restore [3 SP]` - Heals one ally for 3d6 + MAG, and mends their cracks.
 > - `Mass Restore [4 SP]` - Heals every ally who is Near for 2d6 + MAG, and mends their cracks.
-`Flight [PASSIVE]` - Seraphinite can fly. While flying, she counts as Far to anyone on the ground.
+`Flight [PASSIVE]` - Seraphinite can fly. While flying, she counts as Far to anyone who isn't flying.
 
-``Seraphinites hold the absolute highest medical authority across the United Frontier, functioning as hospital chief administrators. They manage the overarching hospital facility, handle medical administration, coordinate systemic healthcare policy, and oversee diagnostic leads like Celestines, who in turn direct teams of Doctors. Like Celestines, they were never produced in the Gempire past Era 0.``
-
+``Seraphinites run whole hospitals. They hold the highest medical rank in the United Frontier, set hospital policy, handle its administration, and oversee the Celestines who lead each department. They are also the strongest healers in the Frontier, able to repair severe damage and reverse light-form instability that no other gem can. Like Celestines, they were made in Era 0, and the Gempire has not produced them since.``
 _``Interactions:``_
-``Seraphinites oversee whole hospitals, setting the policy that Celestines carry out and Arch-Angelites put into practice. They work with Almandines on how disaster cases come in, and with Melanites when a patient can't be saved. Like Celestines, they're Era 0 gems the Gempire can no longer make.``
-
-
+``Seraphinites set the policy that Celestines carry out and Arch-Angelites put into practice. They plan with Almandines how disaster cases reach the hospital, and call a Melanite when a patient can't be saved.``
 # IOLITE [UNITED FRONTIER GEM-TYPE]
 **``BASE STATS``**
 _``HP:``_ 28
@@ -87,12 +75,9 @@ _``ACT Bonus:``_
 _``Latent Ability:``_ 
 `Memory Anchoring` - Iolite may learn to plant a strong mental cue in someone's mind that helps them recall a lesson later. Its moves and SP costs are set when it's unlocked.
 
-``Iolite work as teachers and tutors across the United Frontier's school system, guiding gem children through their education as they grow toward adulthood.``
-
+``Iolites are teachers and tutors in the Frontier's schools. Frontier gems emerge as children and take about twenty years to reach full height, and Iolites teach them for most of that time, from reading and history to how the colonies are run. They are patient, good at explaining a thing more than one way, and usually remember every student they have ever had.``
 _``Interactions:``_
-``Iolites teach young gems through their school years, then hand them to Astrophyllites as they near adulthood. Clear Quartz students keep them busiest, since a young Quartz may change direction more than once before settling on a type. Labradorites keep the records of every class an Iolite teaches.``
-
-
+``Iolites teach young gems through their school years, then send them on to Astrophyllites as they near adulthood. Young Clear Quartzes keep them busiest, since a Quartz may change direction more than once before their Prism settles. Labradorites keep the records of every class an Iolite teaches.``
 # ASTROPHYLLITE [UNITED FRONTIER GEM-TYPE]
 **``BASE STATS``**
 _``HP:``_ 28
@@ -106,12 +91,9 @@ _``ACT Bonus:``_
 _``Latent Ability:``_ 
 `Serene Presence [PASSIVE]` - Astrophyllite may learn to give off an aura that eases the nerves of those around her. <:Frightened:1568074311229644951>Frightened allies Near her shake it off at the start of their turn.
 
-``Astrophyllite work as career counselors across the United Frontier, meeting with young gems as they approach adulthood to help them choose which school and trade path fits them best.``
-
+``Astrophyllites are career counselors. They meet young gems as they near adulthood and help them choose which school to finish in and which trade to follow. They also see adults whose path has fallen through and who need to choose a new one. An Astrophyllite is good at reading what a gem is suited for, even when the gem has their heart set on something else.``
 _``Interactions:``_
-``Astrophyllites take students from Iolites as they near adulthood and help them choose a school and trade. They spend more time with young Clear Quartzes than with anyone else, since a Quartz's job depends on the path she picks. When a path falls through, many gems end up back in an Astrophyllite's office.``
-
-
+``Astrophyllites take students from Iolites as they near adulthood. They see young Clear Quartzes more than anyone, since a Quartz's job depends on the path they pick. Adults whose careers fall through often end up back in an Astrophyllite's office.``
 # LABRADORITE [UNITED FRONTIER GEM-TYPE]
 **``BASE STATS``**
 _``HP:``_ 28
@@ -128,12 +110,9 @@ _``ACT Bonus:``_
 _``Latent Ability:``_ 
 `Aurora Flash` - Labradorite may learn to let out the light stored in her gemstone as a burst of changing color, like the northern lights. Its moves and SP costs are set when it's unlocked.
 
-``Labradorites are the United Frontier's registrars. When a gem emerges, gets adopted, founds a colony, or is laid to rest, it goes on record with a Labradorite, and later on, gems come to her to find out where they came from. A lot of that work is done by touch. A Labradorite can hold an old letter, a necklace, or a worn tool and feel who it belonged to and what it went through, so she can fill in the gaps where written records are missing. Gems often bring her things a relative left behind so she can tell them more about that relative.``
-
+``Labradorites are the United Frontier's registrars. When a gem emerges, gets adopted, founds a colony, or is laid to rest, it goes on record with a Labradorite, and gems come back to them later to find out where they came from. Much of that work is done by touch. A Labradorite can hold an old letter, a necklace, or a worn tool and learn who owned it and what it went through, which fills the gaps where written records are missing. Families often bring them things a relative left behind to learn more about that relative.``
 _``Interactions:``_
-``Labradorites keep the Frontier's records, working with Iolites on school records and Astrophyllites on career paths. Melanites send them the record of every gem laid to rest, and Yellow Tourmalines bring them goods to read before a trade, since a Labradorite can tell in a moment whether something was stolen. After a disaster, Almandines call one in to help get lost belongings back to the right families.``
-
-
+``Labradorites keep school records with Iolites and career records with Astrophyllites. Melanites send them the record of every gem laid to rest, and Yellow Tourmalines bring them goods to read before a trade, since a Labradorite can tell at a touch whether something was stolen. After a disaster, Almandines call one in to get lost belongings back to the right families.``
 # ORCA AGATE [UNITED FRONTIER GEM-TYPE]
 **``BASE STATS``**
 _``HP:``_ 30
@@ -148,12 +127,9 @@ _``Latent Ability:``_
 `Aquatic Adaptation [PASSIVE]` [Minor] [Physical] - Orca Agate moves through water as easily as she walks on land. Underwater, moving between Near, Far, and Behind doesn't use her turn, and she never gets disadvantage for fighting in water.
 `Lateral Ampullae [PASSIVE]` [Minor] [Visions] - Orca Agate can feel it when something means harm to her pod, even out of sight. Her party can't be ambushed, and when an enemy attacks one of her Lapis, she can use her Reaction to call out a warning, giving that attack disadvantage.
 
-``In the United Frontier, though they still have a group of close friends they call their pods, Orca Agates are often found working as tour guides as well as any job close to water! Nobody is assigned to an Orca Agate in the Frontier, so her pod is whoever she chooses to keep close, and she looks after them the same way. On water colonies she shows visitors and new arrivals around the reefs, harbors, and coastlines, and outside of tours she takes on harbor work, diving jobs, and water rescues. She still scouts ahead like Gempire Orca Agates do, so she usually spots danger before her tour group reaches it.``
-
+``Orca Agates work as tour guides and in most jobs near water. On water colonies, they show visitors and new arrivals around the reefs, harbors, and coastlines, and between tours they take on harbor work, diving jobs, and water rescues. Every Orca Agate keeps a pod, a group of close friends they choose for themselves and look after on every trip. They scout ahead out of habit, so they usually spot danger before their group reaches it.``
 _``Interactions:``_
-``Orca Agates and Zebra Jaspers both lead tours in the Frontier, and on a long trip they often split it, with the Zebra Jasper taking the land and the Orca Agate taking over at the water. Almandines call on them for floods and water rescues, since an Orca Agate can reach a trapped gem underwater faster than anyone. Her pod of friends tends to follow her from colony to colony.``
-
-
+``Orca Agates and Zebra Jaspers both lead tours, and on a long trip they often split it, with the Zebra Jasper taking the land and the Orca Agate taking over at the water. Almandines call on them for floods and water rescues, since an Orca Agate can reach a trapped gem underwater faster than anyone. Their pod tends to follow them from colony to colony.``
 # CLEAR QUARTZ [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``BASE STATS``**
 _``HP:``_ 30
@@ -163,15 +139,11 @@ _``SPD:``_ 5
 _``INT:``_ 5
 _``MAG:``_ 4
 _``Signature Ability:``_ 
-`Prism [PASSIVE]` - Every Quartz in the United Frontier starts out as a Clear Quartz, colorless and unshaped. As she grows and settles into what she wants to become, her coloration shifts to match the Quartz type suited to that path. When the shift completes, she gains that type's stat modifiers and abilities. A shift never adds stats overall: any power she gains is paid for with stats, so every Quartz stays on equal footing. A Clear Quartz who hasn't found her path keeps her base stats.
+`Prism [PASSIVE]` - Every Quartz in the United Frontier starts out as a Clear Quartz, colorless and unshaped. As they grow and settle on what they want to do, their color changes to match the Quartz type suited to that path, and they gain that type's stat modifiers and abilities. This never adds stats overall: any power they gain is paid for with stats, so every Quartz stays on equal footing. A Clear Quartz who hasn't found their path keeps their base stats.
 
-``None yet. A Clear Quartz's job is not decided until their Prism shift settles on a type. Because that shift is tied to what they actually choose to pursue, Quartz gems get the widest range of freedom in the United Frontier's school system. The tradeoff is that Quartz gems do not get a fallback job the way other gem types do. If the path they shifted for falls through, they are on their own to find the next one, same as anyone starting over.``
-
+``Clear Quartz has no job of its own. Every Quartz in the Frontier emerges as a Clear Quartz, and their Prism settles on a type only once they choose what to do with their life. That gives Quartzes more freedom in school than any other gem, but no fallback job. A Quartz whose path falls through has to find a new one, the same as anyone starting over.``
 _``Interactions:``_
-``Young Clear Quartzes spend their school years with Iolites and Astrophyllites, trying out paths before their Prism settles. Many follow older Quartzes around worksites to see each job up close. A Clear Quartz whose path falls through starts over like anyone else, often back in an Astrophyllite's office.``
-
-
-
+``Young Clear Quartzes spend their school years with Iolites and Astrophyllites, trying out paths before their Prism settles. Many follow older Quartzes around worksites to see each job up close.``
 # AMETHYST [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
 _``ATK:``_ +2
@@ -185,12 +157,9 @@ _``Signature Ability:``_
 > - `Spot Weld [3 SP]` - Amethyst welds one enemy who is Near to the floor or a wall. They resist with SPD or are <:Stuck:1569710918638510141>Stuck for 2 turns.
 > - `Reinforce [3 SP]` - Amethyst welds plating onto one ally's armor. That ally gains +2 DEF for 3 turns, and their armor can't be broken while it lasts.
 
-``A Clear Quartz's Prism settles on Amethyst when they take a liking to welding, metalworking, and construction. They make up most of the workers in shipyards and building sites across the frontier. They take a lot of pride in what they build, often using their plasma to burn their name or a personal mark into metal beams before sealing them into walls. They are known for being loud, friendly, and easy to talk to. Work sites with Amethysts usually have music playing, people joking around, and high energy that makes long, hard days go by much faster. They are usually the first ones called when a ship hull breaks open or a support beam snaps, since they can patch up structural damage using just their hands on short notice.``
-
+``Amethysts weld, cut, and build. They make up most of the crews in Frontier shipyards and construction sites, and they are the first ones called when a ship hull splits or a support beam snaps, since they can cut, weld, and patch metal with their hands. Many burn their name or a mark into a beam before it gets sealed into a wall. Amethyst crews are loud and friendly, and there is usually music playing on any site they run.``
 _``Interactions:``_
-``Amethysts make up most of the crews in Frontier shipyards and building sites, working beside Prasiolites who install the tech and Cherry Quartzes who inspect the welds. When a hull breaks or a beam snaps, they're the first called, often alongside Almandines. A Cherry Quartz finding fault with an Amethyst's weld is the most common argument on any site.``
-
-
+``Amethysts build the structures that Prasiolites fill with tech, and Cherry Quartzes inspect their welds, which they argue about on most sites. When a hull breaks or a beam snaps, they work beside Almandines. Citrines bring them salvaged metal for new builds.``
 # AVENTURINE [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
 _``ATK:``_ -2
@@ -204,12 +173,9 @@ _``Signature Ability:``_
 > - `Sow Fruit [2 SP]` - When it blooms, one ally who is Near picks the fruit and heals 2d6. It doesn't count as their item for the round.
 > - `Sow Rootwall [3 SP]` - When it blooms, a wall of roots rises. Allies who are Near take 2 less damage from each Ranged hit until the end of the next round.
 
-``A Clear Quartz's Prism settles on Aventurine when they get drawn toward farming, crop management, and land care. They handle most of the food growth and green space maintenance across frontier settlements, spending their days working directly with crops, trees, and soil. Most Aventurines prefer working outside with their hands in the dirt over staying indoors or handling heavy machinery. They tend to be patient and easygoing, usually keeping an even pace that fits the slow process of growing food. On farming settlements, they use their plant control to speed up harvest cycles, save dying crops, or weave heavy root walls to protect fields from bad weather and wild animals. If a settlement gets attacked, an Aventurine can turn thick vines and sharp thorns into quick barrier walls to keep trouble out until help arrives.``
-
+``Aventurines farm. They grow most of the Frontier's food and look after its parks and green spaces, working with crops, trees, and soil all day. Plants grow faster and stronger under their hands, so an Aventurine can save a failing harvest or raise a root wall to keep weather and animals off a field. Most prefer working outside with their hands in the dirt, and they are patient and easygoing to match.``
 _``Interactions:``_
-``Aventurines grow the Frontier's food and keep its green spaces, working with Blue Quartzes who manage the water lines. They supply the mess halls where Rose Quartzes gather crews. Milky Quartzes often send overworked gems to spend a slow day on an Aventurine's farm.``
-
-
+``Aventurines work with Blue Quartzes, who keep water flowing to their farms, and Cloud Quartzes, who call in rain when the crops need it. They supply the mess halls Rose Quartzes run and the pubs Chrysoberyls run. Milky Quartzes often send overworked gems to spend a day on an Aventurine's farm.``
 # BLUE QUARTZ [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
 _``ATK:``_ -1
@@ -223,12 +189,9 @@ _``Signature Ability:``_
 > - `Ice Shard [2 SP]` - Blue Quartz throws a shard of ice at one target for 1d6 Ice damage.
 > - `Flash Freeze [2 SP]` - One Wet target resists with DEF or is Frozen until the end of their next turn. Their Wet ends either way.
 
-``A Clear Quartz's Prism settles on Blue Quartz when they're drawn to water systems, coastal towns, dive rescue, and planets with large oceans or rivers. They manage water lines, clear out clogged drainage channels, and keep water moving smoothly through frontier colonies. Most Blue Quartzes spend their time near open water or sub-surface plumbing rigs, feeling right at home in high-moisture environments. Their easygoing nature makes them a calming presence in tense situations. During severe rainstorms, pipe breaks, or rescue ops, a Blue Quartz can hold back rising water, patch leaks on the fly with ice seals, and pull trapped gems out of deep currents.``
-
+``Blue Quartzes look after the Frontier's water. They manage water lines, clear blocked drains, and keep water moving through every colony, and they lead dive rescues on ocean and river worlds. During a storm or a burst pipe, a Blue Quartz can hold back rising water, seal a leak with ice, and pull trapped gems out of a current. They are easygoing, and the rest of a crew tends to stay calm for as long as the Blue Quartz does.``
 _``Interactions:``_
-``Blue Quartzes manage water systems and lead dive rescues, often working floods beside Almandines. They keep water flowing to Aventurine farms and every settlement around them. In a tense rescue, the rest of the crew tends to watch the Blue Quartz to see how worried they should be.``
-
-
+``Blue Quartzes work floods beside Almandines and keep the water lines full for Cactus Quartz fire crews. They supply water to Aventurine farms. Ocean Jaspers take over anything deeper than a Blue Quartz can easily reach.``
 # BUMBLEBEE JASPER [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
 _``ATK:``_ +2
@@ -240,12 +203,9 @@ _``Signature Ability:``_
 `Paralyzing Venom` [Base] [Physical] - Bumblebee Jasper's bite carries a venom that stops an animal without hurting it for good. Bigger targets need more of it. Each bite adds a Dose. When a target's Doses reach their limit, they're Paralyzed for 2 turns and their Doses reset. The limit depends on the target's Threat Class: 1 for Minion or Standard, 2 for Elite or Champion, and 3 for Titan or higher. A target with no Threat Class has a limit of 2. Doses are lost when the battle ends. Bumblebee Jasper can't be Poisoned.
 > - `Sting [2 SP]` - Bumblebee Jasper bites one target who is Near as a <:Fight:1568035371974135940>FIGHT. If it lands, the target gains 1 Dose.
 
-``A Clear Quartz's Prism settles on Bumblebee Jasper when they're drawn to wildlife control work. When a dangerous animal wanders into a settlement, a worksite, or a trek camp, a Bumblebee Jasper is the one called to deal with it. Her bite puts the animal down without hurting it for good, so the crew can move it somewhere safe instead of killing it. Bumblebee Jaspers are quick and bold, and they prefer to deal with a problem early instead of waiting for it to get worse.``
-
+``Bumblebee Jaspers handle wildlife control. When a dangerous animal wanders into a settlement, a worksite, or a trek camp, a Bumblebee Jasper is called to deal with it. Their bite carries a venom that stops an animal without harming it for good, so the crew can move it somewhere safe instead of killing it. Bigger animals take more than one bite. Bumblebee Jaspers are quick and bold, and would rather deal with a problem early than wait for it to get worse.``
 _``Interactions:``_
-``Bumblebee Jaspers ride along on Zebra Jasper treks, handling the wildlife so the guide can keep the crew moving. Jaspers guarding remote outposts call them in when something big gets too close. Most crews are glad to have one around.``
-
-
+``Bumblebee Jaspers ride along on Zebra Jasper treks and handle the wildlife so the guide can keep the crew moving. Jaspers guarding remote outposts call them in when something large gets too close.``
 # CARNELIAN [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
 _``ATK:``_ +1
@@ -257,12 +217,9 @@ _``Signature Ability:``_
 `Desert Body` [Base] [Physical] - Carnelian's form hardens under heat and gets stronger the longer the work goes on. They take half damage from Fire. At the start of each round after the first, they gain +1 ATK, up to +3, until the battle ends.
 > - `Second Wind [2 SP]` - Carnelian heals 1d6 for every round that has passed, up to 4d6. Once per battle.
 
-``A Clear Quartz's Prism settles on Carnelian when they're drawn toward work in deserts, arid badlands, and scorched planet surfaces. They take on the outdoor labor jobs that would wear down almost any other gem, handling heavy clearing, surface drilling, and road building under harsh suns and heatwaves. While other crews have to rotate out to avoid overheating, Carnelians can stay on-site all day without losing their footing or slowing down. They tend to be tough, stubborn, and relaxed about harsh living conditions. Most Carnelians enjoy the wide-open space of desert colonies and prefer the dry heat over indoor work stations. Off the clock, many of them stick around the sand dunes to build detailed sand structures and small sculptures, taking time to carve out little temporary landmarks around their campsites just for fun.``
-
+``Carnelians work in deserts, badlands, and scorched planet surfaces. They take on the outdoor labor that wears other gems down, from heavy clearing and surface drilling to road building under strong suns. Heat doesn't hurt them, and they work harder the longer the day goes, so a Carnelian crew can stay on site long after other crews have had to rotate out. They are tough and stubborn, and many spend their evenings building small sand sculptures around their camps.``
 _``Interactions:``_
-``Carnelians work the desert jobs other crews have to rotate out of, often beside Smoky Quartzes on drilling sites and Zebra Jaspers who guide them across the badlands. Milky Quartzes worry about them, since a Carnelian rarely admits she needs a break. Most would rather finish the road first.``
-
-
+``Carnelians work drilling sites beside Smoky Quartzes and cross the badlands with Zebra Jasper guides. Milky Quartzes worry about them, since a Carnelian rarely admits they need a break.``
 # CHERRY QUARTZ [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
 _``ATK:``_ -1
@@ -274,12 +231,9 @@ _``Signature Ability:``_
 `Defect Sight` [Minor] [Visions] - Cherry Quartz sees the flaw in anything, from a bad weld to a lie in a disguise. Illusions, holograms, and disguises don't fool them.
 > - `Red Tag [2 SP]` - Cherry Quartz tags the weak point on one target who is Near or Far. The next hit that lands on it, from anyone, is a critical hit.
 
-``A Clear Quartz's Prism settles on Cherry Quartz when they show a sharp mind for catching small mistakes, flaws, and errors before anyone else notices. They handle quality assurance, safety inspections, and final reviews across Frontier shipyards, factories, and construction sites. Nothing gets put into service or handed over for public use until a Cherry Quartz has gone over it with a fine-tooth comb. They are direct, blunt, and don't bother sugarcoating their findings when pointing out a bad weld or flawed blueprint. Because their standards are so high, people can sometimes find them tough to deal with at first. However, crew members know that a Cherry Quartz's honest critique is what keeps everyone safe, and those who earn their respect have a reliable teammate who will always catch a problem before it turns into a disaster.``
-
+``Cherry Quartzes are inspectors. They run quality checks, safety inspections, and final reviews in Frontier shipyards, factories, and building sites, and nothing goes into service until one has signed off on it. They can see the flaw in almost anything, from a bad weld to a forged part, and they say what they find plainly. Crews can find them hard to work with at first, but most come to trust them, since a Cherry Quartz catches problems before they cause accidents.``
 _``Interactions:``_
-``Cherry Quartzes inspect the work of nearly every other Quartz, from Amethyst welds to Prasiolite wiring. Plenty of crews dread seeing one walk onto a site, but buildings rarely fail after she signs off. Cherry Quartzes and Citrines get along better than most expect, since both say exactly what they think.``
-
-
+``Cherry Quartzes inspect the work of nearly every other Quartz, from Amethyst welds to Prasiolite wiring. A Sapphire is called in when something they passed fails later, which Cherry Quartzes take personally. They get along well with Citrines, since both say exactly what they think.``
 # CITRINE [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
 _``ATK:``_ +1
@@ -292,12 +246,9 @@ _``Signature Ability:``_
 > - `Strip [4 SP]` - Citrine grabs one target who is Near. They resist with DEF. If they fail, their armor dissolves and stops giving DEF for the rest of the battle. A target with no armor loses 2 DEF for 3 turns instead.
 > - `Meltdown [2 SP]` - Citrine melts one barrier, shield, construct, or machine for 2d6 damage, or any other target for 1d6.
 
-``A Clear Quartz's Prism settles on Citrine when they gravitate toward demolition and salvage work. They specialize in tearing down old structures, breaking apart wreckage, and stripping usable metal out of scrap piles that would otherwise take a full crew days to clear using heavy machinery. The Prism gives them the exact tools for the job, letting their body produce an acid sharp enough to dissolve worked metal on the spot. Citrines are blunt, direct, and say exactly what they think without filtering it. That no-nonsense attitude works well on demolition sites, where their entire day consists of deciding a structure needs to come down and physically making sure it does. Off the job, their straightforward honesty makes them easy to read and reliable teammates who never dance around a point.``
-
+``Citrines do demolition and salvage. They tear down old structures, break apart wreckage, and strip usable metal out of scrap piles, work that would take a full crew days with heavy machinery. Their bodies make an acid that dissolves metal and armor on contact, which is all the equipment they need. Citrines are blunt and say exactly what they think, which suits a job that is mostly deciding what has to come down.``
 _``Interactions:``_
-``Citrines tear down and salvage what other crews leave behind, handing usable metal to Amethysts for new builds. Smoky Quartzes usually prep a site before a Citrine moves in. Their bluntness clashes with Rose Quartzes, but Cherry Quartzes find it refreshing.``
-
-
+``Citrines tear down and salvage what other crews leave behind, and hand usable metal to Amethysts for new builds. Smoky Quartzes usually prepare a site before a Citrine moves in. Their bluntness clashes with Rose Quartzes, but Cherry Quartzes like it.``
 # JASPER [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
 _``ATK:``_ +2
@@ -309,12 +260,9 @@ _``Signature Ability:``_
 `Body Hardening` [Base] [Physical] - Jasper's form is dense and hard to crack, and they put it between their crew and whatever is coming. Every physical hit on Jasper is reduced by 1 more.
 > - `Shoulder Check [3 SP] [REACTION]` - When an ally who is Near is hit by a <:Fight:1568035371974135940>FIGHT, Jasper takes the hit instead. Jasper's next <:Fight:1568035371974135940>FIGHT deals bonus damage equal to half the damage they took, up to +6.
 
-``A Clear Quartz's Prism settles on Jasper when they gravitate toward heavy physical labor, site security, and frontline protection work. They take on jobs that require raw durability and staying power, from guarding remote outposts to clearing heavy collapse hazards on dangerous worksites. Jaspers are built to take a beating and keep moving forward, serving as the physical shield for whatever crew they join. On the surface, Jaspers come across as loud, brash, and aggressive about getting the job done. Beneath that rough exterior, they carry a deep sense of responsibility for their teammates, actively putting themselves in harm's way so others don't have to take the hit. They are the ones who hold the line when an overhang gives way or a site security breach happens, ensuring everyone else makes it home in one piece.``
-
+``Jaspers do heavy labor, site security, and protection work. They guard remote outposts, clear collapse hazards on dangerous worksites, and stand between their crew and whatever goes wrong, since their forms are harder to crack than most. Jaspers are loud and brash about getting the job done, and they take responsibility for their crew seriously, often putting themselves in harm's way so others don't have to.``
 _``Interactions:``_
-``Jaspers guard remote outposts and dangerous worksites, standing between the crew and whatever might go wrong. They work beside Almandines in collapses and protect Zebra Jasper treks through hostile land. Rose Quartzes are usually the only ones who can get a Jasper to admit she's tired.``
-
-
+``Jaspers work collapses beside Almandines and protect Zebra Jasper treks through hostile land. They call Bumblebee Jaspers when wildlife gets too close to an outpost. Rose Quartzes are usually the only gems who can get a Jasper to admit they're tired.``
 # MILKY QUARTZ [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
 _``ATK:``_ -2
@@ -327,12 +275,9 @@ _``Signature Ability:``_
 > - `Milky Mist [4 SP]` - Mist spreads across the battlefield. Every enemy resists with INT or falls <:Asleep:1569712124043857941>Asleep for 2 turns, and any damage wakes them. Allies in the mist don't fall asleep unless they choose to, and heal 1d4 instead.
 > - `Power Nap [3 SP]` - One ally who is Near falls <:Asleep:1569712124043857941>Asleep until the start of their next turn, skipping it. When they wake, they heal 3d6.
 
-``A Clear Quartz's Prism settles on Milky Quartz when they gravitate toward caretaking, field recovery, and rest after long work. They run recovery wards, rest quarters, and field clinics across frontier settlements, specializing in helping overworked crews wind down and recover from physical exhaustion. Easygoing, patient, and deeply gentle, a Milky Quartz treats proper rest as a serious skill, often taking the time to guide gems who don't know how to turn their minds off after a rough day. They are legendary sleepers themselves, famous for taking nap breaks in the middle of slow work hours and sleeping through background noise that would keep anyone else awake. Once a Milky Quartz goes out for the night, waking them up takes serious effort, leaving most crews to wonder why a gem built for restoration needs so much downtime of their own.``
-
+``Milky Quartzes run recovery wards, rest quarters, and field clinics, where they help overworked crews recover from exhaustion. They treat rest as a skill and spend time teaching gems how to wind down after hard work. Their mist puts others to sleep, which helps both a gem who can't rest and a fight that needs to stop. Milky Quartzes are gentle and patient, and sleep easily themselves, often through noise that would keep anyone else awake.``
 _``Interactions:``_
-``Milky Quartzes run recovery wards and rest quarters, taking in overworked crews once Celestines are done healing them. Carnelians and Amethysts are their most stubborn patients, since neither likes admitting they need rest. Rose Quartzes often help, keeping things friendly while the Milky Quartz keeps the noise down.``
-
-
+``Milky Quartzes take in overworked crews once Celestines are done healing them. Carnelians and Amethysts are their most stubborn patients, and Rubies end up in their care after every Frontier Games. Rose Quartzes often help on the wards.``
 # PRASIOLITE [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
 _``ATK:``_ -2
@@ -346,12 +291,9 @@ _``Signature Ability:``_
 > - `Flashbang [2 SP, 1 Part]` - Every enemy who is Near resists with SPD or is <:Blinded:1568081577429176350>Blinded until the end of their next turn.
 > - `Patch Kit [1 SP, 1 Part]` - One ally heals 2d4, or one machine on Prasiolite's side is repaired for 2d4.
 
-``A Clear Quartz's Prism settles on Prasiolite when they gravitate toward hands-on technical construction and assembling gem tech across the United Frontier. Instead of spending time studying schematics or measuring layouts, she works by raw instinct, assembling complex machinery straight out of the box or off the scrap pile. She is the builder crews call when an entire installation needs its tech systems put together from scratch on a tight deadline. Prasiolites are hardware enthusiasts through and through, taking clear pride in going from a mess of loose gears and wiring to a fully operational machine in record time. On breaks, she is the type to talk your ear off about new tech releases, lab prototypes, and hardware design. Her knack for seeing how individual components fit into the big picture makes her a huge asset on any job site where building things quickly and correctly matters.``
-
+``Prasiolites assemble gem tech. They put together the machinery for new installations from parts straight out of the box or off the scrap pile, working by instinct instead of schematics. Crews call a Prasiolite when a whole installation needs its systems built on a tight deadline. In a fight, the same skill lets them build one-use gadgets from whatever is lying around. Most Prasiolites love hardware and will talk about new tech for as long as anyone listens.``
 _``Interactions:``_
-``Prasiolites put together the tech for new installations while Amethysts build the structure around it. Cherry Quartzes inspect their work, and Prasiolites are known for grumbling at how slow the inspection is. Goshenites at the Northstar Research Institute often call one in to build their equipment.``
-
-
+``Prasiolites put together the tech for new installations while Amethysts build the structure around it. Cherry Quartzes inspect their work, which Prasiolites find slow. Ocean Jaspers install their work on the sea floor, and Goshenites at the Northstar Research Institute often call one in to build their equipment.``
 # ROSE QUARTZ [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
 _``ATK:``_ -2
@@ -364,12 +306,9 @@ _``Signature Ability:``_
 > - `Take It On [2 SP]` - Every negative status on one ally who is Near moves onto Rose Quartz.
 > - `Group Hug [3 SP]` - Every ally who is Near heals 1d6 and gains +1 DEF until the end of the round.
 
-``A Clear Quartz's Prism settles on Rose Quartz when they gravitate toward community-focused work, social support, and frontline morale management. She spends her time where people gather, working in settlement hubs, active mess halls, or housing quarters, any job that keeps her right in the middle of the group. Rose Quartzes hate being alone and thrive on group energy, making them the heart of whatever community or crew they land in. She is rowdy, open, and intensely warm, bringing a loud, welcoming presence that brings people together. Because she is constantly tuned into the emotions of those around her, she catches personal stress, hidden worries, or rising arguments long before they turn into actual problems. She is usually the first person to step in with a harsh reality check or a loud laugh to clear the tension, keeping the crew close and making sure no one gets left to struggle on their own.``
-
+``Rose Quartzes do community work. They run mess halls, settlement hubs, and housing quarters, and they look after the morale of the crews who pass through. Rose Quartzes can feel what the gems around them are feeling, so they notice stress, worry, and arguments early and step in before they turn into real problems. They are loud, warm, and open, and they don't like being alone.``
 _``Interactions:``_
-``Rose Quartzes keep settlements and crews together, working in mess halls and housing hubs where everyone gathers. They're close with Milky Quartzes, and are often the only gems who can get a Jasper or a Carnelian to rest. Most new arrivals to a settlement meet a Rose Quartz before anyone else.``
-
-
+``Rose Quartzes run the places where settlements gather, so most new arrivals meet one first. They work closely with Milky Quartzes, and are often the only gems who can get a Jasper or a Carnelian to rest.``
 # SMOKY QUARTZ [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
 _``ATK:``_ 0
@@ -382,12 +321,9 @@ _``Signature Ability:``_
 > - `Fault Zone [3 SP]` - Smoky Quartz cracks the floor in front of the enemy for 3 rounds. Any enemy who moves to Near takes 1d8 damage and is Knocked Down. They resist with SPD to take half and stay standing.
 > - `Cave-In [3 SP]` - Only indoors, underground, or beside rock. One enemy who is Near resists with SPD or takes 2d6 damage and is <:Stuck:1569710918638510141>Stuck for 1 turn.
 
-``A Clear Quartz's Prism settles on Smoky Quartz when they gravitate toward heavy labor like excavation, demolition prep, and foundation work. She handles tasks that require a direct feel for the terrain, using her vibrations to check stone stability, loosen packed earth, or crack stubborn rock layers before heavy equipment moves in. Smoky Quartzes are right at home in deep soil, dusty worksites, and underground shafts. She is down-to-earth, relaxed, and easy to laugh with on the job. No matter how tough, dusty, or miserable a job gets, a Smoky Quartz keeps her balance and uses her quick humor to keep everyone's spirits up. Her calm nature and feel for the earth make her a reliable presence on any crew, keeping the work moving without letting the stress get to her or the people working beside her.``
-
+``Smoky Quartzes do excavation, demolition prep, and foundation work. They send vibrations through rock and soil to test whether stone is stable, loosen packed earth, or crack rock layers before heavy equipment moves in. They are at home in deep soil, dusty sites, and underground shafts. Smoky Quartzes are relaxed and easy to joke with, and they keep a crew's spirits up on the worst jobs.``
 _``Interactions:``_
-``Smoky Quartzes test and loosen the earth before Citrines tear down or Amethysts build. They often work with Carnelians on drilling sites and join Zebra Jaspers on long treks. Most crews like having one along, since she makes both the dust and the mood easier to deal with.``
-
-
+``Smoky Quartzes prepare the earth before Citrines tear down or Amethysts build. They work drilling sites with Carnelians and join Zebra Jaspers on long treks.``
 # ZEBRA JASPER [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
 _``ATK:``_ +2
@@ -399,12 +335,9 @@ _``Signature Ability:``_
 `Trailblazer` [Base] [Physical] - Zebra Jasper knows how to get a crew through anything, and out of anything. When Zebra Jasper's party chooses to flee a battle and Zebra Jasper can still act, the escape always works and nobody is left behind.
 > - `Stampede [3 SP]` - Zebra Jasper charges straight through the enemy line, moving from Near to Behind them or back. Every enemy who is Near when the charge starts takes 1d8 damage.
 
-``A Clear Quartz's Prism settles on Zebra Jasper when they are drawn toward working as wilderness guides, leading crews through caves, storms, unmapped terrain, and disorienting badlands, and open-plains trek leaders. Whenever a crew needs to cross exposed badlands, sprawling savannahs, or unmapped frontier territory where hostile wildlife or sudden weather poses a threat, a Zebra Jasper leads the way. They generally like jobs where they can spend their days outdoors navigating rough country with a crew. They thrive on the open trail, matching their high physical stamina with a keen eye for terrain hazards. A Zebra Jasper stays aware of the whole group's pace, making sure nobody lags behind or gets separated in blinding dust or tall brush.``
-
+``Zebra Jaspers are wilderness guides. They lead crews through caves, storms, open plains, badlands, and unmapped land, where wildlife or sudden weather can turn a trip dangerous. A Zebra Jasper watches the whole group's pace so nobody falls behind or gets lost in dust or tall brush, and when a trip goes wrong, they get everyone out. They like long days outdoors and have the stamina for them.``
 _``Interactions:``_
-``Zebra Jaspers guide crews through storms, caves, and unmapped land, with Jaspers protecting the group and Carnelians handling the heat. Labradorites rely on their trail notes to map new territory. Once a crew has crossed the badlands with a Zebra Jasper, they usually ask for the same one next time.``
-
-
+``Zebra Jaspers guide crews with Jaspers protecting the group, Carnelians handling the heat, and Bumblebee Jaspers dealing with wildlife. Labradorites use their trail notes to map new territory. On long trips, they often hand the group to an Orca Agate once the route reaches water.``
 # MELANITE [UNITED FRONTIER GEM-TYPE]
 _``Rank:``_ [ NONE ]
 **``BASE STATS``**
@@ -422,12 +355,9 @@ _``Latent Ability:``_
 `Death Sense [PASSIVE]` [Limited] [Visions] - Melanite may learn to feel when a gem's end is near. They always know the HP of anyone they have touched.
 `Selective Invisibility` [Limited] [Alteration] - Melanite may learn to go invisible outside of combat. Gems that are close to shattering can still see them.
 
-``Melanites serve as funeral directors in the United Frontier. When a gem is shattered, a Melanite is called in to collect the shards, keep them safe, and plan the service with the gem's family and friends. They keep a record of every gem they've laid to rest, and those records are often the only full account of a gem's life once they're gone. Melanites are also called to med bays when a gem is badly cracked and not expected to recover, so they can sit with them and prepare their family for what comes next. Because their work puts them close to every shattering in the Frontier, Melanites are often the first to notice when too many gems are being lost in one place.``
-
+``Melanites are funeral directors. When a gem is shattered, a Melanite collects the shards, keeps them safe, and plans the service with the gem's family and friends. They keep a record of every gem they have laid to rest, and those records are often the only full account of a gem's life once they're gone. Melanites are also called to med bays when a gem is badly cracked and not expected to recover, so they can sit with them and prepare their family for what comes next. Because their work brings them close to every shattering in the Frontier, Melanites are often the first to notice when too many gems are being lost in one place.``
 _``Interactions:``_
-``Melanites work with Seraphinites and Celestines when a patient can't be saved, and with Labradorites, who keep the records they write. Most gems feel uneasy around one, since their touch leaves things grey and they can tell when a gem's end is near. Families who have lost someone tend to see them very differently.``
-
-
+``Melanites work with Seraphinites and Celestines when a patient can't be saved, and with Labradorites, who keep the records they write. Most gems feel uneasy around one, since their touch leaves things grey and they can tell when a gem's end is near. Families who have lost someone usually think much more kindly of them.``
 # CACTUS QUARTZ [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
 _``ATK:``_ +1
@@ -443,12 +373,9 @@ _``Signature Ability:``_
 _``Latent Ability:``_ 
 `Thermal Absorption` [Base] [Alteration] - Cactus Quartz may learn to pull the heat out of a fire and into their own form, putting it out from the inside. Its moves and SP costs are set when it's unlocked.
 
-``A Clear Quartz's Prism settles on Cactus Quartz when they're drawn to firefighting. Cactus Quartzes make up the Frontier's fire brigades, with a station in nearly every city and a few on every colony. Because they carry their water inside their form, a Cactus Quartz can reach a fire before the hoses do, which matters most on new colonies where the water lines aren't finished yet. Their days go to drills, fire safety checks, and topping up at the station tap. When a call comes in, Almandines pull gems out of the building while the Cactus Quartzes put the fire out.``
-
+``Cactus Quartzes fight fires. They make up the Frontier's fire brigades, with a station in nearly every city and a few on every colony. They carry water inside their forms, so they can reach a fire before the hoses do, which matters most on new colonies where the water lines aren't finished. Between calls, they run drills, check buildings for fire risks, and refill at the station tap.``
 _``Interactions:``_
-``Cactus Quartzes work every fire beside Almandines. Blue Quartzes keep the water lines full so they can refill between calls. Amethyst worksites get more fire safety visits than anywhere else, since plasma torches start more fires than any Amethyst will admit.``
-
-
+``Cactus Quartzes work every fire beside Almandines, and Blue Quartzes keep the water lines full so they can refill between calls. Amethyst worksites get more fire safety visits than anywhere else, because of the plasma torches.``
 # CLOUD QUARTZ [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
 _``ATK:``_ -2
@@ -464,12 +391,9 @@ _``Signature Ability:``_
 _``Latent Ability:``_ 
 `Storm Calling` [Advanced] [Elements] - Cloud Quartz may learn to build a full storm over a small area, lightning and all. Its moves and SP costs are set when it's unlocked.
 
-``A Clear Quartz's Prism settles on Cloud Quartz when they're drawn to weather work. Cloud Quartzes run the weather offices on Hades 9 and on every colony, sending out a forecast each morning so farmers, pilots, and trek crews know what they're in for. A colony hidden in a fold of space gets weather that doesn't act like anyone else's, so each one needs its own Cloud Quartz who knows its habits. When a harvest needs rain or a landing needs clear skies, the office calls it in, within limits the High Council sets and argues about every year. Most Cloud Quartzes are soft-spoken and a little dreamy, and spend long hours on weather towers watching the sky.``
-
+``Cloud Quartzes run the weather offices on Hades 9 and on every colony. They send out a forecast each morning for farmers, pilots, and trek crews, and when a harvest needs rain or a landing needs clear skies, they can call the weather in, within limits the High Council sets. Each colony sits in its own fold of space and has its own weather, so each needs a Cloud Quartz who knows it well. Most are soft-spoken and a little dreamy, and spend long hours on weather towers watching the sky.``
 _``Interactions:``_
-``Hematites read Cloud Quartz forecasts on Frontier Broadcasting every morning. Nephrites won't open a fold without one's report, and Aventurines put in requests for rain the way other gems order supplies. A Cloud Quartz with a wrong forecast usually hears about it first in a Chrysoberyl's pub.``
-
-
+``Hematites read Cloud Quartz forecasts on Frontier Broadcasting every morning. Nephrites won't open a fold without one's report, and Aventurines send them requests for rain.``
 # TIGER'S EYE [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
 _``ATK:``_ +2
@@ -484,12 +408,9 @@ _``Signature Ability:``_
 _``Latent Ability:``_ 
 `Rooftop Runner [PASSIVE]` [Limited] [Physical] - Tiger's Eye may learn to move between Near and Far once per round without using their turn.
 
-``A Clear Quartz's Prism settles on Tiger's Eye when they're drawn to night work and keeping the peace. Tiger's Eyes are the Frontier's night constables. They walk city streets and colony walkways after dark, check that doors are locked, take in lost property, and see gems home after a long night out. The Frontier has no army and very little crime, so most of what they handle is noise, arguments outside pubs, and the odd theft. When they do chase someone, they wait for the right moment to close in. Tiger's Eyes are proud and a bit showy, and love being called the Frontier's big cats.``
-
+``Tiger's Eyes are night constables. They walk city streets and colony walkways after dark, check that doors are locked, take in lost property, and see gems home after a late night. The Frontier has no army and little crime, so most of their work is noise, arguments outside pubs, and the odd theft. They see well in the dark and are patient on a chase, waiting for the right moment to close in. Tiger's Eyes are proud and a bit showy, and like being called the Frontier's big cats.``
 _``Interactions:``_
-``Tiger's Eyes take over the streets when the sun goes down, and Chrysoberyls know them well, since closing time is their busiest hour. Labradorites help them get lost property back to its owner. Milky Quartzes running night wards are always glad to see one walk past.``
-
-
+``Tiger's Eyes take over the streets when the sun goes down, and Chrysoberyls know them well, since closing time is their busiest hour. Labradorites help them return lost property. Milky Quartzes on night wards are glad to see one walk past.``
 # OCEAN JASPER [UNITED FRONTIER GEM-TYPE] [THE QUARTZ GROUP]
 **``STAT MODIFIER``**
 _``ATK:``_ +1
@@ -504,12 +425,9 @@ _``Signature Ability:``_
 _``Latent Ability:``_ 
 `Tide Sense [PASSIVE]` [Limited] [Visions] - Ocean Jasper may learn to feel when nearby water is about to rise or fall, long before anyone can see it.
 
-``A Clear Quartz's Prism settles on Ocean Jasper when they're drawn to deep water work. Ocean Jaspers keep the Frontier's underwater colonies running, looking after sea floor domes, pipelines, power cables, and the airlocks between them. Their pressure sense lets them find a weak seal before it gives, and hold back the water around a crack long enough to fix it. Most of their day goes to checking seals, clearing silt out of intakes, and fixing whatever the current has worn down since their last visit. Ocean Jaspers are patient and easygoing, and they never rush a repair on the sea floor.``
-
+``Ocean Jaspers keep the Frontier's underwater colonies running. They look after sea floor domes, pipelines, power cables, and the airlocks between them, and spend most of their day checking seals, clearing silt from intakes, and fixing what the current has worn down. Their sense of pressure lets them find a weak seal before it gives and hold the water back from a crack long enough to fix it. They are patient and easygoing, and they don't rush repairs.``
 _``Interactions:``_
-``Ocean Jaspers handle anything deep while Blue Quartzes look after the water near the surface. Prasiolites build the tech they install, then complain about having to visit it. When a dome cracks, Almandines and Orca Agates call an Ocean Jasper first.``
-
-
+``Ocean Jaspers handle anything deep while Blue Quartzes look after the water near the surface. They install the tech Prasiolites build, and when a dome cracks, Almandines and Orca Agates call an Ocean Jasper first.``
 # NEPHRITE [UNITED FRONTIER GEM-TYPE]
 _``Rank:``_ [ NONE ]
 **``BASE STATS``**
@@ -526,12 +444,9 @@ _``Signature Ability:``_
 _``Latent Ability:``_ 
 `Blind Jump` [Advanced] [Alteration] - Nephrite may learn to open a fold no one has charted yet. Its moves and SP costs are set when it's unlocked.
 
-``Nephrites are the United Frontier's fold pilots. Every colony sits in a fold of space that can't be found by normal means, and a Nephrite is the one who opens the way in. They fly passenger ships, cargo runs, and the odd emergency trip at an hour nobody enjoys. Each Nephrite trains on a set of routes charted by Rutiles, and isn't allowed to tell anyone where those routes lead, passengers included. Most of them are relaxed, chatty, and very hard to rattle, which passengers appreciate on a rough trip.``
-
+``Nephrites are fold pilots. Every colony sits in a fold of space that can't be found by normal means, and a Nephrite opens the way in and out. They fly passenger ships, cargo runs, and emergency trips. Each Nephrite trains on a set of routes charted by Rutiles and isn't allowed to say where those routes lead, even to passengers. Most are relaxed, chatty, and hard to rattle.``
 _``Interactions:``_
-``Nephrites fly the routes Rutiles chart, and won't open a fold without a Cloud Quartz's report. Yellow Tourmalines book them for big cargo runs, and touring Scapolites spend half their lives on a Nephrite's ship.``
-
-
+``Nephrites fly the routes Rutiles chart and won't open a fold without a Cloud Quartz's report. Yellow Tourmalines book them for big cargo runs, and touring Scapolites and Rubies on their way to the Frontier Games travel on their ships.``
 # KYANITE [UNITED FRONTIER GEM-TYPE]
 _``Rank:``_ [ NONE ]
 **``BASE STATS``**
@@ -546,12 +461,9 @@ _``Signature Ability:``_
 > - `Swear In [4 SP]` - Kyanite names one enemy and one action: <:Fight:1568035371974135940>FIGHT, SPELL, or changing position. The enemy is told the oath. If they take that action before the end of their next turn, they take 3d6 damage that ignores DEF and INT.
 > - `Recess [4 SP]` - Nobody on either side can <:Fight:1568035371974135940>FIGHT until the end of the next round. SPELLs, ACTs, and items still work. Once per battle.
 
-``Kyanites are the United Frontier's returning officers. They run every election, from a city seat to the High Council, setting up the polling halls, checking voters in, counting every ballot, and reading out the result. Every officeholder in the Frontier takes their oath of office in front of a Kyanite, and the oath holds them to it for as long as they serve. Between elections, Kyanites chair the High Council's sessions, where calling a recess is often the only way to stop an argument. They are patient, formal, and very hard to lie to.``
-
+``Kyanites run elections. They set up polling halls, check voters in, count every ballot, and read out the result, from city seats up to the High Council. Every officeholder takes their oath of office in front of a Kyanite, and the oath holds them for as long as they serve. Between elections, Kyanites chair High Council sessions. They are patient, formal, and very hard to lie to.``
 _``Interactions:``_
-``Kyanites work from the voter lists Labradorites keep, and spend every campaign season fielding complaints from Zircons on both sides. Hematites wait outside the counting hall for the result. Sapphires are kept well away from polling halls, and Kyanites check.``
-
-
+``Kyanites work from the voter lists Labradorites keep and hear complaints from Zircons on both sides every campaign season. Hematites wait outside the counting hall for results. An old law keeps Sapphires out of polling halls, and Kyanites enforce it.``
 # ZIRCON [UNITED FRONTIER GEM-TYPE]
 _``Rank:``_ [ NONE ]
 **``BASE STATS``**
@@ -567,12 +479,9 @@ _``Signature Ability:``_
 > - `Heckle [2 SP]` - One enemy resists with INT or gets Hush until the end of their next turn. If it works, Zircon gains 1 Vote.
 > - `Landslide [1 SP]` - Needs 5 Votes. Zircon spends all of them, and the party's Star Gauge gains 4 marks. Once per battle.
 
-``Zircons are the United Frontier's campaign managers. Elections in the Frontier are won by whichever side can be bothered to show up, and a Zircon's job is making sure it's theirs. They write the speeches, plan the rallies, knock on doors, and argue with anyone who will stand still. Some work for the Era 0 Gems, some for the younger lot, and Zircons from opposite camps are often close friends who argue in the same pub every night. A few stand for office themselves. A good Zircon can turn one small win into a crowd that believes the whole race is already over.``
-
+``Zircons manage election campaigns. They write the speeches, plan the rallies, knock on doors, and argue a candidate's case to anyone who will listen. Frontier elections usually go to whichever side gets more voters to turn up, so most of a Zircon's work is getting gems to the polling hall. Some work for the Era 0 Gems and some for the younger Gems, and Zircons from opposite camps are often good friends. A few stand for office themselves.``
 _``Interactions:``_
-``Zircons hold campaign meetings in the back rooms of Chrysoberyl pubs and spend election night outside a Kyanite's counting hall. Hematites interview them every campaign season and quote them out of context. Tiger's Eyes can tell which camp won by the noise.``
-
-
+``Zircons hold campaign meetings in the back rooms of Chrysoberyl pubs and spend election night outside a Kyanite's counting hall. Hematites interview them every campaign season, and Tiger's Eyes deal with the noise when a campaign wins.``
 # CHRYSOBERYL [UNITED FRONTIER GEM-TYPE]
 _``Rank:``_ [ NONE ]
 **``BASE STATS``**
@@ -589,12 +498,9 @@ _``Signature Ability:``_
 _``Latent Ability:``_ 
 `Heat Generation` [Limited] [Elements] - Chrysoberyl may learn to heat their hands enough to cook without a stove. Its moves and SP costs are set when it's unlocked.
 
-``Chrysoberyls run the United Frontier's pubs. Nearly every town and colony has at least one, and most of the Frontier's politics gets argued in them long before it reaches the High Council. A Chrysoberyl cooks, pours, keeps the peace, and remembers every regular's order, every feud, and who still owes who a round. Crews heading somewhere dangerous stop at the pub first, since a Chrysoberyl's food keeps working long after it's eaten. They also run community meals for new arrivals and anyone having a rough week.``
-
+``Chrysoberyls run pubs. Nearly every town and colony has at least one, and much of the Frontier's politics is argued there before it reaches the High Council. A Chrysoberyl cooks, pours, keeps the peace, and knows every regular. Their cooking has real effects on the gems who eat it, so crews heading somewhere dangerous eat at the pub first. Chrysoberyls also run community meals for new arrivals and for anyone having a hard week.``
 _``Interactions:``_
-``Chrysoberyls buy most of their food from Aventurines, and book touring Scapolites whenever one passes through. Zircons rent their back rooms for campaign meetings, and Tiger's Eyes stop by at closing time.``
-
-
+``Chrysoberyls buy most of their food from Aventurines and book touring Scapolites whenever one passes through. Zircons rent their back rooms for campaign meetings, and Tiger's Eyes stop by at closing time.``
 # RUTILE [UNITED FRONTIER GEM-TYPE]
 _``Rank:``_ [ NONE ]
 **``BASE STATS``**
@@ -609,12 +515,9 @@ _``Signature Ability:``_
 > - `Survey [1 SP]` - Rutile maps one enemy. That enemy is Surveyed for the rest of the battle, and the party learns their HP.
 > - `Fault Line [2 SP]` - Rutile marks the weak point on one Surveyed enemy. The next 3 hits on that enemy, from anyone, ignore DEF.
 
-``Rutiles are the United Frontier's fold surveyors. Every new colony needs a fold of space to hide in, and a Rutile is the one who finds it. They fly out with a small crew, feel for folds, and measure each one for size and weak spots. Most are too small, too unstable, or already have something living in them, which is a big part of why the Frontier grows so slowly. A Rutile might survey for years before finding a fold worth building in. They also get called whenever a colony's fold starts to wear thin.``
-
+``Rutiles survey folds of space. Every new colony needs a fold to hide in, and a Rutile is the one who finds it. They fly out with a small crew, feel for folds, and measure each one for size and weak spots. Most folds turn out too small, too unstable, or already occupied, which is a large part of why the Frontier grows slowly. Rutiles are also called when an existing colony's fold starts to wear thin.``
 _``Interactions:``_
-``Rutiles chart the routes into new folds, then teach them to the Nephrites who will fly them. Labradorites register a colony the day a Rutile's fold is approved, and the first Cloud Quartz arrives soon after. The High Council argues over survey funding every year.``
-
-
+``Rutiles chart the routes into new folds and teach them to the Nephrites who will fly them. Labradorites register a colony once its fold is approved, and Era 0 Peridots work with Rutiles when a fold anchor needs repair. The High Council votes on survey funding every year.``
 # SAPPHIRE [UNITED FRONTIER GEM-TYPE]
 _``Rank:``_ [ NONE ]
 **``BASE STATS``**
@@ -629,12 +532,9 @@ _``Signature Ability:``_
 > - `Second Look [3 SP] [REACTION]` - When an enemy's attack hits an ally, Sapphire makes the enemy reroll the attack and use the new roll.
 > - `Reconstruction [2 SP]` - One ally heals half the damage they took last round, rounded up, up to 12.
 
-``Sapphires are the United Frontier's accident investigators. When a bridge falls, a ship goes down, or a fire starts with no clear cause, a Sapphire stands where it happened and watches it play out again. Their reports settle insurance claims, catch builders who cut corners, and now and then clear a gem who was blamed for something they didn't do. The Frontier remembers that Sapphires once saw the future, and the old laws barring them from polling halls were never taken off the books. Sapphires are calm, polite, and thorough, and take their time before giving an answer.``
-
+``Sapphires investigate accidents. When a bridge falls, a ship goes down, or a fire starts with no clear cause, a Sapphire stands where it happened and watches the past play out again. Their reports settle insurance claims, catch builders who cut corners, and sometimes clear a gem who was wrongly blamed. Sapphires are calm and thorough, and they take their time before giving an answer.``
 _``Interactions:``_
-``Sapphires and Labradorites often work a case together, one reading the place and the other reading the objects in it. Cherry Quartzes hate hearing that a Sapphire has been called to one of their sites. Kyanites still check that no Sapphire comes near a polling hall.``
-
-
+``Sapphires often work a case with a Labradorite, one reading the place and the other the objects in it. Cherry Quartzes dislike hearing that a Sapphire has been called to one of their sites. An old law from when Sapphires were known for seeing the future still keeps them out of polling halls.``
 # SCAPOLITE [UNITED FRONTIER GEM-TYPE]
 _``Rank:``_ [ NONE ]
 **``BASE STATS``**
@@ -648,12 +548,9 @@ _``Signature Ability:``_
 `Stage Lights` [Enhanced] [Alteration] - Scapolite's body makes its own light in any color. While they're in the party, total darkness counts as dim for the Star Gauge. They glow one color at a time and can change it once per turn without using their turn. The color affects every ally who is Near, Scapolite included: Red gives +1 ATK, Blue gives +1 DEF, and Green heals 1 at the start of each of their turns. If Scapolite holds the same color for 3 of their turns in a row, its effect doubles until the end of that round, and the count starts over.
 > - `Blacklight [3 SP]` - Hidden and invisible enemies are revealed. Every enemy who is Near resists with INT or is <:Blinded:1568081577429176350>Blinded until the end of their next turn. Scapolite's color resets.
 
-``Scapolites are the United Frontier's touring performers. Each colony sits in its own fold of space, cut off from the others, so a song or a show from one colony only reaches the rest when a Scapolite carries it there. They sing and light their own stage, working a crowd with color as much as with their voice, and play pubs, town halls, festivals, and anywhere with a roof. A big tour can take years. Scapolites are lively and chatty, and always a little homesick for wherever they played last.``
-
+``Scapolites are touring performers. Each colony is cut off in its own fold of space, so songs and shows travel between colonies mostly through Scapolites. They sing, light their own stages with their bodies, and play pubs, town halls, festivals, and anywhere with a roof. A long tour can take years. Scapolites are lively and chatty, and often homesick for wherever they last played.``
 _``Interactions:``_
-``Scapolites spend half their tours on Nephrite ships, and Chrysoberyls book them whenever one passes through. Hematites interview them about life on the road. Rose Quartzes are always first on the dance floor.``
-
-
+``Scapolites travel on Nephrite ships, and Chrysoberyls book them whenever one passes through. Sardonyxes hire them as guest acts, and Hematites interview them about life on the road.``
 # PEARL [UNITED FRONTIER GEM-TYPE]
 _``Rank:``_ [ NONE ]
 **``BASE STATS``**
@@ -671,12 +568,9 @@ _``Latent Ability:``_
 `Self-Duplication` [Minor] [Summoning] - In rare cases, Pearl can make a short lived copy of themself out of light, called a Holo-Pearl. Its moves and SP costs are set when it's unlocked.
 `Elemental Affinity` - Depending on their coloration, Pearl may carry a power over one element tied to their color. Its moves and SP costs are set when it's unlocked.
 
-``In the United Frontier, a Pearl is just another spin of the roulette wheel. There are no Reefs, no Nacre, and nobody to serve. Most Frontier Pearls end up as secure carriers, since anything inside a Pearl's gemstone is about as safe as anything in the Frontier can be. Medicine, Council papers, sealed ballots, and family heirlooms all cross the folds in a Pearl's pocket. Pearls who leave the Gempire for the Agency usually work as personal assistants for a while, until they work out what they actually want to do now that the choice is theirs.``
-
+``Pearls are secure carriers. Anything stored inside a Pearl's gemstone is very hard to steal or damage, so medicine, Council papers, sealed ballots, and family heirlooms cross the folds in a Pearl's care. Frontier Pearls choose this work, or any other, the same way any gem does. Pearls who leave the Gempire and reach the Agency usually work as personal assistants for a while, until they decide what they want to do now that the choice is theirs.``
 _``Interactions:``_
-``Pearls carry sealed ballots to Kyanite counting halls, and records between colonies for Labradorites. They ride on Nephrite ships more than anyone but Scapolites. Frontier-born Pearls get along well with Pearls who came over from the Gempire, though both sides find the other's habits a little strange.``
-
-
+``Pearls carry sealed ballots to Kyanite counting halls and records between colonies for Labradorites. They travel on Nephrite ships more than anyone except Scapolites. Pearls from the Gempire and Pearls born in the Frontier often find each other's habits strange.``
 # SPECIALTY PEARL [SUB-TYPE OF PEARL] [UNITED FRONTIER GEM-TYPE]
 _``Rank:``_ [ NONE ]
 **``BASE STATS``**
@@ -692,12 +586,9 @@ _``Signature Ability:``_
 _``Latent Ability:``_ 
 `Elemental Affinity` - Depending on their coloration, Specialty Pearl may carry a power over one element tied to their color. Its moves and SP costs are set when it's unlocked.
 
-``Now and then, the roulette wheel lands on a Pearl who looks like a different gem-type entirely. In the Gempire, a Pearl like that would be sold at auction, which most Frontier gems find a bit grim. Here, a Specialty Pearl usually ends up learning the trade of the gem-type they resemble, often from a gem of that type who takes them under their wing. Plenty go on to do that job for life. Others try it, decide it isn't for them, and do something else entirely, which nobody minds.``
-
+``Specialty Pearls are Pearls who emerge looking like another gem-type, and they can pick up that type's skills by watching it work. Most learn the trade of the type they resemble, often from a gem of that type who takes them on as an apprentice, and many do that job for life. Others try it, find it isn't for them, and choose something else.``
 _``Interactions:``_
-``Specialty Pearls tend to pair up with a gem of the type they resemble, and the two often become close friends. Iolites and Astrophyllites see a lot of them, since a Specialty Pearl has two possible paths from the day they emerge. Gempire Specialty Pearls who reach the Frontier are often surprised to learn nobody here is bidding on them.``
-
-
+``Specialty Pearls usually pair with a gem of the type they resemble, and the two often become close friends. Iolites and Astrophyllites see a lot of them, since a Specialty Pearl has two paths open from the start. Specialty Pearls from the Gempire, where they are sold at auction, find the Frontier's way very different.``
 # RUBY [UNITED FRONTIER GEM-TYPE]
 _``Rank:``_ [ NONE ]
 **``BASE STATS``**
@@ -712,12 +603,9 @@ _``Signature Ability:``_
 > - `Overheat [2 SP]` - Needs 5 Heat. For this turn, each hit of Ruby's <:Fight:1568035371974135940>FIGHTs deals +3 Fire damage, and Ruby takes 1d6 damage from the heat. Heat drops to 0.
 > - `Cool Down [1 SP]` - Ruby lets off steam and drops 2 Heat.
 
-``Frontier Rubies are Olympians. Every few years, the colonies send their best to the Frontier Games, the one event every fold stops to watch, and Rubies win more of them than any other gem. Between Games, they play in the city and colony leagues, train younger athletes, and run the gyms. A Ruby's heat climbs with every round they play, and the best of them know exactly how far they can push it before they have to let it out. Rubies are loud, proud, and terrible losers, though most of them are the first to shake hands afterwards.``
-
+``Rubies are Olympians. Every few years, the colonies send their best to the Frontier Games, and Rubies win more events than any other gem. Between Games, they play in city and colony leagues, train younger athletes, and run the gyms. A Ruby's body heats up the harder they push, and learning when to let that heat out is most of their training. Rubies are loud, proud, and bad at losing, though most shake hands afterwards.``
 _``Interactions:``_
-``Rubies travel to the Games on Nephrite ships, and Hematites broadcast every event to every colony. Scapolites play the opening and closing shows. Milky Quartzes look after the Rubies once the Games are over, which usually means making them rest.``
-
-
+``Rubies travel to the Games on Nephrite ships, and Hematites broadcast every event to every colony. Scapolites play the opening and closing shows, and Milky Quartzes look after the Rubies once the Games are over.``
 # SARDONYX [NON-FUSION] [UNITED FRONTIER GEM-TYPE]
 _``Rank:``_ [ NONE ]
 **``BASE STATS``**
@@ -731,7 +619,6 @@ _``Signature Ability:``_
 `Routine` [Base] [Enchantments] - Sardonyx runs a fight the way they run a show. They call a Routine of 3 steps, and the party performs it on their own turns. Each step is one action: <:Fight:1568035371974135940>FIGHT, SPELL, <:Act:1568035453842751618>ACT, or Defend, in any order Sardonyx chooses. A step only counts when it's done in order, and actions that don't match the next step are simply ignored. Whoever finishes a step gets +1 to their next roll. If all 3 steps are done before the end of the next round, the Finale chosen when the Routine was called goes off. Only one Routine can run at a time.
 > - `Call the Routine [3 SP]` - Sardonyx calls a Routine and picks its Finale: Encore (the party's Star Gauge gains 4 marks), Curtain Call (every ally heals 2d4), or Showstopper (every enemy who is Near resists with INT or loses their next turn).
 
-``In the United Frontier, the roulette wheel can land on a Sardonyx all on their own, no fusion needed. Frontier Sardonyxes are showrunners. A Sardonyx comes up with a show, writes it, casts it, gets the set built, and nearly always hosts it too. Most run a company of performers who rehearse together until they move as one, and a company often dresses alike on stage. Gems live a long time, and so do Frontier shows. Some of the oldest have been running every week since the first settlements, with the same Sardonyx out front, and colonies set their week by the night their show is on.``
-
+``Sardonyxes are showrunners. A Sardonyx comes up with a show, writes it, casts it, gets the set built, and nearly always hosts it. Most run a company of performers who rehearse together until they move as one, and the company often dresses alike on stage. Gems live a long time, so Frontier shows can run for a very long time too. Some of the oldest have run every week since the first settlements, with the same Sardonyx in charge.``
 _``Interactions:``_
-``Sardonyxes book touring Scapolites as guest acts and hire Prasiolites and Amethysts to build their sets. Hematites broadcast the biggest shows to every colony, and a Sardonyx runs the opening night of every Frontier Games, with the Rubies marching in. Smaller acts start out in Chrysoberyl pubs, hoping a Sardonyx is in the crowd.``
+``Sardonyxes book touring Scapolites as guest acts and hire Prasiolites and Amethysts to build their sets. Hematites broadcast the biggest shows to every colony, and a Sardonyx runs the opening night of every Frontier Games. Smaller acts start out in Chrysoberyl pubs, hoping a Sardonyx is in the crowd.``

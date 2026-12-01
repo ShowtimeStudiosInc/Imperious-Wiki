@@ -61,14 +61,13 @@ abilities:
     text: Nephrite may learn to open a fold no one has charted yet. Its moves and SP costs are set when it's unlocked.
     moves: []
 role: >-
-  Nephrites are the United Frontier's fold pilots. Every colony sits in a fold of space that can't be found by normal
-  means, and a Nephrite is the one who opens the way in. They fly passenger ships, cargo runs, and the odd emergency
-  trip at an hour nobody enjoys. Each Nephrite trains on a set of routes charted by Rutiles, and isn't allowed to tell
-  anyone where those routes lead, passengers included. Most of them are relaxed, chatty, and very hard to rattle, which
-  passengers appreciate on a rough trip.
+  Nephrites are fold pilots. Every colony sits in a fold of space that can't be found by normal means, and a Nephrite
+  opens the way in and out. They fly passenger ships, cargo runs, and emergency trips. Each Nephrite trains on a set of
+  routes charted by Rutiles and isn't allowed to say where those routes lead, even to passengers. Most are relaxed,
+  chatty, and hard to rattle.
 interactions: >-
-  Nephrites fly the routes Rutiles chart, and won't open a fold without a Cloud Quartz's report. Yellow Tourmalines book
-  them for big cargo runs, and touring Scapolites spend half their lives on a Nephrite's ship.
+  Nephrites fly the routes Rutiles chart and won't open a fold without a Cloud Quartz's report. Yellow Tourmalines book
+  them for big cargo runs, and touring Scapolites and Rubies on their way to the Frontier Games travel on their ships.
 description: null
 image: null
 gemstone: /images/gemstones/nephrite-uf.svg

@@ -60,13 +60,12 @@ abilities:
       unlocked.
     moves: []
 role: >-
-  Chrysoberyls run the United Frontier's pubs. Nearly every town and colony has at least one, and most of the Frontier's
-  politics gets argued in them long before it reaches the High Council. A Chrysoberyl cooks, pours, keeps the peace, and
-  remembers every regular's order, every feud, and who still owes who a round. Crews heading somewhere dangerous stop at
-  the pub first, since a Chrysoberyl's food keeps working long after it's eaten. They also run community meals for new
-  arrivals and anyone having a rough week.
+  Chrysoberyls run pubs. Nearly every town and colony has at least one, and much of the Frontier's politics is argued
+  there before it reaches the High Council. A Chrysoberyl cooks, pours, keeps the peace, and knows every regular. Their
+  cooking has real effects on the gems who eat it, so crews heading somewhere dangerous eat at the pub first.
+  Chrysoberyls also run community meals for new arrivals and for anyone having a hard week.
 interactions: >-
-  Chrysoberyls buy most of their food from Aventurines, and book touring Scapolites whenever one passes through. Zircons
+  Chrysoberyls buy most of their food from Aventurines and book touring Scapolites whenever one passes through. Zircons
   rent their back rooms for campaign meetings, and Tiger's Eyes stop by at closing time.
 description: null
 image: null

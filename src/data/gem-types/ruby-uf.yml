@@ -50,15 +50,13 @@ abilities:
         category: utility
         text: Ruby lets off steam and drops 2 Heat.
 role: >-
-  Frontier Rubies are Olympians. Every few years, the colonies send their best to the Frontier Games, the one event
-  every fold stops to watch, and Rubies win more of them than any other gem. Between Games, they play in the city and
-  colony leagues, train younger athletes, and run the gyms. A Ruby's heat climbs with every round they play, and the
-  best of them know exactly how far they can push it before they have to let it out. Rubies are loud, proud, and
-  terrible losers, though most of them are the first to shake hands afterwards.
+  Rubies are Olympians. Every few years, the colonies send their best to the Frontier Games, and Rubies win more events
+  than any other gem. Between Games, they play in city and colony leagues, train younger athletes, and run the gyms. A
+  Ruby's body heats up the harder they push, and learning when to let that heat out is most of their training. Rubies
+  are loud, proud, and bad at losing, though most shake hands afterwards.
 interactions: >-
   Rubies travel to the Games on Nephrite ships, and Hematites broadcast every event to every colony. Scapolites play the
-  opening and closing shows. Milky Quartzes look after the Rubies once the Games are over, which usually means making
-  them rest.
+  opening and closing shows, and Milky Quartzes look after the Rubies once the Games are over.
 description: null
 image: null
 gemstone: /images/gemstones/ruby-uf.svg

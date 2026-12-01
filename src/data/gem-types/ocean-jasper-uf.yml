@@ -57,16 +57,13 @@ abilities:
     text: Ocean Jasper may learn to feel when nearby water is about to rise or fall, long before anyone can see it.
     moves: []
 role: >-
-  A Clear Quartz's Prism settles on Ocean Jasper when they're drawn to deep water work. Ocean Jaspers keep the
-  Frontier's underwater colonies running, looking after sea floor domes, pipelines, power cables, and the airlocks
-  between them. Their pressure sense lets them find a weak seal before it gives, and hold back the water around a crack
-  long enough to fix it. Most of their day goes to checking seals, clearing silt out of intakes, and fixing whatever the
-  current has worn down since their last visit. Ocean Jaspers are patient and easygoing, and they never rush a repair on
-  the sea floor.
+  Ocean Jaspers keep the Frontier's underwater colonies running. They look after sea floor domes, pipelines, power
+  cables, and the airlocks between them, and spend most of their day checking seals, clearing silt from intakes, and
+  fixing what the current has worn down. Their sense of pressure lets them find a weak seal before it gives and hold the
+  water back from a crack long enough to fix it. They are patient and easygoing, and they don't rush repairs.
 interactions: >-
-  Ocean Jaspers handle anything deep while Blue Quartzes look after the water near the surface. Prasiolites build the
-  tech they install, then complain about having to visit it. When a dome cracks, Almandines and Orca Agates call an
-  Ocean Jasper first.
+  Ocean Jaspers handle anything deep while Blue Quartzes look after the water near the surface. They install the tech
+  Prasiolites build, and when a dome cracks, Almandines and Orca Agates call an Ocean Jasper first.
 description: null
 image: null
 gemstone: /images/gemstones/ocean-jasper-uf.svg

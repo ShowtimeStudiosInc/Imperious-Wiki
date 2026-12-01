@@ -47,7 +47,7 @@ _``Signature Ability:``_
 `Maker's Mark [PASSIVE]` [Limited] [Enchantments] - Deity Pearl is made from one Deity Diamond's essence and nothing else, so no one but their maker can take hold of their mind. They can't be Charmed, and effects that would take control of them fail.
 `Inheritance` [Advanced] [Varies] - Deity Pearl carries one power drawn from their maker's Pillar, Domains, or the Sub-Domains under them, unlike any other gem's, including other Deity Pearls. It's written on their own sheet with up to 2 spells, priced by the normal SP rules.
 
-``Deity Pearls are made by a Deity Diamond alone, from nothing but that Diamond's own essence. No Nacre and no Reef has any part in it, which makes them rarer than Diamond Pearls and closer to their maker than any other gem. Each one carries a power drawn from their maker, and no two carry the same one. The best known are Alpha Black's three, Seraph, Cherub, and Ophan. She has never once called them Pearls. To her, they are her daughters.``
+``Deity Pearls are made by a Deity Diamond alone, from nothing but that Diamond's own essence. No Nacre and no Reef has any part in it, which makes them rarer than Diamond Pearls and closer to their maker than any other gem. Each one carries a power drawn from their maker, and no two carry the same one. The best known are Alpha Black's three, Seraph, Cherub, and Ophan, whom she calls her daughters and never her Pearls.``
 
 _``Interactions:``_
 ``Deity Pearls stand above Diamond Pearls, and most gems treat them with the same care they would show the Diamond who made them. Nacres study them closely, since no Reef has ever made anything like one.``

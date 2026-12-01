@@ -52,18 +52,14 @@ abilities:
           When it blooms, a wall of roots rises. Allies who are Near take 2 less damage from each Ranged hit until the
           end of the next round.
 role: >-
-  A Clear Quartz's Prism settles on Aventurine when they get drawn toward farming, crop management, and land care. They
-  handle most of the food growth and green space maintenance across frontier settlements, spending their days working
-  directly with crops, trees, and soil. Most Aventurines prefer working outside with their hands in the dirt over
-  staying indoors or handling heavy machinery. They tend to be patient and easygoing, usually keeping an even pace that
-  fits the slow process of growing food. On farming settlements, they use their plant control to speed up harvest
-  cycles, save dying crops, or weave heavy root walls to protect fields from bad weather and wild animals. If a
-  settlement gets attacked, an Aventurine can turn thick vines and sharp thorns into quick barrier walls to keep trouble
-  out until help arrives.
+  Aventurines farm. They grow most of the Frontier's food and look after its parks and green spaces, working with crops,
+  trees, and soil all day. Plants grow faster and stronger under their hands, so an Aventurine can save a failing
+  harvest or raise a root wall to keep weather and animals off a field. Most prefer working outside with their hands in
+  the dirt, and they are patient and easygoing to match.
 interactions: >-
-  Aventurines grow the Frontier's food and keep its green spaces, working with Blue Quartzes who manage the water lines.
-  They supply the mess halls where Rose Quartzes gather crews. Milky Quartzes often send overworked gems to spend a slow
-  day on an Aventurine's farm.
+  Aventurines work with Blue Quartzes, who keep water flowing to their farms, and Cloud Quartzes, who call in rain when
+  the crops need it. They supply the mess halls Rose Quartzes run and the pubs Chrysoberyls run. Milky Quartzes often
+  send overworked gems to spend a day on an Aventurine's farm.
 description: null
 image: null
 gemstone: /images/gemstones/aventurine-uf.svg

@@ -28,23 +28,20 @@ abilities:
       - PASSIVE
     cost: null
     text: >-
-      Every Quartz in the United Frontier starts out as a Clear Quartz, colorless and unshaped. As she grows and settles
-      into what she wants to become, her coloration shifts to match the Quartz type suited to that path. When the shift
-      completes, she gains that type's stat modifiers and abilities. A shift never adds stats overall: any power she
-      gains is paid for with stats, so every Quartz stays on equal footing. A Clear Quartz who hasn't found her path
-      keeps her base stats.
+      Every Quartz in the United Frontier starts out as a Clear Quartz, colorless and unshaped. As they grow and settle
+      on what they want to do, their color changes to match the Quartz type suited to that path, and they gain that
+      type's stat modifiers and abilities. This never adds stats overall: any power they gain is paid for with stats, so
+      every Quartz stays on equal footing. A Clear Quartz who hasn't found their path keeps their base stats.
     moves: []
 role: >-
-  None yet. A Clear Quartz's job is not decided until their Prism shift settles on a type. Because that shift is tied to
-  what they actually choose to pursue, Quartz gems get the widest range of freedom in the United Frontier's school
-  system. The tradeoff is that Quartz gems do not get a fallback job the way other gem types do. If the path they
-  shifted for falls through, they are on their own to find the next one, same as anyone starting over.
+  Clear Quartz has no job of its own. Every Quartz in the Frontier emerges as a Clear Quartz, and their Prism settles on
+  a type only once they choose what to do with their life. That gives Quartzes more freedom in school than any other
+  gem, but no fallback job. A Quartz whose path falls through has to find a new one, the same as anyone starting over.
 interactions: >-
   Young Clear Quartzes spend their school years with Iolites and Astrophyllites, trying out paths before their Prism
-  settles. Many follow older Quartzes around worksites to see each job up close. A Clear Quartz whose path falls through
-  starts over like anyone else, often back in an Astrophyllite's office.
+  settles. Many follow older Quartzes around worksites to see each job up close.
 description: null
 image: null
 gemstone: /images/gemstones/clear-quartz.svg
 credit: null
-updated: '2026-11-18'
+updated: '2026-12-01'

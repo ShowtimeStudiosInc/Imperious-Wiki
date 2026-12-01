@@ -39,20 +39,19 @@ abilities:
     tags:
       - PASSIVE
     cost: null
-    text: Celestine can fly without needing wings. While flying, she counts as Far to anyone on the ground.
+    text: Celestine can fly without needing wings. While flying, she counts as Far to anyone who isn't flying.
     moves: []
 role: >-
-  Celestines are one of the primary medical authorities within each department of hospitals across the United Frontier.
-  They manage multiple medical teams, overseeing a structure where an Arch-Angelite leads a specific team and standard
-  Angelites make up its members. They hold one of the two highest medical ranks in each hospital, and have never been
-  produced in the Gempire past Era 0.
+  Celestines run the departments of hospitals across the United Frontier. Each one oversees several medical teams, with
+  an Arch-Angelite leading each team and standard Angelites making up the rest. Celestines hold one of the two highest
+  medical ranks in a hospital and answer only to the Seraphinite who runs it. They heal at a higher level than any
+  Angelite and can mend cracks. They were made in Era 0, and the Gempire has not produced one since.
 interactions: >-
-  Celestines answer to Seraphinites and run teams led by Arch-Angelites, with standard Angelites as members. They work
-  with Almandines, who bring patients in from disaster sites, and Milky Quartzes, who take over recovery once the
-  healing is done. Gempire Celestites are copies of them, which some Celestines find flattering and others find a little
-  strange.
+  Celestines take their orders from Seraphinites and pass them down to Arch-Angelites. Almandines bring them patients
+  from disaster sites, and Milky Quartzes take those patients over once the healing is done. The Gempire's Celestites
+  were made from Era 0 records of Celestines, and some Celestines are curious to meet one.
 description: null
 image: null
 gemstone: /images/gemstones/celestine.svg
 credit: null
-updated: '2026-11-18'
+updated: '2026-12-01'

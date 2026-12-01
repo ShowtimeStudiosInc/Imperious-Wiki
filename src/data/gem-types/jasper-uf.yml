@@ -37,18 +37,14 @@ abilities:
           When an ally who is Near is hit by a <:Fight:1568035371974135940>FIGHT, Jasper takes the hit instead. Jasper's
           next <:Fight:1568035371974135940>FIGHT deals bonus damage equal to half the damage they took, up to +6.
 role: >-
-  A Clear Quartz's Prism settles on Jasper when they gravitate toward heavy physical labor, site security, and frontline
-  protection work. They take on jobs that require raw durability and staying power, from guarding remote outposts to
-  clearing heavy collapse hazards on dangerous worksites. Jaspers are built to take a beating and keep moving forward,
-  serving as the physical shield for whatever crew they join. On the surface, Jaspers come across as loud, brash, and
-  aggressive about getting the job done. Beneath that rough exterior, they carry a deep sense of responsibility for
-  their teammates, actively putting themselves in harm's way so others don't have to take the hit. They are the ones who
-  hold the line when an overhang gives way or a site security breach happens, ensuring everyone else makes it home in
-  one piece.
+  Jaspers do heavy labor, site security, and protection work. They guard remote outposts, clear collapse hazards on
+  dangerous worksites, and stand between their crew and whatever goes wrong, since their forms are harder to crack than
+  most. Jaspers are loud and brash about getting the job done, and they take responsibility for their crew seriously,
+  often putting themselves in harm's way so others don't have to.
 interactions: >-
-  Jaspers guard remote outposts and dangerous worksites, standing between the crew and whatever might go wrong. They
-  work beside Almandines in collapses and protect Zebra Jasper treks through hostile land. Rose Quartzes are usually the
-  only ones who can get a Jasper to admit she's tired.
+  Jaspers work collapses beside Almandines and protect Zebra Jasper treks through hostile land. They call Bumblebee
+  Jaspers when wildlife gets too close to an outpost. Rose Quartzes are usually the only gems who can get a Jasper to
+  admit they're tired.
 description: null
 image: null
 gemstone: /images/gemstones/jasper-uf.svg

@@ -45,14 +45,13 @@ abilities:
           Hidden and invisible enemies are revealed. Every enemy who is Near resists with INT or is
           <:Blinded:1568081577429176350>Blinded until the end of their next turn. Scapolite's color resets.
 role: >-
-  Scapolites are the United Frontier's touring performers. Each colony sits in its own fold of space, cut off from the
-  others, so a song or a show from one colony only reaches the rest when a Scapolite carries it there. They sing and
-  light their own stage, working a crowd with color as much as with their voice, and play pubs, town halls, festivals,
-  and anywhere with a roof. A big tour can take years. Scapolites are lively and chatty, and always a little homesick
-  for wherever they played last.
+  Scapolites are touring performers. Each colony is cut off in its own fold of space, so songs and shows travel between
+  colonies mostly through Scapolites. They sing, light their own stages with their bodies, and play pubs, town halls,
+  festivals, and anywhere with a roof. A long tour can take years. Scapolites are lively and chatty, and often homesick
+  for wherever they last played.
 interactions: >-
-  Scapolites spend half their tours on Nephrite ships, and Chrysoberyls book them whenever one passes through. Hematites
-  interview them about life on the road. Rose Quartzes are always first on the dance floor.
+  Scapolites travel on Nephrite ships, and Chrysoberyls book them whenever one passes through. Sardonyxes hire them as
+  guest acts, and Hematites interview them about life on the road.
 description: null
 image: null
 gemstone: /images/gemstones/scapolite-uf.svg

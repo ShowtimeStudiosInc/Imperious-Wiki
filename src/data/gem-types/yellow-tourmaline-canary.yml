@@ -31,14 +31,15 @@ abilities:
       especially effective for her.
     moves: []
 role: >-
-  Yellow Tourmaline works as a broker and auctioneer, handling high value trades and appraisals for gems who don't trust
-  anyone else with the math.
+  Yellow Tourmalines are brokers and auctioneers. They handle large trades, value goods, and run auctions, and they are
+  very good at spotting a fake, a forged record, or a disguise. Most gems with something valuable to buy or sell go
+  through one, since a Yellow Tourmaline gets the price right and catches anything that isn't what it claims to be.
 interactions: >-
-  Yellow Tourmalines handle trades and appraisals for gems who don't trust anyone else with the math. Labradorites help
-  them trace who owns what, and Cherry Quartzes check the goods before a big sale. Most large trades in the Frontier
-  pass through one at some point.
+  Yellow Tourmalines ask Labradorites to read the history of valuable goods before a sale, and Cherry Quartzes to check
+  anything built before it goes up for auction. They book Nephrites to fly cargo between colonies. When a shipment
+  arrives damaged, they call a Sapphire to find out what happened to it.
 description: null
 image: null
 gemstone: /images/gemstones/yellow-tourmaline-canary.svg
 credit: null
-updated: '2026-11-18'
+updated: '2026-12-01'

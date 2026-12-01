@@ -66,8 +66,8 @@ const shifts = all.filter((x) => x.shiftOf === g.slug);
 const ancestor = g.descendedFrom ? resolveSlug(all, g.descendedFrom) : null;
 const descendants = all.filter((x) => x.descendedFrom === g.slug);
 const related = [
-  ...(shiftFrom ? [{ label: 'Shifts from', items: [shiftFrom] }] : []),
-  ...(shifts.length ? [{ label: 'Prism shifts', items: shifts }] : []),
+  ...(shiftFrom ? [{ label: 'Grows from', items: [shiftFrom] }] : []),
+  ...(shifts.length ? [{ label: 'Prism paths', items: shifts }] : []),
   ...(ancestor ? [{ label: 'Descended from', items: [ancestor] }] : []),
   ...(descendants.length ? [{ label: 'Descendants', items: descendants }] : []),
   ...(parent ? [{ label: 'Parent type', items: [parent] }] : []),
@@ -190,7 +190,7 @@ const desc = g.role.split('. ').slice(0, 2).join('. ').slice(0, 200);
                     return <div class="stat"><span class="k">{k.toUpperCase()}</span><span class="v">{v > 0 ? `+${v}` : v}</span></div>;
                   })}
                 </div>
-                <p class="statnote">Stat modifiers. Add these to a Clear Quartz's base stats when her Prism shift settles on this type.</p>
+                <p class="statnote">Stat modifiers. Add these to a Clear Quartz's base stats when their Prism settles on this type.</p>
               </>
             ) : <p class="muted">A fusion's stats come from its two halves. Add them together on the fusion's sheet.</p>}
           </div>

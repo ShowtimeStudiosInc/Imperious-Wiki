@@ -45,18 +45,13 @@ abilities:
           One ally who is Near falls <:Asleep:1569712124043857941>Asleep until the start of their next turn, skipping
           it. When they wake, they heal 3d6.
 role: >-
-  A Clear Quartz's Prism settles on Milky Quartz when they gravitate toward caretaking, field recovery, and rest after
-  long work. They run recovery wards, rest quarters, and field clinics across frontier settlements, specializing in
-  helping overworked crews wind down and recover from physical exhaustion. Easygoing, patient, and deeply gentle, a
-  Milky Quartz treats proper rest as a serious skill, often taking the time to guide gems who don't know how to turn
-  their minds off after a rough day. They are legendary sleepers themselves, famous for taking nap breaks in the middle
-  of slow work hours and sleeping through background noise that would keep anyone else awake. Once a Milky Quartz goes
-  out for the night, waking them up takes serious effort, leaving most crews to wonder why a gem built for restoration
-  needs so much downtime of their own.
+  Milky Quartzes run recovery wards, rest quarters, and field clinics, where they help overworked crews recover from
+  exhaustion. They treat rest as a skill and spend time teaching gems how to wind down after hard work. Their mist puts
+  others to sleep, which helps both a gem who can't rest and a fight that needs to stop. Milky Quartzes are gentle and
+  patient, and sleep easily themselves, often through noise that would keep anyone else awake.
 interactions: >-
-  Milky Quartzes run recovery wards and rest quarters, taking in overworked crews once Celestines are done healing them.
-  Carnelians and Amethysts are their most stubborn patients, since neither likes admitting they need rest. Rose Quartzes
-  often help, keeping things friendly while the Milky Quartz keeps the noise down.
+  Milky Quartzes take in overworked crews once Celestines are done healing them. Carnelians and Amethysts are their most
+  stubborn patients, and Rubies end up in their care after every Frontier Games. Rose Quartzes often help on the wards.
 description: null
 image: null
 gemstone: /images/gemstones/milky-quartz-uf.svg

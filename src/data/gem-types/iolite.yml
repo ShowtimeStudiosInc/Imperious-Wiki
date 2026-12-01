@@ -39,14 +39,16 @@ abilities:
       and SP costs are set when it's unlocked.
     moves: []
 role: >-
-  Iolite work as teachers and tutors across the United Frontier's school system, guiding gem children through their
-  education as they grow toward adulthood.
+  Iolites are teachers and tutors in the Frontier's schools. Frontier gems emerge as children and take about twenty
+  years to reach full height, and Iolites teach them for most of that time, from reading and history to how the colonies
+  are run. They are patient, good at explaining a thing more than one way, and usually remember every student they have
+  ever had.
 interactions: >-
-  Iolites teach young gems through their school years, then hand them to Astrophyllites as they near adulthood. Clear
-  Quartz students keep them busiest, since a young Quartz may change direction more than once before settling on a type.
+  Iolites teach young gems through their school years, then send them on to Astrophyllites as they near adulthood. Young
+  Clear Quartzes keep them busiest, since a Quartz may change direction more than once before their Prism settles.
   Labradorites keep the records of every class an Iolite teaches.
 description: null
 image: null
 gemstone: /images/gemstones/iolite.svg
 credit: null
-updated: '2026-11-18'
+updated: '2026-12-01'

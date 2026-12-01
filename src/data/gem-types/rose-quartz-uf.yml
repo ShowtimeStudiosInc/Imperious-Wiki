@@ -41,18 +41,13 @@ abilities:
         category: defensive
         text: Every ally who is Near heals 1d6 and gains +1 DEF until the end of the round.
 role: >-
-  A Clear Quartz's Prism settles on Rose Quartz when they gravitate toward community-focused work, social support, and
-  frontline morale management. She spends her time where people gather, working in settlement hubs, active mess halls,
-  or housing quarters, any job that keeps her right in the middle of the group. Rose Quartzes hate being alone and
-  thrive on group energy, making them the heart of whatever community or crew they land in. She is rowdy, open, and
-  intensely warm, bringing a loud, welcoming presence that brings people together. Because she is constantly tuned into
-  the emotions of those around her, she catches personal stress, hidden worries, or rising arguments long before they
-  turn into actual problems. She is usually the first person to step in with a harsh reality check or a loud laugh to
-  clear the tension, keeping the crew close and making sure no one gets left to struggle on their own.
+  Rose Quartzes do community work. They run mess halls, settlement hubs, and housing quarters, and they look after the
+  morale of the crews who pass through. Rose Quartzes can feel what the gems around them are feeling, so they notice
+  stress, worry, and arguments early and step in before they turn into real problems. They are loud, warm, and open, and
+  they don't like being alone.
 interactions: >-
-  Rose Quartzes keep settlements and crews together, working in mess halls and housing hubs where everyone gathers.
-  They're close with Milky Quartzes, and are often the only gems who can get a Jasper or a Carnelian to rest. Most new
-  arrivals to a settlement meet a Rose Quartz before anyone else.
+  Rose Quartzes run the places where settlements gather, so most new arrivals meet one first. They work closely with
+  Milky Quartzes, and are often the only gems who can get a Jasper or a Carnelian to rest.
 description: null
 image: null
 gemstone: /images/gemstones/rose-quartz-uf.svg

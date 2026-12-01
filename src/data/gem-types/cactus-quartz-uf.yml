@@ -60,15 +60,13 @@ abilities:
       Its moves and SP costs are set when it's unlocked.
     moves: []
 role: >-
-  A Clear Quartz's Prism settles on Cactus Quartz when they're drawn to firefighting. Cactus Quartzes make up the
-  Frontier's fire brigades, with a station in nearly every city and a few on every colony. Because they carry their
-  water inside their form, a Cactus Quartz can reach a fire before the hoses do, which matters most on new colonies
-  where the water lines aren't finished yet. Their days go to drills, fire safety checks, and topping up at the station
-  tap. When a call comes in, Almandines pull gems out of the building while the Cactus Quartzes put the fire out.
+  Cactus Quartzes fight fires. They make up the Frontier's fire brigades, with a station in nearly every city and a few
+  on every colony. They carry water inside their forms, so they can reach a fire before the hoses do, which matters most
+  on new colonies where the water lines aren't finished. Between calls, they run drills, check buildings for fire risks,
+  and refill at the station tap.
 interactions: >-
-  Cactus Quartzes work every fire beside Almandines. Blue Quartzes keep the water lines full so they can refill between
-  calls. Amethyst worksites get more fire safety visits than anywhere else, since plasma torches start more fires than
-  any Amethyst will admit.
+  Cactus Quartzes work every fire beside Almandines, and Blue Quartzes keep the water lines full so they can refill
+  between calls. Amethyst worksites get more fire safety visits than anywhere else, because of the plasma torches.
 description: null
 image: null
 gemstone: /images/gemstones/cactus-quartz-uf.svg

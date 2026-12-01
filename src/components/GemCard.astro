@@ -32,7 +32,7 @@ const s = g.stats;
       <span><b>{s.hp}</b>HP</span><span><b>{s.atk}</b>ATK</span><span><b>{s.def}</b>DEF</span>
       <span><b>{s.spd}</b>SPD</span><span><b>{s.int}</b>INT</span><span><b>{s.mag}</b>MAG</span>
     </div>
-  ) : <div class="sub">{g.kind === 'fusion' ? 'Stats come from its two halves' : (g as any).shiftOf ? 'A shift of Clear Quartz. Its page lists the stat changes.' : 'Stats on its page'}</div>}
+  ) : <div class="sub">{g.kind === 'fusion' ? 'Stats come from its two halves' : (g as any).shiftOf ? 'A Prism path of Clear Quartz. Its page lists the stat changes.' : 'Stats on its page'}</div>}
 </a>
 <script>
   import { freshCutoff } from '../lib/fresh';

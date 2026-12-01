@@ -46,15 +46,14 @@ abilities:
         category: debuff
         text: Rutile marks the weak point on one Surveyed enemy. The next 3 hits on that enemy, from anyone, ignore DEF.
 role: >-
-  Rutiles are the United Frontier's fold surveyors. Every new colony needs a fold of space to hide in, and a Rutile is
-  the one who finds it. They fly out with a small crew, feel for folds, and measure each one for size and weak spots.
-  Most are too small, too unstable, or already have something living in them, which is a big part of why the Frontier
-  grows so slowly. A Rutile might survey for years before finding a fold worth building in. They also get called
-  whenever a colony's fold starts to wear thin.
+  Rutiles survey folds of space. Every new colony needs a fold to hide in, and a Rutile is the one who finds it. They
+  fly out with a small crew, feel for folds, and measure each one for size and weak spots. Most folds turn out too
+  small, too unstable, or already occupied, which is a large part of why the Frontier grows slowly. Rutiles are also
+  called when an existing colony's fold starts to wear thin.
 interactions: >-
-  Rutiles chart the routes into new folds, then teach them to the Nephrites who will fly them. Labradorites register a
-  colony the day a Rutile's fold is approved, and the first Cloud Quartz arrives soon after. The High Council argues
-  over survey funding every year.
+  Rutiles chart the routes into new folds and teach them to the Nephrites who will fly them. Labradorites register a
+  colony once its fold is approved, and Era 0 Peridots work with Rutiles when a fold anchor needs repair. The High
+  Council votes on survey funding every year.
 description: null
 image: null
 gemstone: /images/gemstones/rutile-uf.svg

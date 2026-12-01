@@ -27,7 +27,7 @@ abilities:
     tags: []
     cost: null
     text: >-
-      Almandine can move debris and shift her surroundings with her mind, sense where survivors are and how they are
+      Almandine can move debris and rearrange her surroundings with her mind, sense where survivors are and how they are
       doing from a distance, and calm down panicked gems in an emergency. She always knows the HP and statuses of her
       allies. These abilities grow stronger with training and time on the job.
     moves:
@@ -48,17 +48,16 @@ abilities:
       from spreading, clear a path, or provide heat in an emergency. Its moves and SP costs are set when it's unlocked.
     moves: []
 role: >-
-  Almandines serve as first responders within the United Frontier's emergency services. They arrive at disaster sites,
-  collapsed structures, and other crisis situations to rescue trapped gems and manage the chaos around them. Despite
-  doing life saving work, Almandines are one of the less recognized garnet types, quietly handling emergencies while
-  flashier gems get the public attention. They are a humble garnet type and don't care for recognition beyond thanks
-  from the gems they save.
+  Almandines are first responders for the Frontier's emergency services. They go into collapsed buildings, disaster
+  sites, and accidents to find trapped gems, get them out, and keep everyone else calm while it happens. Their minds let
+  them move debris without touching it and tell from a distance who is still alive beneath it. Almandines get far less
+  public credit than the healers they bring patients to, and most of them would rather it stayed that way.
 interactions: >-
-  Almandines bring rescued gems to Celestine-run hospitals and work disaster sites beside Blue Quartzes in floods and
-  Jaspers in collapses. They rarely get thanked in public, since the Seraphinites and Celestines who heal the gems get
-  the attention. Almandines are fine with that.
+  Almandines take rescued gems to hospitals run by Celestines and Seraphinites. They work floods beside Blue Quartzes,
+  collapses beside Jaspers, and fires beside Cactus Quartzes. After a disaster, they call in a Labradorite to return
+  lost belongings to their owners.
 description: null
 image: null
 gemstone: /images/gemstones/almandine.svg
 credit: null
-updated: '2026-11-18'
+updated: '2026-12-01'

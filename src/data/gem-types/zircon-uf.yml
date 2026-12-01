@@ -53,15 +53,14 @@ abilities:
         category: utility
         text: Needs 5 Votes. Zircon spends all of them, and the party's Star Gauge gains 4 marks. Once per battle.
 role: >-
-  Zircons are the United Frontier's campaign managers. Elections in the Frontier are won by whichever side can be
-  bothered to show up, and a Zircon's job is making sure it's theirs. They write the speeches, plan the rallies, knock
-  on doors, and argue with anyone who will stand still. Some work for the Era 0 Gems, some for the younger lot, and
-  Zircons from opposite camps are often close friends who argue in the same pub every night. A few stand for office
-  themselves. A good Zircon can turn one small win into a crowd that believes the whole race is already over.
+  Zircons manage election campaigns. They write the speeches, plan the rallies, knock on doors, and argue a candidate's
+  case to anyone who will listen. Frontier elections usually go to whichever side gets more voters to turn up, so most
+  of a Zircon's work is getting gems to the polling hall. Some work for the Era 0 Gems and some for the younger Gems,
+  and Zircons from opposite camps are often good friends. A few stand for office themselves.
 interactions: >-
   Zircons hold campaign meetings in the back rooms of Chrysoberyl pubs and spend election night outside a Kyanite's
-  counting hall. Hematites interview them every campaign season and quote them out of context. Tiger's Eyes can tell
-  which camp won by the noise.
+  counting hall. Hematites interview them every campaign season, and Tiger's Eyes deal with the noise when a campaign
+  wins.
 description: null
 image: null
 gemstone: /images/gemstones/zircon-uf.svg

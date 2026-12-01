@@ -48,16 +48,13 @@ abilities:
         category: debuff
         text: One Wet target resists with DEF or is Frozen until the end of their next turn. Their Wet ends either way.
 role: >-
-  A Clear Quartz's Prism settles on Blue Quartz when they're drawn to water systems, coastal towns, dive rescue, and
-  planets with large oceans or rivers. They manage water lines, clear out clogged drainage channels, and keep water
-  moving smoothly through frontier colonies. Most Blue Quartzes spend their time near open water or sub-surface plumbing
-  rigs, feeling right at home in high-moisture environments. Their easygoing nature makes them a calming presence in
-  tense situations. During severe rainstorms, pipe breaks, or rescue ops, a Blue Quartz can hold back rising water,
-  patch leaks on the fly with ice seals, and pull trapped gems out of deep currents.
+  Blue Quartzes look after the Frontier's water. They manage water lines, clear blocked drains, and keep water moving
+  through every colony, and they lead dive rescues on ocean and river worlds. During a storm or a burst pipe, a Blue
+  Quartz can hold back rising water, seal a leak with ice, and pull trapped gems out of a current. They are easygoing,
+  and the rest of a crew tends to stay calm for as long as the Blue Quartz does.
 interactions: >-
-  Blue Quartzes manage water systems and lead dive rescues, often working floods beside Almandines. They keep water
-  flowing to Aventurine farms and every settlement around them. In a tense rescue, the rest of the crew tends to watch
-  the Blue Quartz to see how worried they should be.
+  Blue Quartzes work floods beside Almandines and keep the water lines full for Cactus Quartz fire crews. They supply
+  water to Aventurine farms. Ocean Jaspers take over anything deeper than a Blue Quartz can easily reach.
 description: null
 image: null
 gemstone: /images/gemstones/blue-quartz-uf.svg
