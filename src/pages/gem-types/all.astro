@@ -37,6 +37,7 @@ const groups = [
           </select>
         </label>
         <button class="btn" id="clear" type="button">Clear filters</button>
+        <button class="btn cmp-toggle" id="cmp-toggle" type="button" aria-pressed="false">⇄ Compare</button>
         {groups.filter((g) => g.values.length).map((grp) => (
           <div class="fgroup">
             <span class="flabel">{grp.label}</span>
@@ -46,8 +47,13 @@ const groups = [
       </div>
     </div>
     <p class="count"><span id="count">{all.length}</span> of {all.length} Gem-Types</p>
+    <p class="cmp-help" id="cmp-help" hidden>Compare is on. Click up to four Gem-Types to set them side by side. Click one again to take it out.</p>
     <div class="grid" id="grid">{all.map((g) => <GemCard gem={g} fresh={fresh.has(g.slug)} />)}</div>
   </main>
+  <aside class="tray" id="tray" hidden aria-label="Compare Gem-Types">
+    <div class="tray-head"><b>Comparing</b><span id="tray-n"></span><button type="button" id="tray-clear">Clear</button><button type="button" id="tray-close" aria-label="Turn compare off">✕</button></div>
+    <div class="tray-body" id="tray-body"></div>
+  </aside>
 </Site>
 <script>
   const grid = document.getElementById('grid')!;
@@ -99,6 +105,65 @@ const groups = [
   sort.addEventListener('change', apply);
   document.getElementById('clear')!.addEventListener('click', () => { active.clear(); q.value = ''; apply(); });
   apply();
+
+  // ---------- Compare: pick up to four Gem-Types and see their stats side by side ----------
+  const toggle = document.getElementById('cmp-toggle')!;
+  const tray = document.getElementById('tray')!;
+  const body = document.getElementById('tray-body')!;
+  const help = document.getElementById('cmp-help')!;
+  const STATS = ['hp', 'atk', 'def', 'spd', 'int', 'mag'];
+  let on = false;
+  const picked: HTMLElement[] = [];
+  const esc = (t = '') => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  function setMode(v: boolean) {
+    on = v;
+    toggle.setAttribute('aria-pressed', String(v));
+    help.hidden = !v;
+    grid.classList.toggle('picking', v);
+    if (!v) { picked.length = 0; cards.forEach((c) => c.classList.remove('picked')); }
+    draw();
+  }
+  function draw() {
+    tray.hidden = !on;
+
+    document.getElementById('tray-n')!.textContent = `${picked.length} of 4`;
+    if (!picked.length) { body.innerHTML = '<p class="tray-empty">Pick a Gem-Type above to start.</p>'; document.body.style.paddingBottom = on ? '140px' : ''; return; }
+    const val = (c: HTMLElement, k: string) => (c.dataset[k] === '' ? null : Number(c.dataset[k]));
+    const max: Record<string, number> = {};
+    STATS.forEach((k) => (max[k] = Math.max(...picked.map((c) => val(c, k) ?? -1))));
+    const top = Math.max(1, ...picked.flatMap((c) => STATS.map((k) => (k === 'hp' ? 0 : val(c, k) ?? 0))));
+    body.innerHTML = picked.map((c) => {
+      const img = c.querySelector('img'); const art = img?.classList.contains('thumb');
+      const name = c.querySelector('.name')?.firstChild?.textContent ?? '';
+      const rows = STATS.map((k) => {
+        const v = val(c, k);
+        const best = v != null && v === max[k] && picked.length > 1;
+        const w = k === 'hp' ? Math.min(100, ((v ?? 0) / 50) * 100) : ((v ?? 0) / top) * 100;
+        return `<div class="trow${best ? ' best' : ''}"><span>${k.toUpperCase()}</span><i><em style="width:${w.toFixed(0)}%"></em></i><b>${v ?? '?'}</b></div>`;
+      }).join('');
+      return `<div class="tcol">${img ? `<img src="${img.src}" alt=""${art ? ' class="art"' : ''} />` : ''}<a href="${c.getAttribute('href')}">${esc(name)}</a><small>${c.dataset.rank ? 'Rank ' + c.dataset.rank : ''}</small>${c.dataset.hp === '' ? '<p class="nostats">Its stats are on its page.</p>' : rows}<button type="button" data-out="${c.dataset.name}">Remove</button></div>`;
+    }).join('');
+    requestAnimationFrame(() => { document.body.style.paddingBottom = on ? `${tray.offsetHeight + 24}px` : ''; });
+  }
+  toggle.addEventListener('click', () => setMode(!on));
+  document.getElementById('tray-close')!.addEventListener('click', () => setMode(false));
+  document.getElementById('tray-clear')!.addEventListener('click', () => { picked.length = 0; cards.forEach((c) => c.classList.remove('picked')); draw(); });
+  body.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-out]');
+    if (!b) return;
+    const i = picked.findIndex((c) => c.dataset.name === b.dataset.out);
+    if (i >= 0) { picked[i].classList.remove('picked'); picked.splice(i, 1); draw(); }
+  });
+  grid.addEventListener('click', (e) => {
+    if (!on) return;
+    const c = (e.target as HTMLElement).closest<HTMLElement>('.card');
+    if (!c) return;
+    e.preventDefault();
+    const i = picked.indexOf(c);
+    if (i >= 0) { picked.splice(i, 1); c.classList.remove('picked'); }
+    else if (picked.length < 4) { picked.push(c); c.classList.add('picked'); }
+    draw();
+  });
 </script>
 <style>
   .crumbs { color: var(--muted); font-size: 0.8rem; }
@@ -113,4 +178,38 @@ const groups = [
   .fchip[aria-pressed='true'] { background: rgba(124, 77, 255, 0.55); color: #fff; border-color: var(--lav); }
   .count { color: var(--muted); font-size: 0.82rem; }
   @media (max-width: 640px) { .fgroup { flex-direction: column; gap: 0.3rem; } }
+  @media (max-width: 560px) {
+    .tray { max-height: 46vh; padding: 10px; }
+    .tray-body { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .tray-body :global(.tcol) { padding: 8px; }
+    .tray-body :global(.trow) { grid-template-columns: 2.1rem 1fr 1.4rem; font-size: 0.68rem; }
+    .tray-body :global(.tcol img) { width: 28px; height: 28px; }
+  }
+  .cmp-toggle[aria-pressed='true'] { background: rgba(127, 224, 200, 0.2); border-color: #7fe0c8; color: #7fe0c8; }
+  .cmp-help { color: #7fe0c8; font-size: 0.85rem; }
+  .grid.picking :global(.card) { cursor: copy; }
+  .grid :global(.card.picked) { outline: 2px solid #7fe0c8; outline-offset: 2px; box-shadow: 0 0 22px rgba(127, 224, 200, 0.3); }
+  .tray { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; width: min(960px, calc(100vw - 24px)); max-height: 60vh; overflow: auto;
+    padding: 12px 14px; border: 1px solid #7fe0c8; border-radius: 14px; background: rgba(9, 7, 20, 0.97); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); }
+  .tray-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .tray-head b { font-family: var(--serif); font-weight: 400; font-size: 1.05rem; }
+  .tray-head span { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .tray-head button { font: inherit; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 10px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; border-radius: 6px; }
+  #tray-clear { margin-left: auto; }
+  .tray-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .tray-body :global(.tray-empty) { margin: 0; color: var(--muted); font-size: 0.86rem; }
+  .tray-body :global(.tcol) { display: grid; gap: 4px; justify-items: start; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.02); }
+  .tray-body :global(.tcol img) { width: 40px; height: 40px; object-fit: contain; }
+  .tray-body :global(.tcol img.art) { border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+  .tray-body :global(.nostats) { margin: 0; font-size: 0.78rem; color: var(--muted); }
+  .tray-body :global(.tcol a) { font-family: var(--serif); font-size: 1.02rem; color: #fff; }
+  .tray-body :global(.tcol small) { color: var(--muted); font-size: 0.72rem; margin-bottom: 4px; }
+  .tray-body :global(.trow) { display: grid; grid-template-columns: 2.6rem 1fr 1.8rem; gap: 6px; align-items: center; width: 100%; font-size: 0.74rem; }
+  .tray-body :global(.trow span) { letter-spacing: 0.08em; color: var(--muted); }
+  .tray-body :global(.trow i) { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+  .tray-body :global(.trow em) { display: block; height: 100%; background: #9d86e9; border-radius: 3px; transition: width 0.3s; }
+  .tray-body :global(.trow b) { text-align: right; font-variant-numeric: tabular-nums; }
+  .tray-body :global(.trow.best em) { background: #7fe0c8; }
+  .tray-body :global(.trow.best b) { color: #7fe0c8; }
+  .tray-body :global(.tcol button) { margin-top: 6px; font: inherit; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 8px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; border-radius: 5px; }
 </style>
