@@ -1,0 +1,72 @@
+name: Gecko Variscite
+slug: gecko-variscite
+rank: '4.2'
+side: null
+faction: gempire
+kind: standard
+parent: null
+components: null
+variant: null
+era: null
+species: gem
+status: []
+traits: []
+court: null
+threatClass: null
+height: 5'10"
+stats:
+  hp: 32
+  atk: 4
+  def: 6
+  spd: 5
+  int: 3
+  mag: 4
+abilities:
+  - section: Signature Ability
+    name: Viscopalmeris
+    tags:
+      - PASSIVE
+    cost: null
+    text: A Gecko Variscite's body can stick to any surface, including slick ones.
+    moves:
+      - name: Goober
+        tags:
+          - 3 SP
+          - Basic
+          - Alteration
+        cost: 3
+        category: debuff
+        text: >-
+          Variscite can apply their latent stickiness to another gem or object. Typically this results in the gem
+          being immobile. Resists with SPD.
+  - section: Latent Ability
+    name: Super DexFlex
+    tags:
+      - Minor
+      - Shapeshifting
+    cost: null
+    text: >-
+      Like geckos in the real world, they are extremely flexible. The only other Gem-Type that is more flexible is
+      Catseye. They are able to squeeze and contort themselves into small gaps and cracks extremely easily.
+    moves: []
+  - section: ACT Bonus
+    name: Window Cleaning
+    tags: []
+    cost: null
+    text: >-
+      Variscites are typically the window cleaners of the Gempire. For every skyscraper, there is a Variscite
+      climbing the side of it to clean the windows with a squeegee and sponge.
+    moves: []
+role: >-
+  The moment the Gempire started building massive skyscrapers covered in glass absolutely everywhere, or when
+  there was a location just too steep and hard to reach, that was when a new type was created specifically to reach
+  and clean those hard to reach locations.
+interactions: >-
+  Gecko Variscites work on the outside of the Gempire's tallest buildings, so the gems inside rarely see more than
+  a shape moving past the window. Building crews leave the glass to them, and a Variscite cleaning a tower's face
+  is often the first to spot damage or cracks in it.
+description: null
+image: null
+gemstone: null
+credit: null
+updated: '2026-12-01'
