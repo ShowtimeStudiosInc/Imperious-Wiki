@@ -1,0 +1,90 @@
+name: Cinnabar
+slug: cinnabar
+rank: '5.1'
+side: null
+faction: gempire
+kind: fusion
+parent: null
+components:
+  - ruby
+  - pebbles
+variant: null
+era: null
+species: gem
+status: []
+traits: []
+court: null
+threatClass: Minion
+height: 7'6"
+stats: null
+abilities:
+  - section: Signature Ability
+    name: Thermal Manipulation
+    tags:
+      - PASSIVE
+    cost: null
+    text: >-
+      An elevated form of a Ruby's Thermal Manipulation. Cinnabars are able to control heat and larger amounts of
+      magma, dealing +2 Fire damage when used in battle.
+    moves:
+      - name: Meteor Hands
+        tags:
+          - 2 SP
+          - Minor
+          - Alteration
+        cost: 2
+        category: offensive
+        text: >-
+          The ability to coalesce a dense shell of magma in their hands for an explosive punch. Deals 2d5 Burn
+          damage, excluding the previous fire damage.
+  - section: Latent Ability
+    name: Volcanic Burrow
+    tags:
+      - 3 SP
+      - Enhanced
+      - Elements
+    cost: 3
+    category: offensive
+    text: >-
+      An advanced version of the Burrow ACT of the Pebbles. A Cinnabar digs deep into the planet and creates a lava
+      channel to the battlefield. It takes 2 uninterrupted turns to make the channel, and it deals 2d5 fire damage
+      to any opponents caught in it, as well as 1d5 damage to the user.
+    moves: []
+  - section: ACT Bonus
+    name: Hyperdense
+    tags:
+      - PASSIVE
+    cost: null
+    text: >-
+      The long lasting ability of a Cinnabar is to have a much denser body mass than it should, resulting in them
+      being very slow yet very durable.
+    moves: []
+  - section: Fusion Ability
+    name: Molten Weaving
+    tags:
+      - 2 SP
+      - Base
+      - Elements
+    cost: 2
+    category: utility
+    text: >-
+      A combination of the thermal abilities of a Ruby with the artisanal design skills of a Pebble. Molten Weaving
+      is the action where a Cinnabar bends and manipulates molten steel, rock or glass into ornaments and
+      decorations. When used in battle, it deals 1d5 damage.
+    moves: []
+role: >-
+  In the rare situation where a Cinnabar can be found, they can be found at events such as balls, galas, or special
+  events as performers and entertainers, often using their ability to make glass and steel sculptures for elites and
+  entertainers. Their skill to entertain and manipulate molten material elevates them to a higher standard of
+  servant, resulting in them being a high servant. Due to the nature of both Pebbles and Rubies, they aren't
+  assigned to a singular court, but work under Rhodochrosites like Pebbles do.
+interactions: >-
+  Rubies generally dislike Cinnabars due to their quiet nature, often avoiding them in any situation where they're
+  in the same vicinity. Pebbles often enjoy Cinnabar company, often comparing craftsmanship. However, a Pebble can
+  also find the stare of a Cinnabar intimidating. Rhodochrosites enjoy using Cinnabars for attention, using their
+  special skills to their own advantage to achieve praise.
+description: null
+image: null
+gemstone: null
+credit: null
+updated: '2026-12-01'
