@@ -3,7 +3,8 @@
 #   id       also picks the emblem drawn on it (gems, diamonds, lore, rules, tv, start, workshop, timeline, events)
 #   x, y     where it sits on the map, in percent. Keep x between 26 and 74 so the side panels don't cover it.
 #   size     emblem size. Start Here and Gem-Types are the biggest.
-#   badge    optional small tag, like NEW. Goes away after `until` (YYYY-MM-DD), if given.
+#   badge    optional small tag, like NEW. Set `since` (YYYY-MM-DD, the day it went up) and it goes away
+#            on its own 2 days later (FRESH_DAYS in src/lib/fresh.ts). `until` sets a different end date instead.
 #   links    the port's stops, shown on hover and listed under the tile on phones.
 destinations:
   - id: start
@@ -98,8 +99,6 @@ destinations:
     y: 61
     size: 92
     color: '#f2cd6a'
-    badge: NEW
-    until: '2026-12-31'
     links:
       - { label: Character Sheet Builder, href: /gem-builder/ }
       - { label: SKILLs, Items & Gem-Types, href: /workshop/ }

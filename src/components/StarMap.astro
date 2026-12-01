@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import { load } from 'js-yaml';
 import { url } from '../lib/gems';
+import { FRESH_DAYS } from '../lib/fresh';
 import RpDateCard from './RpDateCard.astro';
 import { liveEvents } from '../lib/storylines';
 
@@ -18,8 +19,13 @@ const events = liveEvents();
 // Destinations and the quick-travel row come from src/data/destinations.yml.
 const today = new Date().toISOString().slice(0, 10);
 const destData = load(fs.readFileSync('src/data/destinations.yml', 'utf8')) as any;
-type Dest = { id: string; name: string; href: string; blurb?: string; x: number; y: number; size: number; color: string; badge?: string; until?: string; links?: { label: string; href: string }[] };
-const dests: Dest[] = destData.destinations.map((d: Dest) => ({ ...d, badge: d.badge && (!d.until || d.until >= today) ? d.badge : undefined }));
+type Dest = { id: string; name: string; href: string; blurb?: string; x: number; y: number; size: number; color: string; badge?: string; since?: string; until?: string; links?: { label: string; href: string }[] };
+// A badge shows from `since` for FRESH_DAYS days, or until `until` if that's set instead.
+const badgeEnd = (d: Dest) => d.until ?? (d.since ? new Date(new Date(d.since).getTime() + FRESH_DAYS * 864e5).toISOString().slice(0, 10) : '');
+const dests: Dest[] = destData.destinations.map((d: Dest) => {
+  const end = badgeEnd(d);
+  return { ...d, until: end || undefined, badge: d.badge && (!end || end >= today) ? d.badge : undefined };
+});
 const byId = (id: string) => dests.find((d) => d.id === id);
 const start = byId('start')!;
 const others = dests.filter((d) => d.id !== 'start');
@@ -179,7 +185,7 @@ const lights = Array.from({ length: 50 }, () => { const x = rnd() * 1600; const 
             </svg>
           </span>
         </span>
-        <span class="name">{d.name}{d.badge && <em class="badge">{d.badge}</em>}</span>
+        <span class="name">{d.name}{d.badge && <em class="badge" data-until={d.until ?? ''}>{d.badge}</em>}</span>
        </a>
        {d.links?.length && (
          <div class="port">
@@ -257,6 +263,7 @@ const lights = Array.from({ length: 50 }, () => { const x = rnd() * 1600; const 
   // A limited time event leaves the map after its end date, even before the site rebuilds.
   const today = new Date().toISOString().slice(0, 10);
   document.querySelectorAll<HTMLElement>('.ltm[data-ends]').forEach((el) => { if (el.dataset.ends! < today) el.remove(); });
+  document.querySelectorAll<HTMLElement>('.badge[data-until]').forEach((el) => { if (el.dataset.until && el.dataset.until < today) el.remove(); });
   const wrap = document.querySelector<HTMLElement>('.map-wrap');
   if (wrap && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     wrap.addEventListener('pointermove', (e) => {
