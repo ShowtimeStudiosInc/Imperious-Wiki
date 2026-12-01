@@ -34,7 +34,19 @@ const stars = Array.from({ length: 280 }, () => ({ x: rnd() * 100, y: rnd() * 80
 // Homeworld's curve in the horizon box (1600 x 320): y = top of the planet at each x.
 const arcY = (x: number) => 60 + ((x - 800) ** 2) / 4200;
 const ctrl = 60 - (arcY(0) - 60);
-const lights = Array.from({ length: 240 }, () => { const x = rnd() * 1600; const d = rnd() * 70; return { x, y: arcY(x) + 6 + d, r: d < 18 ? 1.3 : 0.9, o: Math.max(0.15, 0.9 - d / 80) }; });
+let seed2 = 7;
+const rnd2 = () => ((seed2 = (seed2 * 9301 + 49297) % 233280) / 233280);
+// The city around the Throne: a small, dense patch of lights just past the planet's edge.
+const CITY = 1225;
+// The Throne of Homeworld is 370 miles tall, so from orbit it shows as a needle rising out of the city,
+// standing straight up from the curve and fading out where it pierces the upper atmosphere.
+const THRONE_TILT = ((Math.atan((2 * (CITY - 800)) / 4200) * 180) / Math.PI).toFixed(2);
+const cityLights = Array.from({ length: 40 }, () => { const x = CITY + (rnd2() - 0.5) * 2 * 34 * Math.sqrt(rnd2()); const d = rnd2() * 5; return { x, y: arcY(x) + 1 + d, r: 0.5 + rnd2() * 0.7, o: 0.5 + rnd2() * 0.5 }; });
+// Cloud bands across the planet, flattened by the curve, drifting slowly. Each band has a twin one width away so the drift never runs out.
+const cloudBands = Array.from({ length: 9 }, (_, i) => { const x = rnd2() * 1600; const depth = 8 + rnd2() * 120; return { x, y: arcY(800) + depth, rx: 160 + rnd2() * 300, ry: 4 + depth * 0.06 + rnd2() * 5, o: 0.12 + rnd2() * 0.2, dur: (180 + rnd2() * 160).toFixed(0), d: -(rnd2() * 200).toFixed(0) }; });
+// Sector Null past the city: frozen plains and old craters, faintly lit by the stars.
+const terrain = Array.from({ length: 14 }, () => { const x = rnd2() * 1600; return { x, y: arcY(x) + 18 + rnd2() * 70, rx: 30 + rnd2() * 90, ry: 4 + rnd2() * 8, l: rnd2() > 0.5 }; });
+const lights = Array.from({ length: 50 }, () => { const x = rnd() * 1600; const d = rnd() * 70; return { x, y: arcY(x) + 6 + d, r: d < 18 ? 1.3 : 0.9, o: Math.max(0.15, 0.9 - d / 80) }; });
 ---
 <section class="map-wrap">
   <div class="map" aria-label="Wiki map: pick a destination">
@@ -45,26 +57,60 @@ const lights = Array.from({ length: 240 }, () => { const x = rnd() * 1600; const
     <div class="aurora" aria-hidden="true"></div>
 
     <svg class="routes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      {links.map(([a, b]) => <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} class="route faint" />)}
       {others.map((d) => <line x1={start.x} y1={start.y} x2={d.x} y2={d.y} class="route" />)}
       {others.map((d, i) => <line x1={start.x} y1={start.y} x2={d.x} y2={d.y} class="pulse" pathLength="100" style={`animation-delay:${-i * 0.9}s`} />)}
     </svg>
 
     <svg class="horizon" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs>
-        <linearGradient id="hz-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1b4e" /><stop offset=".35" stop-color="#140c2a" /><stop offset="1" stop-color="#07040f" /></linearGradient>
-        <radialGradient id="hz-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c9b8ff" stop-opacity=".35" /><stop offset="1" stop-color="#c9b8ff" stop-opacity="0" /></radialGradient>
+        <linearGradient id="hz-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="hz-s0" /><stop offset=".35" class="hz-s1" /><stop offset="1" stop-color="#07040f" /></linearGradient>
+        <radialGradient id="hz-glow" cx=".5" cy=".5" r=".5"><stop offset="0" class="hz-g0" stop-opacity=".35" /><stop offset="1" class="hz-g0" stop-opacity="0" /></radialGradient>
         <filter id="hz-blur" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="7" /></filter>
+        <filter id="hz-soft" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="2" /></filter>
       </defs>
       <ellipse cx="800" cy="70" rx="560" ry="60" fill="url(#hz-glow)" />
-      <path d={`M0 ${arcY(0)} Q800 ${ctrl} 1600 ${arcY(1600)}`} fill="none" stroke="#9a7cf0" stroke-width="20" opacity=".55" filter="url(#hz-blur)" />
+      <path d={`M0 ${arcY(0)} Q800 ${ctrl} 1600 ${arcY(1600)}`} fill="none" class="hz-haze" stroke-width="20" opacity=".55" filter="url(#hz-blur)" />
       <path d={`M0 ${arcY(0)} Q800 ${ctrl} 1600 ${arcY(1600)} L1600 320 L0 320 Z`} fill="url(#hz-body)" />
-      <path d={`M0 ${arcY(0)} Q800 ${ctrl} 1600 ${arcY(1600)}`} fill="none" stroke="#e1d6ff" stroke-width="1.5" opacity=".85" />
-      {lights.map((l) => <circle cx={l.x.toFixed(1)} cy={l.y.toFixed(1)} r={l.r} fill="#ffd9a0" opacity={l.o.toFixed(2)} />)}
-      <g fill="#0d0820">
-        <polygon points="794,62 800,14 806,62" /><polygon points="781,63 786,38 791,63" /><polygon points="809,63 814,40 819,63" />
+      <g class="terrain">{terrain.map((t) => <ellipse class={t.l ? 'ice' : 'pit'} cx={t.x.toFixed(1)} cy={t.y.toFixed(1)} rx={t.rx.toFixed(1)} ry={t.ry.toFixed(1)} filter="url(#hz-soft)" />)}</g>
+      {/* Seen from orbit: cloud bands drifting over the planet, and the city as one small patch of light by the Throne. */}
+      <defs>
+        <clipPath id="planet-clip"><path d={`M0 ${arcY(0)} Q800 ${ctrl} 1600 ${arcY(1600)} L1600 320 L0 320 Z`} /></clipPath>
+        <filter id="cloud-blur" x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="5" /></filter>
+        <radialGradient id="city-glow" cx=".5" cy=".5" r=".5"><stop offset="0" class="cg0" stop-opacity=".75" /><stop offset="1" class="cg0" stop-opacity="0" /></radialGradient>
+      </defs>
+      <g clip-path="url(#planet-clip)">
+        <ellipse class="city-glow" cx={CITY} cy={arcY(CITY) + 4} rx="70" ry="10" fill="url(#city-glow)" />
+        {cityLights.map((c, i) => <circle class={`city-l c${i % 3}`} cx={c.x.toFixed(1)} cy={c.y.toFixed(1)} r={c.r.toFixed(2)} opacity={c.o.toFixed(2)} />)}
+        <g class="clouds">
+          {cloudBands.map((c) => <ellipse class="cloud" cx={c.x.toFixed(0)} cy={c.y.toFixed(1)} rx={c.rx.toFixed(0)} ry={c.ry.toFixed(1)} opacity={c.o.toFixed(2)} filter="url(#cloud-blur)" style={`animation-duration:${c.dur}s;animation-delay:${c.d}s`} />)}
+        </g>
       </g>
-      <circle cx="800" cy="14" r="2.4" fill="#f0e8ff" />
+      {/* Snow along the planet's edge (winter themes only). */}
+      <path class="hz-snow" d={`M0 ${arcY(0)} Q800 ${ctrl} 1600 ${arcY(1600)}`} fill="none" stroke-width="9" filter="url(#hz-soft)" />
+      <path class="hz-rim" d={`M0 ${arcY(0)} Q800 ${ctrl} 1600 ${arcY(1600)}`} fill="none" stroke-width="1.5" opacity=".85" />
+      {lights.map((l, i) => <circle class={`hz-l l${i % 3}`} cx={l.x.toFixed(1)} cy={l.y.toFixed(1)} r={l.r} opacity={l.o.toFixed(2)} style={`--d:${(i % 17) * 0.23}s`} />)}
+      {/* The Throne of Homeworld seen from orbit, standing on the planet's edge. Homeworld has no sun, so the
+          tower isn't lit from outside: it shows as a small dark silhouette against the atmosphere's glow,
+          with the city's light at its foot. */}
+      <defs>
+        <linearGradient id="throne-fill" x1="0" y1="1" x2="0" y2="0"><stop offset="0" class="tf0" /><stop offset="1" class="tf1" /></linearGradient>
+        <radialGradient id="limb-city" cx=".5" cy=".5" r=".5"><stop offset="0" class="cg0" stop-opacity=".8" /><stop offset="1" class="cg0" stop-opacity="0" /></radialGradient>
+      </defs>
+      <g class="throne" transform={`translate(${CITY} ${arcY(CITY).toFixed(1)}) rotate(${THRONE_TILT})`}>
+        <ellipse cx="0" cy="1" rx="22" ry="4" fill="url(#limb-city)" class="limb-city" />
+        {/* A plain silhouette, scaled so its peak reaches the top of the atmosphere's glow (the thermosphere). */}
+        <g class="throne-sil" fill="url(#throne-fill)" shape-rendering="geometricPrecision">
+          <polygon points="-2.2,1 1.8,1 0.5,-13 -0.9,-13" />
+          <polygon points="-3,1 2.6,1 1.8,1.8 -2.2,1.8" />
+          <rect x="-1.1" y="1.8" width="1.6" height="1.6" />
+        </g>
+      </g>
+      {/* Fireworks over the city at New Year. */}
+      <g class="hz-fw">
+        {[[430, -120, 0], [1180, -160, 1.4], [620, -230, 2.8], [1010, -60, 4.1]].map(([x, y, d], i) => (
+          <g transform={`translate(${x} ${y})`}><g class={`fw f${i % 3}`} style={`--d:${d}s`}>{Array.from({ length: 12 }, (_, k) => <line x1="0" y1="0" x2={(Math.cos((k / 12) * 6.283) * 80).toFixed(1)} y2={(Math.sin((k / 12) * 6.283) * 80).toFixed(1)} />)}</g></g>
+        ))}
+      </g>
     </svg>
 
     <div class="rpd-slot"><RpDateCard /></div>
@@ -187,6 +233,7 @@ const lights = Array.from({ length: 240 }, () => { const x = rnd() * 1600; const
               {q.icon === 'bolt' && <path d="M13 2 4 14h7l-1 8 9-12h-7z" />}
               {q.icon === 'sheet' && <><rect x="5" y="3" width="14" height="18" rx="2" /><line x1="9" y1="8" x2="15" y2="8" /><line x1="9" y1="12" x2="15" y2="12" /><line x1="9" y1="16" x2="13" y2="16" /></>}
               {q.icon === 'calendar' && <><rect x="4" y="5" width="16" height="15" rx="2" /><line x1="4" y1="10" x2="20" y2="10" /><line x1="9" y1="3" x2="9" y2="7" /><line x1="15" y1="3" x2="15" y2="7" /><circle cx="15" cy="15" r="2.2" /></>}
+              {q.icon === 'library' && <><path d="M4 20h16" /><path d="M5 20V6h3v14M9 20V4h3v16M13 20V7l3-1 3 13" /></>}
               {q.icon === 'search' && <><circle cx="11" cy="11" r="6.5" /><line x1="16" y1="16" x2="21" y2="21" /></>}
               {q.icon === 'nugget' && <><polygon points="5,15 8,9 14,10 15,16 9,19" /><polygon points="13,7 17,3 21,6 20,11 15,11" /></>}
               {q.icon === 'ship' && <><path d="M12 3l6 13-6-3-6 3z" /><path d="M9 18l3 3 3-3" /></>}
@@ -203,6 +250,10 @@ const lights = Array.from({ length: 240 }, () => { const x = rnd() * 1600; const
 </section>
 
 <script>
+  // The sky sphere over the city follows the visitor's clock: day, dusk, or night.
+  const mapEl = document.querySelector<HTMLElement>('.map');
+  const setSky = () => { const h = new Date().getHours(); if (mapEl) mapEl.dataset.sky = h >= 7 && h < 17 ? 'day' : (h >= 17 && h < 20) || (h >= 5 && h < 7) ? 'dusk' : 'night'; };
+  setSky(); setInterval(setSky, 60000);
   // A limited time event leaves the map after its end date, even before the site rebuilds.
   const today = new Date().toISOString().slice(0, 10);
   document.querySelectorAll<HTMLElement>('.ltm[data-ends]').forEach((el) => { if (el.dataset.ends! < today) el.remove(); });
@@ -234,6 +285,62 @@ const lights = Array.from({ length: 240 }, () => { const x = rnd() * 1600; const
   .pulse { stroke: #ffffff; stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 0.4 99.6; animation: travel 4.5s linear infinite; opacity: 0.85; }
   @keyframes travel { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
 
+
+
+  /* The city from orbit, and the clouds. data-sky (day, dusk, night) follows the visitor's clock:
+     by day the city's sky sphere shows as a small bright lens, at night only its lights show. */
+  .horizon :global(.cg0) { stop-color: var(--hz-l0); }
+  .horizon :global(.city-l) { fill: var(--hz-l0); }
+  .horizon :global(.city-l.c1) { fill: var(--hz-l1); }
+  .horizon :global(.city-l.c2) { fill: var(--hz-l2); }
+  :global([data-season='winter-holidays']) .horizon :global(.city-l) { animation: hz-twinkle 2.2s ease-in-out infinite alternate; }
+  .horizon :global(.cloud) { fill: #e8e6f6; animation: cloud-drift linear infinite; }
+  @keyframes cloud-drift { from { transform: translateX(-260px); } to { transform: translateX(260px); } }
+  .map[data-sky='day'] .horizon :global(.cg0) { stop-color: #bfe0ff; }
+  .map[data-sky='day'] .horizon :global(.city-glow) { opacity: 0.9; }
+  .map[data-sky='day'] .horizon :global(.city-l) { fill: #e6f3ff; }
+  .map[data-sky='day'] .horizon :global(.city-l.c1), .map[data-sky='day'] .horizon :global(.city-l.c2) { fill: #e6f3ff; }
+  .map[data-sky='dusk'] .horizon :global(.cg0) { stop-color: #ffb27a; }
+  .horizon :global(.terrain .ice) { fill: rgba(190, 200, 255, 0.07); }
+  .horizon :global(.terrain .pit) { fill: rgba(0, 0, 0, 0.25); }
+  :global([data-season='winter']) .horizon :global(.terrain .ice), :global([data-season='winter-holidays']) .horizon :global(.terrain .ice) { fill: rgba(235, 245, 255, 0.16); }
+  @media (prefers-reduced-motion: reduce) { .horizon :global(.cloud) { animation: none; } }
+  /* Homeworld's horizon changes with the seasonal theme: the city lights, the glow, and a few extras. */
+  .map-wrap { --hz-s0: #2a1b4e; --hz-s1: #140c2a; --hz-g: #c9b8ff; --hz-haze: #9a7cf0; --hz-rim: #e1d6ff; --hz-l0: #ffd9a0; --hz-l1: #ffd9a0; --hz-l2: #ffe9c4; --hz-star: #f0e8ff; }
+  .horizon :global(.hz-s0) { stop-color: var(--hz-s0); }
+  .horizon :global(.hz-s1) { stop-color: var(--hz-s1); }
+  .horizon :global(.hz-g0) { stop-color: var(--hz-g); }
+  .horizon :global(.hz-haze) { stroke: var(--hz-haze); }
+  .horizon :global(.hz-rim) { stroke: var(--hz-rim); }
+  .horizon :global(.hz-star) { fill: var(--hz-star); }
+  .horizon :global(.throne .limb-city) { mix-blend-mode: screen; }
+  /* Sharp, unblurred, in the colors of the planet's rim and the city lights. */
+  .horizon :global(.throne-sil) { filter: none; }
+  .horizon :global(.tf0) { stop-color: var(--hz-l0); }
+  .horizon :global(.tf1) { stop-color: var(--hz-rim); }
+
+  .horizon :global(.hz-l.l0) { fill: var(--hz-l0); }
+  .horizon :global(.hz-l.l1) { fill: var(--hz-l1); }
+  .horizon :global(.hz-l.l2) { fill: var(--hz-l2); }
+  .horizon :global(.hz-snow), .horizon :global(.hz-fw) { display: none; }
+  :global([data-season='winter']) .map-wrap { --hz-s0: #2d4466; --hz-s1: #121c33; --hz-g: #cfe8ff; --hz-haze: #9cc8f5; --hz-rim: #ffffff; --hz-l0: #dff2ff; --hz-l1: #ffe2a8; --hz-l2: #bfe3ff; }
+  :global([data-season='winter-holidays']) .map-wrap { --hz-s0: #3a2240; --hz-s1: #160c22; --hz-g: #ffd2c4; --hz-haze: #ff8a8a; --hz-rim: #ffffff; --hz-l0: #ff5e5e; --hz-l1: #5fe08a; --hz-l2: #ffd95c; --hz-star: #ffe27a; }
+  :global([data-season='new-year']) .map-wrap { --hz-s0: #2b2450; --hz-s1: #120d26; --hz-g: #ffe9a8; --hz-haze: #e8c46a; --hz-rim: #fff0c2; --hz-l0: #ffd95c; --hz-l1: #c9b8ff; --hz-l2: #ff8ab8; }
+  :global([data-season='valentines']) .map-wrap { --hz-s0: #4a1a3e; --hz-s1: #1c0a1c; --hz-g: #ffb3cb; --hz-haze: #ff6f9c; --hz-rim: #ffd0df; --hz-l0: #ff6f9c; --hz-l1: #ffb3cb; --hz-l2: #ffe0ea; }
+  :global([data-season='spring']) .map-wrap { --hz-s0: #3d2048; --hz-s1: #170c22; --hz-g: #ffc1da; --hz-haze: #ec8fb4; --hz-rim: #ffe1ee; --hz-l0: #ffc1da; --hz-l1: #b8e6b0; --hz-l2: #fff0f6; }
+  :global([data-season='easter']) .map-wrap { --hz-s0: #33305a; --hz-s1: #14122a; --hz-g: #e9e1ff; --hz-haze: #b8ecd0; --hz-rim: #f2fff8; --hz-l0: #ffe9a8; --hz-l1: #b8ecd0; --hz-l2: #ffc6dd; }
+  :global([data-season='summer']) .map-wrap { --hz-s0: #6a3a2a; --hz-s1: #2a1420; --hz-g: #ffd98a; --hz-haze: #ffb35c; --hz-rim: #fff0c2; --hz-l0: #ffe58a; --hz-l1: #ffc46b; --hz-l2: #fff6d6; }
+  :global([data-season='autumn']) .map-wrap { --hz-s0: #4a2418; --hz-s1: #1c0c0c; --hz-g: #ffc89a; --hz-haze: #e0702e; --hz-rim: #ffd8b0; --hz-l0: #ffb35c; --hz-l1: #e0702e; --hz-l2: #ffe0b8; }
+  :global([data-season='halloween']) .map-wrap { --hz-s0: #3a1440; --hz-s1: #14061c; --hz-g: #ff9c4a; --hz-haze: #ff7a1a; --hz-rim: #ffb37a; --hz-l0: #ff8a2b; --hz-l1: #a86cff; --hz-l2: #ffd27a; --hz-star: #ffb35c; }
+  :global([data-season='thanksgiving']) .map-wrap { --hz-s0: #44210f; --hz-s1: #1c0c08; --hz-g: #ffcf8a; --hz-haze: #d98a3d; --hz-rim: #ffe0b8; --hz-l0: #ffc46b; --hz-l1: #e8c46a; --hz-l2: #ffe0b8; }
+  :global([data-season='winter']) .horizon :global(.hz-snow), :global([data-season='winter-holidays']) .horizon :global(.hz-snow) { display: inline; stroke: rgba(240, 248, 255, 0.85); }
+  :global([data-season='winter-holidays']) .horizon :global(.hz-l), :global([data-season='new-year']) .horizon :global(.hz-l) { animation: hz-twinkle 2.4s ease-in-out var(--d, 0s) infinite alternate; }
+  :global([data-season='new-year']) .horizon :global(.hz-fw) { display: inline; }
+  .horizon :global(.fw) { stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 8 80; stroke-dashoffset: 8; opacity: 0; animation: hz-fw 5.6s ease-out var(--d, 0s) infinite; }
+  .horizon :global(.fw.f0) { stroke: #ffd95c; } .horizon :global(.fw.f1) { stroke: #ff8ab8; } .horizon :global(.fw.f2) { stroke: #c9b8ff; }
+  @keyframes hz-twinkle { from { opacity: 0.35; } to { opacity: 1; } }
+  @keyframes hz-fw { 0% { opacity: 0; stroke-dashoffset: 8; } 4% { opacity: 1; } 30% { opacity: 0.9; stroke-dashoffset: -70; } 45%, 100% { opacity: 0; stroke-dashoffset: -80; } }
+  @media (prefers-reduced-motion: reduce) { .horizon :global(.hz-l), .horizon :global(.tl), .horizon :global(.fw) { animation: none !important; } .horizon :global(.fw) { opacity: 0.8; stroke-dasharray: none; } }
   .horizon { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 34%; overflow: visible; transform: translate(calc(var(--px) * 5px), calc(var(--py) * 3px)); transition: transform 0.3s ease-out; }
 
   /* The roleplay date, in a strip under the title. */

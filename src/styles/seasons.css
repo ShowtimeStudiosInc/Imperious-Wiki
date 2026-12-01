@@ -76,10 +76,16 @@
 .season-fx { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .season-fx i { position: absolute; top: -5vh; display: block; width: 8px; height: 8px; opacity: 0.7;
   transform: scale(var(--s, 1)); animation: season-fall linear infinite; }
+/* Falling things sway from side to side on the way down instead of dropping in a straight line. */
 @keyframes season-fall {
-  from { transform: translate(0, -5vh) scale(var(--s, 1)) rotate(0deg); }
-  to { transform: translate(var(--drift, 0), 110vh) scale(var(--s, 1)) rotate(360deg); }
+  0% { transform: translate(0, -5vh) scale(var(--s, 1)) rotate(0deg); }
+  25% { transform: translate(calc(var(--sway, 30px) + var(--drift, 0px) * 0.25), 24vh) scale(var(--s, 1)) rotate(90deg); }
+  50% { transform: translate(calc(var(--drift, 0px) * 0.5 - var(--sway, 30px)), 52vh) scale(var(--s, 1)) rotate(180deg); }
+  75% { transform: translate(calc(var(--sway, 30px) + var(--drift, 0px) * 0.75), 80vh) scale(var(--s, 1)) rotate(270deg); }
+  100% { transform: translate(var(--drift, 0), 110vh) scale(var(--s, 1)) rotate(360deg); }
 }
+/* The far layer is soft and dim, so the near layer stands out. */
+.season-fx i.p2 { filter: blur(1px); opacity: 0.4 !important; }
 @keyframes season-rise {
   0% { transform: translate(0, 105vh) scale(var(--s, 1)); opacity: 0; }
   15%, 75% { opacity: 0.8; }
@@ -88,7 +94,10 @@
 
 /* Snow: winter, winter holidays */
 [data-season='winter'] .season-fx i, [data-season='winter-holidays'] .season-fx i {
-  width: 6px; height: 6px; border-radius: 50%; background: var(--fx); box-shadow: 0 0 6px rgba(255, 255, 255, 0.6); opacity: 0.55; }
+  width: 6px; height: 6px; border-radius: 50%; background: var(--fx); box-shadow: 0 0 6px rgba(255, 255, 255, 0.6); opacity: 0.6; }
+/* The near layer falls as real six-pointed flakes. */
+[data-season='winter'] .season-fx i.p0, [data-season='winter-holidays'] .season-fx i.p0 { width: 12px; height: 12px; border-radius: 0; box-shadow: none; opacity: 0.75;
+  clip-path: polygon(50% 0, 56% 38%, 93% 25%, 62% 50%, 93% 75%, 56% 62%, 50% 100%, 44% 62%, 7% 75%, 38% 50%, 7% 25%, 44% 38%); }
 [data-season='winter-holidays'] .season-fx i.p1 { background: #ffd95c; box-shadow: 0 0 6px rgba(255, 217, 92, 0.6); }
 
 /* Petals: spring */
@@ -101,7 +110,8 @@
   box-shadow: 0 0 10px 3px rgba(255, 220, 110, 0.55); animation-name: season-rise; }
 
 /* Leaves: autumn */
-[data-season='autumn'] .season-fx i { width: 12px; height: 12px; border-radius: 0 80% 0 80%; background: var(--fx); opacity: 0.6; }
+[data-season='autumn'] .season-fx i { width: 13px; height: 13px; background: var(--fx); opacity: 0.65;
+  clip-path: polygon(50% 0, 62% 22%, 85% 14%, 78% 38%, 100% 46%, 78% 58%, 86% 80%, 60% 72%, 54% 100%, 46% 100%, 40% 72%, 14% 80%, 22% 58%, 0 46%, 22% 38%, 15% 14%, 38% 22%); }
 [data-season='autumn'] .season-fx i.p1 { background: var(--fx-2); }
 [data-season='autumn'] .season-fx i.p2 { background: var(--fx-3); }
 
@@ -150,7 +160,7 @@
 
 /* Winter: an ice ledge with icicles along the top, frost creeping up from the
    bottom corners, and a soft back layer of snow for depth. */
-[data-season='winter'] .season-decor::before { height: 40px; opacity: 1;
+[data-season='winter'] .season-decor::before { top: var(--season-top, 54px); height: 40px; opacity: 1;
   filter: drop-shadow(0 2px 3px rgba(160, 205, 255, 0.35));
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='38' viewBox='0 0 260 38'%3E%3Crect width='260' height='4' fill='%23eaf6ff'/%3E%3Cpath d='M6 4 L13 4 L9.5 24 Z' fill='%23dff2ff'/%3E%3Cpath d='M30 4 L39 4 L34.5 34 Z' fill='%23bfe3ff'/%3E%3Cpath d='M58 4 L64 4 L61 18 Z' fill='%23eaf6ff'/%3E%3Cpath d='M84 4 L92 4 L88 28 Z' fill='%23cfeaff'/%3E%3Cpath d='M112 4 L118 4 L115 15 Z' fill='%23dff2ff'/%3E%3Cpath d='M138 4 L147 4 L142.5 32 Z' fill='%23bfe3ff'/%3E%3Cpath d='M168 4 L174 4 L171 20 Z' fill='%23eaf6ff'/%3E%3Cpath d='M196 4 L204 4 L200 26 Z' fill='%23cfeaff'/%3E%3Cpath d='M226 4 L232 4 L229 16 Z' fill='%23dff2ff'/%3E%3Cpath d='M246 4 L254 4 L250 30 Z' fill='%23bfe3ff'/%3E%3C/svg%3E")
@@ -169,16 +179,23 @@
   background:
     radial-gradient(42% 100% at 10% 0%, rgba(200, 50, 60, 0.30), transparent 70%),
     radial-gradient(42% 100% at 90% 0%, rgba(47, 122, 74, 0.32), transparent 70%); }
-[data-season='winter-holidays'] .bulb { position: absolute; top: 0; width: 9px; height: 9px; border-radius: 50%;
-  transform: translateX(-50%); animation: bulb-twinkle 1.8s ease-in-out infinite alternate; }
-[data-season='winter-holidays'] .bulb::before { content: ''; position: absolute; left: 50%; bottom: 100%;
-  width: 2px; height: var(--stem, 8px); transform: translateX(-50%); background: rgba(24, 42, 28, 0.85); }
-[data-season='winter-holidays'] .bulb.b0 { background: #ff6a5e; box-shadow: 0 0 12px 4px rgba(255, 90, 80, 0.55); }
-[data-season='winter-holidays'] .bulb.b1 { background: #ffd95c; box-shadow: 0 0 12px 4px rgba(255, 217, 92, 0.55); }
-[data-season='winter-holidays'] .bulb.b2 { background: #63dd7f; box-shadow: 0 0 12px 4px rgba(90, 220, 120, 0.5); }
-[data-season='winter-holidays'] .bulb.b3 { background: #6ab8ff; box-shadow: 0 0 12px 4px rgba(100, 170, 255, 0.55); }
-[data-season='winter-holidays'] .bulb.b4 { background: #ff8ad4; box-shadow: 0 0 12px 4px rgba(255, 140, 210, 0.5); }
-@keyframes bulb-twinkle { from { filter: brightness(0.7); } to { filter: brightness(1.3); } }
+[data-season='winter-holidays'] .season-decor .wire { position: absolute; left: 0; top: 0; overflow: visible; }
+[data-season='winter-holidays'] .season-decor .wire polyline { fill: none; stroke: rgba(18, 38, 24, 0.95); stroke-width: 2; }
+/* Each bulb is a little cut gem hanging from the wire. */
+[data-season='winter-holidays'] .bulb { position: absolute; top: 0; width: 10px; height: 14px; border-radius: 0;
+  transform: translate(-50%, 1px); clip-path: polygon(20% 0, 80% 0, 100% 30%, 50% 100%, 0 30%);
+  animation: bulb-twinkle 1.8s ease-in-out infinite alternate; }
+[data-season='winter-holidays'] .bulb.b0 { background: #ff6a5e; --bc: rgba(255, 90, 80, 0.55); }
+[data-season='winter-holidays'] .bulb.b1 { background: #ffd95c; --bc: rgba(255, 217, 92, 0.55); }
+[data-season='winter-holidays'] .bulb.b2 { background: #63dd7f; --bc: rgba(90, 220, 120, 0.5); }
+[data-season='winter-holidays'] .bulb.b3 { background: #6ab8ff; --bc: rgba(100, 170, 255, 0.55); }
+[data-season='winter-holidays'] .bulb.b4 { background: #ff8ad4; --bc: rgba(255, 140, 210, 0.5); }
+[data-season='winter-holidays'] .season-decor::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 120px;
+  background:
+    radial-gradient(45% 100% at 0% 100%, rgba(240, 248, 255, 0.18), transparent 70%),
+    radial-gradient(45% 100% at 100% 100%, rgba(240, 248, 255, 0.18), transparent 70%); }
+/* The glow sits on a drop shadow, since the gem shape would clip a box shadow. */
+@keyframes bulb-twinkle { from { filter: brightness(0.7) drop-shadow(0 0 3px var(--bc)); } to { filter: brightness(1.3) drop-shadow(0 0 7px var(--bc)); } }
 
 /* Summer: a warm sun glow in the top corner. */
 [data-season='summer'] .season-decor::before { opacity: 1; height: 240px;

@@ -41,8 +41,11 @@ const season = { force: cfg.force ?? null, holidays: cfg.holidays ?? [], seasons
         const p = document.createElement('i');
         p.style.left = Math.round(Math.random() * 100) + '%';
         p.style.animationDelay = (-Math.random() * 16).toFixed(1) + 's';
-        p.style.animationDuration = (11 + Math.random() * 9).toFixed(1) + 's';
-        p.style.setProperty('--s', (0.6 + Math.random() * 0.8).toFixed(2));
+        // Three layers: near (big, quick), middle, and far (small, slow, soft) for depth.
+        const layer = i % 3;
+        p.style.animationDuration = ((11 + Math.random() * 9) * [0.85, 1, 1.6][layer]).toFixed(1) + 's';
+        p.style.setProperty('--s', ((0.6 + Math.random() * 0.8) * [1.25, 1, 0.6][layer]).toFixed(2));
+        p.style.setProperty('--sway', Math.round(20 + Math.random() * 40) + 'px');
         p.style.setProperty('--drift', Math.round(Math.random() * 120 - 60) + 'px');
         p.className = 'p' + (i % 3);
         fx.appendChild(p);
@@ -55,16 +58,26 @@ const season = { force: cfg.force ?? null, holidays: cfg.holidays ?? [], seasons
       decor.className = 'season-decor';
       decor.setAttribute('aria-hidden', 'true');
       if (pick === 'winter-holidays') {
-        // A string of lights across the top: bulbs hang from short stems, longer
-        // stems in the middle of each swag so the string sags like a real one.
-        const per = window.innerWidth < 700 ? 6 : 9;
-        const total = Math.max(12, Math.min(36, Math.round(window.innerWidth / 52)));
+        // A string of gem-cut lights across the top. The wire sags between hooks, and each
+        // bulb hangs where the wire is, so the whole string swags like a real one.
+        const total = Math.max(12, Math.min(40, Math.round(window.innerWidth / 46)));
+        const per = window.innerWidth < 700 ? 4 : 6;
+        const sag = (i) => Math.sin(((i % per) + 0.5) / per * Math.PI) * 16;
+        const w = window.innerWidth;
+        // Hang the string just under the top bar, so it never sits on top of the menu.
+        const bar = document.querySelector('header.topbar, header.header, .page > header, header');
+        const TOP = bar ? Math.round(bar.getBoundingClientRect().bottom) : 54;
+        const pts = [];
+        for (let x = 0; x <= w; x += 8) { const t = (x / w) * total; const ph = (t % per) / per; pts.push(`${x},${(2 + Math.sin(ph * Math.PI) * 16).toFixed(1)}`); }
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'wire'); svg.style.top = TOP + 'px'; svg.setAttribute('width', String(w)); svg.setAttribute('height', '30');
+        svg.innerHTML = `<polyline points="${pts.join(' ')}" />`;
+        decor.appendChild(svg);
         for (let i = 0; i < total; i++) {
           const bulb = document.createElement('span');
           bulb.className = 'bulb b' + (i % 5);
           bulb.style.left = ((i + 0.5) * (100 / total)).toFixed(2) + '%';
-          const phase = (i % per) / (per - 1);
-          bulb.style.setProperty('--stem', Math.round(4 + Math.sin(phase * Math.PI) * 15) + 'px');
+          bulb.style.top = (TOP + 2 + sag(i)).toFixed(1) + 'px';
           bulb.style.animationDelay = (i % 7) * 0.35 + 's';
           decor.appendChild(bulb);
         }
@@ -76,8 +89,19 @@ const season = { force: cfg.force ?? null, holidays: cfg.holidays ?? [], seasons
           decor.appendChild(burst);
         }
       }
+      const hb = document.querySelector('header.topbar, header.header, .page > header, header');
+      decor.style.setProperty('--season-top', (hb ? Math.round(hb.getBoundingClientRect().bottom) : 54) + 'px');
       document.body.appendChild(decor);
     };
     if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
+  })();
+  // If the page is left open past midnight, switch to the new day's theme without a reload.
+  (() => {
+    const day = new Date().toDateString();
+    setInterval(() => {
+      if (new Date().toDateString() === day) return;
+      if (new URLSearchParams(location.search).get('season')) return;
+      location.reload();
+    }, 60000);
   })();
 </script>
