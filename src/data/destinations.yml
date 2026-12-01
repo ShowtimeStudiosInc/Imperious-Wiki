@@ -56,6 +56,7 @@ destinations:
       - { label: Factions, href: /lore/#factions }
       - { label: Gempire Life, href: /lore/#gempire-life }
       - { label: How Gems Work, href: /lore/#how-gems-work }
+      - { label: Holidays & Calendar, href: /holidays/ }
       - { label: Glossary, href: /lore/glossary/ }
 
   - id: rules

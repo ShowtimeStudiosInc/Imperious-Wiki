@@ -336,6 +336,54 @@ collections:
   - name: settings
     label: Site settings
     files:
+      - name: calendar
+        label: Roleplay date
+        file: src/data/calendar.yml
+        format: yml
+        description: "The date circled on the Holidays calendar. To set it by hand, turn Moving off and enter the date. To let it count forward, turn Moving on and set Counting from to today."
+        fields:
+          - { name: era, label: Era, widget: string, default: Era 2A }
+          - { name: year, label: Year, widget: number, value_type: int, min: 1 }
+          - { name: month, label: "Month (1 Kesrin, 2 Tavrek, 3 Ilvast, 4 Teskel, 5 Rhudan, 6 Zeoral, 7 Tobrin, 8 Safren, 9 Emvar, 10 Korvath, 11 Nefis, 12 Hesdrel, 13 Peleth)", widget: number, value_type: int, min: 1, max: 13 }
+          - { name: day, label: "Day (1 to 28)", widget: number, value_type: int, min: 1, max: 28 }
+          - { name: running, label: "Moving (counts forward by itself)", widget: boolean, default: true }
+          - { name: since, label: "Counting from (the real day the date above was true)", widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+          - { name: pace, label: "Roleplay days per real day", widget: number, value_type: float, default: 1, min: 0.1 }
+      - name: holidays
+        label: Holidays
+        file: src/data/holidays.yml
+        format: yml
+        fields:
+          - name: months
+            label: Months
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - { name: name, label: "Name (Imperial script)", widget: string }
+              - { name: means, label: "What the name means", widget: string }
+              - { name: gem, label: "Gem-Type it belongs to", widget: string }
+              - { name: note, label: "Short note", widget: string }
+              - { name: glyph, label: "Sign (SVG path on a 24 x 24 grid)", widget: string }
+          - { name: intro, label: "Intro (one paragraph per item)", widget: list, field: { name: p, label: Paragraph, widget: text } }
+          - name: holidays
+            label: Holidays with a date
+            widget: list
+            summary: "{{name}} · month {{month}}, day {{day}}"
+            fields: &holfields
+              - { name: slug, label: "Short id (lowercase, dashes)", widget: string }
+              - { name: name, label: Name, widget: string }
+              - { name: month, label: "Month (1 to 13)", widget: number, value_type: int, min: 1, max: 13, required: false }
+              - { name: day, label: "Day (1 to 28)", widget: number, value_type: int, min: 1, max: 28, required: false }
+              - { name: to, label: "Last day, if it runs several days", widget: number, value_type: int, required: false }
+              - { name: by, label: "Set by (if not Theta Gold)", widget: string, required: false }
+              - { name: kind, label: Kind, widget: select, options: [major, observance, unofficial] }
+              - { name: look, label: "Page look", widget: select, options: [dawn, census, gift, planting, blooming, glass, muster, reading, contest, workshop, sendoff, seeing, quiet, sigil, lightsout, lowlight, firstlight] }
+              - { name: text, label: "Text (one paragraph per item)", widget: list, field: { name: p, label: Paragraph, widget: text } }
+          - name: anytime
+            label: Holidays with no set date
+            widget: list
+            summary: "{{name}}"
+            fields: *holfields
       - name: seasons
         label: Seasonal themes
         file: src/data/seasons.yml

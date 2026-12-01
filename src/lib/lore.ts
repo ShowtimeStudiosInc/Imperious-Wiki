@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { load } from 'js-yaml';
 import { getCollection } from 'astro:content';
 
-export type Wing = { id: string; dir?: string; title: string; blurb: string; color: string; icon: string; pages?: string[] };
+export type Wing = { id: string; dir?: string; title: string; blurb: string; color: string; icon: string; pages?: string[]; extras?: { title: string; href: string; description: string; minutes?: number }[] };
 export type Article = { id: string; href: string; title: string; description: string; minutes: number; wing: string; order: number };
 
 const raw = load(fs.readFileSync('src/data/lore-wings.yml', 'utf8')) as { wings: Wing[]; first_reads: string[] };
@@ -23,6 +23,7 @@ export async function articles(): Promise<Article[]> {
       order: wing?.pages ? wing.pages.indexOf(e.id) : (e.data.sidebar as any)?.order ?? 99,
     };
   }).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+  for (const w of wings) for (const x of w.extras ?? []) cache.push({ id: `extra:${x.href}`, href: x.href, title: x.title, description: x.description, minutes: x.minutes ?? 2, wing: w.id, order: 98 });
   return cache;
 }
 

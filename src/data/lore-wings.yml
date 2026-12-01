@@ -15,6 +15,9 @@ wings:
     blurb: How Gems live, celebrate, earn their names and settle their quarrels.
     color: '#f2cd6a'
     icon: life
+    # Pages that live outside the Lore folder but belong in this wing.
+    extras:
+      - { title: Holidays, href: /holidays/, description: Every holiday of the Gempire and the roleplay calendar, with today's date., minutes: 4 }
   - id: how-gems-work
     dir: how-gems-work
     title: How Gems Work

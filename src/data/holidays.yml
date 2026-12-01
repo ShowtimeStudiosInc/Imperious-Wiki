@@ -1,0 +1,235 @@
+# The Gempire's calendar and holidays. Shown on /holidays/.
+# The roleplay's current date lives in src/data/calendar.yml (editable in the wiki editor).
+#
+# months: the thirteen months in order. Every month has 28 days, so a year has 364.
+#   name: the month's name in Imperial script, means: what the word means, gem: the Gem-Type it was given to,
+#   glyph: the month's sign in Imperial script, drawn as an SVG path on a 24 x 24 grid.
+# holidays:
+#   slug      short id, used in links (/holidays/#lowlight)
+#   name      the holiday's name
+#   month     1 to 13
+#   day       1 to 28. `to` makes it last several days (inclusive).
+#   by        optional: who set it, if not Theta Gold
+#   kind      major (the whole empire stops), observance (marked but work goes on), or unofficial
+#   look      how the page looks while it is open: dawn, census, gift, planting, blooming, glass,
+#             muster, reading, contest, workshop, sendoff, seeing, quiet, sigil, lightsout, lowlight, firstlight
+#   text      one item per paragraph
+# anytime: holidays with no set date, same fields without month and day.
+
+months:
+  - { name: Kesrin, means: Reckoning, gem: Agate, note: The year's reports are due., glyph: 'M7 4h10l5 8-5 8H7l-5-8z M2 12h20' }
+  - { name: Tavrek, means: Raising, gem: Bismuth, note: Planting season., glyph: 'M4 20h16 M6 20l6-14 6 14 M9 13h6' }
+  - { name: Ilvast, means: Bloom, gem: Lapis, note: The Blooming., glyph: 'M12 21V5 M12 12c-4-1-6-4-6-7 M12 12c4-1 6-4 6-7' }
+  - { name: Teskel, means: Glass, gem: Peridot, note: Theta's month., glyph: 'M12 3l7 9-7 9-7-9z M5 12h14' }
+  - { name: Rhudan, means: March, gem: Ruby, note: Muster Day., glyph: 'M5 13l7-6 7 6 M5 19l7-6 7 6' }
+  - { name: Zeoral, means: Hearing, gem: Zircon, note: Grievances are heard., glyph: 'M12 4v16 M5 8h14 M3 13l2-5 2 5z M17 13l2-5 2 5z' }
+  - { name: Tobrin, means: Contest, gem: Topaz, note: Contests and displays., glyph: 'M12 4v16 M4 12h16 M7 7l10 10' }
+  - { name: Safren, means: Sight, gem: Sapphire, note: New Gems are sent out., glyph: 'M3 12c4-6 14-6 18 0-4 6-14 6-18 0z M12 9v6' }
+  - { name: Emvar, means: Voyage, gem: Emerald, note: The fleets go out., glyph: 'M3 16c3 3 6 3 9 0s6-3 9 0 M12 4v10 M12 4l6 8h-6' }
+  - { name: Korvath, means: Stillness, gem: Quartz, note: The month of remembering., glyph: 'M5 7h14 M7 12h10 M9 17h6' }
+  - { name: Nefis, means: Flight, gem: Nephrite, note: New Gems get their marks., glyph: 'M4 16l8-10 8 10 M12 6v14' }
+  - { name: Hesdrel, means: Watch, gem: Hessonite, note: The long nights start., glyph: 'M8 21V9l4-5 4 5v12 M8 13h8' }
+  - { name: Peleth, means: Low light, gem: Pearl, note: Lowlight and the year's end., glyph: 'M5 13a7 7 0 0 0 14 0z M12 4v5' }
+
+intro:
+  - Theta Gold made the first holidays early in Era 1A, after visiting the Haelan's Sigil Awakening. He wanted the Gempire to have days when everyone turned up in the same place. The Ruling Diamonds have added their own since.
+  - The Gempire counts years by Era. Each year has thirteen months of twenty-eight days. The months are named in Imperial script, the empire's own writing, and each name is a word for what the month was for. Theta gave every month to the Gem-Type that did that work, so Kesrin, the Reckoning, belongs to the Agates who read the year's reports. Most Gems know the names. Fewer can read the signs.
+
+holidays:
+  - slug: new-dawn
+    name: New Dawn
+    month: 1
+    day: 1
+    kind: major
+    look: dawn
+    text:
+      - Officially a day off for the whole empire. In practice, it's the day every Gem hands in a report on what she did over the past year and what she means to do in the next.
+      - Most Gems dread it. Agates spend the following week reading.
+
+  - slug: census-day
+    name: Census Day
+    month: 1
+    day: 15
+    kind: observance
+    look: census
+    text:
+      - Every Gem in the empire must be at her assigned post to be counted. Courts compare their numbers against last year's, and any Gem who can't be found is listed as missing.
+      - Rogues go quiet for the day. It's the hardest day of the year to stay hidden.
+
+  - slug: facet-day
+    name: Facet Day
+    month: 2
+    day: 20
+    kind: observance
+    look: gift
+    text:
+      - Gems give each other small cut stones as gifts. The size of the stone matters more than anyone admits, and a Gem who gets nothing notices.
+
+  - slug: planting-day
+    name: Planting Day
+    month: 2
+    day: 28
+    kind: observance
+    look: planting
+    text:
+      - Rev Flowers are planted in drained kindergartens across the empire. Farmer Gems work from the first hour to the last, and by long tradition nobody else is allowed to help.
+
+  - slug: season-of-the-blooming
+    name: Season of the Blooming
+    month: 3
+    day: 5
+    kind: major
+    look: blooming
+    text:
+      - The day the Rev Flowers open across the empire's kindergartens. Rev Flowers bring drained land back to life so new Gems can be made there again, and enough of them can revive a whole planet.
+      - Gem production is at its busiest, and Farmers are busier than on any day except Planting Day. The Blooming is celebrated more privately than other holidays, and Club Imperious sees more guests tonight than any other night of the year.
+
+  - slug: glassfall
+    name: Glassfall
+    month: 4
+    day: 9
+    kind: major
+    look: glass
+    text:
+      - Theta Gold's emergence. When he emerged, the light that came with him turned the walls of his canyon to glass for about a mile in each direction. Gems visit the canyon if they can, and decorate with glass if they can't.
+      - Theta has never given a speech on Glassfall. He publishes the empire's numbers for the year instead, and most Gems actually read them.
+
+  - slug: muster-day
+    name: Muster Day
+    month: 5
+    day: 10
+    by: Maroon Red Diamond
+    kind: major
+    look: muster
+    text:
+      - Maroon Red Diamond's yearly review of the army. Every Quartz on Homeworld marches past the Throne, and the Rubies hold contests of strength and skill that run for days.
+      - A Gem who wins at the Muster is remembered for it. A unit that loses step in front of the Throne is remembered longer.
+
+  - slug: reading-day
+    name: Reading Day
+    month: 6
+    day: 1
+    kind: observance
+    look: reading
+    text:
+      - Every court opens the day by reading aloud the first entry in Imperial law, the judgment against the Gempire for taking Epsilon Blue's gemstone from Sector Blue-7. The same day, the Gempire's yearly payment is sent.
+      - It's a quiet holiday, and the only one where the empire admits it was wrong.
+
+  - slug: eleven-days
+    name: Eleven Days
+    month: 6
+    day: 2
+    to: 12
+    kind: observance
+    look: reading
+    text:
+      - Epsilon Blue emerged eleven days after her gemstone reached Homeworld. In her honor, these eleven days are set aside for settling old grievances.
+      - Any Gem may bring a dispute to court, however old or small, and courts stay open until every case is heard. Zircons don't sleep much in the sixth month.
+
+  - slug: long-light
+    name: Long Light
+    month: 7
+    day: 8
+    by: Saturn Light Diamond
+    kind: major
+    look: contest
+    text:
+      - Saturn Light Diamond's holiday, a day of contests held across the empire. Anyone may enter, whatever their rank. The longest event has no set end, and the last Gem still standing wins.
+      - Saturn hands out the prizes himself and stays until the final contest is over, which most years means well past the night cycle.
+
+  - slug: open-workshop
+    name: Open Workshop
+    month: 7
+    day: 20
+    by: Bi-Colored Kandy Diamond
+    kind: observance
+    look: workshop
+    text:
+      - Kandy Diamond's holiday. Inventors across the empire put their work on display, and artifacts recovered from ruins are shown to the public for a single day before going back into storage.
+
+  - slug: sendoff
+    name: Sendoff
+    month: 9
+    day: 3
+    kind: observance
+    look: sendoff
+    text:
+      - The year's newly emerged Gems leave the Central Spire for their first colonies. The Spire empties out in a single day.
+      - Gems who were sent off together often keep in touch for the rest of their lives, whatever court they end up in.
+
+  - slug: day-of-seeing
+    name: Day of Seeing
+    month: 8
+    day: 17
+    kind: observance
+    look: seeing
+    text:
+      - Named for the Haelan greeting "Va drash tu," which means "I see you." For one day, rank is turned around. A higher-ranking Gem must greet a lower-ranking one first, and must greet her properly.
+      - Some Aristocrats treat it as a duty. Others stay home.
+
+  - slug: quiet-hour
+    name: Quiet Hour
+    month: 10
+    day: 20
+    kind: major
+    look: quiet
+    text:
+      - For one hour, every Gem in the empire stops work and stays silent, for those who have been shattered.
+      - The hour isn't announced. Gems know it has started when the Gem beside them stops talking.
+
+  - slug: sigil-night
+    name: Sigil Night
+    month: 11
+    day: 12
+    kind: observance
+    look: sigil
+    text:
+      - The Gempire's version of the Haelan's Sigil Awakening. Gems who emerged in the past year receive their first court mark at a ceremony held by their court.
+      - It's the first time most new Gems see their Diamond in person, usually from very far away.
+
+  - slug: lights-out
+    name: Lights Out
+    month: 12
+    day: 15
+    by: Nightshade Violet Diamond
+    kind: observance
+    look: lightsout
+    text:
+      - For one night, every public light on Homeworld is dimmed and the whole planet rests. Work stops and patrols are halved.
+      - Most Gems sleep through it. A few use the dark for other things, and Court Nightshade's investigators are always busy the morning after.
+
+  - slug: lowlight
+    name: Lowlight
+    month: 13
+    day: 21
+    kind: major
+    look: lowlight
+    text:
+      - Once a year, Homeworld's sky is set to its darkest night, and the whole empire follows Homeworld's lead. Gems light their homes with small glowing crystals, gather with their crews, courts and Reef sisters, and stay up together until the sky brightens again.
+      - Lowlight gifts are never wrapped. They're sealed inside a shell of plain stone, and opening one means cracking it open. The better the gift, the plainer the stone tends to be. A geode set in the window is the traditional decoration, kept uncracked until morning.
+      - Every Gem who emerged that year wakes on Lowlight morning to find a gift waiting for her, from no one she can name. The old story says they come from the Lady Upstairs, who keeps track of every new Gem in the empire. Nobody has ever caught whoever delivers them. Many Gems leave a cup of something warm by the door before they rest, just in case.
+
+  - slug: festival-of-the-first-light
+    name: Festival of the First Light
+    month: 13
+    day: 28
+    kind: major
+    look: firstlight
+    text:
+      - The last day of the year, and the celebration of Alpha Black Diamond's emergence, the first light in the dark. Homeworld and its colonies are decorated with crystals that glow through the night, and Gems gather for feasts of light-based food and drink.
+      - The night ends with a Grand Ball in District 0. A throne is set out for Alpha Black every year. She has never attended.
+
+anytime:
+  - slug: emergence-days
+    name: Emergence Days
+    kind: observance
+    look: dawn
+    text:
+      - Every Gem marks the day she emerged. How it's celebrated depends on the Gem and her court. Some throw parties, some ignore it entirely, and some courts give the day off.
+
+  - slug: reef-homecoming
+    name: Reef Homecoming
+    kind: observance
+    look: gift
+    text:
+      - Once a year, placed Pearls are allowed home to their Reefs. Each Reef sets its own date, so somewhere in the empire a court is always running without its Pearls for a few days, and finding out how much it depends on them.
