@@ -4,7 +4,14 @@ import { getGems, TIERS, url, fullName, FACTION_LABEL, KIND_LABEL, RANKS } from 
 
 const all = await getGems();
 const count = (slug: string) => all.filter(TIERS.find((t) => t.slug === slug)!.match).length;
-const index = all.map((g) => ({ n: fullName(g), s: g.slug, r: g.rank, f: FACTION_LABEL[g.faction], k: g.kind }));
+const index = all.map((g) => ({ n: fullName(g), s: g.slug, r: g.rank, f: FACTION_LABEL[g.faction], k: g.kind, i: g.gemstone ? url(g.gemstone) : null, st: g.stats ? [g.stats.hp, g.stats.atk, g.stats.def, g.stats.spd, g.stats.int, g.stats.mag] : null }));
+// What each part of the pyramid holds, for the plaque that shows a tier's gems when you hover it.
+const TIER_OF: Record<string, string> = { diamonds: 'transcendent', authoritatives: 'authoritatives', aristocrats: 'aristocrats', militia: 'militia', service: 'service-trade', servants: 'servants', uf: 'united-frontier', lost: 'discontinued', rogue: 'rogues' };
+const tiers = Object.fromEntries(Object.entries(TIER_OF).map(([k, slug]) => {
+  const t = TIERS.find((x) => x.slug === slug)!;
+  const gems = all.filter(t.match);
+  return [k, { name: t.name, blurb: t.blurb, href: url(`/gem-types/tier/${slug}/`), n: gems.length, gems: gems.filter((g) => g.gemstone).slice(0, 14).map((g) => ({ n: fullName(g), s: g.slug, i: url(g.gemstone!) })) }];
+}));
 
 // Pyramid geometry: apex at (300, 24), base at y 470, half-width 286 at the base.
 const AX = 300, AY = 24, BY = 470, HW = 286;
@@ -57,7 +64,7 @@ const segs = [
     <h1 class="title layer" data-depth="0.6">Gem-Types<span>{all.length} catalogued</span></h1>
 
     <!-- United Frontier -->
-    <a class="side uf layer" data-depth="1.6" href={url('/gem-types/tier/united-frontier/')}>
+    <a class="side uf layer" data-tier="uf" data-depth="1.6" href={url('/gem-types/tier/united-frontier/')}>
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <defs><linearGradient id="ufg" x1="0" x2="1"><stop offset="0" stop-color="#7fd6c9" /><stop offset="1" stop-color="#4b7bd6" /></linearGradient></defs>
         <circle cx="60" cy="60" r="26" fill="none" stroke="url(#ufg)" stroke-width="3" />
@@ -69,7 +76,7 @@ const segs = [
     </a>
 
     <!-- Discontinued Types: a gem whose light is going out, shards drifting off -->
-    <a class="side lost layer" data-depth="1.6" href={url('/gem-types/tier/discontinued/')}>
+    <a class="side lost layer" data-tier="lost" data-depth="1.6" href={url('/gem-types/tier/discontinued/')}>
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <defs>
           <linearGradient id="lostfade" x1="0" y1="1" x2="0.25" y2="0">
@@ -120,7 +127,7 @@ const segs = [
           <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
         </defs>
         {segs.map((s) => (
-          <a href={url(s.href)} class={`seg seg-${s.key}`} aria-label={`${s.label}, ${s.n} Gem-Types`}>
+          <a href={url(s.href)} class={`seg seg-${s.key}`} data-tier={s.key} aria-label={`${s.label}, ${s.n} Gem-Types`}>
             <polygon points={s.points} fill={s.key === 'diamonds' ? 'url(#tipfill)' : 'url(#segfill)'} filter="url(#glow)" />
             <text x={s.tx} y={s.ty} class="seg-label fit" text-anchor="middle" data-max={s.maxLabel.toFixed(0)}>{s.label}</text>
             <text x={s.tx} y={s.ty + 18} class="seg-sub fit" text-anchor="middle" data-max={s.maxSub.toFixed(0)}>{s.sub} · {s.n}</text>
@@ -145,7 +152,7 @@ const segs = [
     </div>
 
     <!-- Rogues: a Quartz crossed out of the empire -->
-    <a class="side rogue layer" data-depth="2.2" href={url('/gem-types/tier/rogues/')}>
+    <a class="side rogue layer" data-tier="rogue" data-depth="2.2" href={url('/gem-types/tier/rogues/')}>
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <defs>
           <radialGradient id="roguefill" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffb3bc" stop-opacity=".32" /><stop offset="1" stop-color="#a81e34" stop-opacity=".16" /></radialGradient>
@@ -167,11 +174,17 @@ const segs = [
 
     <!-- Sea of light: the light every Gem is made of -->
     <canvas id="sea" class="sea" aria-hidden="true"></canvas>
-    <a class="browse layer" data-depth="0.4" href={url('/gem-types/all/')}>Browse all {all.length} ◈</a>
+    <div class="plaque layer" data-depth="0.5" id="plaque" aria-live="polite">
+      <p class="pl-hint">Point at a tier to look inside it</p>
+    </div>
+    <div class="corner layer" data-depth="0.4">
+      <button type="button" class="browse surprise" id="surprise">Surprise me ✦</button>
+      <a class="browse" href={url('/gem-types/all/')}>Browse all {all.length} ◈</a>
+    </div>
   </main>
 </Site>
 
-<script define:vars={{ index, base: url('/') }}>
+<script define:vars={{ index, tiers, base: url('/') }}>
   // ---------- HUD search ----------
   const q = document.getElementById('hud-q');
   const list = document.getElementById('hud-results');
@@ -183,7 +196,7 @@ const segs = [
       .sort((a, b) => a.n.toLowerCase().indexOf(term) - b.n.toLowerCase().indexOf(term) || a.n.localeCompare(b.n)).slice(0, 8);
     sel = -1;
     list.innerHTML = hits.length
-      ? hits.map((g, i) => `<li role="option" data-i="${i}"><a href="${base}gem-types/${g.s}/"><span>${g.n}</span><small>${g.r ? 'Rank ' + g.r : ''}${g.r ? ' · ' : ''}${g.f}</small></a></li>`).join('')
+      ? hits.map((g, i) => `<li role="option" data-i="${i}"><a href="${base}gem-types/${g.s}/">${g.i ? `<img src="${g.i}" alt="" width="28" height="28" loading="lazy" />` : '<i class="noimg">⟡</i>'}<span class="rn">${g.n}<small>${g.r ? 'Rank ' + g.r : ''}${g.r ? ' · ' : ''}${g.f}</small></span>${g.st ? `<span class="rst">${['HP', 'ATK', 'DEF', 'SPD', 'INT', 'MAG'].map((k, j) => `<b><em>${k}</em>${g.st[j]}</b>`).join('')}</span>` : ''}</a></li>`).join('')
       : `<li class="none">No Gem-Type matches "${term.replace(/</g, '&lt;')}"</li>`;
     list.hidden = false;
   }
@@ -214,6 +227,31 @@ const segs = [
     c.setAttribute('aria-pressed', String(picked.has(k)));
     go.href = `${base}gem-types/all/${picked.size ? '?' + [...picked].join('&') : ''}`;
   }));
+
+  // ---------- Tier plaque: hovering a tier shows what's inside it ----------
+  const plaque = document.getElementById('plaque');
+  const idle = plaque.innerHTML;
+  let leaveT;
+  function showTier(key) {
+    const t = tiers[key]; if (!t) return;
+    clearTimeout(leaveT);
+    if (plaque.dataset.key === key) return;
+    plaque.dataset.key = key;
+    plaque.innerHTML = `<p class="pl-name">${t.name}<span>${t.n} Gem-Types</span></p><p class="pl-blurb">${t.blurb}</p>`
+      + `<div class="pl-gems">${t.gems.map((g, i) => `<a href="${base}gem-types/${g.s}/" title="${g.n}" style="--d:${i * 35}ms"><img src="${g.i}" alt="${g.n}" width="34" height="34" loading="lazy" /></a>`).join('')}${t.n > t.gems.length ? `<a class="pl-more" href="${t.href}">+${t.n - t.gems.length}</a>` : ''}</div>`;
+    plaque.classList.add('on');
+  }
+  document.querySelectorAll('[data-tier]').forEach((el) => {
+    el.addEventListener('mouseenter', () => showTier(el.dataset.tier));
+    el.addEventListener('focus', () => showTier(el.dataset.tier));
+    el.addEventListener('mouseleave', () => { leaveT = setTimeout(() => { if (!plaque.matches(':hover')) { plaque.innerHTML = idle; plaque.classList.remove('on'); delete plaque.dataset.key; } }, 900); });
+  });
+  plaque.addEventListener('mouseleave', () => { leaveT = setTimeout(() => { plaque.innerHTML = idle; plaque.classList.remove('on'); delete plaque.dataset.key; }, 600); });
+  plaque.addEventListener('mouseenter', () => clearTimeout(leaveT));
+  document.getElementById('surprise').addEventListener('click', () => {
+    const g = index[Math.floor(Math.random() * index.length)];
+    location.href = `${base}gem-types/${g.s}/`;
+  });
 
   // ---------- Parallax: everything but the HUD follows the mouse ----------
   const scene = document.getElementById('scene');
@@ -296,10 +334,16 @@ const segs = [
   .ftoggle { font: inherit; font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lav); background: rgba(124, 77, 255, 0.15);
     border: 1px solid var(--line); padding: 0.45rem 0.7rem; cursor: pointer; }
   .results { position: absolute; left: 0; right: 0; margin: 0; padding: 0; list-style: none; background: rgba(12, 8, 22, 0.97); border: 1px solid var(--line-strong); border-top: 0; }
-  .results a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0.9rem; color: var(--text); }
-  .results small { color: var(--muted); }
-  .results li[aria-selected='true'] a, .results a:hover { background: rgba(124, 77, 255, 0.28); }
-  .results .none { padding: 0.6rem 0.9rem; color: var(--muted); }
+  .results :global(a) { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.9rem; color: var(--text); }
+  .results :global(img), .results :global(.noimg) { width: 28px; height: 28px; flex: none; object-fit: contain; display: grid; place-items: center; font-style: normal; color: var(--lav); }
+  .results :global(.rn) { display: grid; flex: 1; min-width: 0; }
+  .results :global(small) { color: var(--muted); font-size: 0.72rem; }
+  .results :global(.rst) { display: flex; gap: 0.3rem; }
+  .results :global(.rst b) { display: grid; justify-items: center; min-width: 1.9rem; font-weight: 600; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+  .results :global(.rst em) { font-style: normal; font-size: 0.55rem; letter-spacing: 0.08em; color: var(--muted); }
+  @media (max-width: 560px) { .results :global(.rst) { display: none; } }
+  .results :global(li[aria-selected='true'] a), .results :global(a:hover) { background: rgba(124, 77, 255, 0.28); }
+  .results :global(.none) { padding: 0.6rem 0.9rem; color: var(--muted); }
   .filters { position: absolute; left: 0; right: 0; background: rgba(12, 8, 22, 0.97); border: 1px solid var(--line-strong); border-top: 0; padding: 0.8rem; display: grid; gap: 0.55rem; }
   .frow { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
   .frow > span { width: 4.5rem; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
@@ -349,8 +393,28 @@ const segs = [
   .rogue .slabel { color: var(--rogue); }
 
   .sea { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; width: 100%; z-index: 1; pointer-events: none; }
-  .browse { grid-column: 3; grid-row: 4; justify-self: end; z-index: 6; margin: 0 1rem 1.2rem 0; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase;
+  .corner { grid-column: 3; grid-row: 4; justify-self: end; z-index: 6; display: flex; gap: 0.5rem; margin: 0 1rem 1.2rem 0; }
+  .browse { font: inherit; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer;
     padding: 0.55rem 0.9rem; border: 1px solid var(--line-strong); background: rgba(7, 5, 13, 0.6); color: var(--text); }
+  .surprise { color: var(--lav); }
+  .browse:hover { background: rgba(124, 77, 255, 0.25); }
+
+  /* The plaque under the pyramid: shows the gems inside whichever tier you point at. */
+  .plaque { grid-column: 2; grid-row: 4; z-index: 7; justify-self: center; width: min(560px, 100%); min-height: 3.2rem; margin: 0.6rem 0 1.4rem; padding: 0.7rem 1rem; text-align: center;
+    border: 1px solid transparent; background: transparent; transition: background 0.25s, border-color 0.25s; }
+  .plaque.on { background: rgba(9, 6, 18, 0.86); border-color: var(--line-strong); box-shadow: 0 0 30px rgba(124, 77, 255, 0.25); }
+  .plaque :global(.pl-hint) { margin: 0.6rem 0 0; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+  .plaque :global(.pl-name) { margin: 0; font-family: var(--serif); font-size: 1.2rem; letter-spacing: 0.08em; color: #f4f0ff; }
+  .plaque :global(.pl-name span) { margin-left: 0.6rem; font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lav); }
+  .plaque :global(.pl-blurb) { margin: 0.3rem auto 0.6rem; max-width: 52ch; font-size: 0.82rem; line-height: 1.45; color: var(--muted); }
+  .plaque :global(.pl-gems) { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; }
+  .plaque :global(.pl-gems a) { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, rgba(201, 184, 255, 0.14), transparent 70%);
+    animation: popin 0.35s var(--d) both cubic-bezier(.2, .8, .2, 1); transition: transform 0.2s; }
+  .plaque :global(.pl-gems a:hover) { transform: scale(1.25); }
+  .plaque :global(.pl-gems img) { width: 34px; height: 34px; object-fit: contain; }
+  .plaque :global(.pl-more) { font-size: 0.74rem; color: var(--lav); text-decoration: none; border: 1px dashed var(--line-strong); }
+  @keyframes popin { from { opacity: 0; transform: translateY(6px) scale(0.6); } }
+  @media (hover: none) { .plaque { display: none; } }
 
   @media (max-width: 860px) {
     .scene { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto auto auto; }
@@ -358,7 +422,8 @@ const segs = [
     .uf { grid-column: 1; grid-row: 4; }
     .lost { grid-column: 2; grid-row: 4; }
     .rogue { grid-column: 1 / -1; grid-row: 5; justify-self: center; margin: 0.5rem 0 1rem; }
-    .browse { grid-column: 1 / -1; grid-row: 6; justify-self: center; margin-bottom: 7rem; }
+    .corner { grid-column: 1 / -1; grid-row: 6; justify-self: center; margin-bottom: 7rem; }
+    .plaque { display: none; }
     .side svg { width: 72px; height: 72px; }
   }
 </style>
