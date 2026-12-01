@@ -19,9 +19,9 @@
 > Celeste Diamond, the All Knowing Throne. Supreme Judge, diplomat, and keeper of Homeworld's daily problems. Loud, kind, and loyal. She knew when a gem was lying, could speak mind to mind, and sometimes saw how a situation would end.
 > Bubblegum Diamond, the Dominion of Harmony. Resource gathering, builders, and terraformers. Bubbly, merciful, and led by her heart.
 > Coral Reef Diamond, the Virtue of Fluidity. Exploration and colonizing. She could send her mind out of her body to find new planets, and command water.
-> Nebula Diamond, the Radiant Power. Power production and the armies. She controlled plasma and valued knowledge, respect, and power above all else.
+> Nebula Diamond, the Radiant Power. Power production and the armies. She wielded plasma and valued knowledge, respect, and power above all else.
 > Silver Grey Diamond, the Principality of Security. The quietest Diamond and the most violent. He placed copies of himself on every colony, hid eye sentries everywhere, and swore he would defend Homeworld until he shattered.
-> Centenary Diamond, the Archangel of Ornate Dominion. Servants, Pearls, Spinels, and events. Gracious in public and selfish in private. She could restore cracked and shattered gems, and anyone who decorated badly for her lost control of their own body.
+> Centenary Diamond, the Archangel of Ornate Dominion. Servants, Pearls, Spinels, and events. Gracious in public and selfish in private. She could restore cracked and shattered gems, and anyone who decorated badly for her lost the use of their own body.
 > The ninth choir, the Angels, belonged to the Cubic Zirconias.
 
 **THE AUTHORITY · THE COURTS**

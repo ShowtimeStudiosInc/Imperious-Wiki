@@ -1,0 +1,45 @@
+# Books of lore on the Imperial Library's "Gempire" bookcase, filled from src/data/nuggets.yml.
+# Every nugget goes into the FIRST book below that shares one of its tags.
+# A nugget can skip this by naming its book outright: `book: metal-society` in nuggets.yml.
+# A nugget that matches no book lands in the Miscellany.
+books:
+  - slug: heights
+    title: Heights of the Gempire
+    note: How tall every Gem-Type stands, rank by rank.
+    color: '#3c5a7a'
+    tags: [Heights]
+  - slug: faith
+    title: The Faiths of Gemkind
+    note: What Gems believe, and who they believe in.
+    color: '#7a3c55'
+    tags: [Religion, Deity Diamonds]
+  - slug: storm
+    title: S.T.O.R.M.
+    note: Records on S.T.O.R.M. and the order it grew under.
+    color: '#2f3a44'
+    tags: [S.T.O.R.M.]
+  - slug: titles
+    title: Titles and Regents
+    note: Who is called what, and why.
+    color: '#8a6a2a'
+    tags: [Titles, Cubic Zirconias]
+  - slug: nature-of-gems
+    title: On the Nature of Gems
+    note: How Gems look, grow, heal and size each other up.
+    color: '#3f6a4c'
+    tags: [Gems, Gem-Types, Medicine]
+  - slug: metal-society
+    title: The Metal Society
+    note: The Metals, where they came from, and the deal that brought them in.
+    color: '#5c5f66'
+    tags: [Metal Society, Metals]
+  - slug: united-frontier
+    title: The United Frontier
+    note: Life in the Frontier, from its children to its oldest general.
+    color: '#2c4f8a'
+    tags: [United Frontier]
+  - slug: making-gems
+    title: How Gems Are Made
+    note: Kindergartens, injectors, and what a planet can leave in a Gem.
+    color: '#7a4a2a'
+    tags: [Gem Production, Kindergartens, Era 0]

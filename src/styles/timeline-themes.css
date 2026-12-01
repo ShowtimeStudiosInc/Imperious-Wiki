@@ -24,14 +24,16 @@
 /* clouds below, and the storm cloud creeping in from the right */
 .tt-timeline-3::after {
   background:
-    radial-gradient(30% 14% at 12% 92%, rgba(255, 248, 230, 0.16), transparent 70%),
-    radial-gradient(26% 12% at 38% 98%, rgba(255, 248, 230, 0.13), transparent 70%),
-    radial-gradient(30% 14% at 64% 95%, rgba(255, 248, 230, 0.12), transparent 70%),
-    radial-gradient(45% 60% at 108% 30%, rgba(8, 6, 16, 0.85), transparent 70%),
-    radial-gradient(30% 40% at 100% 70%, rgba(20, 14, 36, 0.8), transparent 70%);
+    radial-gradient(25% 14% at 18.3% 92%, rgba(255, 248, 230, 0.16), transparent 70%),
+    radial-gradient(21.7% 12% at 40% 98%, rgba(255, 248, 230, 0.13), transparent 70%),
+    radial-gradient(25% 14% at 61.7% 95%, rgba(255, 248, 230, 0.12), transparent 70%),
+    radial-gradient(37.5% 60% at 98.3% 30%, rgba(8, 6, 16, 0.85), transparent 70%),
+    radial-gradient(25% 40% at 91.7% 70%, rgba(20, 14, 36, 0.8), transparent 70%);
+  /* wider than the page on both sides, so its edges never come into view as it drifts */
+  left: -10%; right: -10%;
   animation: tt-storm 30s ease-in-out infinite alternate;
 }
-@keyframes tt-storm { from { transform: translateX(4%); } to { transform: translateX(-3%); } }
+@keyframes tt-storm { from { transform: translateX(3.3%); } to { transform: translateX(-2.5%); } }
 
 /* ---------- Timeline IV · The Hydra's Crown: shadow, a white storm, and a crown ---------- */
 .tt-timeline-4 {
@@ -50,8 +52,10 @@
 /* the white storm's static drifting across */
 .tt-timeline-4::after {
   background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 14px);
+  /* one long strip that slides by a whole number of stripes, so the loop has no jump */
+  left: -320px; will-change: transform;
   animation: tt-static 12s linear infinite;
 }
-@keyframes tt-static { from { background-position: 0 0; } to { background-position: 280px 0; } }
+@keyframes tt-static { from { transform: translateX(0); } to { transform: translateX(309px); } }
 
 @media (prefers-reduced-motion: reduce) { .tt::before, .tt::after { animation: none !important; } }
