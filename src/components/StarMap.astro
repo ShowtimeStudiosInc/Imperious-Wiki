@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import { load } from 'js-yaml';
 import { url } from '../lib/gems';
+import RpDateCard from './RpDateCard.astro';
 import { liveEvents } from '../lib/storylines';
 
 // Limited time events get their own destination, styled by the event's look (see src/data/storylines/).
@@ -66,6 +67,7 @@ const lights = Array.from({ length: 240 }, () => { const x = rnd() * 1600; const
       <circle cx="800" cy="14" r="2.4" fill="#f0e8ff" />
     </svg>
 
+    <div class="rpd-slot"><RpDateCard /></div>
     <div class="titlebar">
       <img src={url('/images/brand/logo-white.png')} alt="" width="134" height="162" />
       <h1>Imperious Authorities</h1>
@@ -184,6 +186,7 @@ const lights = Array.from({ length: 240 }, () => { const x = rnd() * 1600; const
               {q.icon === 'bars' && <><line x1="5" y1="20" x2="5" y2="12" /><line x1="10" y1="20" x2="10" y2="6" /><line x1="15" y1="20" x2="15" y2="9" /><line x1="20" y1="20" x2="20" y2="3" /></>}
               {q.icon === 'bolt' && <path d="M13 2 4 14h7l-1 8 9-12h-7z" />}
               {q.icon === 'sheet' && <><rect x="5" y="3" width="14" height="18" rx="2" /><line x1="9" y1="8" x2="15" y2="8" /><line x1="9" y1="12" x2="15" y2="12" /><line x1="9" y1="16" x2="13" y2="16" /></>}
+              {q.icon === 'calendar' && <><rect x="4" y="5" width="16" height="15" rx="2" /><line x1="4" y1="10" x2="20" y2="10" /><line x1="9" y1="3" x2="9" y2="7" /><line x1="15" y1="3" x2="15" y2="7" /><circle cx="15" cy="15" r="2.2" /></>}
               {q.icon === 'search' && <><circle cx="11" cy="11" r="6.5" /><line x1="16" y1="16" x2="21" y2="21" /></>}
               {q.icon === 'nugget' && <><polygon points="5,15 8,9 14,10 15,16 9,19" /><polygon points="13,7 17,3 21,6 20,11 15,11" /></>}
               {q.icon === 'ship' && <><path d="M12 3l6 13-6-3-6 3z" /><path d="M9 18l3 3 3-3" /></>}
@@ -233,6 +236,14 @@ const lights = Array.from({ length: 240 }, () => { const x = rnd() * 1600; const
 
   .horizon { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 34%; overflow: visible; transform: translate(calc(var(--px) * 5px), calc(var(--py) * 3px)); transition: transform 0.3s ease-out; }
 
+  /* The roleplay date, in a strip under the title. */
+  .rpd-slot { position: absolute; left: 50%; top: 3.9rem; transform: translateX(-50%); z-index: 6; width: min(640px, 46vw); }
+  .rpd-slot :global(.rpd) { grid-template-columns: auto 190px 1fr; align-items: center; gap: 0.9rem; padding: 0.45rem 0.9rem; border-radius: 999px; }
+  .rpd-slot :global(.rpd-glyph) { width: 26px; height: 26px; }
+  .rpd-slot :global(.rpd-date b) { font-size: 0.98rem; }
+  .rpd-slot :global(.rpd-week i) { height: 20px; }
+  .rpd-slot :global(.rpd-next) { text-align: right; }
+  @media (max-width: 1180px) { .rpd-slot { width: min(640px, 80vw); } }
   .titlebar { position: absolute; left: 50%; top: 1.2rem; transform: translateX(-50%); display: flex; align-items: center; gap: 0.7rem; z-index: 2; white-space: nowrap; }
   .titlebar img { height: 34px; width: auto; filter: drop-shadow(0 0 10px var(--glow, rgba(124, 77, 255, 0.6))); }
   .titlebar h1 { margin: 0; font-size: clamp(0.95rem, 1.5vw, 1.2rem); letter-spacing: 0.3em; text-transform: uppercase; color: #efe6ff; }
@@ -337,6 +348,10 @@ const lights = Array.from({ length: 240 }, () => { const x = rnd() * 1600; const
     .port::before, .port p { display: none; }
     .port a { padding: 0.3rem 0.4rem; font-size: 0.72rem; color: #cfc4ee; }
     .dest-start { order: -1; grid-column: 1 / -1; }
+    .rpd-slot { position: static; transform: none; width: auto; order: -3; grid-column: 1 / -1; }
+    .rpd-slot :global(.rpd) { grid-template-columns: auto 1fr; border-radius: 14px; }
+    .rpd-slot :global(.rpd-week) { grid-column: 1 / -1; }
+    .rpd-slot :global(.rpd-next) { grid-column: 1 / -1; text-align: left; }
     .ltm { position: static; transform: none !important; order: -2; grid-column: 1 / -1; margin-bottom: 0.4rem; }
     .ltm-card { width: min(100%, 320px); height: 150px; }
     .emblem { width: 72px; height: 72px; }

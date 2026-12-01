@@ -1,0 +1,74 @@
+---
+/**
+ * The roleplay's date on the home page: today's date in the Gempire calendar, this week with today
+ * circled, and the next holiday. Reads src/data/calendar.yml and src/data/holidays.yml; the date is
+ * worked out in the browser so it keeps moving between site builds. Links to the full calendar.
+ */
+import fs from 'node:fs';
+import { load } from 'js-yaml';
+import { url } from '../lib/gems';
+const H = load(fs.readFileSync('src/data/holidays.yml', 'utf8')) as any;
+const C = load(fs.readFileSync('src/data/calendar.yml', 'utf8')) as any;
+const data = {
+  months: H.months.map((m: any) => ({ name: m.name, glyph: m.glyph })),
+  holidays: H.holidays.map((h: any) => ({ name: h.name, month: h.month, day: h.day, to: h.to ?? h.day, kind: h.kind })),
+  cal: { era: C.era, year: Number(C.year), month: Number(C.month), day: Number(C.day), running: !!C.running, since: C.since instanceof Date ? C.since.toISOString().slice(0, 10) : String(C.since ?? ''), pace: Number(C.pace ?? 1) },
+};
+---
+<a class="rpd" href={url('/holidays/#calendar')} aria-label="Roleplay calendar">
+  <span class="rpd-top">
+    <svg class="rpd-glyph" viewBox="0 0 24 24" aria-hidden="true"><path id="rpd-glyph" d="" /></svg>
+    <span class="rpd-date"><small>Today in the roleplay</small><b id="rpd-date">…</b><em id="rpd-year"></em></span>
+  </span>
+  <span class="rpd-week" id="rpd-week" aria-hidden="true"></span>
+  <span class="rpd-next" id="rpd-next"></span>
+</a>
+<script id="rpd-data" type="application/json" set:html={JSON.stringify(data)} />
+<script>
+  const D = JSON.parse(document.getElementById('rpd-data')!.textContent!);
+  const DAYS = 28, YEAR = 13 * DAYS;
+  const ord = (n: number) => `${n}${n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th'}`;
+  let idx = (D.cal.month - 1) * DAYS + (Math.min(D.cal.day, DAYS) - 1), year = D.cal.year;
+  if (D.cal.running && /^\d{4}-\d\d-\d\d$/.test(D.cal.since)) {
+    const s = D.cal.since, since = Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
+    const n = new Date(), today = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+    idx += Math.max(0, Math.floor(((today - since) / 86400000) * (D.cal.pace || 1)));
+    year += Math.floor(idx / YEAR); idx %= YEAR;
+  }
+  const m = Math.floor(idx / DAYS), d = (idx % DAYS) + 1;
+  document.getElementById('rpd-date')!.textContent = `${ord(d)} of ${D.months[m].name}`;
+  document.getElementById('rpd-year')!.textContent = `Year ${year} of ${D.cal.era}`;
+  document.getElementById('rpd-glyph')!.setAttribute('d', D.months[m].glyph);
+  const isHol = (mm: number, dd: number) => D.holidays.find((h: any) => h.month === mm && dd >= h.day && dd <= h.to);
+  const rowStart = Math.floor((d - 1) / 7) * 7 + 1;
+  document.getElementById('rpd-week')!.innerHTML = Array.from({ length: 7 }, (_, i) => {
+    const dd = rowStart + i, h = isHol(m + 1, dd);
+    return `<i class="${dd === d ? 'now' : ''}${h ? ' hol k-' + h.kind : ''}" title="${h ? h.name : ''}">${dd}</i>`;
+  }).join('');
+  const start = (h: any) => (h.month - 1) * DAYS + h.day - 1, end = (h: any) => (h.month - 1) * DAYS + h.to - 1;
+  const until = (h: any) => (start(h) - idx + YEAR) % YEAR;
+  const now = D.holidays.find((h: any) => idx >= start(h) && idx <= end(h));
+  const next = now ?? [...D.holidays].sort((a: any, b: any) => until(a) - until(b))[0];
+  const n = until(next);
+  document.getElementById('rpd-next')!.innerHTML = now ? `<b>${now.name}</b> is today` : `Next: <b>${next.name}</b>, ${n === 1 ? 'tomorrow' : `in ${n} days`}`;
+</script>
+<style>
+  .rpd { display: grid; gap: 0.55rem; width: 100%; box-sizing: border-box; padding: 0.75rem 0.9rem 0.7rem; border-radius: 14px; text-decoration: none; color: #efe6ff;
+    background: linear-gradient(160deg, rgba(58, 40, 20, 0.85), rgba(14, 8, 22, 0.92)); border: 1px solid rgba(242, 205, 106, 0.5);
+    box-shadow: 0 0 0 1px rgba(7, 4, 15, 0.8), 0 0 22px rgba(242, 205, 106, 0.18); backdrop-filter: blur(6px); transition: border-color 0.2s, box-shadow 0.2s; }
+  .rpd:hover, .rpd:focus-visible { border-color: #f2cd6a; box-shadow: 0 0 0 1px rgba(7, 4, 15, 0.8), 0 0 30px rgba(242, 205, 106, 0.35); outline: none; }
+  .rpd-top { display: flex; align-items: center; gap: 0.7rem; }
+  .rpd-glyph { flex: none; width: 34px; height: 34px; fill: none; stroke: #f2cd6a; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .rpd-date { display: grid; line-height: 1.2; }
+  .rpd-date small { font: 600 0.58rem/1.3 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: #d9b27a; }
+  .rpd-date b { font: 400 1.08rem/1.2 var(--serif); color: #fff; }
+  .rpd-date em { font-style: normal; font-size: 0.72rem; color: var(--muted); }
+  .rpd-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .rpd-week :global(i) { position: relative; display: grid; place-items: center; height: 22px; border-radius: 5px; background: rgba(255, 255, 255, 0.05); font: 500 0.68rem/1 var(--sans); font-style: normal; color: rgba(255, 255, 255, 0.55); font-variant-numeric: tabular-nums; }
+  .rpd-week :global(i.hol) { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .rpd-week :global(i.hol.k-major) { background: rgba(242, 205, 106, 0.35); }
+  .rpd-week :global(i.now) { color: #fff; font-weight: 700; }
+  .rpd-week :global(i.now::after) { content: ''; position: absolute; inset: -3px; border: 2px solid #ff6f7d; border-radius: 52% 48% 55% 45% / 48% 55% 45% 52%; transform: rotate(-8deg); }
+  .rpd-next { font-size: 0.78rem; color: #d9d0f2; }
+  .rpd-next :global(b) { color: #f2cd6a; font-weight: 600; }
+</style>

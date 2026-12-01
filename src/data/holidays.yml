@@ -10,9 +10,10 @@
 #   month     1 to 13
 #   day       1 to 28. `to` makes it last several days (inclusive).
 #   by        optional: who set it, if not Theta Gold
+#   ooc       optional: the real-life holiday it lines up with this year, shown as an out-of-character tag
 #   kind      major (the whole empire stops), observance (marked but work goes on), or unofficial
 #   look      how the page looks while it is open: dawn, census, gift, planting, blooming, glass,
-#             muster, reading, contest, workshop, sendoff, seeing, quiet, sigil, lightsout, lowlight, firstlight
+#             muster, reading, contest, workshop, sendoff, seeing, quiet, sigil, lightsout, harvest, lowlight, party, firstlight
 #   text      one item per paragraph
 # anytime: holidays with no set date, same fields without month and day.
 
@@ -57,13 +58,15 @@ holidays:
       - Rogues go quiet for the day. It's the hardest day of the year to stay hidden.
 
   - slug: facet-day
+    ooc: Valentine's Day
     name: Facet Day
     month: 2
-    day: 20
+    day: 6
     kind: observance
     look: gift
     text:
-      - Gems give each other small cut stones as gifts. The size of the stone matters more than anyone admits, and a Gem who gets nothing notices.
+      - Gems give each other small cut stones as gifts. A stone given on Facet Day says you care about someone, and more than one courtship started with one.
+      - The size of the stone matters more than anyone admits, and a Gem who gets nothing notices.
 
   - slug: planting-day
     name: Planting Day
@@ -75,14 +78,16 @@ holidays:
       - Rev Flowers are planted in drained kindergartens across the empire. Farmer Gems work from the first hour to the last, and by long tradition nobody else is allowed to help.
 
   - slug: season-of-the-blooming
+    ooc: Easter
     name: Season of the Blooming
     month: 3
-    day: 5
+    day: 20
     kind: major
     look: blooming
     text:
       - The day the Rev Flowers open across the empire's kindergartens. Rev Flowers bring drained land back to life so new Gems can be made there again, and enough of them can revive a whole planet.
       - Gem production is at its busiest, and Farmers are busier than on any day except Planting Day. The Blooming is celebrated more privately than other holidays, and Club Imperious sees more guests tonight than any other night of the year.
+      - Farmers hide small geodes among the new flowers before dawn. Gems spend the morning hunting for them, and anyone who finds one keeps it for luck.
 
   - slug: glassfall
     name: Glassfall
@@ -127,15 +132,16 @@ holidays:
       - Any Gem may bring a dispute to court, however old or small, and courts stay open until every case is heard. Zircons don't sleep much in the sixth month.
 
   - slug: long-light
+    ooc: the Fourth of July
     name: Long Light
     month: 7
-    day: 8
+    day: 6
     by: Saturn Light Diamond
     kind: major
     look: contest
     text:
       - Saturn Light Diamond's holiday, a day of contests held across the empire. Anyone may enter, whatever their rank. The longest event has no set end, and the last Gem still standing wins.
-      - Saturn hands out the prizes himself and stays until the final contest is over, which most years means well past the night cycle.
+      - Saturn hands out the prizes himself and stays until the final contest is over. Once it is, he lights the sky over District 4 with fireworks, and the whole city stops to watch.
 
   - slug: open-workshop
     name: Open Workshop
@@ -188,26 +194,52 @@ holidays:
       - It's the first time most new Gems see their Diamond in person, usually from very far away.
 
   - slug: lights-out
+    ooc: Halloween
     name: Lights Out
-    month: 12
-    day: 15
+    month: 11
+    day: 13
     by: Nightshade Violet Diamond
     kind: observance
     look: lightsout
     text:
-      - For one night, every public light on Homeworld is dimmed and the whole planet rests. Work stops and patrols are halved.
-      - Most Gems sleep through it. A few use the dark for other things, and Court Nightshade's investigators are always busy the morning after.
+      - For one night, every public light on Homeworld is dimmed. Work stops and patrols are halved.
+      - In the dark, Gems shapeshift into things they'd never dare to be in daylight: other Gem-Types, creatures from colony stories, even a Diamond. They go door to door like that, and whoever answers has to guess who's underneath. Nobody can be punished for what they looked like on Lights Out.
+      - A few use the dark for other things, and Court Nightshade's investigators are always busy the morning after.
+
+  - slug: long-table
+    ooc: Thanksgiving
+    name: Long Table
+    month: 12
+    day: 10
+    kind: observance
+    look: harvest
+    text:
+      - Every court sits down to one long shared meal of light-based food. By custom, the highest-ranked Gem at each table serves the lowest-ranked one first, and before anyone eats, each Gem says one thing from the year they're grateful for.
+      - Diamonds rarely sit at a Long Table themselves, but most send their Pearls with a dish. A court whose Diamond sends nothing hears about it all year.
 
   - slug: lowlight
+    ooc: Christmas
     name: Lowlight
     month: 13
-    day: 21
+    day: 11
     kind: major
     look: lowlight
     text:
       - Once a year, Homeworld's sky is set to its darkest night, and the whole empire follows Homeworld's lead. Gems light their homes with small glowing crystals, gather with their crews, courts and Reef sisters, and stay up together until the sky brightens again.
       - Lowlight gifts are never wrapped. They're sealed inside a shell of plain stone, and opening one means cracking it open. The better the gift, the plainer the stone tends to be. A geode set in the window is the traditional decoration, kept uncracked until morning.
       - Every Gem who emerged that year wakes on Lowlight morning to find a gift waiting for her, from no one she can name. The old story says they come from the Lady Upstairs, who keeps track of every new Gem in the empire. Nobody has ever caught whoever delivers them. Many Gems leave a cup of something warm by the door before they rest, just in case.
+
+  - slug: saturns-eve
+    ooc: New Year's Eve
+    name: Saturn's Eve
+    month: 13
+    day: 17
+    by: Saturn Light Diamond
+    kind: unofficial
+    look: party
+    text:
+      - The year doesn't end for eleven more days, but Saturn Light holds that nobody can celebrate properly while they're still writing their New Dawn reports. So on the 17th of Peleth he throws the year's last great party at Club Imperious, counts down to midnight with the whole room, and declares the year over early.
+      - Most of the empire goes along with it. Agates do not.
 
   - slug: festival-of-the-first-light
     name: Festival of the First Light

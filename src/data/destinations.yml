@@ -11,7 +11,7 @@ destinations:
     href: /start-here/welcome/
     blurb: New to the server? Begin here, then build your first Gem.
     x: 50
-    y: 77
+    y: 78
     size: 104
     color: '#a8f0e0'
     links:
@@ -24,8 +24,8 @@ destinations:
     href: /gem-types/
     blurb: Every kind of Gem, by rank, with stats and powers.
     x: 50
-    y: 21
-    size: 120
+    y: 27
+    size: 112
     color: '#b69cff'
     links:
       - { label: Browse by rank, href: /gem-types/ }
@@ -37,7 +37,7 @@ destinations:
     href: /diamonds/
     blurb: The rulers of the Gempire, their courts and their Grand Regents.
     x: 33
-    y: 34
+    y: 38
     size: 104
     color: '#f2e9ff'
     links:
@@ -49,7 +49,7 @@ destinations:
     href: /lore/
     blurb: How the world works, who lives in it, and what they believe.
     x: 67
-    y: 34
+    y: 38
     size: 104
     color: '#f0b27a'
     links:
@@ -63,8 +63,8 @@ destinations:
     name: Rules
     href: /rules/overview/
     blurb: Battles, stats, items, SKILLs and everything out of character.
-    x: 26
-    y: 51
+    x: 27
+    y: 56
     size: 92
     color: '#7fb6ff'
     links:
@@ -79,7 +79,7 @@ destinations:
     href: /tv/
     blurb: Crystal Hour, the Homeworld Times, and what's on tonight.
     x: 50
-    y: 48
+    y: 50
     size: 96
     color: '#ff6fae'
     links:
@@ -90,8 +90,8 @@ destinations:
     name: Timeline
     href: /timeline/
     blurb: Every Era and every timeline, and the Imperial Library.
-    x: 74
-    y: 51
+    x: 73
+    y: 56
     size: 92
     color: '#c9b8ff'
     links:
@@ -104,7 +104,7 @@ destinations:
     href: /gem-builder/
     blurb: Build your character, SKILLs, items and Gem-Types, checked as you go.
     x: 37
-    y: 65
+    y: 66
     size: 92
     color: '#f2cd6a'
     badge: NEW
@@ -119,7 +119,7 @@ destinations:
     href: /events/
     blurb: Storylines running now, and the ones already told.
     x: 63
-    y: 65
+    y: 66
     size: 92
     color: '#8fe3ff'
     links:
@@ -127,6 +127,7 @@ destinations:
 
 # The hex row along the bottom: small pages worth one click.
 quick:
+  - { name: Calendar, href: /holidays/#calendar, icon: calendar }
   - { name: Dictionary, href: /dictionary/, icon: search }
   - { name: Glossary, href: /lore/glossary/, icon: book }
   - { name: Nuggets of Lore, href: /lore/nuggets/, icon: nugget }

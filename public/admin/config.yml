@@ -376,8 +376,9 @@ collections:
               - { name: day, label: "Day (1 to 28)", widget: number, value_type: int, min: 1, max: 28, required: false }
               - { name: to, label: "Last day, if it runs several days", widget: number, value_type: int, required: false }
               - { name: by, label: "Set by (if not Theta Gold)", widget: string, required: false }
+              - { name: ooc, label: "Real-life holiday it lines up with (shown as an OOC tag)", widget: string, required: false }
               - { name: kind, label: Kind, widget: select, options: [major, observance, unofficial] }
-              - { name: look, label: "Page look", widget: select, options: [dawn, census, gift, planting, blooming, glass, muster, reading, contest, workshop, sendoff, seeing, quiet, sigil, lightsout, lowlight, firstlight] }
+              - { name: look, label: "Page look", widget: select, options: [dawn, census, gift, planting, blooming, glass, muster, reading, contest, workshop, sendoff, seeing, quiet, sigil, lightsout, harvest, lowlight, party, firstlight] }
               - { name: text, label: "Text (one paragraph per item)", widget: list, field: { name: p, label: Paragraph, widget: text } }
           - name: anytime
             label: Holidays with no set date
