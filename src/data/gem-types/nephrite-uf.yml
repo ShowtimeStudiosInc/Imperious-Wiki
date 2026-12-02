@@ -13,7 +13,7 @@ status: []
 traits: []
 court: null
 threatClass: null
-height: 6'4"
+height: 5'11"
 stats:
   hp: 26
   atk: 4
@@ -72,4 +72,4 @@ description: null
 image: null
 gemstone: /images/gemstones/nephrite-uf.svg
 credit: null
-updated: '2026-12-01'
+updated: '2026-12-02'

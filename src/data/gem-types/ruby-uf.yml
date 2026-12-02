@@ -13,7 +13,7 @@ status: []
 traits: []
 court: null
 threatClass: null
-height: 3'10"
+height: 4'3"
 stats:
   hp: 28
   atk: 8
@@ -61,4 +61,4 @@ description: null
 image: null
 gemstone: /images/gemstones/ruby-uf.svg
 credit: null
-updated: '2026-12-01'
+updated: '2026-12-02'

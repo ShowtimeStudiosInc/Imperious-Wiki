@@ -13,7 +13,7 @@ status: []
 traits: []
 court: null
 threatClass: null
-height: 6'1"
+height: 6'5"
 stats:
   hp: 28
   atk: 4
@@ -65,4 +65,4 @@ description: null
 image: null
 gemstone: /images/gemstones/zircon-uf.svg
 credit: null
-updated: '2026-12-01'
+updated: '2026-12-02'

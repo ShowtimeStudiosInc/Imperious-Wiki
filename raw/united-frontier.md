@@ -622,3 +622,23 @@ _``Signature Ability:``_
 ``Sardonyxes are showrunners. A Sardonyx comes up with a show, writes it, casts it, gets the set built, and nearly always hosts it. Most run a company of performers who rehearse together until they move as one, and the company often dresses alike on stage. Gems live a long time, so Frontier shows can run for a very long time too. Some of the oldest have run every week since the first settlements, with the same Sardonyx in charge.``
 _``Interactions:``_
 ``Sardonyxes book touring Scapolites as guest acts and hire Prasiolites and Amethysts to build their sets. Hematites broadcast the biggest shows to every colony, and a Sardonyx runs the opening night of every Frontier Games. Smaller acts start out in Chrysoberyl pubs, hoping a Sardonyx is in the crowd.``
+
+# LAPIS [ERA 1] [UNITED FRONTIER GEM-TYPE]
+_``Rank:``_ [ NONE ]
+**``BASE STATS``**
+_``HP:``_ 30
+_``ATK:``_ 2
+_``DEF:``_ 5
+_``SPD:``_ 4
+_``INT:``_ 4
+_``MAG:``_ 6
+_``Signature Ability:``_ 
+`Day and Night` [Enhanced] [Alteration] - Lapis can paint the sky over a fight to make it day or night. Outside of a fight, one Lapis can paint the sky over about a town. Painting a whole colony's sky takes a squad of Lapises working together. It only works where there's open sky, so not indoors or underground.
+> - `Nightfall [3 SP]` - Lapis spends their turn painting a dome of night sky over the battlefield. Everyone can see the dome forming. If Lapis is poofed before their next turn, the dome falls apart and the SP is lost. On Lapis's next turn the dome closes, and it stays night for 3 rounds. The area counts as dark. The enemy party gains no Star Gauge marks at the start of each round. Lapis's party can still see the stars Lapis painted, so they gain their marks as normal.
+> - `Daybreak [2 SP]` - Lapis turns the sky back to day. Darkness and dim light end and can't return for 3 rounds, and Lapis's party gets +1 to attack rolls for those 3 rounds. Every hidden or invisible enemy is revealed. Daybreak doesn't turn off allies' passives.
+> - `Falling Star [3 SP]` - Only works during Nightfall. Lapis drops a star out of the night sky onto one target for 2d6 damage. It can't miss.
+
+``Colonies hidden in folds of space have no sun or stars of their own. The Frontier made the first Lapises in Era 1, after it moved its colonies into the folds, to give those colonies a sky. They paint sunrise, daylight, sunset and night, and make the days longer or shorter through the year so the gems who live there still have seasons. A colony is too big for one Lapis, so each colony has two squads who take turns, one for the day sky and one for the night sky. If a squad is short a Lapis, the part of the sky that Lapis painted stops where it was, and that part of the colony can be stuck at noon or midnight until someone takes their place.``
+
+_``Interactions:``_
+``Once a Rutile finds a fold, a squad of Lapises gives the new colony its first sky. Aventurines plan their harvests around the seasons a Lapis sets, and Cloud Quartzes bring in weather under that sky. Tiger's Eyes start their night rounds when the night squad takes over. Sardonyxes often ask a Lapis for a special sky on opening night.``

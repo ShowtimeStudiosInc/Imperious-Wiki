@@ -13,7 +13,7 @@ status: []
 traits: []
 court: null
 threatClass: null
-height: 7'7"
+height: 7'3"
 stats:
   hp: 30
   atk: 7
@@ -70,4 +70,4 @@ description: >-
 image: null
 gemstone: /images/gemstones/orca-agate-uf.svg
 credit: null
-updated: '2026-12-01'
+updated: '2026-12-02'

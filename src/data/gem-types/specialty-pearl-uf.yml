@@ -13,7 +13,7 @@ status: []
 traits: []
 court: null
 threatClass: null
-height: 6'0"
+height: 5'7"
 stats:
   hp: 28
   atk: 3
@@ -64,4 +64,4 @@ description: null
 image: null
 gemstone: /images/gemstones/specialty-pearl-uf.svg
 credit: null
-updated: '2026-12-01'
+updated: '2026-12-02'

@@ -1,0 +1,80 @@
+name: Lapis
+slug: lapis-uf
+rank: null
+side: null
+faction: united-frontier
+kind: standard
+parent: null
+components: null
+variant: null
+era: Era 1
+species: gem
+status: []
+traits: []
+court: null
+threatClass: null
+height: 6'1"
+stats:
+  hp: 30
+  atk: 2
+  def: 5
+  spd: 4
+  int: 4
+  mag: 6
+abilities:
+  - section: Signature Ability
+    name: Day and Night
+    tags:
+      - Enhanced
+      - Alteration
+    cost: null
+    category: utility
+    text: >-
+      Lapis can paint the sky over a fight to make it day or night. Outside of a fight, one Lapis can paint the sky over
+      about a town. Painting a whole colony's sky takes a squad of Lapises working together. It only works where there's
+      open sky, so not indoors or underground.
+    moves:
+      - name: Nightfall
+        tags:
+          - 3 SP
+        cost: 3
+        category: debuff
+        text: >-
+          Lapis spends their turn painting a dome of night sky over the battlefield. Everyone can see the dome forming.
+          If Lapis is poofed before their next turn, the dome falls apart and the SP is lost. On Lapis's next turn the
+          dome closes, and it stays night for 3 rounds. The area counts as dark. The enemy party gains no Star Gauge
+          marks at the start of each round. Lapis's party can still see the stars Lapis painted, so they gain their
+          marks as normal.
+      - name: Daybreak
+        tags:
+          - 2 SP
+        cost: 2
+        category: utility
+        text: >-
+          Lapis turns the sky back to day. Darkness and dim light end and can't return for 3 rounds, and Lapis's party
+          gets +1 to attack rolls for those 3 rounds. Every hidden or invisible enemy is revealed. Daybreak doesn't turn
+          off allies' passives.
+      - name: Falling Star
+        tags:
+          - 3 SP
+        cost: 3
+        category: offensive
+        text: >-
+          Only works during Nightfall. Lapis drops a star out of the night sky onto one target for 2d6 damage. It can't
+          miss.
+role: >-
+  Colonies hidden in folds of space have no sun or stars of their own. The Frontier made the first Lapises in Era 1,
+  after it moved its colonies into the folds, to give those colonies a sky. They paint sunrise, daylight, sunset and
+  night, and make the days longer or shorter through the year so the gems who live there still have seasons. A colony is
+  too big for one Lapis, so each colony has two squads who take turns, one for the day sky and one for the night sky. If
+  a squad is short a Lapis, the part of the sky that Lapis painted stops where it was, and that part of the colony can
+  be stuck at noon or midnight until someone takes their place.
+interactions: >-
+  Once a Rutile finds a fold, a squad of Lapises gives the new colony its first sky. Aventurines plan their harvests
+  around the seasons a Lapis sets, and Cloud Quartzes bring in weather under that sky. Tiger's Eyes start their night
+  rounds when the night squad takes over. Sardonyxes often ask a Lapis for a special sky on opening night.
+description: null
+image: null
+gemstone: /images/gemstones/lapis-uf.svg
+credit: null
+updated: '2026-12-02'

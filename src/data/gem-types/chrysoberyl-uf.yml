@@ -13,7 +13,7 @@ status: []
 traits: []
 court: null
 threatClass: null
-height: 5'8"
+height: 5'4"
 stats:
   hp: 30
   atk: 4
@@ -71,4 +71,4 @@ description: null
 image: null
 gemstone: /images/gemstones/chrysoberyl-uf.svg
 credit: null
-updated: '2026-12-01'
+updated: '2026-12-02'

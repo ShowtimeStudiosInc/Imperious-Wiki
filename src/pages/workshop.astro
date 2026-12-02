@@ -110,7 +110,7 @@ const TABS = [
       blank: () => ({ name: '', parent: '', kind: 'Learned', complexity: 'Basic', origin: '', desc: '', mechanic: '', stats: '', weak: '', passives: [''], moves: [] as Move[] }),
       fields: () => [
         { k: 'name', label: 'Name', ph: 'Boxing', hint: 'The SKILL itself. No skill level in the name.' },
-        { k: 'parent', label: 'Parent Ability', ph: 'N/A, or up to two SKILLs', hint: 'Learning it needs Standard Expertise in each parent.' },
+        { k: 'parent', label: 'Parent Skills', ph: 'N/A, or up to two SKILLs', hint: 'Learning it needs Standard Expertise in each parent.' },
         { k: 'kind', label: 'Kind', type: 'select', opts: ['Learned', 'Condition'], half: true },
         { k: 'complexity', label: 'Complexity', type: 'select', opts: ['Basic', 'Intermediate', 'Advanced', 'Complex'], half: true },
         { k: 'origin', label: 'Origin', ph: 'A school, a court, a mentor, or self taught', hint: 'Condition SKILLs can leave this out.' },
@@ -128,7 +128,7 @@ const TABS = [
         const lines = [
           '# *Information*',
           `- _\`Name:\`_ ${s.name}`,
-          `- _\`Parent Ability:\`_ ${s.parent || 'N/A'}`,
+          `- _\`Parent Skills:\`_ ${s.parent || 'N/A'}`,
           `- _\`Kind:\`_ ${s.kind}`,
           `- _\`Complexity:\`_ ${s.complexity}`,
           `- _\`Origin:\`_ ${s.origin}`,

@@ -13,7 +13,7 @@ status: []
 traits: []
 court: null
 threatClass: null
-height: 8'2"
+height: 7'9"
 stats:
   hp: 30
   atk: 2
@@ -63,4 +63,4 @@ description: null
 image: null
 gemstone: /images/gemstones/kyanite-uf.svg
 credit: null
-updated: '2026-12-01'
+updated: '2026-12-02'

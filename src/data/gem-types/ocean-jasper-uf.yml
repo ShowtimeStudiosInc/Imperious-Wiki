@@ -13,7 +13,7 @@ status: []
 traits: []
 court: null
 threatClass: null
-height: 8'0"
+height: 8'6"
 stats: null
 abilities:
   - section: Signature Ability
@@ -76,4 +76,4 @@ modifiers:
   int: -1
   mag: -2
 shiftOf: clear-quartz
-updated: '2026-12-01'
+updated: '2026-12-02'
