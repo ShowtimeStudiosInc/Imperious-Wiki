@@ -1,5 +1,5 @@
 // World events for the Diamond Approval Rating.
-// Runs every 3 hours from .github/workflows/world-events.yml:
+// Runs from .github/workflows/world-events.yml (scheduled every hour; a run only rolls once 2 hours have passed):
 //   - a small event on most runs,
 //   - a medium event every few days,
 //   - a weekly report (big event + an update roll for everyone + a new poll) once a week.
@@ -37,6 +37,8 @@ const BIG_EVERY = 7 * DAY;
 // from 6 AM on takes it. If a whole week still passes with no report, the next run
 // catches up instead of skipping the week.
 const BIG_TZ = 'America/New_York';
+// Event dates follow Eastern time, so a run late at night in New York isn't filed under the next day.
+const dayOf = (t) => new Date(t).toLocaleDateString('en-CA', { timeZone: BIG_TZ });
 function weeklyDue(now, lastBig) {
   if (now - lastBig >= BIG_EVERY) return true;
   const parts = new Intl.DateTimeFormat('en-US', { timeZone: BIG_TZ, weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date(now));
@@ -191,7 +193,7 @@ function tick(pop, state, now, forceTier) {
   if (tier === 'big') state.lastBig = now;
   if (tier === 'medium' || tier === 'big') { state.lastMedium = now; state.nextMediumGap = rand(MEDIUM_EVERY[0], MEDIUM_EVERY[1]); }
 
-  const date = new Date(now).toISOString().slice(0, 10);
+  const date = dayOf(now);
   const lines = [];
   const move = (p, n, kind, text, always = true, lean = null, noRipple = false) => {
     const before = p.row.score;
@@ -495,8 +497,8 @@ function checkUnrest(pop, state, now) {
   const rose = LEVELS.indexOf(level) > LEVELS.indexOf(prev) && LEVELS.indexOf(level) >= 2;
   const calmed = level === 'Calm' && prev !== 'Calm';
   if (!rose && !calmed) return null;
-  const date = new Date(now).toISOString().slice(0, 10);
-  if (calmed) return { level, date, text: 'Unrest has settled back down to Calm. The streets are quiet again, for now.', hooks: [] };
+  const date = dayOf(now);
+  if (calmed) return { level, date, text: 'Unrest has settled back down to Calm. Gems are back to their normal routines, for now.', hooks: [] };
   const ruling = people(pop).filter((p) => DISTRICTS[p.slug]).sort((a, b) => a.row.score - b.row.score)[0];
   const where = DISTRICTS[ruling.slug], who = ruling.short;
   const hooks = level === 'Boiling'
@@ -647,11 +649,18 @@ if (arg('--announce')) {
   const pop = loadPop(), state = loadState();
   const applied = applyNews(pop, state);
   if (applied.length) console.log('Applied news:', applied.join(', '));
-  // GitHub often runs the 2-hour schedule late or skips runs, so the boards would barely move.
-  // Catch up: roll a small event for each missed 2-hour slot since the last run (up to 5), dated when it should have happened.
+  // GitHub often runs scheduled workflows late or skips them (on 2026-12-01 to 02 it went 15 hours
+  // without a run), so the workflow is scheduled every hour and a run only rolls once 2 hours have passed.
+  // Catch up: roll a small event for each missed 2-hour slot since the last run (up to a full day's worth),
+  // dated when it should have happened, so nights and skipped runs still fill the board.
   const now = Date.now();
   state.lastRun ??= state.history?.at(-1)?.t ?? now;
-  const missed = arg('--tier') ? 0 : Math.min(5, Math.floor((now - state.lastRun) / (2 * HOUR)) - 1);
+  if (!arg('--tier') && now - state.lastRun < 110 * 60e3) {
+    console.log('Less than 2 hours since the last roll. Nothing to do.');
+    if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'tier=skip\nannounce=false\n');
+    process.exit(0);
+  }
+  const missed = arg('--tier') ? 0 : Math.min(11, Math.floor((now - state.lastRun) / (2 * HOUR)) - 1);
   const caught = [];
   for (let k = missed; k >= 1; k--) caught.push(tick(pop, state, now - k * 2 * HOUR, 'small'));
   if (caught.length) console.log(`Caught up ${caught.length} missed small event(s).`);
