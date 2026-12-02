@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-01'
+updated: '2026-12-02'
 unrest: 37
 crises:
   - id: outer-colonies-dark
@@ -55,17 +55,17 @@ deity:
       servants: 3.3
   - slug: theta-gold
     score: 51
-    previous: 61
+    previous: 60
     votes: 43604
     groups:
-      workers: 3.1
-      soldiers: -4.9
-      aristocrats: 3.1
-      servants: -0.9
+      workers: 3.2
+      soldiers: -4.8
+      aristocrats: 3.2
+      servants: -2.8
 ruling:
   - slug: saturn-light
     score: 78
-    previous: 80
+    previous: 79
     votes: 38358
     groups:
       workers: -4.9
@@ -75,7 +75,7 @@ ruling:
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 58
-    previous: 58
+    previous: 60
     votes: 29657
     groups:
       workers: -4.4
@@ -94,8 +94,8 @@ ruling:
       servants: 4.2
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 70
-    previous: 71
+    score: 69
+    previous: 70
     votes: 29826
     groups:
       workers: 2.8
@@ -104,7 +104,7 @@ ruling:
       servants: -1.2
 regents:
   - slug: antton
-    score: 67
+    score: 65
     previous: 72
     votes: 11651
     groups:
@@ -114,7 +114,7 @@ regents:
       servants: -4.9
   - slug: florentino
     score: 72
-    previous: 73
+    previous: 72
     votes: 10884
     groups:
       workers: 0.4
@@ -122,7 +122,7 @@ regents:
       aristocrats: 3.4
       servants: -0.6
   - slug: tethys
-    score: 48
+    score: 52
     previous: 42
     votes: 2152
     groups:
@@ -132,7 +132,7 @@ regents:
       servants: -3.7
   - slug: reina
     score: 61
-    previous: 59
+    previous: 61
     votes: 10690
     groups:
       workers: 2.1
@@ -158,8 +158,8 @@ regents:
       aristocrats: -0.2
       servants: -4.2
   - slug: ordr
-    score: 58
-    previous: 53
+    score: 59
+    previous: 54
     votes: 5081
     groups:
       workers: 4.2
@@ -335,6 +335,41 @@ earlier_news:
         change: 2
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
+  - date: '2026-12-02'
+    who: theta-gold
+    change: -1
+    kind: small
+    text: A Pearl who left Theta's court says the hours were impossible. Other Pearls are passing the story along.
+  - date: '2026-12-02'
+    who: tethys
+    change: +2
+    kind: small
+    text: A Watermelon Tourmaline told a crowd that Tethys's court once helped her get a better assignment. The story spread fast.
+  - date: '2026-12-02'
+    who: antton
+    change: -2
+    kind: small
+    text: A prank on Antton's show went too far, and the contestant left in tears. Some viewers stopped watching.
+  - date: '2026-12-02'
+    who: ordr
+    change: +1
+    kind: small
+    text: A Jasper on a night crew says Ordr stopped to thank her crew by name. She hasn't stopped telling people.
+  - date: '2026-12-02'
+    who: theta-gold
+    change: +1
+    kind: small
+    text: Theta sent his Cubic Zirconia to another social event in his place. Some gems respect the work ethic. Some feel brushed off.
+  - date: '2026-12-01'
+    who: bi-colored-kandy
+    change: -1
+    kind: small
+    text: After a dust storm hit a colony, it took Kandy's court three days to send anyone. Gems there remember.
+  - date: '2026-12-01'
+    who: tethys
+    change: +2
+    kind: small
+    text: Tethys opened part of Court Epsilon's library to the public. Gems lined up to read old court records.
   - date: '2026-12-01'
     who: saturn-light
     change: -2
@@ -352,17 +387,17 @@ log:
     text: A defective gem from one of Theta's kindergartens was turned away from his court. Others saw it happen.
   - date: '2026-12-01'
     who: magda
-    change: +2
+    change: 2
     kind: small
     text: Gems who trained under Magda keep getting promoted. Court Maroon has noticed the pattern.
   - date: '2026-12-01'
     who: reina
-    change: +2
+    change: 2
     kind: small
     text: A clip of Reina's visor flashing a reply mid-meeting is going around Court Nightshade. Gems think it's funny.
   - date: '2026-12-01'
     who: antton
-    change: +1
+    change: 1
     kind: small
     text: A fight broke out at an event in Antton's name, and their guards settled it without anyone getting poofed.
   - date: '2026-12-01'
