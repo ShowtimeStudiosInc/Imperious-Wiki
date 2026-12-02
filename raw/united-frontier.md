@@ -630,13 +630,14 @@ _``HP:``_ 30
 _``ATK:``_ 2
 _``DEF:``_ 5
 _``SPD:``_ 4
-_``INT:``_ 4
+_``INT:``_ 3
 _``MAG:``_ 6
 _``Signature Ability:``_ 
 `Day and Night` [Enhanced] [Alteration] - Lapis can paint the sky over a fight to make it day or night. Outside of a fight, one Lapis can paint the sky over about a town. Painting a whole colony's sky takes a squad of Lapises working together. It only works where there's open sky, so not indoors or underground.
 > - `Nightfall [3 SP]` - Lapis spends their turn painting a dome of night sky over the battlefield. Everyone can see the dome forming. If Lapis is poofed before their next turn, the dome falls apart and the SP is lost. On Lapis's next turn the dome closes, and it stays night for 3 rounds. The area counts as dark. The enemy party gains no Star Gauge marks at the start of each round. Lapis's party can still see the stars Lapis painted, so they gain their marks as normal.
 > - `Daybreak [2 SP]` - Lapis turns the sky back to day. Darkness and dim light end and can't return for 3 rounds, and Lapis's party gets +1 to attack rolls for those 3 rounds. Every hidden or invisible enemy is revealed. Daybreak doesn't turn off allies' passives.
 > - `Falling Star [3 SP]` - Only works during Nightfall. Lapis drops a star out of the night sky onto one target for 2d6 damage. It can't miss.
+`Wingless Flight [PASSIVE]` [Limited] [Physical] - Lapis can fly without wings, which is how they reach the sky to paint it. While flying, they count as Far to anyone who isn't flying.
 
 ``Colonies hidden in folds of space have no sun or stars of their own. The Frontier made the first Lapises in Era 1, after it moved its colonies into the folds, to give those colonies a sky. They paint sunrise, daylight, sunset and night, and make the days longer or shorter through the year so the gems who live there still have seasons. A colony is too big for one Lapis, so each colony has two squads who take turns, one for the day sky and one for the night sky. If a squad is short a Lapis, the part of the sky that Lapis painted stops where it was, and that part of the colony can be stuck at noon or midnight until someone takes their place.``
 

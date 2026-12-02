@@ -19,7 +19,7 @@ stats:
   atk: 2
   def: 5
   spd: 4
-  int: 4
+  int: 3
   mag: 6
 abilities:
   - section: Signature Ability
@@ -62,6 +62,18 @@ abilities:
         text: >-
           Only works during Nightfall. Lapis drops a star out of the night sky onto one target for 2d6 damage. It can't
           miss.
+  - section: Signature Ability
+    name: Wingless Flight
+    tags:
+      - PASSIVE
+      - Limited
+      - Physical
+    cost: null
+    category: mobility
+    text: >-
+      Lapis can fly without wings, which is how they reach the sky to paint it. While flying, they count as Far to
+      anyone who isn't flying.
+    moves: []
 role: >-
   Colonies hidden in folds of space have no sun or stars of their own. The Frontier made the first Lapises in Era 1,
   after it moved its colonies into the folds, to give those colonies a sky. They paint sunrise, daylight, sunset and
