@@ -84,7 +84,7 @@ ruling:
       servants: 2.6
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 58
+    score: 59
     previous: 63
     votes: 32356
     groups:
@@ -335,6 +335,11 @@ earlier_news:
         change: 2
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
+  - date: '2026-12-03'
+    who: maroon-red
+    change: +1
+    kind: small
+    text: Maroon came up as a question on a Holovision game show. The contestant got it right and the crowd went wild.
   - date: '2026-12-03'
     who: antton
     change: -2
