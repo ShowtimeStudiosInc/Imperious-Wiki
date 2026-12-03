@@ -76,7 +76,7 @@ chapters:
   - slug: the-crash
     title: The Crash
     when: That night
-    summary: A ship disguised as a space rock comes down a few miles from the settlement, and its pilot is from the United Frontier.
+    summary: A ship disguised as a space rock comes down a few miles from the settlement. Its pilot, Cole von Falken, is from the United Frontier, and the Rogues bring him home and show him around.
 
 quests:
   - id: first-posting

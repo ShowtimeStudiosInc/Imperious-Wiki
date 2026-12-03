@@ -320,7 +320,6 @@ pages:
             link: /timeline/the-crash/
             page: 2
             x: 74
-            current: true
       - key: metal
         label: Era 0-1 Metal Society
         name: The Metal Society
