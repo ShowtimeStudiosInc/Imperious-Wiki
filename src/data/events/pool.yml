@@ -1020,7 +1020,7 @@
   tier: small
   who: [dante]
   change: [-2, -1]
-  text: Parents in the colonies have started using Grand Regent Dante's name to scare young gems into behaving.
+  text: Older gems in the colonies have started using Grand Regent Dante's name to scare newly emerged gems into behaving.
 
 - id: ordr-tidy
   tier: small
@@ -1093,7 +1093,7 @@
   who: [antton]
   acts: true
   change: [1, 2]
-  text: Antton cut a broadcast short when his sibling needed him. Gems who usually find him annoying respected it.
+  text: Antton cut a broadcast short when Reina needed him. Gems who usually find him annoying respected it.
 
 - id: florentino-race
   tier: small
