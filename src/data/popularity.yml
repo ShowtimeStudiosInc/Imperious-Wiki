@@ -55,7 +55,7 @@ deity:
       servants: 3.3
   - slug: theta-gold
     score: 51
-    previous: 58
+    previous: 53
     votes: 43604
     groups:
       workers: 0.9
@@ -104,7 +104,7 @@ ruling:
       servants: -1.2
 regents:
   - slug: antton
-    score: 61
+    score: 59
     previous: 71
     votes: 11651
     groups:
@@ -335,6 +335,11 @@ earlier_news:
         change: 2
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
+  - date: '2026-12-03'
+    who: antton
+    change: -2
+    kind: small
+    text: Word is going around that Antton's court reported an off-color gem who had asked them for help.
   - date: '2026-12-03'
     who: theta-gold
     change: -2
