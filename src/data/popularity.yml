@@ -55,7 +55,7 @@ deity:
       servants: 3.3
   - slug: theta-gold
     score: 53
-    previous: 59
+    previous: 58
     votes: 43604
     groups:
       workers: 2.2
@@ -104,7 +104,7 @@ ruling:
       servants: -1.2
 regents:
   - slug: antton
-    score: 63
+    score: 61
     previous: 71
     votes: 11651
     groups:
@@ -338,6 +338,11 @@ log:
   - date: '2026-12-03'
     who: antton
     change: -2
+    kind: small
+    text: A contestant says she was tricked into signing something on Antton's show. Antton says that's the fun part.
+  - date: '2026-12-03'
+    who: antton
+    change: -2
     kind: medium
     text: Antton and Nightshade were heard arguing loudly in a court hallway. Neither will say what started it.
   - date: '2026-12-03'
@@ -352,7 +357,7 @@ log:
     text: A short Holovision interview with Florentino was cut off early. Nobody has explained why, which only made gems talk more.
   - date: '2026-12-03'
     who: theta-gold
-    change: +1
+    change: 1
     kind: small
     text: A Jasper from Theta's court won a race at a Militia sports day. The whole court made a big deal of it.
   - date: '2026-12-03'
@@ -362,22 +367,22 @@ log:
     text: A report from Theta's court had the wrong numbers in it. The fix came out quickly, but the first version spread further.
   - date: '2026-12-02'
     who: tethys
-    change: +2
+    change: 2
     kind: small
     text: A song about Tethys is going around the colonies. Most gems take it as a compliment.
   - date: '2026-12-02'
     who: dante
-    change: +1
+    change: 1
     kind: small
     text: Gems keep trading guesses about Grand Regent Dante. Nobody they know has seen him, and the guesses get stranger every week.
   - date: '2026-12-02'
     who: alpha-black
-    change: +1
+    change: 1
     kind: small
     text: An old Era 0 gem told a crowd that Alpha Black once saved her colony. She wouldn't say how.
   - date: '2026-12-02'
     who: bi-colored-kandy
-    change: +2
+    change: 2
     kind: small
     text: One of Kandy's digs turned up an old Era 0 tool that still works. The find is on display in District 3.
   - date: '2026-12-02'
@@ -387,7 +392,7 @@ log:
     text: A new rule from Saturn's court has gems confused. Three different offices gave three different answers about it.
   - date: '2026-12-02'
     who: theta-gold
-    change: +2
+    change: 2
     kind: small
     text: A Padparadscha Sapphire sent Theta a handmade gift and got a short note back. She has it framed now.
   - date: '2026-12-02'

@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "antton-contract",
    "holo-interview-bad",
    "sports-day",
    "misquoted-numbers",
@@ -20,8 +21,7 @@
    "missed-storm",
    "tethys-library",
    "saturn-noise",
-   "maroon-drills",
-   "theta-defect-turned-away"
+   "maroon-drills"
   ],
   "big": [
    "regent-summit",
@@ -33,26 +33,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1795692292670,
-   "scores": {
-    "alpha-black": 48,
-    "epsilon-blue": 71,
-    "theta-gold": 59,
-    "saturn-light": 78,
-    "nightshade-violet": 61,
-    "maroon-red": 63,
-    "bi-colored-kandy": 69,
-    "antton": 71,
-    "florentino": 69,
-    "tethys": 42,
-    "reina": 61,
-    "magda": 62,
-    "law": 56,
-    "ordr": 56,
-    "dante": 44
-   }
-  },
   {
    "t": 1795701087898,
    "scores": {
@@ -1530,22 +1510,34 @@
     "cotton": 53,
     "dante": 43
    }
+  },
+  {
+   "t": 1796306154955,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 75,
+    "theta-gold": 53,
+    "saturn-light": 77,
+    "nightshade-violet": 56,
+    "maroon-red": 58,
+    "bi-colored-kandy": 71,
+    "antton": 61,
+    "florentino": 70,
+    "tethys": 54,
+    "reina": 61,
+    "magda": 66,
+    "law": 59,
+    "ordr": 59,
+    "cece": 55,
+    "cotton": 53,
+    "dante": 43
+   }
   }
  ],
  "lastMedium": 1796298957466,
  "lastBig": 1796006135757,
  "nextMediumGap": 294231076,
- "post": {
-  "run": "47100597857",
-  "embeds": [
-   {
-    "title": "Gempire News",
-    "url": "https://showtimestudiosinc.github.io/Imperious-Wiki/approval-rating/",
-    "color": 16732067,
-    "description": "Antton and Nightshade were heard arguing loudly in a court hallway. Neither will say what started it.\n\n**Antton** -2 · Nightshade -2\nUnrest: **37/100** (Uneasy)"
-   }
-  ]
- },
+ "post": null,
  "appliedNews": [
   "regent-summit-and-reconnection",
   "tv:crystal-hour/2026-11-24-it-was-half-a-joke",
@@ -1555,9 +1547,10 @@
   "tv:crystal-hour/2026-11-28-you-cant-miss-paper",
   "tv:crystal-hour/2026-11-30-everyone-likes-a-tram",
   "tv:crystal-hour/2026-12-01-no-a-different-goat",
-  "tv:crystal-hour/2026-12-02-she-wasnt-even-in-the-room"
+  "tv:crystal-hour/2026-12-02-she-wasnt-even-in-the-room",
+  "tv:crystal-hour/2026-12-03-it-had-pockets"
  ],
- "lastRun": 1796298957466,
+ "lastRun": 1796306154955,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1625,7 +1618,8 @@
   "antton": {
    "crowd-fight-handled": 1796130110886,
    "antton-prank": 1796205063010,
-   "regent-sibling-feud": 1796298957466
+   "regent-sibling-feud": 1796298957466,
+   "antton-contract": 1796306154955
   },
   "reina": {
    "reina-visor": 1796137310886
