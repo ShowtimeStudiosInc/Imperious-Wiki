@@ -27,7 +27,7 @@ const role = (n: string | null) => (n === host ? 'Host' : guests.has(n ?? '') ? 
 // Cards get a kind so a show can style them, and [DUB] ... [END DUB] wraps a sketch in its own box.
 const cardKind = (t: string) => {
   const u = t.toUpperCase();
-  return u === 'DUB' ? 'dub' : u === 'END DUB' ? 'enddub' : u.startsWith('EXHIBIT') ? 'exhibit' : u.startsWith('FORESHADOW') ? 'foreshadow'
+  return u === 'DUB' ? 'dub' : u === 'END DUB' ? 'enddub' : u.startsWith('EXHIBIT') || u.startsWith('#') || u.startsWith('HONORABLE') ? 'exhibit' : u.startsWith('FORESHADOW') ? 'foreshadow'
     : u.includes('VERDICT') ? 'verdict' : u === 'BREAK' ? 'break' : u.includes('CLOSING') ? 'closing' : 'title';
 };
 type Block = { dub: false; beat: any; at: number } | { dub: true; beats: { beat: any; at: number }[]; at: number };
