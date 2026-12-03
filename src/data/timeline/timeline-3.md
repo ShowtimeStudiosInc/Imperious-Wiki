@@ -30,13 +30,13 @@
 > On Earth, a group of evangelicals found another piece of Universe's scripture carved into the rock near Stonehenge. Then a fifth turned up on the Colosseum, right under the Vatican's nose, and when people read it they understood their fate had been written for them. Protests followed, and a short war. The evangelicals lost within a month and handed over everything they had found.
 
 **BEFORE THE FALL · MADAM GOLD LEAVES**
-> Madam Gold was Cherub Gold's Cubic Zirconia, his younger sister, and the guardian of his court. She had spent time on Earth and had just taken a human into her elite guard, a man she had first meant to put in her human zoo. Talking with Celestial Zirconia after the coronation ball, she admitted she was afraid her brother would be disappointed in her.
+> Madam Gold was Cherub Gold's Cubic Zirconia, his younger sister, and the guardian of his court. She had spent time on Xenon 93B6 and had just taken a human into her elite guard, a man she had first meant to put in her human zoo. Talking with Celestial Zirconia after the coronation ball, she admitted she was afraid her brother would be disappointed in her.
 >
 > That night at Club Ethereal she shared a table with Centenary Diamond. Centenary laughed about low-ranked gems, warned Madam Gold to think about her image, and said she would shatter even a defective Diamond or Zirconia. Madam Gold called her a monster and said she was leaving Homeworld.
 >
 > Before she could, Ava appeared and told her Universe wanted to see her. Madam Gold expected the worst. Instead Universe served her tea, held her while she cried, and told her the world order was not Universe's design. The Diamonds were only following the instincts they were made with, and every one of them was meant to change. Universe asked her to wait until after "the apocalypse" before she made any choice, and gave her a gift: the power to take a human form. On the way out, Madam Gold met Celestia, Universe's Zirconia and royal guard, at the door.
 >
-> She went home and told her brother. Cherub Gold had never once been spoken to by Universe, and the news broke him. He went blind and his face cracked further than it ever had. Only his Pearl, Rose Gold, could calm him down. Madam Gold left Homeworld that night for a hidden temple on Earth, and a talk show soon aired footage from Club Ethereal and called her a traitor.
+> She went home and told her brother. Cherub Gold had never once been spoken to by Universe, and the news broke him. He went blind and his face cracked further than it ever had. Only his Pearl, Rose Gold, could calm him down. Madam Gold left Homeworld that night for a hidden temple on Xenon 93B6, and a talk show soon aired footage from Club Ethereal and called her a traitor.
 
 **BEFORE THE FALL · THE PROPHECY SURFACES**
 > While Cherub was still on the floor, Ava reached him with more news. Nebula Diamond's Pearl, Acurine, had found an ancient scripture in Homeworld's Central Library and was taking it to her Diamond. Universe already knew. She had told Madam Gold that Nebula would hear about the apocalypse within the half hour. Nebula sent Acurine back to the library to dig deeper, and Cherub pulled himself together and went to see Nebula.
@@ -80,7 +80,7 @@
 >
 > Other gems were finding their way too. Silver Grey Diamond came down on Xenon 93B6 as a falling angel. His wings withered, he crashed into a kindergarten, and he could no longer speak any language but Angelic. Sunni Mayflower, the first Sunstone, found him there with a handful of lost gems. They took human forms, and Silver became a tall, limping man named Seth. Lucy took the stranded gems into her laboratory, along with Coral Reef Diamond, Centenary Diamond, and their servants.
 >
-> On Earth, Madam Gold started a resistance from her temple. So far it was only her and two stranded gems, Pyrite and Eryx, who wandered in through the waterfall that hid it.
+> On Xenon 93B6, Madam Gold started a resistance from her temple. So far it was only her and two stranded gems, Pyrite and Eryx, who wandered in through the waterfall that hid it.
 
 **AFTER THE FALL · DAYS THREE TO FIVE**
 > The stranded gems learned how small they had become. Centenary searched the kindergartens for lost gems with her Spinel and the Pearls, and nearly had a Ruby shattered with a rock for stepping on her foot. Rebels on Xenon 93B6 watched their Beta base fall to demons.
