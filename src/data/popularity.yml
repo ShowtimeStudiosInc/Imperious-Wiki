@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-02'
+updated: '2026-12-03'
 unrest: 37
 crises:
   - id: outer-colonies-dark
@@ -36,8 +36,8 @@ crises:
 stories: []
 deity:
   - slug: alpha-black
-    score: 47
-    previous: 47
+    score: 48
+    previous: 48
     votes: 49409
     groups:
       workers: 5
@@ -46,7 +46,7 @@ deity:
       servants: 1.3
   - slug: epsilon-blue
     score: 75
-    previous: 70
+    previous: 71
     votes: 51142
     groups:
       workers: -0.7
@@ -54,18 +54,18 @@ deity:
       aristocrats: -3.7
       servants: 3.3
   - slug: theta-gold
-    score: 51
-    previous: 60
+    score: 53
+    previous: 59
     votes: 43604
     groups:
-      workers: 3.2
-      soldiers: -4.8
-      aristocrats: 3.2
-      servants: -2.8
+      workers: 2.2
+      soldiers: -3.5
+      aristocrats: 4.2
+      servants: -3.8
 ruling:
   - slug: saturn-light
-    score: 78
-    previous: 79
+    score: 77
+    previous: 78
     votes: 38358
     groups:
       workers: -4.9
@@ -74,8 +74,8 @@ ruling:
       servants: 4.2
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 58
-    previous: 60
+    score: 56
+    previous: 61
     votes: 29657
     groups:
       workers: -4.4
@@ -94,8 +94,8 @@ ruling:
       servants: 4.2
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 69
-    previous: 70
+    score: 71
+    previous: 69
     votes: 29826
     groups:
       workers: 2.8
@@ -104,8 +104,8 @@ ruling:
       servants: -1.2
 regents:
   - slug: antton
-    score: 65
-    previous: 72
+    score: 63
+    previous: 71
     votes: 11651
     groups:
       workers: 2.8
@@ -113,8 +113,8 @@ regents:
       aristocrats: 0.8
       servants: -4.9
   - slug: florentino
-    score: 72
-    previous: 72
+    score: 70
+    previous: 69
     votes: 10884
     groups:
       workers: 0.4
@@ -122,7 +122,7 @@ regents:
       aristocrats: 3.4
       servants: -0.6
   - slug: tethys
-    score: 52
+    score: 54
     previous: 42
     votes: 2152
     groups:
@@ -159,7 +159,7 @@ regents:
       servants: -4.2
   - slug: ordr
     score: 59
-    previous: 54
+    previous: 56
     votes: 5081
     groups:
       workers: 4.2
@@ -167,7 +167,7 @@ regents:
       aristocrats: -1.8
       servants: -1.8
   - slug: cece
-    score: 56
+    score: 55
     previous: 56
     votes: 3120
     groups:
@@ -185,7 +185,7 @@ regents:
       aristocrats: 1.8
       servants: 2.8
   - slug: dante
-    score: 42
+    score: 43
     previous: 44
     votes: 951
     groups:
@@ -335,6 +335,66 @@ earlier_news:
         change: 2
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
+  - date: '2026-12-03'
+    who: antton
+    change: -2
+    kind: medium
+    text: Antton and Nightshade were heard arguing loudly in a court hallway. Neither will say what started it.
+  - date: '2026-12-03'
+    who: nightshade-violet
+    change: -2
+    kind: medium
+    text: 'Also part of this: Antton and Nightshade were heard arguing loudly in a court hallway. Neither will say what started it.'
+  - date: '2026-12-03'
+    who: florentino
+    change: -2
+    kind: small
+    text: A short Holovision interview with Florentino was cut off early. Nobody has explained why, which only made gems talk more.
+  - date: '2026-12-03'
+    who: theta-gold
+    change: +1
+    kind: small
+    text: A Jasper from Theta's court won a race at a Militia sports day. The whole court made a big deal of it.
+  - date: '2026-12-03'
+    who: theta-gold
+    change: -1
+    kind: small
+    text: A report from Theta's court had the wrong numbers in it. The fix came out quickly, but the first version spread further.
+  - date: '2026-12-02'
+    who: tethys
+    change: +2
+    kind: small
+    text: A song about Tethys is going around the colonies. Most gems take it as a compliment.
+  - date: '2026-12-02'
+    who: dante
+    change: +1
+    kind: small
+    text: Gems keep trading guesses about Grand Regent Dante. Nobody they know has seen him, and the guesses get stranger every week.
+  - date: '2026-12-02'
+    who: alpha-black
+    change: +1
+    kind: small
+    text: An old Era 0 gem told a crowd that Alpha Black once saved her colony. She wouldn't say how.
+  - date: '2026-12-02'
+    who: bi-colored-kandy
+    change: +2
+    kind: small
+    text: One of Kandy's digs turned up an old Era 0 tool that still works. The find is on display in District 3.
+  - date: '2026-12-02'
+    who: saturn-light
+    change: -1
+    kind: small
+    text: A new rule from Saturn's court has gems confused. Three different offices gave three different answers about it.
+  - date: '2026-12-02'
+    who: theta-gold
+    change: +2
+    kind: small
+    text: A Padparadscha Sapphire sent Theta a handmade gift and got a short note back. She has it framed now.
+  - date: '2026-12-02'
+    who: cece
+    change: -1
+    kind: small
+    text: A Holovision segment ranked the best-dressed rulers in the Gempire. Cece came in last, and the hosts had a lot to say about it.
   - date: '2026-12-02'
     who: theta-gold
     change: -1
@@ -342,7 +402,7 @@ log:
     text: A Pearl who left Theta's court says the hours were impossible. Other Pearls are passing the story along.
   - date: '2026-12-02'
     who: tethys
-    change: +2
+    change: 2
     kind: small
     text: A Watermelon Tourmaline told a crowd that Tethys's court once helped her get a better assignment. The story spread fast.
   - date: '2026-12-02'
@@ -352,12 +412,12 @@ log:
     text: A prank on Antton's show went too far, and the contestant left in tears. Some viewers stopped watching.
   - date: '2026-12-02'
     who: ordr
-    change: +1
+    change: 1
     kind: small
     text: A Jasper on a night crew says Ordr stopped to thank her crew by name. She hasn't stopped telling people.
   - date: '2026-12-02'
     who: theta-gold
-    change: +1
+    change: 1
     kind: small
     text: Theta sent his Cubic Zirconia to another social event in his place. Some gems respect the work ethic. Some feel brushed off.
   - date: '2026-12-01'
@@ -367,7 +427,7 @@ log:
     text: After a dust storm hit a colony, it took Kandy's court three days to send anyone. Gems there remember.
   - date: '2026-12-01'
     who: tethys
-    change: +2
+    change: 2
     kind: small
     text: Tethys opened part of Court Epsilon's library to the public. Gems lined up to read old court records.
   - date: '2026-12-01'
@@ -1025,93 +1085,3 @@ log:
     change: -1
     kind: small
     text: A new schedule from Theta's court means longer work hours at Solstice Kindergarten.
-  - date: '2026-11-19'
-    who: saturn-light
-    change: 4
-    kind: event
-    text: Saturn opened Club Imperious to Service Trade gems for a night, free. He stayed until closing and talked to a lot of them himself. People are still bringing it up.
-  - date: '2026-11-19'
-    who: saturn-light
-    change: 2
-    kind: roll
-    text: A quiet week otherwise. The club night kept people talking.
-  - date: '2026-11-19'
-    who: epsilon-blue
-    change: -3
-    kind: event
-    text: Epsilon ruled against an Aristocrat that a lot of gems like. Most agree it was the right call, but the Aristocrat's friends have been loud about it.
-  - date: '2026-11-19'
-    who: epsilon-blue
-    change: 1
-    kind: roll
-    text: A Bounty Skiff out of Canis Major brought back some stolen relics, which helped a little.
-  - date: '2026-11-19'
-    who: theta-gold
-    change: 3
-    kind: event
-    text: Theta gave the Era 1A workforce a day off. For a lot of them it was the first one in a very long time.
-  - date: '2026-11-19'
-    who: theta-gold
-    change: 0
-    kind: roll
-    text: No change. Work came in on schedule like it always does.
-  - date: '2026-11-19'
-    who: alpha-black
-    change: 0
-    kind: roll
-    text: Still hasn't been seen in public. The Hematites ran a special on her and plenty of gems watched it, but her rating didn't move.
-  - date: '2026-11-19'
-    who: maroon-red
-    change: -2
-    kind: event
-    text: Court Maroon pulled Rubies off transport runs for extra drills. A few colonies waited days longer than usual for supplies, and they weren't happy about it.
-  - date: '2026-11-19'
-    who: maroon-red
-    change: 0
-    kind: roll
-    text: No change.
-  - date: '2026-11-19'
-    who: nightshade-violet
-    change: 3
-    kind: roll
-    text: Went up a little. Nothing big happened; gems just seem warmer toward Court Nightshade lately.
-  - date: '2026-11-19'
-    who: bi-colored-kandy
-    change: 2
-    kind: event
-    text: Court Kandy got the comm relays on two outer colonies working again after weeks of outages.
-  - date: '2026-11-19'
-    who: bi-colored-kandy
-    change: 1
-    kind: roll
-    text: Small bump. The relay fix was still in the news.
-  - date: '2026-11-19'
-    who: antton
-    change: 5
-    kind: event
-    text: His game show's season finale was the most watched thing on Holovision all cycle. Mike got his own round of applause.
-  - date: '2026-11-19'
-    who: antton
-    change: 1
-    kind: roll
-    text: Reruns are still doing well.
-  - date: '2026-11-19'
-    who: florentino
-    change: -2
-    kind: event
-    text: Gave an Emerald commander a nickname in front of her whole fleet. Her crew thought it was funny. She filed a complaint.
-  - date: '2026-11-19'
-    who: florentino
-    change: 1
-    kind: roll
-    text: Brought marigolds to a Kindergarten crew working a double shift.
-  - date: '2026-11-19'
-    who: tethys
-    change: 2
-    kind: event
-    text: Sorted out the Court Epsilon case archive, so Kyanites and Azurites can find files much faster now. Not many gems know Tethys was the one who did it.
-  - date: '2026-11-19'
-    who: tethys
-    change: 1
-    kind: roll
-    text: Only a small number of gems voted on Tethys, mostly ones who have worked with them, and they rated them well.
