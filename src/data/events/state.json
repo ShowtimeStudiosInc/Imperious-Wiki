@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "tethys-report",
    "mural",
    "antton-contract",
    "holo-interview-bad",
@@ -20,8 +21,7 @@
    "kind-word-shift",
    "theta-workaholic",
    "missed-storm",
-   "tethys-library",
-   "saturn-noise"
+   "tethys-library"
   ],
   "big": [
    "regent-summit",
@@ -33,26 +33,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1795708287898,
-   "scores": {
-    "alpha-black": 48,
-    "epsilon-blue": 71,
-    "theta-gold": 58,
-    "saturn-light": 78,
-    "nightshade-violet": 61,
-    "maroon-red": 63,
-    "bi-colored-kandy": 69,
-    "antton": 71,
-    "florentino": 69,
-    "tethys": 41,
-    "reina": 61,
-    "magda": 62,
-    "law": 56,
-    "ordr": 56,
-    "dante": 44
-   }
-  },
   {
    "t": 1795715487898,
    "scores": {
@@ -1534,6 +1514,28 @@
     "cotton": 53,
     "dante": 43
    }
+  },
+  {
+   "t": 1796320577373,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 75,
+    "theta-gold": 53,
+    "saturn-light": 77,
+    "nightshade-violet": 56,
+    "maroon-red": 58,
+    "bi-colored-kandy": 71,
+    "antton": 61,
+    "florentino": 70,
+    "tethys": 56,
+    "reina": 61,
+    "magda": 66,
+    "law": 59,
+    "ordr": 60,
+    "cece": 55,
+    "cotton": 53,
+    "dante": 43
+   }
   }
  ],
  "lastMedium": 1796298957466,
@@ -1552,7 +1554,7 @@
   "tv:crystal-hour/2026-12-02-she-wasnt-even-in-the-room",
   "tv:crystal-hour/2026-12-03-it-had-pockets"
  ],
- "lastRun": 1796313376516,
+ "lastRun": 1796320577373,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1647,7 +1649,8 @@
   "tethys": {
    "tethys-library": 1796176263010,
    "reassigned-story": 1796212263010,
-   "song": 1796270157466
+   "song": 1796270157466,
+   "tethys-report": 1796320577373
   },
   "bi-colored-kandy": {
    "missed-storm": 1796183463010,

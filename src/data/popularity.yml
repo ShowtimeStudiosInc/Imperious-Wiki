@@ -114,7 +114,7 @@ regents:
       servants: -4.9
   - slug: florentino
     score: 70
-    previous: 69
+    previous: 70
     votes: 10884
     groups:
       workers: 0.4
@@ -122,7 +122,7 @@ regents:
       aristocrats: 3.4
       servants: -0.6
   - slug: tethys
-    score: 54
+    score: 56
     previous: 41
     votes: 2152
     groups:
@@ -336,8 +336,13 @@ earlier_news:
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
   - date: '2026-12-03'
+    who: tethys
+    change: +2
+    kind: small
+    text: A Holovision report explained that Tethys organizes the court cases that reach the Kyanites. A lot of gems had no idea.
+  - date: '2026-12-03'
     who: ordr
-    change: +1
+    change: 1
     kind: small
     text: A new mural of Ordr went up next to a busy warp pad. Gems keep stopping to look at it.
   - date: '2026-12-03'
