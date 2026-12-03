@@ -54,14 +54,14 @@ deity:
       aristocrats: -3.7
       servants: 3.3
   - slug: theta-gold
-    score: 53
+    score: 51
     previous: 58
     votes: 43604
     groups:
-      workers: 2.2
-      soldiers: -3.5
-      aristocrats: 4.2
-      servants: -3.8
+      workers: 0.9
+      soldiers: -2.8
+      aristocrats: 4.9
+      servants: -3.1
 ruling:
   - slug: saturn-light
     score: 77
@@ -75,7 +75,7 @@ ruling:
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 56
-    previous: 61
+    previous: 62
     votes: 29657
     groups:
       workers: -4.4
@@ -336,8 +336,13 @@ earlier_news:
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
   - date: '2026-12-03'
+    who: theta-gold
+    change: -2
+    kind: small
+    text: A new schedule from Theta's court means longer work hours at Solstice Kindergarten.
+  - date: '2026-12-03'
     who: tethys
-    change: +2
+    change: 2
     kind: small
     text: A Holovision report explained that Tethys organizes the court cases that reach the Kyanites. A lot of gems had no idea.
   - date: '2026-12-03'
