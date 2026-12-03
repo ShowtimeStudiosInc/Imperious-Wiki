@@ -60,3 +60,15 @@
   accent: '#ffd27a'
   status: coming-soon
   order: 4
+
+- slug: spectator-cut
+  name: Spectator Cut
+  tagline: Mo watches every timeline from outside of time and puts one gem at a time on trial. For the Spectators only. Contains swearing.
+  host: Moldavite
+  where: Outside of time
+  network: The Spectators
+  kind: Commentary
+  color: '#4fd16b'
+  accent: '#e6ff7a'
+  status: on-air
+  order: 5
