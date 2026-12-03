@@ -211,6 +211,10 @@ rogues:
     note: An assassin who mostly keeps to herself.
   - name: Neoni
     note: A shy Uranium living in the community dumpster.
+  - name: Stripe
+    note: The Zebra Jasper half of an unstable Malachite. Mostly here to cause trouble.
+  - name: Lapis Lazuli 2S42L
+    note: The pale Lapis half of Stripe's Malachite. Lives in the Fusion Quarter and rarely talks to anyone.
   - name: Loki
     note: An Emerald, visiting from outside the settlement.
     visitor: true
