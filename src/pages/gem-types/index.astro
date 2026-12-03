@@ -128,9 +128,13 @@ const segs = [
         </defs>
         {segs.map((s) => (
           <a href={url(s.href)} class={`seg seg-${s.key}`} data-tier={s.key} aria-label={`${s.label}, ${s.n} Gem-Types`}>
-            <polygon points={s.points} fill={s.key === 'diamonds' ? 'url(#tipfill)' : 'url(#segfill)'} filter="url(#glow)" />
-            <text x={s.tx} y={s.ty} class="seg-label fit" text-anchor="middle" data-max={s.maxLabel.toFixed(0)}>{s.label}</text>
-            <text x={s.tx} y={s.ty + 18} class="seg-sub fit" text-anchor="middle" data-max={s.maxSub.toFixed(0)}>{s.sub} · {s.n}</text>
+            <g class="vis">
+              <polygon points={s.points} fill={s.key === 'diamonds' ? 'url(#tipfill)' : 'url(#segfill)'} filter="url(#glow)" />
+              <text x={s.tx} y={s.ty} class="seg-label fit" text-anchor="middle" data-max={s.maxLabel.toFixed(0)}>{s.label}</text>
+              <text x={s.tx} y={s.ty + 18} class="seg-sub fit" text-anchor="middle" data-max={s.maxSub.toFixed(0)}>{s.sub} · {s.n}</text>
+            </g>
+            {/* The hover area never grows, so a tier that scales up can't steal the pointer from its neighbor. Its wide clear edge also covers the gaps. */}
+            <polygon class="hit" points={s.points} />
           </a>
         ))}
       </svg>
@@ -237,8 +241,10 @@ const segs = [
     clearTimeout(leaveT);
     if (plaque.dataset.key === key) return;
     plaque.dataset.key = key;
-    plaque.innerHTML = `<p class="pl-name">${t.name}<span>${t.n} Gem-Types</span></p><p class="pl-blurb">${t.blurb}</p>`
-      + `<div class="pl-gems">${t.gems.map((g, i) => `<a href="${base}gem-types/${g.s}/" title="${g.n}" style="--d:${i * 35}ms"><img src="${g.i}" alt="${g.n}" width="34" height="34" loading="lazy" /></a>`).join('')}${t.n > t.gems.length ? `<a class="pl-more" href="${t.href}">+${t.n - t.gems.length}</a>` : ''}</div>`;
+    const mid = (t.gems.length - 1) / 2;
+    plaque.innerHTML = `<p class="pl-name"><i>⟡</i>${t.name}<i>⟡</i></p><p class="pl-count">${t.n} Gem-Types</p><p class="pl-blurb">${t.blurb}</p>`
+      + `<div class="pl-gems">${t.gems.map((g, i) => `<a href="${base}gem-types/${g.s}/" aria-label="${g.n}" data-n="${g.n}" style="--d:${i * 45}ms;--b:${(i % 3) * 0.7}s;--y:${(Math.abs(i - mid) ** 1.4 * 0.9).toFixed(1)}px"><img src="${g.i}" alt="" width="38" height="38" loading="lazy" /></a>`).join('')}</div>`
+      + `<a class="pl-more" href="${t.href}">${t.n > t.gems.length ? `See all ${t.n}` : 'Open this tier'} ◈</a>`;
     plaque.classList.add('on');
   }
   document.querySelectorAll('[data-tier]').forEach((el) => {
@@ -356,10 +362,12 @@ const segs = [
 
   .pyramid { grid-column: 2; grid-row: 3; z-index: 5; }
   .pyramid svg { width: 100%; height: auto; display: block; overflow: visible; }
-  .seg polygon { stroke: rgba(201, 184, 255, 0.75); stroke-width: 1.4; transition: fill-opacity 0.2s; }
-  .seg { transform-box: fill-box; transform-origin: center; transition: transform 0.25s cubic-bezier(.2, .8, .2, 1); cursor: pointer; }
-  .seg:hover, .seg:focus-visible { transform: scale(1.07); outline: none; }
-  .seg:hover polygon, .seg:focus-visible polygon { stroke: #fff; stroke-width: 2; }
+  .seg { cursor: pointer; outline: none; }
+  .seg .vis { transform-box: fill-box; transform-origin: center; transition: transform 0.25s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+  .seg .vis polygon { stroke: rgba(201, 184, 255, 0.75); stroke-width: 1.4; transition: stroke 0.2s; }
+  .seg .hit { fill: transparent; stroke: transparent; stroke-width: 11; stroke-linejoin: round; pointer-events: all; }
+  .seg:hover .vis, .seg:focus-visible .vis { transform: scale(1.07); }
+  .seg:hover .vis polygon, .seg:focus-visible .vis polygon { stroke: #fff; stroke-width: 2; }
   .seg-label { font-family: var(--serif); font-size: 16px; fill: #f4f0ff; letter-spacing: 0.06em; pointer-events: none; }
   .seg-sub { font-family: var(--sans); font-size: 10px; fill: #c9b8ff; letter-spacing: 0.16em; text-transform: uppercase; pointer-events: none; }
   .seg-diamonds .seg-label { fill: #fff; font-size: 15px; }
@@ -399,21 +407,30 @@ const segs = [
   .surprise { color: var(--lav); }
   .browse:hover { background: rgba(124, 77, 255, 0.25); }
 
-  /* The plaque under the pyramid: shows the gems inside whichever tier you point at. */
-  .plaque { grid-column: 2; grid-row: 4; z-index: 7; justify-self: center; width: min(560px, 100%); min-height: 3.2rem; margin: 0.6rem 0 1.4rem; padding: 0.7rem 1rem; text-align: center;
-    border: 1px solid transparent; background: transparent; transition: background 0.25s, border-color 0.25s; }
-  .plaque.on { background: rgba(9, 6, 18, 0.86); border-color: var(--line-strong); box-shadow: 0 0 30px rgba(124, 77, 255, 0.25); }
-  .plaque :global(.pl-hint) { margin: 0.6rem 0 0; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
-  .plaque :global(.pl-name) { margin: 0; font-family: var(--serif); font-size: 1.2rem; letter-spacing: 0.08em; color: #f4f0ff; }
-  .plaque :global(.pl-name span) { margin-left: 0.6rem; font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lav); }
-  .plaque :global(.pl-blurb) { margin: 0.3rem auto 0.6rem; max-width: 52ch; font-size: 0.82rem; line-height: 1.45; color: var(--muted); }
-  .plaque :global(.pl-gems) { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; }
-  .plaque :global(.pl-gems a) { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, rgba(201, 184, 255, 0.14), transparent 70%);
-    animation: popin 0.35s var(--d) both cubic-bezier(.2, .8, .2, 1); transition: transform 0.2s; }
-  .plaque :global(.pl-gems a:hover) { transform: scale(1.25); }
-  .plaque :global(.pl-gems img) { width: 34px; height: 34px; object-fit: contain; }
-  .plaque :global(.pl-more) { font-size: 0.74rem; color: var(--lav); text-decoration: none; border: 1px dashed var(--line-strong); }
-  @keyframes popin { from { opacity: 0; transform: translateY(6px) scale(0.6); } }
+  /* The plaque under the pyramid: no box. The tier's gemstones rise out of the sea of light and float there. */
+  .plaque { grid-column: 2; grid-row: 4; z-index: 7; justify-self: center; width: min(600px, 100%); min-height: 10.5rem; margin: 0.2rem 0 1.2rem; padding: 0.4rem 1rem; text-align: center; }
+  .plaque :global(.pl-hint) { margin: 1.4rem 0 0; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); animation: hintglow 3.5s ease-in-out infinite; }
+  @keyframes hintglow { 50% { opacity: 0.45; } }
+  .plaque :global(.pl-name) { margin: 0; font-family: var(--serif); font-size: 1.3rem; letter-spacing: 0.14em; text-transform: uppercase; color: #f4f0ff; text-shadow: 0 0 18px rgba(157, 134, 233, 0.7); animation: rise 0.4s both cubic-bezier(.2, .8, .2, 1); }
+  .plaque :global(.pl-name i) { font-style: normal; font-size: 0.7em; color: var(--lav); margin: 0 0.7rem; opacity: 0.8; }
+  .plaque :global(.pl-count) { margin: 0.15rem 0 0; font-size: 0.66rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--lav); }
+  .plaque :global(.pl-blurb) { margin: 0.35rem auto 0.8rem; max-width: 50ch; font-size: 0.82rem; line-height: 1.45; color: var(--muted); }
+  .plaque :global(.pl-gems) { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.15rem 0.35rem; }
+  .plaque :global(.pl-gems a) { position: relative; display: grid; place-items: center; width: 42px; height: 50px; translate: 0 var(--y);
+    animation: surface 0.6s var(--d) both cubic-bezier(.2, .8, .2, 1); }
+  .plaque :global(.pl-gems img) { width: 38px; height: 38px; object-fit: contain; filter: drop-shadow(0 0 6px rgba(201, 184, 255, 0.45));
+    -webkit-box-reflect: below 1px linear-gradient(transparent 60%, rgba(255, 255, 255, 0.22));
+    animation: bob 3.2s var(--b) ease-in-out infinite; transition: transform 0.2s, filter 0.2s; }
+  .plaque :global(.pl-gems a:hover img), .plaque :global(.pl-gems a:focus-visible img) { transform: translateY(-5px) scale(1.18); filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8)); }
+  .plaque :global(.pl-gems a::after) { content: attr(data-n); position: absolute; top: -1.55rem; left: 50%; translate: -50% 4px; white-space: nowrap; padding: 0.15rem 0.5rem;
+    font-size: 0.68rem; letter-spacing: 0.06em; color: #f4f0ff; background: rgba(9, 6, 18, 0.9); border: 1px solid var(--line-strong); opacity: 0; pointer-events: none; transition: opacity 0.15s, translate 0.15s; }
+  .plaque :global(.pl-gems a:hover::after), .plaque :global(.pl-gems a:focus-visible::after) { opacity: 1; translate: -50% 0; }
+  .plaque :global(.pl-more) { display: inline-block; margin-top: 0.9rem; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lav); text-decoration: none; animation: rise 0.4s 0.3s both; }
+  .plaque :global(.pl-more:hover) { color: #fff; text-shadow: 0 0 10px rgba(201, 184, 255, 0.8); }
+  @keyframes surface { from { opacity: 0; transform: translateY(22px) scale(0.7); filter: blur(3px); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+  @keyframes bob { 50% { translate: 0 -3px; } }
+  @media (prefers-reduced-motion: reduce) { .plaque :global(*) { animation: none !important; } }
   @media (hover: none) { .plaque { display: none; } }
 
   @media (max-width: 860px) {
