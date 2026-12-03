@@ -467,6 +467,7 @@ FUSION_LAYOUTS = {
     'malachite-fusion': [('lapis', 68, 68, S), ('jasper', 0, 0, S)],
     'blue-halite': [('lapis', 68, 68, S), ('orca-agate', 0, 0, S)],
     'sphene': [('pearl', 36, 70, S), ('peridot-era-2a', 34, 0, S)],
+    'gabbro': [('melanite', 14, 52, S), ('nacre', 56, 14, S)],
 }
 
 def main():
@@ -488,7 +489,7 @@ def main():
             layout = FUSION_LAYOUTS[slug]
         else:
             comps = d.get('components') or []
-            comps = [c if c in GEMS else next((k for k in GEMS if k.startswith(c + '-')), None) for c in comps]
+            comps = [c if (c in GEMS or override_body(c)) else next((k for k in GEMS if k.startswith(c + '-')), None) for c in comps]
             if len(comps) != 2 or None in comps:
                 missing.append(slug + ' (fusion halves)'); continue
             layout = DEFAULT_LAYOUT(*comps)
