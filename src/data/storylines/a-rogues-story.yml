@@ -11,7 +11,7 @@
 #                found    false shows a "not yet found" pin with no details, for places characters haven't reached
 #   npcs       the settlement's own gems; name can stay '' until they're revealed
 #   rogues     player characters who live at or are visiting the settlement
-#   chapters   the storyline's recaps, oldest first (each one is a page on the Timeline)
+#   chapters   the storyline's episodes, oldest first (each one is a recap page on the Timeline)
 #   tools      features planned for this tab; status planned or live
 #   home       the limited time destination on the home page's star map
 #                live     true shows it on the home page, false hides it
