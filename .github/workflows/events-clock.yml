@@ -1,0 +1,39 @@
+name: Events clock (keeps the Approval Rating running)
+
+# GitHub often skips scheduled runs, and on 2026-12-02 it skipped the events schedule for a whole day.
+# This clock starts the World events workflow itself: once now, once 2 hours later, and once more
+# 4 hours in, when it hands off to a fresh copy of itself (a job can only run for 6 hours).
+# The events script skips any run that comes less than 2 hours after the last roll, so extra starts are harmless.
+# If the chain ever breaks, the schedule below restarts it, and pushing a change to this file starts it too.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/events-clock.yml']
+  schedule:
+    - cron: '23 */6 * * *'
+
+# Only one clock at a time. A new one replaces the old one.
+concurrency:
+  group: events-clock
+  cancel-in-progress: true
+
+permissions:
+  actions: write
+
+jobs:
+  clock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Start events now and again in 2 hours
+        run: |
+          gh workflow run world-events.yml -R "$REPO"
+          sleep 7200
+          gh workflow run world-events.yml -R "$REPO"
+          sleep 7200
+      - name: Hand off to a new clock
+        run: gh workflow run events-clock.yml -R "$REPO"
