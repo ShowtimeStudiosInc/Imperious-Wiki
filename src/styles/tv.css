@@ -1,5 +1,6 @@
 /* Holovision: the TV guide (/tv/) and each show's pages. Episode transcripts reuse the Homeworld Times
-   styles (news.css) with the show's own colors swapped in through --ht-red and --ht-gold. */
+   styles (news.css) with the show's own colors swapped in through --ht-red and --ht-gold, and each show
+   then lays its transcript out its own way (see "Each show lays out its episodes its own way" below). */
 .hv { --hv-ink: #0b0714; --hv-line: rgba(201, 184, 255, 0.18); --hv-text: #f1eaff; --hv-muted: rgba(241, 234, 255, 0.62);
   --hv-pixel: 'Pixelify Sans', var(--ht-mono, ui-monospace), monospace; color: var(--hv-text); padding-bottom: 4rem; }
 .hv a { color: inherit; }
@@ -66,3 +67,53 @@
 .hv-story em::before { content: "·"; margin-right: .55rem; color: #8a7d9c; }
 .hv-story:hover { border-color: var(--a, #ffd27a); }
 .hv-when { display: block; margin: .1rem 0 .25rem; font-size: .75rem; color: var(--a, #ffd27a); letter-spacing: .02em; }
+
+/* ---------- Each show lays out its episodes its own way ---------- */
+/* By default the timestamp only shows on shows that use it. */
+.ht-plate time { display: none; }
+.ht-card.k-dub, .ht-card.k-enddub { display: none; }
+
+/* The Crystal Hour: a talk show. Segment cards are lower-third banners, stage directions read like a script,
+   Alina talks from the left and her guests answer from the couch on the right. */
+.show-crystal-hour .ht-card { text-align: left; margin: 2rem 0 1.2rem; }
+.show-crystal-hour .ht-card span { position: relative; padding: 0.45rem 1.2rem 0.45rem 0.9rem; border: 0; border-left: 6px solid var(--a);
+  background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 30%, transparent)); color: #fff; font-family: var(--serif);
+  font-size: 0.95rem; letter-spacing: 0.08em; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+.show-crystal-hour .ht-card.k-break span { background: none; border-left: 0; color: color-mix(in srgb, var(--a) 70%, transparent); font-family: var(--ht-mono); font-size: 0.7rem; letter-spacing: 0.3em; }
+.show-crystal-hour .ht-card.k-break { text-align: center; margin: 1.6rem 0; }
+.show-crystal-hour .ht-action { border-left: 0; padding: 0 1.2rem; font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: rgba(255, 220, 228, 0.6); text-align: center; }
+.show-crystal-hour .ht-speech { max-width: 88%; padding: 0.8rem 1rem 0.3rem; border-radius: 14px 14px 14px 4px;
+  background: color-mix(in srgb, var(--c) 12%, #140b18); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
+.show-crystal-hour .ht-speech.guest { margin-left: auto; border-radius: 14px 14px 4px 14px; background: color-mix(in srgb, var(--a) 8%, #140b18); border-color: color-mix(in srgb, var(--a) 35%, transparent); }
+.show-crystal-hour .ht-speech.guest .ht-plate { float: right; margin-left: 0.6rem; }
+.show-crystal-hour .ht-speech.guest p { clear: right; }
+
+/* Spectator Cut: a commentary video. The script plays inside a player window, Mo's lines are captions with
+   timestamps, the edits are editor's notes, title cards are loud, and dub sketches sit in their own box. */
+.show-spectator-cut .ht-script { position: relative; padding: 2.6rem 1.4rem 1.6rem; border-radius: 14px; background: #070a08;
+  border: 2px solid color-mix(in srgb, var(--c) 55%, #000); box-shadow: 0 0 40px color-mix(in srgb, var(--c) 18%, transparent); }
+.show-spectator-cut .ht-script::before { content: '▶  SPECTATOR CUT'; position: absolute; top: 0; left: 0; right: 0; padding: 0.55rem 1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--c) 35%, transparent); background: #0d140f; border-radius: 12px 12px 0 0;
+  font-family: var(--hv-pixel); font-size: 0.74rem; letter-spacing: 0.18em; color: var(--c); }
+.show-spectator-cut .ht-card { margin: 2.2rem 0 1.4rem; }
+.show-spectator-cut .ht-card span { padding: 0.3rem 1rem; border: 0; background: #000; color: var(--a); font-family: Impact, 'Arial Black', var(--sans);
+  font-size: 1.4rem; letter-spacing: 0.04em; text-shadow: 3px 3px 0 color-mix(in srgb, var(--c) 70%, #000); transform: rotate(-1.5deg); }
+.show-spectator-cut .ht-card.k-exhibit span { font-size: 2rem; color: #fff; text-shadow: 3px 3px 0 var(--c), -1px -1px 0 #000; background: none; }
+.show-spectator-cut .ht-card.k-foreshadow span { color: #fff; background: repeating-linear-gradient(45deg, #b3121f 0 12px, #3a0006 12px 24px); text-shadow: 2px 2px 0 #000;
+  animation: sc-siren 0.9s steps(2) infinite; }
+@keyframes sc-siren { 50% { box-shadow: 0 0 22px #ff2a3a; } }
+.show-spectator-cut .ht-card.k-verdict span { font-size: 2.2rem; color: #000; background: var(--a); text-shadow: none; transform: rotate(1deg); }
+.show-spectator-cut .ht-action { border-left: 0; padding: 0; font-family: var(--ht-mono); font-size: 0.78rem; color: color-mix(in srgb, var(--c) 75%, #fff); opacity: 0.8; }
+.show-spectator-cut .ht-action::before { content: 'EDIT // '; color: var(--c); font-weight: 700; }
+.show-spectator-cut .ht-speech { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); column-gap: 0.8rem; margin: 0.6rem 0; }
+.show-spectator-cut .ht-speech .ht-plate { grid-column: 1; grid-row: 1 / span 99; align-self: start; display: grid; gap: 0.15rem; margin: 0.2rem 0 0; padding: 0; background: none; border: 0; }
+.show-spectator-cut .ht-speech .ht-plate b, .show-spectator-cut .ht-speech .ht-plate em { display: none; }
+.show-spectator-cut .ht-speech .ht-plate time { display: block; font-family: var(--hv-pixel); font-size: 0.74rem; color: var(--c); }
+.show-spectator-cut .ht-speech p { grid-column: 2; margin: 0 0 0.45rem; font-weight: 700; font-size: 1.08rem; line-height: 1.5; color: #fff; text-shadow: 0 2px 0 #000, 0 0 6px #000; }
+.show-spectator-cut .ht-dub { position: relative; margin: 1.6rem 0; padding: 1.6rem 1rem 0.6rem; border: 2px dashed var(--a); border-radius: 8px; background: color-mix(in srgb, var(--a) 6%, transparent); }
+.show-spectator-cut .ht-dub::before { content: 'DUB · Mo doing the voices'; position: absolute; top: -0.75rem; left: 1rem; padding: 0.1rem 0.6rem; background: var(--a); color: #000;
+  font-family: Impact, 'Arial Black', var(--sans); font-size: 0.85rem; letter-spacing: 0.06em; transform: rotate(-2deg); }
+.show-spectator-cut .ht-dub .ht-speech p { font-style: italic; font-weight: 600; color: var(--a); }
+.show-spectator-cut .ht-dub .ht-action::before { content: 'VOICE // '; }
+@media (max-width: 640px) { .show-spectator-cut .ht-script { padding: 2.6rem 0.8rem 1rem; } .show-spectator-cut .ht-speech { grid-template-columns: 2.6rem minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .show-spectator-cut .ht-card.k-foreshadow span { animation: none; } }

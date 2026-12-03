@@ -23,6 +23,25 @@ let lineNo = 0;
 const n = () => lineNo++;
 const k = () => keys[lineNo - 1];
 const role = (n: string | null) => (n === host ? 'Host' : guests.has(n ?? '') ? 'Guest' : 'On air');
+// Each show lays its transcript out its own way (styles in tv.css under .show-<slug>).
+// Cards get a kind so a show can style them, and [DUB] ... [END DUB] wraps a sketch in its own box.
+const cardKind = (t: string) => {
+  const u = t.toUpperCase();
+  return u === 'DUB' ? 'dub' : u === 'END DUB' ? 'enddub' : u.startsWith('EXHIBIT') ? 'exhibit' : u.startsWith('FORESHADOW') ? 'foreshadow'
+    : u.includes('VERDICT') ? 'verdict' : u === 'BREAK' ? 'break' : u.includes('CLOSING') ? 'closing' : 'title';
+};
+type Block = { dub: false; beat: any; at: number } | { dub: true; beats: { beat: any; at: number }[]; at: number };
+const blocks: Block[] = [];
+let secs = 0, open: Extract<Block, { dub: true }> | null = null;
+for (const beat of e.beats) {
+  const at = secs;
+  secs += beat.kind === 'speech' ? beat.lines.join(' ').split(/\s+/).length / 2.6 : beat.kind === 'card' ? 2 : 1.5;
+  const kind = beat.kind === 'card' ? cardKind(beat.text) : '';
+  if (kind === 'dub') { open = { dub: true, beats: [{ beat, at }], at }; blocks.push(open); continue; }
+  if (open) { open.beats.push({ beat, at }); if (kind === 'enddub') open = null; continue; }
+  blocks.push({ dub: false, beat, at });
+}
+const stamp = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 ---
 <Site title={`${e.title} · ${s.name}`} description={e.summary}>
   <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&display=swap" />
@@ -44,15 +63,18 @@ const role = (n: string | null) => (n === host ? 'Host' : guests.has(n ?? '') ? 
     <div class="lp-zone">
     <div class="lp-rail" data-lp-rail></div>
     <article class="ht-script">
-      {e.beats.map((beat) =>
-        beat.kind === 'card' ? <div class="ht-card"><span data-tts="card" data-i={n()} data-v={k()}>{beat.text}</span></div>
-        : beat.kind === 'action' ? <p class="ht-action" data-tts="note" data-i={n()} data-v={k()}>{beat.text}</p>
-        : (
-          <div class={`ht-speech${isGuest(beat.speaker) ? ' guest' : ''}`}>
-            {beat.speaker && <span class={`ht-plate${isGuest(beat.speaker) ? ' guest' : ''}`}><b>{beat.speaker}</b><em>{role(beat.speaker)}</em></span>}
-            {beat.lines.map((l) => <p data-tts="say" data-who={beat.speaker ?? ''} data-i={n()} data-v={k()}>{l}</p>)}
-          </div>
-        ))}
+      {blocks.map((bl) => {
+        const one = ({ beat, at }: { beat: any; at: number }) =>
+          beat.kind === 'card' ? <div class={`ht-card k-${cardKind(beat.text)}`}><span data-tts="card" data-i={n()} data-v={k()}>{beat.text}</span></div>
+          : beat.kind === 'action' ? <p class="ht-action" data-tts="note" data-i={n()} data-v={k()}>{beat.text}</p>
+          : (
+            <div class={`ht-speech${isGuest(beat.speaker) ? ' guest' : ' host'}`}>
+              {beat.speaker && <span class={`ht-plate${isGuest(beat.speaker) ? ' guest' : ''}`}><b>{beat.speaker}</b><em>{role(beat.speaker)}</em><time>{stamp(at)}</time></span>}
+              {beat.lines.map((l: string) => <p data-tts="say" data-who={beat.speaker ?? ''} data-i={n()} data-v={k()}>{l}</p>)}
+            </div>
+          );
+        return bl.dub ? <div class="ht-dub">{bl.beats.map(one)}</div> : one(bl);
+      })}
     </article>
     </div>
     {(newer || older) && (
