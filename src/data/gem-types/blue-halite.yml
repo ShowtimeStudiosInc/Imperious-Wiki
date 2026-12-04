@@ -46,6 +46,7 @@ abilities:
     name: Seabed Cut
     tags:
       - 3 SP
+      - Elements
     cost: 3
     category: offensive
     text: >-

@@ -27,6 +27,7 @@ abilities:
     name: Radar Sense
     tags:
       - PASSIVE
+      - Visions
     cost: null
     text: >-
       Willemite picks up activity and threats over a large area. She always knows where every character on the
@@ -36,6 +37,7 @@ abilities:
     name: Bioluminescence
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       Willemite's body makes its own light. While she's in the party, total darkness counts as dim for the Star Gauge,

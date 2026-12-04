@@ -26,6 +26,7 @@ abilities:
     name: Light Solidification
     tags:
       - 1 SP
+      - Summoning
     cost: 1
     category: utility
     text: >-

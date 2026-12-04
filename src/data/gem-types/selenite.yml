@@ -27,6 +27,7 @@ abilities:
     name: Empathy
     tags:
       - PASSIVE
+      - Enchantments
     cost: null
     text: >-
       By touching another gem's gemstone, Selenite can sense their stress and hard feelings. She always knows the

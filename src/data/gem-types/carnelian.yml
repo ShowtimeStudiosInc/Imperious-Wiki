@@ -32,7 +32,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Psammokinesis
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Carnelian may learn a light touch over sand, letting her shift and shape it a bit, or shield herself from it. Its

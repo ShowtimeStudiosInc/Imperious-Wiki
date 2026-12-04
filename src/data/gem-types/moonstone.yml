@@ -20,7 +20,8 @@ stats: null
 abilities:
   - section: Signature Ability
     name: Hydrokinesis
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       From her Lapis half. Moonstone can move and shape large amounts of water, strong enough to carve canyons, redirect
@@ -36,6 +37,7 @@ abilities:
     name: Hammerspace
     tags:
       - PASSIVE
+      - Alteration
     cost: null
     text: >-
       From her Pearl half. Moonstone can tuck items into a pocket space and pull them back out. Equipping an item from
@@ -45,6 +47,7 @@ abilities:
     name: Hologram Projection
     tags:
       - 1 SP
+      - Summoning
     cost: 1
     category: utility
     text: >-

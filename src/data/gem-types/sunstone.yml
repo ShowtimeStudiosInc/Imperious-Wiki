@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Pyrokinesis
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Sunstone has strong fire abilities she can use to fend off threats, though using them too much risks burning her

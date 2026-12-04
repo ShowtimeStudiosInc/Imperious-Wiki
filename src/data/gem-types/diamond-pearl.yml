@@ -26,6 +26,7 @@ abilities:
     name: Hammerspace
     tags:
       - PASSIVE
+      - Alteration
     cost: null
     text: >-
       A Diamond Pearl can tuck items into a pocket space inside her gemstone and pull them back out. Equipping an item
@@ -35,6 +36,7 @@ abilities:
     name: Hologram Projection
     tags:
       - 1 SP
+      - Summoning
     cost: 1
     category: utility
     text: >-
@@ -43,7 +45,8 @@ abilities:
     moves: []
   - section: Signature Ability
     name: Fragment
-    tags: []
+    tags:
+      - Alteration
     cost: null
     text: >-
       A Diamond Pearl carries the lowest ranked ability under her Diamond's Domain, in a limited form. It has one move,

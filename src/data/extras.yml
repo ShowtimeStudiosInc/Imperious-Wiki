@@ -356,3 +356,385 @@ types:
   blue-quartz: { image: /images/gem-types/blue-quartz.webp }
   aventurine: { image: /images/gem-types/aventurine.webp }
   amethyst: { image: /images/gem-types/amethyst.webp }
+
+# Ability Classes for abilities whose rank post doesn't tag one yet. The importer adds the Class tag
+# when the ability has none. Keys: Gem-Type slug, then ability name.
+abilityClasses:
+  alexandrite:
+    Clairvoyance: Visions
+    Cryokinesis: Elements
+    Levitation: Physical
+  almandine:
+    Psychokinesis: Alteration
+    Fire Generation: Elements
+  amazonite:
+    Hydrokinesis: Elements
+    Ferrokinesis: Elements
+    Weather Manipulation: Elements
+  amber:
+    Sap Manipulation: Elements
+    Flight: Physical
+    Honey Manipulation: Elements
+  amethyst:
+    Fire Generation: Elements
+  andesine:
+    Seismic Sense: Visions
+  angelite:
+    Healing: Alteration
+  aquamarine:
+    Hydrokinesis: Elements
+    Fairy Wings: Physical
+    Cryokinesis: Elements
+  astrophyllite:
+    Serene Presence: Enchantments
+  aventurine:
+    Chlorokinesis: Elements
+  azurite:
+    Water Constructs: Summoning
+  azurmalachite:
+    Flight: Physical
+  beryl:
+    Crystallokinesis: Elements
+    Flight: Physical
+    Encapsulation: Summoning
+    Petrokinesis: Elements
+  bi-color-andean-opal:
+    Hammerspace: Alteration
+    Hologram Projection: Summoning
+    Command Display: Summoning
+  black-tourmaline-schorl:
+    Damage Transferal: Enchantments
+    Fear Immunity: Enchantments
+  blue-halite:
+    Seabed Cut: Elements
+  blue-quartz:
+    Cryokinesis: Elements
+  blue-tourmaline-indicolite-era-2a:
+    Electrokinesis: Elements
+  bluebird-azurite:
+    Hydrokinesis: Elements
+    Fairy Wings: Physical
+    Thermal Manipulation: Elements
+    Steam Veil: Elements
+    Cryokinesis: Elements
+  bronze-era-0-1:
+    Structural Analysis: Visions
+  brown-tourmaline-dravite:
+    Anchoring: Enchantments
+  bumblebee-jasper:
+    Fume Venting: Elements
+  cactus-quartz:
+    Liquid Storage: Physical
+  carnelian:
+    Psammokinesis: Elements
+  catseye:
+    Feline Agility: Physical
+    Liquidation: Alteration
+  cavansite:
+    Enhanced Strength: Physical
+  celestine:
+    Healing: Alteration
+    Flight: Physical
+  celestite:
+    Flight: Physical
+  charoite:
+    Power Amplification: Enchantments
+  chromium:
+    Durability Bestowal: Enchantments
+  chrysoberyl:
+    Heat Generation: Elements
+  cinnabar:
+    Thermal Manipulation: Elements
+  citrine:
+    Corrosion Inducement: Entropy
+  clear-quartz:
+    Prism: Alteration
+  clinohumite:
+    Pyrokinesis: Elements
+    Heat Resistance: Physical
+  cloud-quartz:
+    Fog Generation: Elements
+  coal:
+    Heat Generation: Elements
+  cobalt:
+    Magnetism Manipulation: Elements
+  copper:
+    Electrical Conduction: Elements
+  crocoite:
+    Zoolingualism: Visions
+  cubic-zirconia:
+    Sub-Domain: Alteration
+  dark-blue-hawk-s-eye:
+    Shield Break: Physical
+    Shockwave Generation: Physical
+    Penetrative Stare: Enchantments
+  deity-pearl:
+    Hammerspace: Alteration
+    Inheritance: Alteration
+  diamond-pearl:
+    Hammerspace: Alteration
+    Hologram Projection: Summoning
+    Fragment: Alteration
+  diamond-spinel:
+    Cartoon Physics: Shapeshifting
+  dragon-s-breath-fire-opal:
+    Fire Breath: Elements
+    Scaled Hide: Physical
+    Heat Perception: Visions
+  emerald:
+    Fear Inducement: Enchantments
+  eucryptite:
+    Luminescence: Physical
+  flint:
+    Spark Generation: Elements
+  fluorite:
+    Bioluminescence: Physical
+    Extrasensory Perception: Visions
+  gabbro:
+    Life-Force Absorption: Entropy
+    Pearl Restoration: Alteration
+    Life Creation: Summoning
+    Reincarnate Life: Summoning
+  garnet-sapphire-variant:
+    Clairvoyance: Visions
+    Thermal Manipulation: Elements
+  gecko-variscite:
+    Viscopalmeris: Physical
+  gold-era-0-1:
+    Gold Manipulation: Elements
+    Corrosion Immunity: Physical
+  gold-era-2a:
+    Solar Manipulation: Elements
+    Corrosion Resistance: Physical
+  goshenite:
+    Plasma Manipulation: Elements
+    Energy Perception: Visions
+  graphene:
+    Size Reduction: Shapeshifting
+  green-serpentine:
+    Hypnotic Lullaby: Enchantments
+  green-tourmaline-chrome:
+    Chlorokinesis: Elements
+    Ecological Empathy: Visions
+  hematite-era-2:
+    Memory Manipulation: Enchantments
+  hessonite-era-1:
+    Commanding Aura: Enchantments
+  iolite:
+    Memory Anchoring: Enchantments
+  iris-agate:
+    "Commander's Presence": Enchantments
+  iron:
+    Enhanced Durability: Physical
+  kyanite:
+    Lie Detection: Visions
+  labradorite:
+    Detailed: Visions
+  labradorite-uf:
+    Aurora Flash: Elements
+  lapis:
+    Hydrokinesis: Elements
+  larimar:
+    Cryokinesis: Elements
+  lead:
+    Poisonous Touch: Entropy
+  malachite:
+    Geokinesis: Elements
+    Toxin Absorption: Alteration
+  mega-pearl:
+    Hammerspace: Alteration
+    Hologram Projection: Summoning
+    Double Exposure: Summoning
+  mega-pearl-specialty-pearl-variant:
+    Hammerspace: Alteration
+    Hologram Projection: Summoning
+    Symbiosis: Enchantments
+    Extended Symbiosis: Enchantments
+  melanite:
+    Life-Force Absorption: Entropy
+  milky-quartz:
+    Sleep Inducement: Enchantments
+  moonstone:
+    Hydrokinesis: Elements
+    Hammerspace: Alteration
+    Hologram Projection: Summoning
+  morganite:
+    Bubble Generation: Summoning
+  nacre:
+    Life Creation: Summoning
+    Pearl Restoration: Alteration
+  obsidian:
+    Lava Manipulation: Elements
+  ocean-jasper:
+    Tide Sense: Visions
+  onyx:
+    Weapon Proficiency: Physical
+  opal:
+    Eidetic Memory: Visions
+  opal-fusion:
+    Hammerspace: Alteration
+    Hologram Projection: Summoning
+    Arrow Volley: Elements
+  orange-spodumene:
+    pH Reader: Visions
+    Acid Spit: Elements
+  padparadscha-sapphire:
+    Cartomancy: Visions
+    Fire Generation: Elements
+  pearl:
+    Hammerspace: Alteration
+    Hologram Projection: Summoning
+    Self-Duplication: Summoning
+    Elemental Affinity: Elements
+  pearl-uf:
+    Elemental Affinity: Elements
+  peridot-era-1:
+    Ferrokinesis: Elements
+    Technopathy: Alteration
+  peridot-era-2a:
+    Ferrokinesis: Elements
+  pezzottaite:
+    Party Conjuring: Summoning
+  pink-tourmaline:
+    Set the Scene: Summoning
+  polyhedroid-agate:
+    Healing: Alteration
+  prasiolite:
+    Technopathy: Alteration
+  prasiolite-goshenite:
+    Cryophrenia: Summoning
+    Technopathy: Alteration
+  purple-lepidolite:
+    Silence Inducement: Enchantments
+    Levitation: Physical
+    Sole Announcer: Enchantments
+    Total Silence: Enchantments
+    Voice Recognition: Visions
+  pyrope:
+    Silence Inducement: Enchantments
+    Levitation: Physical
+  rainbow-angelite:
+    Healing: Alteration
+  rainbow-obsidian:
+    Prismatic Edge: Elements
+  rainbow-quartz:
+    Prismatic Channel: Elements
+  rhodochrosite:
+    Hologram Projection: Summoning
+  rhodonite:
+    Thermal Manipulation: Elements
+    Hammerspace: Alteration
+    Hologram Projection: Summoning
+    Fireball: Elements
+  richterite:
+    Light Solidification: Summoning
+  rose-quartz:
+    Empathy: Enchantments
+  ruby:
+    Thermal Manipulation: Elements
+  salt:
+    Power Augmentation: Enchantments
+  sapphire:
+    Clairvoyance: Visions
+    Cryokinesis: Elements
+  sardonyx-hessonite-variant:
+    Hammerspace: Alteration
+    Hologram Projection: Summoning
+  sardonyx-pyrope-variant:
+    Silence Inducement: Enchantments
+    Levitation: Physical
+    Hammerspace: Alteration
+    Hologram Projection: Summoning
+  scapolite:
+    Bioluminescence: Physical
+  selenite:
+    Empathy: Enchantments
+  seraphinite:
+    Healing: Alteration
+    Flight: Physical
+  silver:
+    Electricity Generation: Elements
+  smoky-quartz:
+    Vibrokinesis: Elements
+  snowflake-obsidian:
+    Ore Shaping: Elements
+  sodalite:
+    Cryokinesis: Elements
+    Hydrokinesis: Elements
+    Frozen Spire: Elements
+  specialty-pearl:
+    Hammerspace: Alteration
+    Symbiosis: Enchantments
+    Self-Duplication: Summoning
+    Elemental Affinity: Elements
+  specialty-pearl-uf:
+    Elemental Affinity: Elements
+  sphene:
+    Hammerspace: Alteration
+    Hologram Projection: Summoning
+  spinel:
+    Elasticity: Shapeshifting
+  spodumene:
+    Bioluminescence: Physical
+    Pleochroism: Alteration
+  steel-era-0-1:
+    Containment Field: Summoning
+  steel-era-2a:
+    Restraint Lines: Elements
+    Containment Field: Summoning
+  stellite:
+    Technology Augmentation: Alteration
+  strawberry-quartz:
+    Enhanced Stamina: Physical
+  sugilite:
+    Thermal Manipulation: Elements
+    Demolition Strike: Physical
+  sunstone:
+    Pyrokinesis: Elements
+  tanzanite:
+    Crystal Blade: Summoning
+  tanzanite-fusion:
+    Clairvoyance: Visions
+    Cryokinesis: Elements
+    Hammerspace: Alteration
+    Hologram Projection: Summoning
+    Vision Cast: Visions
+  tiffany-stone:
+    pH Reader: Visions
+    Root Empathy: Visions
+  tiger-s-eye:
+    Night Vision: Visions
+  titanium:
+    Barrier Generation: Summoning
+  titanium-aura-quartz:
+    Titanium Frame: Physical
+  tivcral:
+    Supernatural Speed: Physical
+    Gearshift: Physical
+  topaz:
+    Shockwave Generation: Physical
+  tungsten:
+    Heat Immunity: Physical
+  uranium:
+    Color Shift: Physical
+    Radiogoop: Elements
+    Nuclear Power: Elements
+  velvet-malachite:
+    Feline Agility: Physical
+    Geokinesis: Elements
+    Toxin Absorption: Alteration
+    Pounce: Physical
+  watermelon-tourmaline:
+    Relationship Perception: Visions
+  willemite:
+    Radar Sense: Visions
+    Bioluminescence: Physical
+  wittichenite:
+    Heavy Blow: Physical
+  yooperlite:
+    Lava Manipulation: Elements
+    Bioluminescence: Physical
+  zebra-jasper:
+    Echolocation: Visions
+  zoisite:
+    Essence Manipulation: Alteration

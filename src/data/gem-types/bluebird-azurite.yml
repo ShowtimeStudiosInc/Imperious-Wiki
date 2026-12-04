@@ -20,7 +20,8 @@ stats: null
 abilities:
   - section: Signature Ability
     name: Hydrokinesis
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       From her Aquamarine half. Bluebird Azurite can generate and control water, drawn out of whatever weapon she has in
@@ -36,6 +37,7 @@ abilities:
     name: Fairy Wings
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       From her Aquamarine half. Bluebird Azurite can manifest pixie wings made of water from her gemstone. While flying,
@@ -45,6 +47,7 @@ abilities:
     name: Thermal Manipulation
     tags:
       - PASSIVE
+      - Elements
     cost: null
     text: From her Ruby half. Each hit of her <:Fight:1568035371974135940>FIGHTs deals +1 Fire damage.
     moves: []
@@ -52,6 +55,7 @@ abilities:
     name: Steam Veil
     tags:
       - 3 SP
+      - Elements
     cost: 3
     category: defensive
     text: >-
@@ -61,7 +65,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Cryokinesis
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: Any Latent Ability either half has unlocked carries into the fusion.
     moves: []

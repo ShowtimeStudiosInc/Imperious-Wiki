@@ -32,7 +32,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Heat Generation
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Chrysoberyl may learn to heat her hands enough to cook or warm food on contact. Its moves and SP costs are set

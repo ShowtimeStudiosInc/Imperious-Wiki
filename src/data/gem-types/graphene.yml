@@ -26,6 +26,7 @@ abilities:
     name: Size Reduction
     tags:
       - 1 SP
+      - Shapeshifting
     cost: 1
     category: utility
     text: >-

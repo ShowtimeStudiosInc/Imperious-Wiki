@@ -26,6 +26,7 @@ abilities:
     name: Thermal Manipulation
     tags:
       - PASSIVE
+      - Elements
     cost: null
     text: >-
       Ruby has a small amount of heat control, enough to add a burn to her strikes. Each hit of her

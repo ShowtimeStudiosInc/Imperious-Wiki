@@ -20,7 +20,8 @@ stats: null
 abilities:
   - section: Signature Ability
     name: Clairvoyance
-    tags: []
+    tags:
+      - Visions
     cost: null
     text: From her Sapphire half. Tanzanite can see glimpses of the future.
     moves:
@@ -37,6 +38,7 @@ abilities:
     name: Cryokinesis
     tags:
       - PASSIVE
+      - Elements
     cost: null
     text: From her Sapphire half. Each hit of her <:Fight:1568035371974135940>FIGHTs deals +1 Ice damage.
     moves: []
@@ -44,6 +46,7 @@ abilities:
     name: Hammerspace
     tags:
       - PASSIVE
+      - Alteration
     cost: null
     text: From her Pearl half. Equipping an item from her pocket space doesn't use her turn.
     moves: []
@@ -51,6 +54,7 @@ abilities:
     name: Hologram Projection
     tags:
       - 1 SP
+      - Summoning
     cost: 1
     category: utility
     text: From her Pearl half. One enemy who doesn't see through the image attacks it instead of its real target.
@@ -59,6 +63,7 @@ abilities:
     name: Vision Cast
     tags:
       - 3 SP
+      - Visions
     cost: 3
     category: defensive
     text: >-

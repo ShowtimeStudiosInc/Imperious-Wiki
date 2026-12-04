@@ -30,7 +30,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Vibrokinesis
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Smoky Quartz may learn to create a small vibration or rumble, which can grow stronger over time. Its moves and SP

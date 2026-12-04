@@ -45,7 +45,8 @@ abilities:
           Pearl's copy costs 1 less SP than normal instead of 1 more.
   - section: Latent Ability
     name: Elemental Affinity
-    tags: []
+    tags:
+      - Elements
     cost: null
     category: utility
     text: >-

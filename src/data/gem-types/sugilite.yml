@@ -22,6 +22,7 @@ abilities:
     name: Thermal Manipulation
     tags:
       - PASSIVE
+      - Elements
     cost: null
     text: From her Ruby half. Each hit of her <:Fight:1568035371974135940>FIGHTs deals +1 Fire damage.
     moves: []
@@ -37,6 +38,7 @@ abilities:
     name: Demolition Strike
     tags:
       - 3 SP
+      - Physical
     cost: 3
     category: offensive
     text: >-

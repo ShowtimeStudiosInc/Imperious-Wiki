@@ -26,6 +26,7 @@ abilities:
     name: Hammerspace
     tags:
       - PASSIVE
+      - Alteration
     cost: null
     text: >-
       A Pearl can tuck items away into a pocket space inside her gemstone and pull them back out later. Equipping an
@@ -35,6 +36,7 @@ abilities:
     name: Hologram Projection
     tags:
       - 1 SP
+      - Summoning
     cost: 1
     category: utility
     text: >-
@@ -45,6 +47,7 @@ abilities:
     name: Self-Duplication
     tags:
       - 2 SP
+      - Summoning
     cost: 2
     category: utility
     text: >-
@@ -59,7 +62,8 @@ abilities:
         text: Makes a Holo-Pearl that lasts 3 turns and can FIGHT on her turn.
   - section: Latent Ability
     name: Elemental Affinity
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Depending on her coloration, a Pearl may carry a power over one element tied to her color. Its moves and SP costs

@@ -26,6 +26,7 @@ abilities:
     name: Heat Generation
     tags:
       - 1 SP
+      - Elements
     cost: 1
     category: utility
     text: >-

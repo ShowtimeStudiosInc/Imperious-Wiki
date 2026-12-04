@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Healing
-    tags: []
+    tags:
+      - Alteration
     cost: null
     text: Celestine can heal wounds and injuries at a stronger level than a standard Angelite, including cracks.
     moves:
@@ -38,6 +39,7 @@ abilities:
     name: Flight
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: Celestine can fly without needing wings. While flying, she counts as Far to anyone who isn't flying.
     moves: []

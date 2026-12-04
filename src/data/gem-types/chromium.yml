@@ -26,6 +26,7 @@ abilities:
     name: Durability Bestowal
     tags:
       - 2 SP
+      - Enchantments
     cost: 2
     category: defensive
     text: >-

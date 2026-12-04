@@ -38,6 +38,7 @@ abilities:
     name: Shield Break
     tags:
       - 3 SP
+      - Physical
     cost: 3
     category: debuff
     text: >-
@@ -46,13 +47,15 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Shockwave Generation
-    tags: []
+    tags:
+      - Physical
     cost: null
     text: From her Topaz half, if it's been unlocked. She can send out a burst of force from her body.
     moves: []
   - section: Latent Ability
     name: Penetrative Stare
-    tags: []
+    tags:
+      - Enchantments
     cost: null
     text: >-
       Dark Blue Hawk's Eye may learn to stare an enemy down hard enough to make them flinch. Its moves and SP costs are

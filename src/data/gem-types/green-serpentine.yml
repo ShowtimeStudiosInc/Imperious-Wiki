@@ -46,6 +46,7 @@ abilities:
     name: Hypnotic Lullaby
     tags:
       - 3 SP
+      - Enchantments
     cost: 3
     category: debuff
     text: >-

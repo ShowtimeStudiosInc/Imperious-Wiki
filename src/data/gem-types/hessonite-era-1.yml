@@ -34,6 +34,7 @@ abilities:
     name: Commanding Aura
     tags:
       - PASSIVE
+      - Enchantments
     cost: null
     text: >-
       Hessonite may grow a presence that makes troops fall in line around her. Allies Near her have advantage on

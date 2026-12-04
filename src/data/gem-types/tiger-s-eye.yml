@@ -34,6 +34,7 @@ abilities:
     name: Night Vision
     tags:
       - PASSIVE
+      - Visions
     cost: null
     text: >-
       Tiger's Eye may learn to see clearly in dim light and darkness, the way her stone seems to glow when light hits

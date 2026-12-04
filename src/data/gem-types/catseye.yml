@@ -26,6 +26,7 @@ abilities:
     name: Feline Agility
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       Catseyes are naturally agile and extremely flexible, bending and twisting their hard light forms in unusual ways.
@@ -34,7 +35,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Liquidation
-    tags: []
+    tags:
+      - Alteration
     cost: null
     text: >-
       Catseye may learn to touch a surface or an opposing gem and turn its texture into wet clay, mud, soaked sand, or

@@ -30,7 +30,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Cryokinesis
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Blue Quartz may learn a light touch over water and ice, letting her swim with ease and form small ice shards to

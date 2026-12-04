@@ -42,7 +42,8 @@ abilities:
           <:Poison:1569755788761894983>Poisoned for 2 turns. The target resists with DEF.
   - section: Latent Ability
     name: Fume Venting
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Bumblebee Jasper may learn to let off a cloud of sulfur fumes that makes it hard to breathe or see. Its moves and

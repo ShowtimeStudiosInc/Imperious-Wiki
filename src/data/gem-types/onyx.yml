@@ -34,6 +34,7 @@ abilities:
     name: Weapon Proficiency
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       Onyx may grow a natural skill with all kinds of weapons. Switching weapons never uses her turn, and she lands

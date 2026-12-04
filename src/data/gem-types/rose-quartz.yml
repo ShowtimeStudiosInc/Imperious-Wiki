@@ -32,7 +32,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Empathy
-    tags: []
+    tags:
+      - Enchantments
     cost: null
     text: >-
       Rose Quartz may learn to pick up on the feelings of gems around her. Its moves and SP costs are set when it's

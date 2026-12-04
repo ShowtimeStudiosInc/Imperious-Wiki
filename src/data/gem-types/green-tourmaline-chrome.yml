@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Chlorokinesis
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Green Tourmaline can grow and shape flowers and greenery on the spot, building an entire garden display out of
@@ -42,6 +43,7 @@ abilities:
     name: Ecological Empathy
     tags:
       - PASSIVE
+      - Visions
     cost: null
     text: Green Tourmaline may learn to tell how healthy soil or plant life is just by touching it.
     moves: []

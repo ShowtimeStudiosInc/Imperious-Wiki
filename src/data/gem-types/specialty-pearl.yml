@@ -26,6 +26,7 @@ abilities:
     name: Hammerspace
     tags:
       - PASSIVE
+      - Alteration
     cost: null
     text: >-
       A Specialty Pearl can tuck items away into a pocket space inside her gemstone and pull them back out later.
@@ -35,6 +36,7 @@ abilities:
     name: Symbiosis
     tags:
       - PASSIVE
+      - Enchantments
     cost: null
     text: >-
       Each Specialty Pearl is born resembling one existing gem-type, and carries a unique support ability built for gems
@@ -45,6 +47,7 @@ abilities:
     name: Self-Duplication
     tags:
       - 2 SP
+      - Summoning
     cost: 2
     category: utility
     text: >-
@@ -53,7 +56,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Elemental Affinity
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Depending on her coloration, a Specialty Pearl may carry a power over one element tied to her color. Its moves and

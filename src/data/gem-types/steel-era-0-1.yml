@@ -32,7 +32,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Containment Field
-    tags: []
+    tags:
+      - Summoning
     cost: null
     text: >-
       Steel may learn to create a barrier that safely holds and moves an organic being. Its moves and SP costs are set

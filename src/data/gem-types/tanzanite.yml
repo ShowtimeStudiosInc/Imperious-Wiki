@@ -32,7 +32,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Crystal Blade
-    tags: []
+    tags:
+      - Summoning
     cost: null
     text: >-
       Tanzanite may learn to grow her sword out of crystal from her own gemstone. Its moves and SP costs are set when

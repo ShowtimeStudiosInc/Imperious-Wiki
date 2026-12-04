@@ -26,6 +26,7 @@ abilities:
     name: Elasticity
     tags:
       - PASSIVE
+      - Shapeshifting
     cost: null
     text: >-
       Spinel can stretch, twist, and reshape her body like elastic, great for tricks, stunts, and entertaining a crowd.

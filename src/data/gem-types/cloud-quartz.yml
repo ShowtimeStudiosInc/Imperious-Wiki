@@ -32,7 +32,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Fog Generation
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Cloud Quartz may learn to gather a thin fog around herself, enough to hide a squad for a short while. Its moves

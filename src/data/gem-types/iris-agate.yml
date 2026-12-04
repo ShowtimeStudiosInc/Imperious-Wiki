@@ -27,6 +27,7 @@ abilities:
     name: Commander's Presence
     tags:
       - PASSIVE
+      - Enchantments
     cost: null
     text: >-
       While Iris Agate is conscious and able to command, she keeps nearby gems organized and in step. Once per round,

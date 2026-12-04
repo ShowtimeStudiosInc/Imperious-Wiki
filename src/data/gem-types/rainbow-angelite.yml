@@ -25,7 +25,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Healing
-    tags: []
+    tags:
+      - Alteration
     cost: null
     text: >-
       Rainbow Angelite's body is particularly suited to restorative light. Beyond what a standard Angelite can do, she

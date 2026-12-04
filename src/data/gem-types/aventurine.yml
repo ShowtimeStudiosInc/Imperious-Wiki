@@ -32,7 +32,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Chlorokinesis
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Aventurine may learn to influence and grow plant life a small amount. Many never realize they can. Its moves and

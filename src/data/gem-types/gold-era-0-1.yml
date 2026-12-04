@@ -25,7 +25,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Gold Manipulation
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: Gold can melt, move, and shape gold, drawing it from her own body.
     moves:
@@ -39,6 +40,7 @@ abilities:
     name: Corrosion Immunity
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: Gold takes no damage from Corrosive attacks and can't be affected by corrosion.
     moves: []

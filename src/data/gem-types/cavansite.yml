@@ -26,6 +26,7 @@ abilities:
     name: Enhanced Strength
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       Cavansite can carry loads up to ten times her own size. She can carry an ally while moving between Near, Far, and

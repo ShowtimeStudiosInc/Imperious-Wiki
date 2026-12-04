@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Silence Inducement
-    tags: []
+    tags:
+      - Enchantments
     cost: null
     text: Pyrope can force an area or a person to go silent.
     moves:
@@ -40,6 +41,7 @@ abilities:
     name: Levitation
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       Pyrope can float a few feet off the ground with her dress, so ground traps and anything that targets the ground

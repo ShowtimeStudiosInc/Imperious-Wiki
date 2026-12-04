@@ -22,6 +22,7 @@ abilities:
     name: Hammerspace
     tags:
       - PASSIVE
+      - Alteration
     cost: null
     text: >-
       From her Pearl half. Opal can tuck items into a pocket space and pull them back out. Equipping an item from it
@@ -31,6 +32,7 @@ abilities:
     name: Hologram Projection
     tags:
       - 1 SP
+      - Summoning
     cost: 1
     category: utility
     text: >-
@@ -49,6 +51,7 @@ abilities:
     name: Arrow Volley
     tags:
       - 3 SP
+      - Elements
     cost: 3
     category: offensive
     text: Opal looses a spread of light arrows. Every enemy, even ones who are Far, takes 1d6 + MAG damage.

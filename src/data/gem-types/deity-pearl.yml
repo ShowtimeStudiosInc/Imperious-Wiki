@@ -26,6 +26,7 @@ abilities:
     name: Hammerspace
     tags:
       - PASSIVE
+      - Alteration
     cost: null
     category: utility
     text: Deity Pearl keeps a pocket space inside their gemstone. Equipping an item from it doesn't use their turn.
@@ -47,6 +48,7 @@ abilities:
     tags:
       - Advanced
       - Varies
+      - Alteration
     cost: null
     category: utility
     text: >-

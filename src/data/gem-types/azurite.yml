@@ -32,7 +32,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Water Constructs
-    tags: []
+    tags:
+      - Summoning
     cost: null
     text: Azurite may learn to form constructs out of water. Its moves and SP costs are set when it's unlocked.
     moves: []

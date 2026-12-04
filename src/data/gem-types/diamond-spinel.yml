@@ -26,6 +26,7 @@ abilities:
     name: Cartoon Physics
     tags:
       - PASSIVE
+      - Shapeshifting
     cost: null
     text: >-
       Diamond Spinel's body doesn't follow the normal laws of physics. It runs on the whimsical, exaggerated rules of

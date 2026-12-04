@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Electricity Generation
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Silver can make her own electricity, letting her generate and conduct power without needing an outside source. She

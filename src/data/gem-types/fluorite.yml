@@ -27,6 +27,7 @@ abilities:
     name: Bioluminescence
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       Fluorite is one of the few gem-types whose body makes its own light. While she's in the party, total darkness
@@ -44,6 +45,7 @@ abilities:
     name: Extrasensory Perception
     tags:
       - PASSIVE
+      - Visions
     cost: null
     text: >-
       Fluorite may learn to pick up on things she shouldn't normally know. In battle, once per battle, when an attack

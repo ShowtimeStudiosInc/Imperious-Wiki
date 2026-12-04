@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Technology Augmentation
-    tags: []
+    tags:
+      - Alteration
     cost: null
     text: >-
       Stellite creates nanites made of hard light to upgrade weapons, tech, and vehicles. Her upgrades only work on gear

@@ -27,6 +27,7 @@ abilities:
     name: Luminescence
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       Eucryptite's body glows, which helps her see and be seen in almost any environment. Darkness never blinds her or

@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Restraint Lines
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: Steel can draw elastic metal lines out of her own body to bind, drag, or hold anything that fights back.
     moves:
@@ -46,7 +47,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Containment Field
-    tags: []
+    tags:
+      - Summoning
     cost: null
     text: >-
       Steel may learn to create a barrier that holds and moves a captured gem. Its moves and SP costs are set when it's

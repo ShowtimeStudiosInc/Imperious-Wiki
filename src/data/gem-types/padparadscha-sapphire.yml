@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Cartomancy
-    tags: []
+    tags:
+      - Visions
     cost: null
     text: >-
       Padparadscha draws from a deck of tarot cards made of light. Outside of battle, her readings predict a set of
@@ -41,7 +42,8 @@ abilities:
           battle.
   - section: Signature Ability
     name: Fire Generation
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: Padparadscha can make fire, but not shape or control it once it leaves her.
     moves:

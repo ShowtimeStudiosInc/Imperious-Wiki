@@ -32,7 +32,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Ferrokinesis
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: Peridot may learn to move and shape metal. Its moves and SP costs are set when it's unlocked.
     moves: []

@@ -32,7 +32,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Memory Anchoring
-    tags: []
+    tags:
+      - Enchantments
     cost: null
     text: >-
       Iolite may learn to plant a strong mental cue in someone's mind that helps them recall a lesson later. Its moves

@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Clairvoyance
-    tags: []
+    tags:
+      - Visions
     cost: null
     text: >-
       Sapphire can see glimpses of the future and report what she sees. She has even predicted resistance group attacks
@@ -43,6 +44,7 @@ abilities:
     name: Cryokinesis
     tags:
       - PASSIVE
+      - Elements
     cost: null
     text: >-
       Sapphire has a small amount of ice control, enough to add a chill to her strikes. Each hit of her

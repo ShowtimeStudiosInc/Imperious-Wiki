@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Magnetism Manipulation
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Cobalt can create a magnetic pull around herself and nearby metal, letting her steady structures, hold heavy loads

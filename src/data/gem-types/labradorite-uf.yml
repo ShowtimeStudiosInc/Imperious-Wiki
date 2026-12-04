@@ -46,7 +46,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Aurora Flash
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Labradorite may learn to let out the light stored in her gemstone as a burst of changing color, like the northern

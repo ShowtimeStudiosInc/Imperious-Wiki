@@ -20,7 +20,8 @@ stats: null
 abilities:
   - section: Signature Ability
     name: Clairvoyance
-    tags: []
+    tags:
+      - Visions
     cost: null
     text: From her Sapphire half. Alexandrite can see possible futures, which she uses to plan a battle before it starts.
     moves:
@@ -32,7 +33,8 @@ abilities:
         text: Works the same as her Sapphire half's Foresight.
   - section: Signature Ability
     name: Cryokinesis
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: From her Sapphire half.
     moves: []
@@ -48,6 +50,7 @@ abilities:
     name: Levitation
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       Alexandrite floats a little above the ground at all times. She can't be knocked down, and ground hazards don't

@@ -22,6 +22,7 @@ abilities:
     name: Hammerspace
     tags:
       - PASSIVE
+      - Alteration
     cost: null
     text: >-
       From her Pearl half. Sphene can tuck items into a pocket space and pull them back out. Equipping an item from it
@@ -31,6 +32,7 @@ abilities:
     name: Hologram Projection
     tags:
       - 1 SP
+      - Summoning
     cost: 1
     category: utility
     text: >-

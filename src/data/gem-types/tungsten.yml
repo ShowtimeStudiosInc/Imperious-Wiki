@@ -26,6 +26,7 @@ abilities:
     name: Heat Immunity
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       Tungsten can work near volcanic activity, stellar bodies, and high energy construction sites without harm. She

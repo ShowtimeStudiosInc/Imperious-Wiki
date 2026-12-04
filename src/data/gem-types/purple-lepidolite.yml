@@ -44,7 +44,8 @@ abilities:
           attack against them has advantage.
   - section: Signature Ability
     name: Silence Inducement
-    tags: []
+    tags:
+      - Enchantments
     cost: null
     text: From her Pyrope half. Purple Lepidolite can force an area or a person to go silent.
     moves:
@@ -60,6 +61,7 @@ abilities:
     name: Levitation
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       From her Pyrope half. She floats a little above whatever is under her, so she can walk across water, and ground
@@ -69,6 +71,7 @@ abilities:
     name: Sole Announcer
     tags:
       - 3 SP
+      - Enchantments
     cost: 3
     category: debuff
     text: >-
@@ -77,7 +80,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Total Silence
-    tags: []
+    tags:
+      - Enchantments
     cost: null
     text: >-
       Purple Lepidolite may learn to quiet a whole area at once, so not even footsteps can be heard. Its moves and SP
@@ -87,6 +91,7 @@ abilities:
     name: Voice Recognition
     tags:
       - PASSIVE
+      - Visions
     cost: null
     text: Purple Lepidolite may learn to recognize any gem she has heard speak before, just from their voice.
     moves: []

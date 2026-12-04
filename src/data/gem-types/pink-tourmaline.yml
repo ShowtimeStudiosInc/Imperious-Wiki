@@ -26,6 +26,7 @@ abilities:
     name: Set the Scene
     tags:
       - PASSIVE
+      - Summoning
     cost: null
     text: >-
       Pink Tourmaline can wrap a room in holographic decor, turning a plain hall into something dripping with expensive

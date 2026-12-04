@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Hydrokinesis
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Lapis can move and shape large amounts of water, strong enough to carve canyons, redirect rivers, or call up a

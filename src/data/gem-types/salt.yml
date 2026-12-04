@@ -26,6 +26,7 @@ abilities:
     name: Power Augmentation
     tags:
       - PASSIVE
+      - Enchantments
     cost: null
     text: >-
       When Salt fuses with another gem, the fusion's Signature Ability goes up one Rating step, on top of the usual

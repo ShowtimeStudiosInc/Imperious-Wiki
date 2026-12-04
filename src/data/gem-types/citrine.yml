@@ -32,7 +32,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Corrosion Inducement
-    tags: []
+    tags:
+      - Entropy
     cost: null
     text: >-
       Citrine may learn to speed up rust and corrosion on metal surfaces a small amount. Many never realize they can.

@@ -25,7 +25,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Healing
-    tags: []
+    tags:
+      - Alteration
     cost: null
     text: >-
       Polyhedroid Agate can heal wounds and injuries on other gems. She can't mend cracks, reverse corruption, or undo a

@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Pyrokinesis
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Clinohumite can manipulate flames to clear out obstacles, and can shape rocky land from lava, working in an
@@ -40,6 +41,7 @@ abilities:
     name: Heat Resistance
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       Clinohumite can handle extreme heat with ease, letting her work on boiling hot planets that would kill most

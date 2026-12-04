@@ -26,6 +26,7 @@ abilities:
     name: Relationship Perception
     tags:
       - PASSIVE
+      - Visions
     cost: null
     text: >-
       Watermelon Tourmaline can sense the emotional strain or harmony between two gems, helping her judge whether a

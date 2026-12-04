@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Sub-Domain
-    tags: []
+    tags:
+      - Alteration
     cost: null
     text: >-
       Cubic Zirconia carries a fragment of her Diamond sibling's essence. It gives her a lesser version of that

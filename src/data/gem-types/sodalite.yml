@@ -20,7 +20,8 @@ stats: null
 abilities:
   - section: Signature Ability
     name: Cryokinesis
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: From her Larimar half. Sodalite can shape and control ice with fine precision, and spread it across large areas.
     moves:
@@ -32,7 +33,8 @@ abilities:
         text: A lance of ice strikes one target for 2d4 + MAG Ice damage.
   - section: Signature Ability
     name: Hydrokinesis
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: From her Lapis half. Sodalite can move and shape large amounts of water. She needs a source of water nearby.
     moves:
@@ -46,6 +48,7 @@ abilities:
     name: Frozen Spire
     tags:
       - 3 SP
+      - Elements
     cost: 3
     category: debuff
     text: >-

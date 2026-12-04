@@ -26,6 +26,7 @@ abilities:
     name: Enhanced Durability
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       Iron can take hit after hit without going down. Once per battle, when a hit would make her

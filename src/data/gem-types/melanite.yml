@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Life-Force Absorption
-    tags: []
+    tags:
+      - Entropy
     cost: null
     text: >-
       Melanite can draw the life out of anything they touch, leaving plants grey, stone brittle, and gems weaker. What

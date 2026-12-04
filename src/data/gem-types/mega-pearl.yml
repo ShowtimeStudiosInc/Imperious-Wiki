@@ -22,6 +22,7 @@ abilities:
     name: Hammerspace
     tags:
       - PASSIVE
+      - Alteration
     cost: null
     text: From both halves. Works the same as a Pearl's, but with twice the room.
     moves: []
@@ -29,6 +30,7 @@ abilities:
     name: Hologram Projection
     tags:
       - 1 SP
+      - Summoning
     cost: 1
     category: utility
     text: From both halves. Works the same as a Pearl's.
@@ -37,11 +39,12 @@ abilities:
     name: Double Exposure
     tags:
       - 3 SP
+      - Summoning
     cost: 3
     category: utility
     text: >-
-      She makes two Holo-Pearls at once, one from each half. They last 3 turns and can
-      <:Fight:1568035371974135940>FIGHT on her turn.
+      She makes two Holo-Pearls at once, one from each half. They last 3 turns and can <:Fight:1568035371974135940>FIGHT
+      on her turn.
     moves: []
   - section: Latent Ability
     name: null
@@ -56,11 +59,10 @@ role: >-
   found a job for her, since she can't do much more than a regular Pearl. If one ever shows up there, it's through a
   licensed marriage, and she goes back to one of her halves' old posts. Most Mega Pearls leave instead. In places like
   Drift or the Rogue Settlement, she's the one holding everything. Supplies, tools, spare clothes, and the camp's
-  records all get stored in her Hammerspace, which makes her the first gem anyone looks for when something goes
-  missing.
+  records all get stored in her Hammerspace, which makes her the first gem anyone looks for when something goes missing.
 interactions: >-
-  Mega Pearls usually come from two Pearls who worked in the same household. In rogue camps, they often work with
-  Andean Opals to keep things running.
+  Mega Pearls usually come from two Pearls who worked in the same household. In rogue camps, they often work with Andean
+  Opals to keep things running.
 description: null
 image: null
 gemstone: /images/gemstones/mega-pearl.svg

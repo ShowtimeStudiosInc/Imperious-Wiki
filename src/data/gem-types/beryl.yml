@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Crystallokinesis
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: Beryl can generate and control sharp crystal formations, drawn out of whatever weapon she has in her weapon slot.
     moves:
@@ -40,6 +41,7 @@ abilities:
     name: Flight
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       Beryl can manifest wings of hard light crystal from her gemstone. While flying, she counts as Far to anyone on the
@@ -49,6 +51,7 @@ abilities:
     name: Encapsulation
     tags:
       - 2 SP
+      - Summoning
     cost: 2
     category: utility
     text: >-
@@ -57,20 +60,21 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Petrokinesis
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Though not typical or easy to learn, most Beryls can learn to generate, control, and shape stone. Its moves and SP
       costs are set when it's unlocked.
     moves: []
 role: >-
-  Beryls are authoritative bounty hunter gems tasked with traveling from planet to planet
-  to retrieve items or gems. When they are not hunting down a target, they can be found wandering District 3 of
-  Homeworld or any other Gempire owned location. Their speed and precision are something every gem wants to see, but not
-  experience firsthand. Known for hunting down a target until the job is done, Beryls are extremely determined to finish
-  their mission. Daily tasks may include cargo runs, tracking down elusive gems, ordering Topazes around, and organizing
-  scouting operations. Most Beryls are small in height and wear square shaped hairstyles, sticking to standard Gempire
-  uniforms rather than anything decorative.
+  Beryls are authoritative bounty hunter gems tasked with traveling from planet to planet to retrieve items or gems.
+  When they are not hunting down a target, they can be found wandering District 3 of Homeworld or any other Gempire
+  owned location. Their speed and precision are something every gem wants to see, but not experience firsthand. Known
+  for hunting down a target until the job is done, Beryls are extremely determined to finish their mission. Daily tasks
+  may include cargo runs, tracking down elusive gems, ordering Topazes around, and organizing scouting operations. Most
+  Beryls are small in height and wear square shaped hairstyles, sticking to standard Gempire uniforms rather than
+  anything decorative.
 interactions: >-
   Beryls usually work alone, but can assign a Topaz to join them on scouting missions. The Topaz guards the Beryl and
   brings extra blunt force if a job turns physical.

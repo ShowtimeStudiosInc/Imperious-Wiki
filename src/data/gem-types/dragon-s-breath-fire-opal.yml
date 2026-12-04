@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Fire Breath
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Fire Opal can expel a concentrated blast of flame from her mouth, strong enough to melt through metal barriers or
@@ -40,6 +41,7 @@ abilities:
     name: Scaled Hide
     tags:
       - 1 SP
+      - Physical
     cost: 1
     category: defensive
     text: >-
@@ -50,6 +52,7 @@ abilities:
     name: Heat Perception
     tags:
       - PASSIVE
+      - Visions
     cost: null
     text: Fire Opal may learn to feel heat sources and flame nearby, even with her eyes closed.
     moves: []

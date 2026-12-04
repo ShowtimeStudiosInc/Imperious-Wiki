@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Power Amplification
-    tags: []
+    tags:
+      - Enchantments
     cost: null
     text: >-
       Charoite can amplify the aura and abilities of other gems, helping allies reach their full potential in both

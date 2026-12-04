@@ -94,9 +94,9 @@ const search = (r: Row) => [r.name, r.text, r.gem.name, fullName(r.gem), r.secti
           <span class="cl-note">{c.note}</span>
         </button>
       ))}
-      <button type="button" class="cl" data-class="none" style="--c:#9aa3c4" title="Abilities from before the rebuild, ACT Bonuses, and anything not given a Class yet">
-        <span class="cl-n">No Class yet</span><b>{count((r) => !r.cls)}</b>
-        <span class="cl-note">ACT Bonuses and older entries</span>
+      <button type="button" class="cl" data-class="none" style="--c:#9aa3c4" title="ACT Bonuses are skills rather than powers, so they have no Class">
+        <span class="cl-n">No Class</span><b>{count((r) => !r.cls)}</b>
+        <span class="cl-note">ACT Bonuses and fusion carry-overs</span>
       </button>
     </nav>
 

@@ -26,6 +26,7 @@ abilities:
     name: Anchoring
     tags:
       - 1 SP
+      - Enchantments
     cost: 1
     category: defensive
     text: >-

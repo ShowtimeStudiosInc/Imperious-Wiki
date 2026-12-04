@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Eidetic Memory
-    tags: []
+    tags:
+      - Visions
     cost: null
     text: >-
       Opal can hold an unlimited amount of knowledge and create holo books to store it, which are kept in libraries and

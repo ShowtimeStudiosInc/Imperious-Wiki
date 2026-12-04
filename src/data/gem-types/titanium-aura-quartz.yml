@@ -27,6 +27,7 @@ abilities:
     name: Titanium Frame
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       Titanium Aura Quartz's body is reinforced beyond that of an ordinary Quartz. Every physical hit on her is reduced

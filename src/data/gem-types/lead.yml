@@ -46,7 +46,8 @@ abilities:
         text: She flicks a small, heavy pellet of lead at one target, even one who is Far, for 1d6 + ATK damage.
   - section: Latent Ability
     name: Poisonous Touch
-    tags: []
+    tags:
+      - Entropy
     cost: null
     text: >-
       Lead may learn to push the toxin in her body out through her skin, so touching her or being hit by her can leave a

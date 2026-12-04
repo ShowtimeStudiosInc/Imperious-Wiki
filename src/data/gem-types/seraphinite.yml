@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Healing
-    tags: []
+    tags:
+      - Alteration
     cost: null
     text: >-
       Seraphinite can heal wounds, repair severe physical trauma, and reverse light-form instability at an absolute
@@ -46,6 +47,7 @@ abilities:
     name: Flight
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: Seraphinite can fly. While flying, she counts as Far to anyone who isn't flying.
     moves: []

@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Solar Manipulation
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: Gold can generate solar energy and shape it into solar SPELLs.
     moves:
@@ -38,6 +39,7 @@ abilities:
     name: Corrosion Resistance
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: Gold takes half damage from Corrosive attacks.
     moves: []

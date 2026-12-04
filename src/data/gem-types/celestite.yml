@@ -50,6 +50,7 @@ abilities:
     name: Flight
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       Celestite may learn to fly without wings, like the Celestines she was modeled on. While flying, she counts as Far

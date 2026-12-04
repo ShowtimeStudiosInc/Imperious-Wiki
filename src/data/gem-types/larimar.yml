@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Cryokinesis
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Larimar can shape and control ice with fine precision, building detailed sculptures and structures. She can also

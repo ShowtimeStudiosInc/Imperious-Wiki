@@ -62,7 +62,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Elemental Affinity
-    tags: []
+    tags:
+      - Elements
     cost: null
     category: utility
     text: >-

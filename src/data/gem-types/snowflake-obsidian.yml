@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Ore Shaping
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Snowflake Obsidian can loosen, pull apart, and move soil packed with metal and ore, digging holes and trenches

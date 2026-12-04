@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Party Conjuring
-    tags: []
+    tags:
+      - Summoning
     cost: null
     text: Pezzottaite can summon heart-shaped checklist screens, streamers, confetti, and bright colored lights on the spot.
     moves:

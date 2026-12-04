@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Sap Manipulation
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: Amber can generate and control sap, drawn out of whatever weapon she has in her weapon slot.
     moves:
@@ -40,6 +41,7 @@ abilities:
     name: Flight
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       Amber can manifest bee wings made of sap from her gemstone. While flying, she counts as Far to anyone on the
@@ -47,7 +49,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Honey Manipulation
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Though not typical, most Ambers can learn to generate, control, and shape honey. Its moves and SP costs are set

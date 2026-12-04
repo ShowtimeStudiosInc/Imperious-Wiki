@@ -32,7 +32,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Shockwave Generation
-    tags: []
+    tags:
+      - Physical
     cost: null
     text: Topaz may learn to send out a burst of force from her body. Its moves and SP costs are set when it's unlocked.
     moves: []

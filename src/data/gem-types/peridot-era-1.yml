@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Ferrokinesis
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: Peridot can move and shape metal.
     moves:
@@ -42,7 +43,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Technopathy
-    tags: []
+    tags:
+      - Alteration
     cost: null
     text: Peridot may learn to talk to and interact with technology. Its moves and SP costs are set when it's unlocked.
     moves: []

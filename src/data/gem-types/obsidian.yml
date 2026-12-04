@@ -32,7 +32,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Lava Manipulation
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: Obsidian may learn to control and shape lava. Its moves and SP costs are set when it's unlocked.
     moves: []

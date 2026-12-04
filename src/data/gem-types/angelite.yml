@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Healing
-    tags: []
+    tags:
+      - Alteration
     cost: null
     text: >-
       Angelite can mend wounds and injuries on other gems, in a Med Bay or out on the battlefield. She can't mend

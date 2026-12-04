@@ -27,6 +27,7 @@ abilities:
     name: Heavy Blow
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       Wittichenite's sheer mass breaks through armor. Her <:Fight:1568035371974135940>FIGHTs ignore the target's DEF

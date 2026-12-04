@@ -257,6 +257,12 @@ for (const g of all) {
   if (g.geode) doc.status = [...doc.status, 'Geode'];
   if (ex.discontinued && !doc.status.includes('Discontinued')) doc.status = [...doc.status, 'Discontinued'];
   if (doc.status.includes('Discontinued') && !ex.faction) doc.faction = 'lost';
+  // Fill in a Class from extras.yml for abilities whose rank post doesn't tag one.
+  const CLASSES = ['Physical', 'Summoning', 'Visions', 'Shapeshifting', 'Enchantments', 'Alteration', 'Elements', 'Entropy'];
+  for (const ab of doc.abilities ?? []) {
+    const cls = ab.name && extras.abilityClasses?.[g.slug]?.[ab.name];
+    if (cls && !ab.tags.some((t) => CLASSES.includes(t))) ab.tags = [...ab.tags, cls];
+  }
   if (g.unparsed) console.warn('Unparsed lines in', g.slug, g.unparsed);
   if (g.unknownTags) console.warn('Unknown tags in', g.slug, g.unknownTags);
   for (const k of Object.keys(doc)) if (doc[k] === undefined) delete doc[k];

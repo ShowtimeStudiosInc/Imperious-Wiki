@@ -30,6 +30,7 @@ abilities:
     name: Hammerspace
     tags:
       - PASSIVE
+      - Alteration
     cost: null
     text: From her Pearl half. Equipping an item from her pocket space doesn't use her turn.
     moves: []
@@ -37,6 +38,7 @@ abilities:
     name: Hologram Projection
     tags:
       - 1 SP
+      - Summoning
     cost: 1
     category: utility
     text: From her Pearl half. One enemy who doesn't see through the image attacks it instead of its real target.

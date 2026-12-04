@@ -30,7 +30,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Sleep Inducement
-    tags: []
+    tags:
+      - Enchantments
     cost: null
     text: >-
       Milky Quartz may learn to make others feel drowsy or fall <:Asleep:1569712124043857941>Asleep a little easier. Its

@@ -20,7 +20,8 @@ stats: null
 abilities:
   - section: Signature Ability
     name: Silence Inducement
-    tags: []
+    tags:
+      - Enchantments
     cost: null
     text: From her Pyrope half.
     moves:
@@ -36,6 +37,7 @@ abilities:
     name: Levitation
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: From her Pyrope half. Ground traps and anything that targets the ground can't touch her.
     moves: []
@@ -43,6 +45,7 @@ abilities:
     name: Hammerspace
     tags:
       - PASSIVE
+      - Alteration
     cost: null
     text: From her Pearl half. Equipping an item from her pocket space doesn't use her turn.
     moves: []
@@ -50,6 +53,7 @@ abilities:
     name: Hologram Projection
     tags:
       - 1 SP
+      - Summoning
     cost: 1
     category: utility
     text: From her Pearl half. One enemy who doesn't see through the image attacks it instead of its real target.

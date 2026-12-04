@@ -25,7 +25,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Cryophrenia
-    tags: []
+    tags:
+      - Summoning
     cost: null
     text: >-
       Prasgoshenite can generate and shape her own psychic energy in two ways. Compressed, it forms crystal like
@@ -52,6 +53,7 @@ abilities:
     name: Technopathy
     tags:
       - PASSIVE
+      - Alteration
     cost: null
     text: >-
       Prasgoshenite may come to trust the gut feeling she gets when something is wrong with a machine. Most never

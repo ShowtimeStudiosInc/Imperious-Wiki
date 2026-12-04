@@ -25,7 +25,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Lava Manipulation
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: Yooperlite can call up and shape lava, powerful enough to reshape land on a large scale for terraforming work.
     moves:
@@ -39,6 +40,7 @@ abilities:
     name: Bioluminescence
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       Yooperlite's body makes its own light. While she's in the party, total darkness counts as dim for the Star Gauge,

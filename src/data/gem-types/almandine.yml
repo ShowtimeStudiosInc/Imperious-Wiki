@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Psychokinesis
-    tags: []
+    tags:
+      - Alteration
     cost: null
     text: >-
       Almandine can move debris and rearrange her surroundings with her mind, sense where survivors are and how they are
@@ -41,7 +42,8 @@ abilities:
           <:Stuck:1569710918638510141>Stuck.
   - section: Latent Ability
     name: Fire Generation
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Almandine may learn to create and control small fires with focus, or reignite a dying one, mostly to stop fires

@@ -35,7 +35,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Liquid Storage
-    tags: []
+    tags:
+      - Physical
     cost: null
     text: >-
       Cactus Quartz may learn to store small amounts of water, or any liquid that's needed, inside her form for later.

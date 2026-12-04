@@ -26,6 +26,7 @@ abilities:
     name: Prism
     tags:
       - PASSIVE
+      - Alteration
     cost: null
     text: >-
       Every Quartz in the United Frontier starts out as a Clear Quartz, colorless and unshaped. As they grow and settle

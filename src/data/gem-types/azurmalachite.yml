@@ -49,6 +49,7 @@ abilities:
     tags:
       - PASSIVE
       - Limited
+      - Physical
     cost: null
     text: Azurmalachite can fly without wings. While flying, she counts as Far to anyone on the ground.
     moves: []

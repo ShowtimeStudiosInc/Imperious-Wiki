@@ -26,6 +26,7 @@ abilities:
     name: Lie Detection
     tags:
       - PASSIVE
+      - Visions
     cost: null
     text: >-
       Kyanite can naturally tell when a gem is lying or telling the truth. <:Act:1568035453842751618>ACTs that try to

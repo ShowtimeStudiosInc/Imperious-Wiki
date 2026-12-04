@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Fear Inducement
-    tags: []
+    tags:
+      - Enchantments
     cost: null
     text: Emerald can expel a terrifying aura that instantly makes troops fall back in line.
     moves:

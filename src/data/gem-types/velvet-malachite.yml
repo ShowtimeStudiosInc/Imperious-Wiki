@@ -22,6 +22,7 @@ abilities:
     name: Feline Agility
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       From her Catseye half. Velvet Malachite is agile and extremely flexible, bending and twisting her form in unusual
@@ -30,7 +31,8 @@ abilities:
     moves: []
   - section: Signature Ability
     name: Geokinesis
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       From her Malachite half. Velvet Malachite can control and shape dirt, stone, and rock, letting her open or close a
@@ -46,6 +48,7 @@ abilities:
     name: Toxin Absorption
     tags:
       - 1 SP
+      - Alteration
     cost: 1
     category: utility
     text: >-
@@ -56,6 +59,7 @@ abilities:
     name: Pounce
     tags:
       - 3 SP
+      - Physical
     cost: 3
     category: mobility
     text: >-

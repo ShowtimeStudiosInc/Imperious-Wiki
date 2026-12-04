@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Electrokinesis
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Indicolite can't make her own electricity like Silver can, but she can pull current out of one source and move it

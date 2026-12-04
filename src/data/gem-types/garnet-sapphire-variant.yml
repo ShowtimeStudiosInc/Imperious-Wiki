@@ -20,7 +20,8 @@ stats: null
 abilities:
   - section: Signature Ability
     name: Clairvoyance
-    tags: []
+    tags:
+      - Visions
     cost: null
     text: >-
       From her Sapphire half. Garnet sees glimpses of the future, helping her predict an opponent's next move in a
@@ -39,6 +40,7 @@ abilities:
     name: Thermal Manipulation
     tags:
       - PASSIVE
+      - Elements
     cost: null
     text: >-
       Merged from both halves: Ruby's heat and Sapphire's cold. Each hit of her <:Fight:1568035371974135940>FIGHTs deals

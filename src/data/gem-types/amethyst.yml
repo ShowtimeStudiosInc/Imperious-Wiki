@@ -30,7 +30,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Fire Generation
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: Amethyst may learn to create a small amount of purple fire. Its moves and SP costs are set when it's unlocked.
     moves: []

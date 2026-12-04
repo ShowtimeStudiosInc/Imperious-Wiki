@@ -32,6 +32,7 @@ abilities:
     name: Serene Presence
     tags:
       - PASSIVE
+      - Enchantments
     cost: null
     text: >-
       Astrophyllite may learn to give off an aura that eases the nerves of those around her.

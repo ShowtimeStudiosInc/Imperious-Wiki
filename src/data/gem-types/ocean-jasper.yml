@@ -34,6 +34,7 @@ abilities:
     name: Tide Sense
     tags:
       - PASSIVE
+      - Visions
     cost: null
     text: Ocean Jasper may learn to feel when nearby water is about to rise or fall, long before anyone can see it.
     moves: []

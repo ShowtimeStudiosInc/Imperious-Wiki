@@ -27,6 +27,7 @@ abilities:
     name: Bioluminescence
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       Spodumene is one of the few gem-types whose body makes its own light, mostly from the bulbs on her head. While
@@ -43,6 +44,7 @@ abilities:
     name: Pleochroism
     tags:
       - PASSIVE
+      - Alteration
     cost: null
     text: >-
       Spodumene may learn to make her colors change with every angle she's seen from, which makes her hard to track

@@ -30,7 +30,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Spark Generation
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Flint may learn to strike sparks from her own body, bright enough to signal Steels across a sector when its comms

@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Geokinesis
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Malachite can control and shape dirt, stone, and rock, letting her build up land for kindergartens and other
@@ -40,6 +41,7 @@ abilities:
     name: Toxin Absorption
     tags:
       - 1 SP
+      - Alteration
     cost: 1
     category: utility
     text: >-

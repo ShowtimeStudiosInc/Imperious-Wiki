@@ -26,6 +26,7 @@ abilities:
     name: Damage Transferal
     tags:
       - 2 SP
+      - Enchantments
     cost: 2
     category: defensive
     text: >-
@@ -36,6 +37,7 @@ abilities:
     name: Fear Immunity
     tags:
       - PASSIVE
+      - Enchantments
     cost: null
     text: >-
       Black Tourmaline may learn to fill nearby allies with hope just by standing close. Allies Near her can't be

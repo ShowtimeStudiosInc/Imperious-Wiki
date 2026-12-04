@@ -26,6 +26,7 @@ abilities:
     name: pH Reader
     tags:
       - PASSIVE
+      - Visions
     cost: null
     text: >-
       Orange Spodumene eats plant life to read the soil it grew in, giving her a better idea of the environment she's
@@ -43,6 +44,7 @@ abilities:
     name: Acid Spit
     tags:
       - 2 SP
+      - Elements
     cost: 2
     category: offensive
     text: >-

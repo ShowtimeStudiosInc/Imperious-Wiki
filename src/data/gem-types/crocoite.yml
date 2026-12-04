@@ -44,7 +44,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Zoolingualism
-    tags: []
+    tags:
+      - Visions
     cost: null
     text: >-
       Crocoite may learn to understand wildlife and make herself understood by it. Its moves and SP costs are set when

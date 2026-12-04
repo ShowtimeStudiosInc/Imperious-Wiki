@@ -34,6 +34,7 @@ abilities:
     name: Enhanced Stamina
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: Strawberry Quartz may learn to run for very long distances without slowing down.
     moves: []

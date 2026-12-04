@@ -32,6 +32,7 @@ abilities:
     name: Echolocation
     tags:
       - PASSIVE
+      - Visions
     cost: null
     text: Zebra Jasper may learn to sense her surroundings through sound, even without seeing them clearly.
     moves: []

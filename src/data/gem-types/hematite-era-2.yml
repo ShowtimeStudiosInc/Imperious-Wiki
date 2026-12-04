@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Memory Manipulation
-    tags: []
+    tags:
+      - Enchantments
     cost: null
     text: Hematite can remove memories and emotions from a gem when needed.
     moves:

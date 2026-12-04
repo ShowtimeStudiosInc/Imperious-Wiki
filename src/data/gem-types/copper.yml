@@ -26,6 +26,7 @@ abilities:
     name: Electrical Conduction
     tags:
       - PASSIVE
+      - Elements
     cost: null
     text: >-
       Copper can pass electricity through her body without harm, letting her power up dead or inactive gem tech by

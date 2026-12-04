@@ -25,7 +25,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Prismatic Channel
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: Rainbow Quartz can channel energy through any element, adapting her abilities to whatever the moment needs.
     moves:

@@ -26,6 +26,7 @@ abilities:
     name: Detailed
     tags:
       - PASSIVE
+      - Visions
     cost: null
     text: >-
       Labradorites have a keen eye, being able to notice or fill in details that the average gem wouldn't notice! This

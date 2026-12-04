@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Hologram Projection
-    tags: []
+    tags:
+      - Summoning
     cost: null
     text: >-
       Rhodochrosite can create holographic outfits, mannequins of any gem-type to design on, and analyze a gem's look to

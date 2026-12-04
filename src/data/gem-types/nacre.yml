@@ -24,7 +24,8 @@ stats:
 abilities:
   - section: Signature Ability
     name: Life Creation
-    tags: []
+    tags:
+      - Summoning
     cost: null
     text: >-
       Nacre can create Pearls, one of the only gems besides a Diamond who can make new life. This happens in the Reef,
@@ -32,7 +33,8 @@ abilities:
     moves: []
   - section: Signature Ability
     name: Pearl Restoration
-    tags: []
+    tags:
+      - Alteration
     cost: null
     text: >-
       Nacre can repair the Pearls she has created, along with Pearls other Nacre have made, on the go. As a last resort,

@@ -34,6 +34,7 @@ abilities:
     name: Structural Analysis
     tags:
       - PASSIVE
+      - Visions
     cost: null
     text: >-
       Bronze may learn to see the failure point of any structure at a glance. Once she has, her party's hits on

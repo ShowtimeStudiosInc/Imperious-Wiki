@@ -27,6 +27,7 @@ abilities:
     name: Bioluminescence
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       Scapolite is one of the few gem-types whose body makes its own light. While she's in the party, total darkness

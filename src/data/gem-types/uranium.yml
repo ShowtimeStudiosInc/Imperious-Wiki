@@ -38,6 +38,7 @@ abilities:
     name: Color Shift
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: Uranium look gray in most light, but glow neon green in the dark or under ultraviolet light.
     moves: []
@@ -45,6 +46,7 @@ abilities:
     name: Radiogoop
     tags:
       - PASSIVE
+      - Elements
     cost: null
     text: >-
       Some Uranium have radioactive fluids, a neon green slime that sticks to whatever it hits. A target it sticks to
@@ -53,7 +55,8 @@ abilities:
     moves: []
   - section: Latent Ability
     name: Nuclear Power
-    tags: []
+    tags:
+      - Elements
     cost: null
     text: >-
       Some Uranium can power machines just by touching them, for as long as they keep contact or until the battery is

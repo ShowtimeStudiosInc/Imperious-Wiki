@@ -26,6 +26,7 @@ abilities:
     name: Supernatural Speed
     tags:
       - PASSIVE
+      - Physical
     cost: null
     text: >-
       Tivcral can stop almost instantly no matter how fast she was going, and air resistance never slows her down. Since
@@ -36,6 +37,7 @@ abilities:
     name: Gearshift
     tags:
       - 1 SP
+      - Physical
     cost: 1
     category: buff
     text: >-

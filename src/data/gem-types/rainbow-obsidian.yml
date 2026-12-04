@@ -27,6 +27,7 @@ abilities:
     name: Prismatic Edge
     tags:
       - PASSIVE
+      - Elements
     cost: null
     text: >-
       At the start of each of her turns, Rainbow Obsidian chooses an element. Her <:Fight:1568035371974135940>FIGHTs
