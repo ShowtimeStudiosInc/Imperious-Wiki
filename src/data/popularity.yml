@@ -64,7 +64,7 @@ deity:
       servants: -4.5
 ruling:
   - slug: saturn-light
-    score: 77
+    score: 76
     previous: 78
     votes: 38358
     groups:
@@ -123,7 +123,7 @@ regents:
       servants: -0.6
   - slug: tethys
     score: 57
-    previous: 40
+    previous: 42
     votes: 2152
     groups:
       workers: 0.3
@@ -131,7 +131,7 @@ regents:
       aristocrats: 0.3
       servants: -3.7
   - slug: reina
-    score: 59
+    score: 58
     previous: 58
     votes: 10690
     groups:
@@ -153,7 +153,7 @@ regents:
     previous: 54
     votes: 6389
     groups:
-      workers: 5.4
+      workers: 5.3
       soldiers: -3.9
       aristocrats: -0.9
       servants: -4.9
@@ -336,8 +336,18 @@ earlier_news:
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
   - date: '2026-12-04'
+    who: reina
+    change: -1
+    kind: small
+    text: Reina and Saturn were seen arguing in a hallway. The story gets bigger every time someone retells it.
+  - date: '2026-12-04'
+    who: saturn-light
+    change: -1
+    kind: small
+    text: 'Also part of this: Reina and Saturn were seen arguing in a hallway. The story gets bigger every time someone retells it.'
+  - date: '2026-12-04'
     who: tethys
-    change: +1
+    change: 1
     kind: small
     text: Gems say Tethys's office has been answering messages the same day. Nobody is sure what changed.
   - date: '2026-12-04'
