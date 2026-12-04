@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "court-supplies",
    "law-backed",
    "game-show-mention",
    "off-color-reported",
@@ -20,8 +21,7 @@
    "gift-returned",
    "worst-dressed",
    "pearl-complaint",
-   "reassigned-story",
-   "antton-prank"
+   "reassigned-story"
   ],
   "big": [
    "regent-summit",
@@ -33,26 +33,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1795739304441,
-   "scores": {
-    "alpha-black": 48,
-    "epsilon-blue": 71,
-    "theta-gold": 53,
-    "saturn-light": 78,
-    "nightshade-violet": 62,
-    "maroon-red": 63,
-    "bi-colored-kandy": 70,
-    "antton": 71,
-    "florentino": 70,
-    "tethys": 41,
-    "reina": 61,
-    "magda": 62,
-    "law": 56,
-    "ordr": 56,
-    "dante": 44
-   }
-  },
   {
    "t": 1795746504441,
    "scores": {
@@ -1564,6 +1544,28 @@
     "cotton": 53,
     "dante": 43
    }
+  },
+  {
+   "t": 1796356610419,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 73,
+    "theta-gold": 51,
+    "saturn-light": 77,
+    "nightshade-violet": 56,
+    "maroon-red": 59,
+    "bi-colored-kandy": 71,
+    "antton": 59,
+    "florentino": 70,
+    "tethys": 56,
+    "reina": 61,
+    "magda": 66,
+    "law": 60,
+    "ordr": 60,
+    "cece": 55,
+    "cotton": 53,
+    "dante": 43
+   }
   }
  ],
  "lastMedium": 1796298957466,
@@ -1583,7 +1585,7 @@
   "tv:crystal-hour/2026-12-03-it-had-pockets",
   "tv:spectator-cut/2026-12-03-the-madam-gold-special"
  ],
- "lastRun": 1796349393778,
+ "lastRun": 1796356610419,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1644,7 +1646,8 @@
    "dante-rumor": 1796262957466
   },
   "epsilon-blue": {
-   "quit-loudly": 1796086794801
+   "quit-loudly": 1796086794801,
+   "court-supplies": 1796356610419
   },
   "nightshade-violet": {
    "warp-delay": 1796093994801
