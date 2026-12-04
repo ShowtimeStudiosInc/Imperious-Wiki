@@ -141,7 +141,7 @@ regents:
       servants: -2.9
   - slug: magda
     score: 66
-    previous: 62
+    previous: 63
     votes: 9755
     groups:
       workers: -4.3
@@ -153,7 +153,7 @@ regents:
     previous: 54
     votes: 6389
     groups:
-      workers: 5.8
+      workers: 5.7
       soldiers: -3.9
       aristocrats: -0.9
       servants: -4.9
@@ -167,7 +167,7 @@ regents:
       aristocrats: -1.8
       servants: -1.8
   - slug: cece
-    score: 55
+    score: 54
     previous: 56
     votes: 3120
     groups:
@@ -336,8 +336,13 @@ earlier_news:
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
   - date: '2026-12-04'
+    who: cece
+    change: -1
+    kind: small
+    text: Gems say messages sent to Cece's office take weeks to get an answer.
+  - date: '2026-12-04'
     who: theta-gold
-    change: +1
+    change: 1
     kind: small
     text: Theta's production numbers came out, and they beat last cycle. Most of the credit is going to the workers in Canopus Reach.
   - date: '2026-12-04'
