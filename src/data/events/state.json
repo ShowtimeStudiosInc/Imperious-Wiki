@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "fake-quote-kind",
    "reina-couch",
    "slow-reply",
    "theta-numbers",
@@ -20,8 +21,7 @@
    "song",
    "dante-rumor",
    "alpha-old-gem",
-   "kandy-dig-find",
-   "confusing-rule"
+   "kandy-dig-find"
   ],
   "big": [
    "regent-summit",
@@ -33,26 +33,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1795774372211,
-   "scores": {
-    "alpha-black": 48,
-    "epsilon-blue": 73,
-    "theta-gold": 53,
-    "saturn-light": 78,
-    "nightshade-violet": 62,
-    "maroon-red": 63,
-    "bi-colored-kandy": 70,
-    "antton": 71,
-    "florentino": 70,
-    "tethys": 40,
-    "reina": 61,
-    "magda": 63,
-    "law": 54,
-    "ordr": 56,
-    "dante": 44
-   }
-  },
   {
    "t": 1795781572211,
    "scores": {
@@ -1594,6 +1574,28 @@
     "cotton": 53,
     "dante": 43
    }
+  },
+  {
+   "t": 1796392810618,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 73,
+    "theta-gold": 54,
+    "saturn-light": 77,
+    "nightshade-violet": 56,
+    "maroon-red": 59,
+    "bi-colored-kandy": 71,
+    "antton": 59,
+    "florentino": 70,
+    "tethys": 56,
+    "reina": 59,
+    "magda": 66,
+    "law": 60,
+    "ordr": 60,
+    "cece": 54,
+    "cotton": 53,
+    "dante": 44
+   }
   }
  ],
  "lastMedium": 1796298957466,
@@ -1613,7 +1615,7 @@
   "tv:crystal-hour/2026-12-03-it-had-pockets",
   "tv:spectator-cut/2026-12-03-the-madam-gold-special"
  ],
- "lastRun": 1796385609931,
+ "lastRun": 1796392810618,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1671,7 +1673,8 @@
   },
   "dante": {
    "dante-feared": 1796079594801,
-   "dante-rumor": 1796262957466
+   "dante-rumor": 1796262957466,
+   "fake-quote-kind": 1796392810618
   },
   "epsilon-blue": {
    "quit-loudly": 1796086794801,

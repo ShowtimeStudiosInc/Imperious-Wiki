@@ -132,7 +132,7 @@ regents:
       servants: -3.7
   - slug: reina
     score: 59
-    previous: 61
+    previous: 60
     votes: 10690
     groups:
       workers: 2.1
@@ -153,7 +153,7 @@ regents:
     previous: 54
     votes: 6389
     groups:
-      workers: 5.6
+      workers: 5.5
       soldiers: -3.9
       aristocrats: -0.9
       servants: -4.9
@@ -185,7 +185,7 @@ regents:
       aristocrats: 1.8
       servants: 2.8
   - slug: dante
-    score: 43
+    score: 44
     previous: 44
     votes: 951
     groups:
@@ -335,6 +335,11 @@ earlier_news:
         change: 2
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
+  - date: '2026-12-04'
+    who: dante
+    change: +1
+    kind: small
+    text: Gems are passing around a quote from Dante that Dante never actually said. It makes them sound kind, so nobody is correcting it.
   - date: '2026-12-04'
     who: reina
     change: -2
