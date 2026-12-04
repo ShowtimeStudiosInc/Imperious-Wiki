@@ -1,0 +1,390 @@
+---
+/**
+ * The Ability Browser: every Gem-Type's Signature, Latent, Fusion and ACT Bonus abilities, grouped by Class and
+ * Rating, with their moves. Built straight from src/data/gem-types, so new abilities show up on the next build.
+ * Links: ?q=water&class=Elements&rating=Base&section=Signature&faction=gempire open the page already filtered.
+ */
+import Site from '../layouts/Site.astro';
+import GemIcon from '../components/GemIcon.astro';
+import { getGems, fullName, rich, url, RANKS, FACTION_LABEL } from '../lib/gems';
+
+const gems = await getGems();
+
+const CLASSES = [
+  { name: 'Physical', color: '#ff8a5c', note: 'Strength, speed and the body itself' },
+  { name: 'Elements', color: '#5cc8ff', note: 'Water, fire, ice, light, darkness and the like' },
+  { name: 'Alteration', color: '#b69cff', note: 'Changing space, matter or what something is' },
+  { name: 'Visions', color: '#ffd166', note: 'Seeing, sensing and knowing' },
+  { name: 'Enchantments', color: '#ff7ac6', note: 'Oaths, auras and effects laid on others' },
+  { name: 'Summoning', color: '#7fe0a8', note: 'Calling up copies, constructs and helpers' },
+  { name: 'Shapeshifting', color: '#e6a3ff', note: 'Changing form' },
+  { name: 'Entropy', color: '#ff5a6e', note: 'Decay, breaking down and ending things' },
+];
+const RATINGS = ['Limited', 'Minor', 'Base', 'Enhanced', 'Advanced', 'Perfect'];
+const SECTIONS = [
+  { key: 'Signature', label: 'Signature' },
+  { key: 'Latent', label: 'Latent' },
+  { key: 'Fusion', label: 'Fusion' },
+  { key: 'ACT', label: 'ACT Bonus' },
+];
+const sectionKey = (s: string) => (s.startsWith('Signature') ? 'Signature' : s.startsWith('Latent') ? 'Latent' : s.startsWith('ACT') ? 'ACT' : s.startsWith('Fusion') ? 'Fusion' : 'Signature');
+const costOf = (tags: string[], cost: number | null | undefined) => {
+  if (cost != null) return `${cost} SP`;
+  const t = tags.find((x) => /SP$/.test(x) || x === 'Varies');
+  return t ?? null;
+};
+
+type Row = {
+  id: string; name: string; inherited: boolean; section: string; sec: string; rating: string | null; cls: string | null;
+  passive: boolean; reaction: boolean; cost: string | null; text: string;
+  moves: { name: string | null; cost: string | null; text: string; tags: string[] }[];
+  gem: (typeof gems)[number];
+};
+const rows: Row[] = [];
+for (const g of gems) {
+  g.abilities.forEach((a, i) => {
+    const tags = a.tags ?? [];
+    rows.push({
+      id: `${g.slug}-${i}`,
+      name: a.name ?? (sectionKey(a.section) === 'ACT' ? 'ACT Bonus from her halves' : 'Carried over from her halves'),
+      inherited: !a.name,
+      section: a.section,
+      sec: sectionKey(a.section),
+      rating: RATINGS.find((r) => tags.includes(r)) ?? null,
+      cls: CLASSES.find((c) => tags.includes(c.name))?.name ?? null,
+      passive: tags.includes('PASSIVE'),
+      reaction: tags.includes('REACTION'),
+      cost: costOf(tags, a.cost),
+      text: a.text,
+      moves: (a.moves ?? []).map((m) => ({ name: m.name, cost: costOf(m.tags ?? [], m.cost), text: m.text, tags: m.tags ?? [] })),
+      gem: g,
+    });
+  });
+}
+rows.sort((a, b) => Number(a.inherited) - Number(b.inherited) || a.name.localeCompare(b.name));
+
+const count = (f: (r: Row) => boolean) => rows.filter(f).length;
+const totalMoves = rows.reduce((n, r) => n + r.moves.length, 0);
+const colorOf = (cls: string | null) => CLASSES.find((c) => c.name === cls)?.color ?? '#9aa3c4';
+const factions = [...new Set(gems.map((g) => g.faction))];
+const search = (r: Row) => [r.name, r.text, r.gem.name, fullName(r.gem), r.section, r.cls ?? '', r.rating ?? '', ...r.moves.flatMap((m) => [m.name ?? '', m.text])].join(' ').toLowerCase();
+---
+<Site title="Ability Browser" description="Every Gem-Type ability on the wiki, sorted by Class and Rating, with all of their moves.">
+  <main class="ab">
+    <header class="masthead">
+      <div class="mh-text">
+        <p class="kicker">Gem-Types · Powers</p>
+        <h1>Ability Browser</h1>
+        <p class="sub">Every Signature, Latent, Fusion and ACT Bonus ability on the wiki, with its moves. Pick a Class or a Rating to see what's out there, or search for a power by name or effect.</p>
+      </div>
+      <dl class="tally">
+        <div><dt>Abilities</dt><dd>{rows.length}</dd></div>
+        <div><dt>Moves</dt><dd>{totalMoves}</dd></div>
+        <div><dt>Gem-Types</dt><dd>{new Set(rows.map((r) => r.gem.slug)).size}</dd></div>
+      </dl>
+    </header>
+
+    <nav class="classes" aria-label="Class">
+      <button type="button" class="cl on" data-class="" style="--c:#eef3ff">
+        <span class="cl-n">All Classes</span><b>{rows.length}</b>
+      </button>
+      {CLASSES.map((c) => (
+        <button type="button" class="cl" data-class={c.name} style={`--c:${c.color}`} title={c.note}>
+          <span class="cl-n">{c.name}</span><b>{count((r) => r.cls === c.name)}</b>
+          <span class="cl-note">{c.note}</span>
+        </button>
+      ))}
+      <button type="button" class="cl" data-class="none" style="--c:#9aa3c4" title="Abilities from before the rebuild, ACT Bonuses, and anything not given a Class yet">
+        <span class="cl-n">No Class yet</span><b>{count((r) => !r.cls)}</b>
+        <span class="cl-note">ACT Bonuses and older entries</span>
+      </button>
+    </nav>
+
+    <div class="console">
+      <aside class="rail" aria-label="Filters">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><line x1="16.5" y1="16.5" x2="21" y2="21" /></svg>
+          <input id="q" type="search" placeholder="Search powers, moves, Gem-Types" autocomplete="off" />
+        </label>
+
+        <p class="rail-h">Type</p>
+        <div class="pills" id="sec" role="group" aria-label="Type">
+          <button type="button" class="on" data-v="">All</button>
+          {SECTIONS.map((s) => <button type="button" data-v={s.key}>{s.label} <b>{count((r) => r.sec === s.key)}</b></button>)}
+        </div>
+
+        <p class="rail-h">Rating</p>
+        <div class="ladder" id="rating" role="group" aria-label="Rating">
+          <button type="button" class="on" data-v="">Any</button>
+          {RATINGS.map((r, i) => (
+            <button type="button" data-v={r} style={`--lv:${i + 1}`}>
+              <span class="pips" aria-hidden="true">{RATINGS.map((_, j) => <i class={j <= i ? 'f' : ''} />)}</span>
+              {r} <b>{count((x) => x.rating === r)}</b>
+            </button>
+          ))}
+        </div>
+
+        <p class="rail-h">Faction</p>
+        <select id="faction" aria-label="Faction">
+          <option value="">Every faction</option>
+          {factions.map((f) => <option value={f}>{FACTION_LABEL[f] ?? f}</option>)}
+        </select>
+
+        <p class="rail-h">Sort</p>
+        <select id="sort" aria-label="Sort">
+          <option value="name">Ability name</option>
+          <option value="gem">Gem-Type</option>
+          <option value="rating">Rating, highest first</option>
+          <option value="moves">Most moves</option>
+        </select>
+
+        <label class="check"><input id="passive" type="checkbox" /> Passive only</label>
+        <label class="check"><input id="hasmoves" type="checkbox" /> Has moves</label>
+        <button type="button" id="reset" class="reset">Clear filters</button>
+        <p class="help">Abilities from a Gem-Type only work for that Gem-Type. For a power of your own, see <a href={url('/rules/abilities/')}>the Abilities rules</a>, or copy lines in sheet format from the <a href={url('/dictionary/')}>Dictionary</a>.</p>
+      </aside>
+
+      <section aria-live="polite">
+        <p class="status" id="status"></p>
+        <div class="grid" id="grid">
+          {rows.map((r) => (
+            <article
+              class="card"
+              style={`--c:${colorOf(r.cls)}`}
+              data-sec={r.sec}
+              data-class={r.cls ?? 'none'}
+              data-rating={r.rating ?? ''}
+              data-rlv={r.rating ? RATINGS.indexOf(r.rating) + 1 : 0}
+              data-faction={r.gem.faction}
+              data-passive={r.passive ? '1' : ''}
+              data-moves={r.moves.length}
+              data-name={r.name.toLowerCase()}
+              data-inh={r.inherited ? '1' : '0'}
+              data-gem={fullName(r.gem).toLowerCase()}
+              data-s={search(r)}
+            >
+              <header>
+                <a class="who" href={url(`/gem-types/${r.gem.slug}/`)}>
+                  <GemIcon name={r.gem.name} fusion={r.gem.kind === 'fusion'} size={30} gemstone={r.gem.gemstone} question={false} />
+                  <span>
+                    <span class="gname">{fullName(r.gem)}</span>
+                    <span class="gmeta">{r.gem.rank ? `Rank ${r.gem.rank} · ${RANKS[r.gem.rank]?.name ?? ''}` : FACTION_LABEL[r.gem.faction] ?? r.gem.faction}</span>
+                  </span>
+                </a>
+                <span class="sec">{r.section}</span>
+              </header>
+              <h3 class:list={{ inh: r.inherited }}>{r.name}</h3>
+              <p class="badges">
+                {r.rating && <span class="b rate" title="Rating">{r.rating}</span>}
+                {r.cls && <span class="b cls" title="Class">{r.cls}</span>}
+                {r.passive && <span class="b pas">Passive</span>}
+                {r.reaction && <span class="b pas">Reaction</span>}
+                {r.cost && <span class="b sp">{r.cost}</span>}
+              </p>
+              <div class="txt"><p set:html={rich(r.text)} /></div>
+              {r.moves.length > 0 && (
+                <details class="moves" open={r.moves.length <= 2}>
+                  <summary>{r.moves.length} {r.moves.length === 1 ? 'move' : 'moves'}</summary>
+                  <ul>
+                    {r.moves.map((m) => (
+                      <li>
+                        <p class="mv-h"><strong>{m.name}</strong>{m.cost && <span class="mv-sp">{m.cost}</span>}{m.tags.includes('REACTION') && <span class="mv-sp">Reaction</span>}</p>
+                        <p class="mv-t" set:html={rich(m.text)} />
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </article>
+          ))}
+        </div>
+        <p class="empty" id="empty" hidden>No abilities match. Try clearing a filter.</p>
+      </section>
+    </div>
+  </main>
+</Site>
+
+<script>
+  const $ = (s: string) => document.querySelector(s) as HTMLElement;
+  const grid = $('#grid');
+  const cards = [...grid.querySelectorAll<HTMLElement>('.card')];
+  const q = $('#q') as HTMLInputElement;
+  const faction = $('#faction') as HTMLSelectElement;
+  const sort = $('#sort') as HTMLSelectElement;
+  const passive = $('#passive') as HTMLInputElement;
+  const hasmoves = $('#hasmoves') as HTMLInputElement;
+  const state = { cls: '', sec: '', rating: '' };
+
+  const pick = (group: Element | null, attr: string, v: string) => {
+    group?.querySelectorAll<HTMLElement>(`[${attr}]`).forEach((b) => b.classList.toggle('on', (b.getAttribute(attr) ?? '') === v));
+  };
+
+  function apply(push = true) {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const c of cards) {
+      const d = c.dataset;
+      const ok =
+        (!state.cls || d.class === state.cls) &&
+        (!state.sec || d.sec === state.sec) &&
+        (!state.rating || d.rating === state.rating) &&
+        (!faction.value || d.faction === faction.value) &&
+        (!passive.checked || d.passive === '1') &&
+        (!hasmoves.checked || Number(d.moves) > 0) &&
+        words.every((w) => d.s!.includes(w));
+      c.hidden = !ok;
+      if (ok) shown++;
+    }
+    const by: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+      name: (a, b) => a.dataset.name!.localeCompare(b.dataset.name!),
+      gem: (a, b) => a.dataset.gem!.localeCompare(b.dataset.gem!) || a.dataset.name!.localeCompare(b.dataset.name!),
+      rating: (a, b) => Number(b.dataset.rlv) - Number(a.dataset.rlv) || a.dataset.name!.localeCompare(b.dataset.name!),
+      moves: (a, b) => Number(b.dataset.moves) - Number(a.dataset.moves) || a.dataset.name!.localeCompare(b.dataset.name!),
+    };
+    const inh = (c: HTMLElement) => Number(c.dataset.inh);
+    [...cards].sort((a, b) => inh(a) - inh(b) || by[sort.value](a, b)).forEach((c) => grid.appendChild(c));
+    $('#status').textContent = `${shown} ${shown === 1 ? 'ability' : 'abilities'}`;
+    $('#empty').hidden = shown > 0;
+    if (push) {
+      const p = new URLSearchParams();
+      if (q.value.trim()) p.set('q', q.value.trim());
+      if (state.cls) p.set('class', state.cls);
+      if (state.sec) p.set('section', state.sec);
+      if (state.rating) p.set('rating', state.rating);
+      if (faction.value) p.set('faction', faction.value);
+      if (sort.value !== 'name') p.set('sort', sort.value);
+      if (passive.checked) p.set('passive', '1');
+      if (hasmoves.checked) p.set('moves', '1');
+      history.replaceState(null, '', `${location.pathname}${p.size ? '?' + p : ''}`);
+    }
+  }
+
+  document.querySelector('.classes')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-class]');
+    if (!b) return;
+    state.cls = b.dataset.class ?? '';
+    pick(document.querySelector('.classes'), 'data-class', state.cls);
+    apply();
+  });
+  for (const [id, key] of [['#sec', 'sec'], ['#rating', 'rating']] as const) {
+    $(id).addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-v]');
+      if (!b) return;
+      state[key] = b.dataset.v ?? '';
+      pick($(id), 'data-v', state[key]);
+      apply();
+    });
+  }
+  q.addEventListener('input', () => apply());
+  [faction, sort, passive, hasmoves].forEach((el) => el.addEventListener('change', () => apply()));
+  $('#reset').addEventListener('click', () => {
+    Object.assign(state, { cls: '', sec: '', rating: '' });
+    q.value = ''; faction.value = ''; sort.value = 'name'; passive.checked = false; hasmoves.checked = false;
+    pick(document.querySelector('.classes'), 'data-class', '');
+    pick($('#sec'), 'data-v', ''); pick($('#rating'), 'data-v', '');
+    apply();
+  });
+
+  const p = new URLSearchParams(location.search);
+  q.value = p.get('q') ?? '';
+  state.cls = p.get('class') ?? '';
+  state.sec = p.get('section') ?? '';
+  state.rating = p.get('rating') ?? '';
+  faction.value = p.get('faction') ?? '';
+  sort.value = p.get('sort') ?? 'name';
+  passive.checked = p.get('passive') === '1';
+  hasmoves.checked = p.get('moves') === '1';
+  pick(document.querySelector('.classes'), 'data-class', state.cls);
+  pick($('#sec'), 'data-v', state.sec);
+  pick($('#rating'), 'data-v', state.rating);
+  apply(false);
+</script>
+
+<style>
+  .ab { max-width: 1280px; margin: 0 auto; padding: 28px 22px 80px; }
+  .masthead { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding: 30px 32px; margin-bottom: 16px; overflow: hidden;
+    border: 1px solid rgba(182, 156, 255, 0.35); border-radius: 14px;
+    background: radial-gradient(50% 140% at 0% 0%, rgba(255, 138, 92, 0.16), transparent 60%), radial-gradient(50% 140% at 100% 100%, rgba(92, 200, 255, 0.14), transparent 60%), linear-gradient(160deg, #15102a, #0a0918); }
+  .kicker { margin: 0 0 8px; font: 600 11px/1 var(--sans); letter-spacing: 0.3em; text-transform: uppercase; color: #c9b8ff; }
+  .masthead h1 { margin: 0 0 8px; font: 400 clamp(2rem, 4.5vw, 2.8rem)/1.1 var(--serif); color: #f3eeff; }
+  .sub { margin: 0; max-width: 62ch; color: #c2bcdc; }
+  .tally { display: flex; gap: 10px; margin: 0; }
+  .tally div { min-width: 92px; padding: 10px 14px; border: 1px solid rgba(182, 156, 255, 0.3); border-radius: 8px; background: rgba(5, 4, 16, 0.6); }
+  .tally dt { font: 600 10px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: #9a92bf; }
+  .tally dd { margin: 6px 0 0; font: 600 1.5rem/1 var(--sans); color: #e6dcff; font-variant-numeric: tabular-nums; }
+
+  .classes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 20px; }
+  .cl { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 8px; padding: 10px 12px 10px 14px; text-align: left; cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 9px; background: rgba(14, 10, 28, 0.85); color: #e9e4fa; font: inherit; overflow: hidden; }
+  .cl::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--c); }
+  .cl-n { font: 600 0.9rem/1.2 var(--sans); }
+  .cl b { font: 600 0.95rem/1 var(--sans); color: var(--c); font-variant-numeric: tabular-nums; }
+  .cl-note { grid-column: 1 / -1; font-size: 0.72rem; line-height: 1.35; color: var(--muted); }
+  .cl:hover { border-color: color-mix(in srgb, var(--c) 45%, transparent); }
+  .cl.on { border-color: var(--c); background: linear-gradient(180deg, color-mix(in srgb, var(--c) 18%, #0e0a1c), #0e0a1c); }
+
+  .console { display: grid; grid-template-columns: 250px 1fr; gap: 22px; align-items: start; }
+  .rail, .rail :global(*) { box-sizing: border-box; min-width: 0; }
+  .rail { position: sticky; top: 70px; display: grid; gap: 8px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: rgba(12, 9, 26, 0.8); }
+  .search { display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid rgba(182, 156, 255, 0.35); border-radius: 8px; background: #080612; }
+  .search svg { width: 16px; height: 16px; fill: none; stroke: #c9b8ff; stroke-width: 2; flex: none; }
+  .search input { width: 100%; padding: 10px 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 0.92rem; }
+  .rail-h { margin: 8px 0 0; font: 600 10px/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+  .pills { display: flex; flex-wrap: wrap; gap: 4px; }
+  .pills button, .ladder button { padding: 6px 9px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 7px; background: transparent; color: #c9c2e4; font: inherit; font-size: 0.82rem; cursor: pointer; }
+  .pills b, .ladder b { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pills button.on, .ladder button.on { border-color: rgba(182, 156, 255, 0.6); background: rgba(182, 156, 255, 0.14); color: #fff; }
+  .ladder { display: grid; gap: 3px; }
+  .ladder button { display: flex; align-items: center; gap: 8px; text-align: left; }
+  .ladder b { margin-left: auto; }
+  .pips { display: inline-flex; gap: 2px; }
+  .pips i { width: 5px; height: 10px; border-radius: 1px; background: rgba(255, 255, 255, 0.12); }
+  .pips i.f { background: #ffd166; }
+  select { width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 7px; background: #080612; color: var(--text); font: inherit; font-size: 0.86rem; }
+  .check { display: flex; gap: 8px; align-items: center; font-size: 0.86rem; color: #c9c2e4; }
+  .reset { margin-top: 4px; padding: 8px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 7px; background: transparent; color: #c9c2e4; font: 600 11px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+  .reset:hover { background: rgba(255, 255, 255, 0.05); }
+  .help { margin: 4px 0 0; font-size: 0.78rem; line-height: 1.5; color: var(--muted); }
+  .help a { color: #c9b8ff; }
+
+  .status { margin: 0 0 12px; font: 600 11px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; align-items: start; }
+  .card { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border: 1px solid rgba(255, 255, 255, 0.08); border-top: 3px solid var(--c); border-radius: 9px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--c) 9%, #170f2c), #0e0a1c 70%); }
+  .card[hidden] { display: none; }
+  .card header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .who { display: flex; align-items: center; gap: 9px; text-decoration: none; min-width: 0; }
+  .who > span { display: grid; min-width: 0; }
+  .gname { font: 600 0.86rem/1.2 var(--sans); color: #e9e4fa; }
+  .gmeta { font-size: 0.72rem; color: var(--muted); }
+  .who:hover .gname { color: #fff; text-decoration: underline; }
+  .sec { flex: none; font: 600 9.5px/1.3 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--c); text-align: right; max-width: 9em; }
+  .card h3 { margin: 0; font: 400 1.18rem/1.25 var(--serif); color: #f6f2ff; }
+  .card h3.inh { font: italic 400 1rem/1.25 var(--serif); color: #b9b1d6; }
+  .badges { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
+  .b { padding: 2px 8px; border-radius: 999px; font: 600 10.5px/1.5 var(--sans); letter-spacing: 0.05em; }
+  .rate { background: rgba(255, 209, 102, 0.15); color: #ffd166; }
+  .cls { background: var(--c); color: #0b0718; }
+  .pas { border: 1px solid rgba(255, 255, 255, 0.18); color: #c9c2e4; }
+  .sp { background: rgba(255, 255, 255, 0.08); color: #eef3ff; }
+  .txt :global(p) { margin: 0; font-size: 0.88rem; line-height: 1.55; color: #d6cfec; }
+  .txt :global(.demoji), .mv-t :global(.demoji) { width: 1.1em; height: 1.1em; vertical-align: -0.2em; }
+  .moves { border-top: 1px solid rgba(255, 255, 255, 0.07); padding-top: 6px; }
+  .moves summary { cursor: pointer; font: 600 10.5px/1.6 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--c); }
+  .moves ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 8px; }
+  .moves li { padding: 8px 10px; border-left: 2px solid color-mix(in srgb, var(--c) 60%, transparent); border-radius: 0 6px 6px 0; background: rgba(0, 0, 0, 0.25); }
+  .mv-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 3px; font-size: 0.88rem; color: #f3eeff; }
+  .mv-sp { padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); font: 600 10px/1.5 var(--sans); color: #eef3ff; }
+  .mv-t { margin: 0; font-size: 0.84rem; line-height: 1.5; color: #cfc8e6; }
+  .empty { padding: 40px 0; text-align: center; color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .console { grid-template-columns: 1fr; }
+    .rail { position: static; }
+    .masthead { padding: 22px; }
+    .grid { grid-template-columns: 1fr; }
+    .classes { display: flex; overflow-x: auto; scrollbar-width: none; margin: 0 -22px 16px; padding: 0 22px; }
+    .cl { flex: none; grid-template-columns: auto auto; }
+    .cl-note { display: none; }
+  }
+</style>

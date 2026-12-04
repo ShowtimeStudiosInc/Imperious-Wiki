@@ -13,7 +13,7 @@ export const NAV: { href: string; label: string; short?: string; key: string }[]
 /** Which menu item a page belongs to, from its path. */
 export function navKey(pathname: string): string | undefined {
   const p = pathname.toLowerCase();
-  if (p.includes('/gem-types/') || p.includes('/gem/')) return 'gem-types';
+  if (p.includes('/gem-types/') || p.includes('/gem/') || p.includes('/abilities/')) return 'gem-types';
   if (p.includes('/diamonds/') || p.includes('/regents/')) return 'diamonds';
   if (p.includes('/start-here/')) return 'start';
   if (p.includes('/rules/')) return 'rules';
