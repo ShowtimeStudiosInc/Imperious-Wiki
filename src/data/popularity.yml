@@ -122,7 +122,7 @@ regents:
       aristocrats: 3.4
       servants: -0.6
   - slug: tethys
-    score: 56
+    score: 57
     previous: 40
     votes: 2152
     groups:
@@ -132,7 +132,7 @@ regents:
       servants: -3.7
   - slug: reina
     score: 59
-    previous: 60
+    previous: 58
     votes: 10690
     groups:
       workers: 2.1
@@ -153,7 +153,7 @@ regents:
     previous: 54
     votes: 6389
     groups:
-      workers: 5.5
+      workers: 5.4
       soldiers: -3.9
       aristocrats: -0.9
       servants: -4.9
@@ -336,8 +336,13 @@ earlier_news:
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
   - date: '2026-12-04'
-    who: dante
+    who: tethys
     change: +1
+    kind: small
+    text: Gems say Tethys's office has been answering messages the same day. Nobody is sure what changed.
+  - date: '2026-12-04'
+    who: dante
+    change: 1
     kind: small
     text: Gems are passing around a quote from Dante that Dante never actually said. It makes them sound kind, so nobody is correcting it.
   - date: '2026-12-04'
