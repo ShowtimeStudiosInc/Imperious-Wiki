@@ -29,6 +29,7 @@ abilities:
       ways. She always lands on her feet, can't be knocked down, and can slip free of being
       <:Stuck:1569710918638510141>Stuck at the start of her turn.
     moves: []
+    category: mobility
   - section: Signature Ability
     name: Geokinesis
     tags:
@@ -44,6 +45,7 @@ abilities:
         cost: 2
         category: offensive
         text: A spike of rock bursts up under one target for 2d4 + MAG damage.
+    category: offensive
   - section: Signature Ability
     name: Toxin Absorption
     tags:

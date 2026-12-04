@@ -32,6 +32,7 @@ abilities:
       A Diamond Pearl can tuck items into a pocket space inside her gemstone and pull them back out. Equipping an item
       from it doesn't use her turn.
     moves: []
+    category: utility
   - section: Signature Ability
     name: Hologram Projection
     tags:
@@ -46,12 +47,13 @@ abilities:
   - section: Signature Ability
     name: Fragment
     tags:
-      - Alteration
+      - Entropy
     cost: null
     text: >-
       A Diamond Pearl carries the lowest ranked ability under her Diamond's Domain, in a limited form. It has one move,
       set on her own sheet.
     moves: []
+    category: utility
 role: >-
   Diamond Pearls are the highest ranking Pearl sub-type, placed above all other Pearls thanks to their direct service to
   the Diamonds themselves. Their standing puts them just below Cubic Zirconias in the hierarchy, making them both

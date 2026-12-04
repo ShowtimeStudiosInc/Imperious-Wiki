@@ -26,12 +26,13 @@ abilities:
     name: Enhanced Strength
     tags:
       - PASSIVE
-      - Physical
+      - Shapeshifting
     cost: null
     text: >-
       Cavansite can carry loads up to ten times her own size. She can carry an ally while moving between Near, Far, and
       Behind, and <:Act:1568035453842751618>ACTs that lift or throw heavy objects are especially effective for her.
     moves: []
+    category: utility
 role: Cargo transporters, capable of lifting material up to ten times their size to carry them to their destinations.
 interactions: >-
   Cavansites move cargo for anyone who needs it, from Bismuth crews to Turquoise foundries. They load and unload at both

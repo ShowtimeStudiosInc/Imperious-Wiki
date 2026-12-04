@@ -26,13 +26,14 @@ abilities:
     name: Supernatural Speed
     tags:
       - PASSIVE
-      - Physical
+      - Shapeshifting
     cost: null
     text: >-
       Tivcral can stop almost instantly no matter how fast she was going, and air resistance never slows her down. Since
       her power comes from speed and not muscle, her <:Fight:1568035371974135940>FIGHTs add half her SPD to their damage
       instead of her ATK.
     moves: []
+    category: mobility
   - section: Latent Ability
     name: Gearshift
     tags:

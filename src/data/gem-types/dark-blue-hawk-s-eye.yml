@@ -52,6 +52,7 @@ abilities:
     cost: null
     text: From her Topaz half, if it's been unlocked. She can send out a burst of force from her body.
     moves: []
+    category: offensive
   - section: Latent Ability
     name: Penetrative Stare
     tags:
@@ -61,6 +62,7 @@ abilities:
       Dark Blue Hawk's Eye may learn to stare an enemy down hard enough to make them flinch. Its moves and SP costs are
       set when it's unlocked.
     moves: []
+    category: debuff
 role: >-
   Dark Blue Hawk's Eyes are fusions between a Topaz and a Jasper. They aren't a common fusion. They usually form in the
   middle of a battle, when the fight needs a lot of muscle, either to take on enemies or to move heavy objects out of

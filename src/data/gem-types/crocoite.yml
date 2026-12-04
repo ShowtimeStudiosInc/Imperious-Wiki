@@ -34,6 +34,7 @@ abilities:
       she can follow any creature's trail that's less than a day old. In battle, hidden or camouflaged enemies can't
       hide from her, and wild creatures can never catch her party by surprise.
     moves: []
+    category: utility
   - section: ACT Bonus
     name: Round Up
     tags: []
@@ -42,6 +43,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that track, corner, or lure a creature out into the open are especially effective
       for her.
     moves: []
+    category: debuff
   - section: Latent Ability
     name: Zoolingualism
     tags:
@@ -51,6 +53,7 @@ abilities:
       Crocoite may learn to understand wildlife and make herself understood by it. Its moves and SP costs are set when
       it's unlocked.
     moves: []
+    category: utility
 role: >-
   Crocoites serve the empire as wranglers and outback rangers. They track down, round up, and move dangerous wildlife
   out of sectors where it shouldn't be. Armed with capture tools and a sharp eye for tracks, they keep colony building

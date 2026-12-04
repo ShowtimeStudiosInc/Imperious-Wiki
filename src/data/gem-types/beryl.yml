@@ -37,6 +37,7 @@ abilities:
         text: >-
           A crystal bolt fired from her weapon hits one target for 2d4 + MAG damage. The target's SPD doesn't make it
           any harder to hit.
+    category: offensive
   - section: Signature Ability
     name: Flight
     tags:
@@ -47,6 +48,7 @@ abilities:
       Beryl can manifest wings of hard light crystal from her gemstone. While flying, she counts as Far to anyone on the
       ground.
     moves: []
+    category: mobility
   - section: Signature Ability
     name: Encapsulation
     tags:
@@ -67,6 +69,7 @@ abilities:
       Though not typical or easy to learn, most Beryls can learn to generate, control, and shape stone. Its moves and SP
       costs are set when it's unlocked.
     moves: []
+    category: offensive
 role: >-
   Beryls are authoritative bounty hunter gems tasked with traveling from planet to planet to retrieve items or gems.
   When they are not hunting down a target, they can be found wandering District 3 of Homeworld or any other Gempire

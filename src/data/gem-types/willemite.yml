@@ -33,6 +33,7 @@ abilities:
       Willemite picks up activity and threats over a large area. She always knows where every character on the
       battlefield is, and enemies can't gain advantage from hiding against her party.
     moves: []
+    category: utility
   - section: Signature Ability
     name: Bioluminescence
     tags:
@@ -43,6 +44,7 @@ abilities:
       Willemite's body makes its own light. While she's in the party, total darkness counts as dim for the Star Gauge,
       so her party still gains marks at the start of each round.
     moves: []
+    category: utility
 role: >-
   Willemites work in the Empire as aerial surveillance and overwatch, monitoring surrounding areas with radar to make
   sure they're clear of threats or anything else that needs reporting. They usually ride along with Nephrites or on

@@ -431,7 +431,7 @@ abilityClasses:
     Feline Agility: Physical
     Liquidation: Alteration
   cavansite:
-    Enhanced Strength: Physical
+    Enhanced Strength: Shapeshifting
   celestine:
     Healing: Alteration
     Flight: Physical
@@ -446,7 +446,7 @@ abilityClasses:
   cinnabar:
     Thermal Manipulation: Elements
   citrine:
-    Corrosion Inducement: Entropy
+    Corrosion Inducement: Alteration
   clear-quartz:
     Prism: Alteration
   clinohumite:
@@ -463,20 +463,20 @@ abilityClasses:
   crocoite:
     Zoolingualism: Visions
   cubic-zirconia:
-    Sub-Domain: Alteration
+    Sub-Domain: Entropy
   dark-blue-hawk-s-eye:
     Shield Break: Physical
     Shockwave Generation: Physical
     Penetrative Stare: Enchantments
   deity-pearl:
     Hammerspace: Alteration
-    Inheritance: Alteration
+    Inheritance: Entropy
   diamond-pearl:
     Hammerspace: Alteration
     Hologram Projection: Summoning
-    Fragment: Alteration
+    Fragment: Entropy
   diamond-spinel:
-    Cartoon Physics: Shapeshifting
+    Cartoon Physics: Entropy
   dragon-s-breath-fire-opal:
     Fire Breath: Elements
     Scaled Hide: Physical
@@ -525,7 +525,7 @@ abilityClasses:
   iris-agate:
     "Commander's Presence": Enchantments
   iron:
-    Enhanced Durability: Physical
+    Enhanced Durability: Shapeshifting
   kyanite:
     Lie Detection: Visions
   labradorite:
@@ -537,7 +537,7 @@ abilityClasses:
   larimar:
     Cryokinesis: Elements
   lead:
-    Poisonous Touch: Entropy
+    Poisonous Touch: Alteration
   malachite:
     Geokinesis: Elements
     Toxin Absorption: Alteration
@@ -685,7 +685,7 @@ abilityClasses:
   stellite:
     Technology Augmentation: Alteration
   strawberry-quartz:
-    Enhanced Stamina: Physical
+    Enhanced Stamina: Shapeshifting
   sugilite:
     Thermal Manipulation: Elements
     Demolition Strike: Physical
@@ -709,7 +709,7 @@ abilityClasses:
   titanium-aura-quartz:
     Titanium Frame: Physical
   tivcral:
-    Supernatural Speed: Physical
+    Supernatural Speed: Shapeshifting
     Gearshift: Physical
   topaz:
     Shockwave Generation: Physical
@@ -738,3 +738,737 @@ abilityClasses:
     Echolocation: Visions
   zoisite:
     Essence Manipulation: Alteration
+
+# Combat Type (offensive, defensive, buff, debuff, mobility, utility) for every ability and move.
+# "Ability / Move" keys are moves. The importer fills these in, since the rank posts don't hold them.
+abilityTypes:
+  agate:
+    Command: buff
+  alexandrite:
+    "Clairvoyance / Foresight": defensive
+    Clairvoyance: defensive
+    Cryokinesis: offensive
+    Levitation: mobility
+  almandine:
+    "Psychokinesis / Pull Clear": mobility
+    Psychokinesis: mobility
+    Fire Generation: offensive
+  amazonite:
+    "Hydrokinesis / Water Lash": offensive
+    Hydrokinesis: offensive
+    Ferrokinesis: offensive
+    Tinker: utility
+    "Weather Manipulation / Squall": offensive
+    Weather Manipulation: offensive
+  amber:
+    "Sap Manipulation / Sap Snare": debuff
+    Sap Manipulation: debuff
+    Flight: mobility
+    Honey Manipulation: debuff
+  amethyst:
+    Lift Spirits: buff
+    Fire Generation: offensive
+  amethyst-uf:
+    "Plasma Generation / Torch Cut": offensive
+    "Plasma Generation / Spot Weld": debuff
+    "Plasma Generation / Reinforce": buff
+    Plasma Generation: offensive
+  andesine:
+    Clear the Way: utility
+    Seismic Sense: utility
+  angelite:
+    "Healing / Mend": buff
+    Healing: buff
+  aquamarine:
+    "Hydrokinesis / Tidal Edge": offensive
+    Hydrokinesis: offensive
+    Fairy Wings: mobility
+    Cryokinesis: offensive
+  aragonite:
+    Dogfight: mobility
+  astrophyllite:
+    Insight: utility
+    Serene Presence: buff
+  aventurine:
+    Explore: utility
+    Chlorokinesis: utility
+  aventurine-uf:
+    "Chlorokinesis / Sow Bramble": debuff
+    "Chlorokinesis / Sow Fruit": defensive
+    "Chlorokinesis / Sow Rootwall": defensive
+    Chlorokinesis: utility
+  azurite:
+    Cite the Rules: debuff
+    Water Constructs: defensive
+  azurmalachite:
+    "Edaphokinesis / Pitfall": debuff
+    "Edaphokinesis / Upheaval": offensive
+    Edaphokinesis: debuff
+    Flight: mobility
+  beryl:
+    "Crystallokinesis / Prism Shot": offensive
+    Crystallokinesis: offensive
+    Flight: mobility
+    Encapsulation: utility
+    Petrokinesis: offensive
+  bi-color-andean-opal:
+    Hammerspace: utility
+    Hologram Projection: utility
+    Command: buff
+    Command Display: utility
+  bismuth:
+    Fortify: defensive
+  black-tourmaline-schorl:
+    Damage Transferal: defensive
+    Fear Immunity: buff
+  blue-halite:
+    "Hydrokinesis / Water Lash": offensive
+    Hydrokinesis: offensive
+    Seabed Cut: offensive
+  blue-quartz:
+    Steady: buff
+    Cryokinesis: offensive
+  blue-quartz-uf:
+    "Hydrokinesis / Soak": debuff
+    "Hydrokinesis / Ice Shard": offensive
+    "Hydrokinesis / Flash Freeze": debuff
+    Hydrokinesis: utility
+  blue-tourmaline-indicolite-era-1:
+    "Bubble Generation / Lay to Rest": defensive
+    Bubble Generation: defensive
+    Reverence: debuff
+  blue-tourmaline-indicolite-era-2a:
+    "Electrokinesis / Discharge": offensive
+    Electrokinesis: offensive
+  bluebird-azurite:
+    "Hydrokinesis / Tidal Edge": offensive
+    Hydrokinesis: offensive
+    Fairy Wings: mobility
+    Thermal Manipulation: offensive
+    Steam Veil: defensive
+    Cryokinesis: offensive
+  bronze-era-0-1:
+    Survey: utility
+    Structural Analysis: buff
+  bronze-era-2:
+    Survey: utility
+  brown-tourmaline-dravite:
+    Anchoring: defensive
+  bumblebee-jasper:
+    "Venom Production / Sting": offensive
+    Venom Production: offensive
+    Fume Venting: debuff
+  bumblebee-jasper-uf:
+    "Paralyzing Venom / Sting": offensive
+    Paralyzing Venom: debuff
+  cactus-quartz:
+    Prickly Punch: offensive
+    Liquid Storage: utility
+  cactus-quartz-uf:
+    "Liquid Storage / Pressure Hose": offensive
+    "Liquid Storage / Firebreak": defensive
+    "Liquid Storage / Flashflood": offensive
+    Liquid Storage: offensive
+    Thermal Absorption: defensive
+  calcite:
+    Soothe: utility
+  carnelian:
+    Dig In: defensive
+    Psammokinesis: defensive
+  carnelian-uf:
+    "Desert Body / Second Wind": defensive
+    Desert Body: buff
+  catseye:
+    Feline Agility: mobility
+    Liquidation: debuff
+  cavansite:
+    Enhanced Strength: utility
+  celestine:
+    "Healing / Restore": buff
+    Healing: buff
+    Flight: mobility
+  celestite:
+    "Healing / Stabilize": buff
+    Healing: buff
+    Diagnose: utility
+    Flight: mobility
+  charoite:
+    "Power Amplification / Empower": buff
+    Power Amplification: buff
+  cherry-quartz:
+    Nitpick: debuff
+  cherry-quartz-uf:
+    "Defect Sight / Red Tag": debuff
+    Defect Sight: utility
+  chromium:
+    Durability Bestowal: defensive
+  chrysoberyl:
+    Share a Meal: utility
+    Heat Generation: utility
+  chrysoberyl-uf:
+    "Hearth Cooking / Serve": buff
+    "Hearth Cooking / Kitchen's Open": utility
+    Hearth Cooking: buff
+    Heat Generation: utility
+  cinnabar:
+    "Thermal Manipulation / Meteor Hands": offensive
+    Thermal Manipulation: offensive
+    Volcanic Burrow: offensive
+    Hyperdense: defensive
+    Molten Weaving: utility
+  citrine:
+    Taunt: debuff
+    Corrosion Inducement: debuff
+  citrine-uf:
+    "Acid Generation / Strip": debuff
+    "Acid Generation / Meltdown": offensive
+    Acid Generation: offensive
+  clear-quartz:
+    Prism: utility
+  clinohumite:
+    "Pyrokinesis / Flame Burst": offensive
+    Pyrokinesis: offensive
+    Heat Resistance: defensive
+  cloud-quartz:
+    Hide: mobility
+    Fog Generation: defensive
+  cloud-quartz-uf:
+    "Atmokinesis / Call Rain": defensive
+    "Atmokinesis / Call Fog": defensive
+    "Atmokinesis / Call Gale": debuff
+    Atmokinesis: utility
+    Storm Calling: offensive
+  coal:
+    Heat Generation: utility
+  cobalt:
+    "Magnetism Manipulation / Magnetic Pull": debuff
+    Magnetism Manipulation: debuff
+  copper:
+    Electrical Conduction: utility
+  crocoite:
+    Tracking Perception: utility
+    Round Up: debuff
+    Zoolingualism: utility
+  cubic-zirconia:
+    Sub-Domain: utility
+  dark-blue-hawk-s-eye:
+    Shield Break: debuff
+    Shockwave Generation: offensive
+    Penetrative Stare: debuff
+  deity-pearl:
+    Hammerspace: utility
+    "Maker's Mark": defensive
+    Inheritance: utility
+  demantoid:
+    Oversee: buff
+  diamond-pearl:
+    Hammerspace: utility
+    Hologram Projection: utility
+    Fragment: utility
+  diamond-spinel:
+    Cartoon Physics: defensive
+  dragon-s-breath-fire-opal:
+    "Fire Breath / Dragon's Breath": offensive
+    Fire Breath: offensive
+    Scaled Hide: defensive
+    Heat Perception: utility
+  emerald:
+    "Fear Inducement / Terrifying Aura": debuff
+    Fear Inducement: debuff
+  eucryptite:
+    Luminescence: utility
+  flint:
+    Call It In: utility
+    Spark Generation: utility
+  fluorite:
+    Bioluminescence: utility
+    Call the Shot: buff
+    Extrasensory Perception: defensive
+  gabbro:
+    "Life-Force Absorption / Withering Touch": offensive
+    "Life-Force Absorption / Life Siphon": offensive
+    Life-Force Absorption: offensive
+    "Pearl Restoration / Repair": buff
+    Pearl Restoration: buff
+    Life Creation: utility
+    Reincarnate Life: utility
+    Death Sense: utility
+    Selective Invisibility: utility
+  garnet-sapphire-variant:
+    "Clairvoyance / Foresight": defensive
+    Clairvoyance: defensive
+    Thermal Manipulation: offensive
+  gecko-variscite:
+    "Viscopalmeris / Goober": debuff
+    Viscopalmeris: debuff
+    Super DexFlex: mobility
+    Window Cleaning: utility
+  gold-era-0-1:
+    "Gold Manipulation / Gilded Edge": offensive
+    Gold Manipulation: offensive
+    Corrosion Immunity: defensive
+  gold-era-2a:
+    "Solar Manipulation / Sunbeam": offensive
+    Solar Manipulation: offensive
+    Corrosion Resistance: defensive
+  goshenite:
+    "Plasma Manipulation / Plasma Bolt": offensive
+    Plasma Manipulation: offensive
+    Energy Perception: utility
+  graphene:
+    Size Reduction: utility
+  green-serpentine:
+    "Hydrokinesis / Water Lash": offensive
+    Hydrokinesis: offensive
+    Serenade: utility
+    Hypnotic Lullaby: debuff
+  green-tourmaline-chrome:
+    "Chlorokinesis / Overgrowth": debuff
+    Chlorokinesis: debuff
+    Ecological Empathy: utility
+  hematite-era-0:
+    "Field Broadcast / Deploy Drone": utility
+    "Field Broadcast / Breaking News": debuff
+    "Field Broadcast / Cut to Break": debuff
+    Field Broadcast: utility
+    Off the Record: utility
+  hematite-era-2:
+    "Memory Manipulation / Forget": debuff
+    Memory Manipulation: debuff
+  hessonite-era-0:
+    "War Planning / Revise the Plan": utility
+    "War Planning / Hold the Line": defensive
+    War Planning: utility
+    "Umbrakinesis / Shroud": utility
+    Umbrakinesis: utility
+  hessonite-era-1:
+    Strategy: buff
+    Commanding Aura: buff
+  iolite:
+    Teach: buff
+    Memory Anchoring: buff
+  iris-agate:
+    "Commander's Presence": buff
+  iron:
+    Enhanced Durability: defensive
+  jade:
+    Mingle: utility
+  jasper:
+    Intimidate: debuff
+  jasper-uf:
+    "Body Hardening / Shoulder Check": defensive
+    Body Hardening: defensive
+  kyanite:
+    Lie Detection: utility
+  kyanite-uf:
+    "Oath Enforcement / Swear In": debuff
+    "Oath Enforcement / Recess": debuff
+    Oath Enforcement: debuff
+  labradorite:
+    Detailed: utility
+    "Paint Magic / Paint Splash": offensive
+    Paint Magic: offensive
+  labradorite-uf:
+    "Psychometry / Read the Trail": utility
+    Psychometry: utility
+    Recall: utility
+    Aurora Flash: debuff
+  lapis:
+    "Hydrokinesis / Water Lash": offensive
+    Hydrokinesis: offensive
+  lapis-uf:
+    "Day and Night / Nightfall": debuff
+    "Day and Night / Daybreak": utility
+    "Day and Night / Falling Star": offensive
+    Day and Night: utility
+    Wingless Flight: mobility
+  larimar:
+    "Cryokinesis / Frost Lance": offensive
+    Cryokinesis: offensive
+  lead:
+    "Lead Manipulation / Dead Weight": defensive
+    "Lead Manipulation / Lead Shot": offensive
+    Lead Manipulation: defensive
+    Poisonous Touch: offensive
+  malachite:
+    "Geokinesis / Stone Spike": offensive
+    Geokinesis: offensive
+    Toxin Absorption: utility
+  malachite-fusion:
+    "Hydrokinesis / Water Lash": offensive
+    Hydrokinesis: offensive
+  mega-pearl:
+    Hammerspace: utility
+    Hologram Projection: utility
+    Double Exposure: utility
+  mega-pearl-specialty-pearl-variant:
+    Hammerspace: utility
+    Hologram Projection: utility
+    Symbiosis: buff
+    Extended Symbiosis: buff
+  melanite:
+    "Life-Force Absorption / Withering Touch": offensive
+    "Life-Force Absorption / Life Siphon": offensive
+    Life-Force Absorption: offensive
+    Death Sense: utility
+    Selective Invisibility: utility
+  milky-quartz:
+    Unwind: buff
+    Sleep Inducement: debuff
+  milky-quartz-uf:
+    "Sleep Inducement / Milky Mist": debuff
+    "Sleep Inducement / Power Nap": defensive
+    Sleep Inducement: debuff
+  moonstone:
+    "Hydrokinesis / Water Lash": offensive
+    Hydrokinesis: offensive
+    Hammerspace: utility
+    Hologram Projection: utility
+  morganite:
+    "Bubble Generation / Bubble": utility
+    "Bubble Generation / Safekeeping": defensive
+    Bubble Generation: utility
+  nacre:
+    Life Creation: utility
+    "Pearl Restoration / Repair": buff
+    Pearl Restoration: buff
+  nephrite:
+    Pilot: mobility
+  nephrite-uf:
+    "Space Folding / Slipway": mobility
+    "Space Folding / Fold Dodge": defensive
+    Space Folding: mobility
+    Blind Jump: mobility
+  obsidian:
+    Escort: mobility
+    Lava Manipulation: offensive
+  ocean-jasper:
+    Wait It Out: defensive
+    Tide Sense: utility
+  ocean-jasper-uf:
+    "Barokinesis / Crush Depth": offensive
+    "Barokinesis / Pressure Seal": defensive
+    Barokinesis: defensive
+    Tide Sense: utility
+  onyx:
+    Drill: buff
+    Weapon Proficiency: offensive
+  opal:
+    "Eidetic Memory / Look It Up": utility
+    Eidetic Memory: utility
+  opal-fusion:
+    Hammerspace: utility
+    Hologram Projection: utility
+    Arrow Volley: offensive
+  orange-spodumene:
+    "pH Reader / Camouflage": defensive
+    pH Reader: defensive
+    Acid Spit: offensive
+  orca-agate:
+    Command: buff
+    Aquatic Adaptation: mobility
+    Lateral Ampullae: defensive
+  orca-agate-uf:
+    Command: buff
+    Aquatic Adaptation: mobility
+    Lateral Ampullae: defensive
+  padparadscha-sapphire:
+    "Cartomancy / Fated Draw": utility
+    Cartomancy: utility
+    "Fire Generation / Ember": offensive
+    Fire Generation: offensive
+  pearl:
+    Hammerspace: utility
+    Hologram Projection: utility
+    "Self-Duplication / Holo-Pearl": utility
+    Self-Duplication: utility
+    Elemental Affinity: offensive
+  pearl-uf:
+    "Pocket Space / Catch": defensive
+    "Pocket Space / Return to Sender": offensive
+    Pocket Space: defensive
+    Self-Duplication: utility
+    Elemental Affinity: utility
+  pebbles:
+    Dressmaking: utility
+    Burrow: mobility
+    Takes a Team!: utility
+  peridot-era-0:
+    "Technopathy / Wake the Rig": utility
+    "Technopathy / Hijack": debuff
+    "Technopathy / Patch Job": defensive
+    Technopathy: utility
+    Ferrokinesis: utility
+    Electrical Transportation: mobility
+  peridot-era-1:
+    "Ferrokinesis / Scrap Toss": offensive
+    Ferrokinesis: offensive
+    Tinker: utility
+    Technopathy: utility
+  peridot-era-2a:
+    Tinker: utility
+    Ferrokinesis: offensive
+  pezzottaite:
+    "Party Conjuring / Confetti Storm": defensive
+    Party Conjuring: defensive
+    Keep It Running: utility
+  pink-tourmaline:
+    Set the Scene: utility
+    Scandal: debuff
+  platinum:
+    Formation: defensive
+  polyhedroid-agate:
+    "Healing / Field Restoration": buff
+    Healing: buff
+  prasiolite:
+    Tinker: utility
+    Technopathy: utility
+  prasiolite-goshenite:
+    "Cryophrenia / Crystal Shards": offensive
+    "Cryophrenia / Pressure": debuff
+    Cryophrenia: offensive
+    Technopathy: utility
+  prasiolite-uf:
+    "Rapid Assembly / Snare": debuff
+    "Rapid Assembly / Flashbang": debuff
+    "Rapid Assembly / Patch Kit": defensive
+    Rapid Assembly: utility
+  purple-lepidolite:
+    "Hydrokinesis / Water Lash": offensive
+    "Hydrokinesis / Fountain Trick": debuff
+    Hydrokinesis: offensive
+    "Silence Inducement / Hush": debuff
+    Silence Inducement: debuff
+    Levitation: mobility
+    Sole Announcer: debuff
+    Total Silence: debuff
+    Voice Recognition: utility
+  pyrope:
+    "Silence Inducement / Hush": debuff
+    Silence Inducement: debuff
+    Levitation: mobility
+  quartz:
+    Muscle: utility
+  rainbow-angelite:
+    "Healing / Restorative Light": buff
+    Healing: buff
+  rainbow-obsidian:
+    Prismatic Edge: offensive
+  rainbow-quartz:
+    "Prismatic Channel / Prism Bolt": offensive
+    Prismatic Channel: offensive
+  rhodochrosite:
+    "Hologram Projection / Disguise": utility
+    Hologram Projection: utility
+  rhodonite:
+    Thermal Manipulation: offensive
+    Hammerspace: utility
+    Hologram Projection: utility
+    Fireball: offensive
+  richterite:
+    Light Solidification: utility
+  rose-quartz:
+    Rally: buff
+    Empathy: utility
+  rose-quartz-uf:
+    "Empathy / Take It On": defensive
+    "Empathy / Group Hug": defensive
+    Empathy: defensive
+  ruby:
+    Thermal Manipulation: offensive
+  ruby-uf:
+    "Boiling Point / Overheat": offensive
+    "Boiling Point / Cool Down": utility
+    Boiling Point: offensive
+  rutile:
+    Read the Land: utility
+  rutile-uf:
+    "Fold Sense / Survey": utility
+    "Fold Sense / Fault Line": debuff
+    Fold Sense: utility
+  salt:
+    Power Augmentation: buff
+  sapphire:
+    "Clairvoyance / Foresight": defensive
+    Clairvoyance: defensive
+    Cryokinesis: offensive
+  sapphire-uf:
+    "Retrocognition / Second Look": defensive
+    "Retrocognition / Reconstruction": defensive
+    Retrocognition: defensive
+  sardonyx:
+    "Routine / Call the Routine": buff
+    Routine: buff
+  sardonyx-hessonite-variant:
+    Hammerspace: utility
+    Hologram Projection: utility
+    Showstopper: utility
+  sardonyx-pyrope-variant:
+    "Silence Inducement / Hush": debuff
+    Silence Inducement: debuff
+    Levitation: mobility
+    Hammerspace: utility
+    Hologram Projection: utility
+    Showstopper: utility
+  scapolite:
+    Bioluminescence: utility
+    Serenade: utility
+  scapolite-uf:
+    "Stage Lights / Blacklight": debuff
+    Stage Lights: buff
+  selenite:
+    Empathy: utility
+    Counsel: utility
+  seraphinite:
+    "Healing / Restore": buff
+    "Healing / Mass Restore": buff
+    Healing: buff
+    Flight: mobility
+  serpentine:
+    Examine: utility
+  shattuckite:
+    De-escalate: debuff
+  silver:
+    "Electricity Generation / Static": offensive
+    Electricity Generation: offensive
+  smoky-quartz:
+    Distract: debuff
+    Vibrokinesis: offensive
+  smoky-quartz-uf:
+    "Vibrokinesis / Fault Zone": debuff
+    "Vibrokinesis / Cave-In": offensive
+    Vibrokinesis: offensive
+  snowflake-obsidian:
+    "Ore Shaping / Ore Burst": offensive
+    Ore Shaping: offensive
+    Dig: utility
+  sodalite:
+    "Cryokinesis / Frost Lance": offensive
+    Cryokinesis: offensive
+    "Hydrokinesis / Water Lash": offensive
+    Hydrokinesis: offensive
+    Frozen Spire: debuff
+  specialty-pearl:
+    Hammerspace: utility
+    Symbiosis: buff
+    Self-Duplication: utility
+    Elemental Affinity: offensive
+  specialty-pearl-uf:
+    "Understudy / Duet": utility
+    Understudy: utility
+    Elemental Affinity: utility
+  sphene:
+    Hammerspace: utility
+    Hologram Projection: utility
+    Tinker: utility
+  spinel:
+    Elasticity: mobility
+  spodumene:
+    Bioluminescence: utility
+    Dance: debuff
+    Pleochroism: defensive
+  steel-era-0-1:
+    Wrangle: debuff
+    Containment Field: debuff
+  steel-era-2a:
+    "Restraint Lines / Bind": debuff
+    Restraint Lines: debuff
+    Secure: utility
+    Containment Field: debuff
+  stellite:
+    "Technology Augmentation / Upgrade": buff
+    "Technology Augmentation / Merge": utility
+    Technology Augmentation: buff
+  strawberry-quartz:
+    Pass It On: utility
+    Enhanced Stamina: mobility
+  sugilite:
+    Thermal Manipulation: offensive
+    Demolition Strike: offensive
+  sunstone:
+    "Pyrokinesis / Solar Flare": offensive
+    Pyrokinesis: offensive
+    Advise: utility
+  tanzanite:
+    Sentry: defensive
+    Crystal Blade: offensive
+  tanzanite-fusion:
+    "Clairvoyance / Foresight": defensive
+    Clairvoyance: defensive
+    Cryokinesis: offensive
+    Hammerspace: utility
+    Hologram Projection: utility
+    Vision Cast: defensive
+  tektite:
+    Scout: utility
+  tiffany-stone:
+    "pH Reader / Camouflage": defensive
+    pH Reader: defensive
+    Rally: buff
+    Root Empathy: utility
+    Rapid Fire: offensive
+  tiger-s-eye:
+    Stalk: mobility
+    Night Vision: utility
+  tiger-s-eye-uf:
+    "Night Prowl / Mark Quarry": utility
+    "Night Prowl / Collar": offensive
+    Night Prowl: offensive
+    Rooftop Runner: mobility
+  titanium:
+    Barrier Generation: defensive
+  titanium-aura-quartz:
+    Titanium Frame: defensive
+  tivcral:
+    Supernatural Speed: mobility
+    Gearshift: buff
+  topaz:
+    Guard: defensive
+    Shockwave Generation: offensive
+  tungsten:
+    Heat Immunity: defensive
+  turquoise:
+    Armorer: buff
+  uranium:
+    Radiation: offensive
+    Color Shift: utility
+    Radiogoop: debuff
+    Nuclear Power: utility
+  velvet-malachite:
+    Feline Agility: mobility
+    "Geokinesis / Stone Spike": offensive
+    Geokinesis: offensive
+    Toxin Absorption: utility
+    Pounce: mobility
+  verdelite:
+    Demolish: offensive
+  watermelon-tourmaline:
+    Relationship Perception: utility
+    Mediate: utility
+  willemite:
+    Radar Sense: utility
+    Bioluminescence: utility
+  wittichenite:
+    Heavy Blow: offensive
+  yellow-tourmaline-canary:
+    Bargain: utility
+  yooperlite:
+    "Lava Manipulation / Magma Spill": offensive
+    Lava Manipulation: offensive
+    Bioluminescence: utility
+  zebra-jasper:
+    Herd: buff
+    Echolocation: utility
+  zebra-jasper-uf:
+    "Trailblazer / Stampede": offensive
+    Trailblazer: mobility
+  zircon:
+    Argue: debuff
+  zircon-uf:
+    "Campaign / Rally": buff
+    "Campaign / Heckle": debuff
+    "Campaign / Landslide": utility
+    Campaign: buff
+  zoisite:
+    "Essence Manipulation / Essence Disruption": debuff
+    Essence Manipulation: debuff

@@ -40,6 +40,7 @@ abilities:
         text: >-
           Only after eating plant life, she changes her color to match her surroundings. The next attack against her has
           disadvantage.
+    category: defensive
   - section: Latent Ability
     name: Acid Spit
     tags:

@@ -30,6 +30,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that search an area for hidden paths, plants, or resources are especially effective
       for her.
     moves: []
+    category: utility
   - section: Latent Ability
     name: Chlorokinesis
     tags:
@@ -39,6 +40,7 @@ abilities:
       Aventurine may learn to influence and grow plant life a small amount. Many never realize they can. Its moves and
       SP costs are set when it's unlocked.
     moves: []
+    category: utility
 role: >-
   Aventurines are some of the sweetest Quartz soldiers you will ever meet. They seem drawn to organic life and planets,
   and they get really excited when assigned to guard a facility on an organic planet. Some say they must get that

@@ -30,6 +30,7 @@ abilities:
       When she spends an <:Act:1568035453842751618>ACT planning the fight, she chooses the order her party acts in for
       the rest of the round.
     moves: []
+    category: buff
   - section: Latent Ability
     name: Commanding Aura
     tags:
@@ -40,6 +41,7 @@ abilities:
       Hessonite may grow a presence that makes troops fall in line around her. Allies Near her have advantage on
       resisting effects on the mind.
     moves: []
+    category: buff
 role: >-
   Hessonites command the empire's ground troops. Where an Emerald runs a fleet from the bridge, a Hessonite is down on
   the field with her soldiers, sword in hand. She uses it to cut a path open as often as to hold one, and a Hessonite

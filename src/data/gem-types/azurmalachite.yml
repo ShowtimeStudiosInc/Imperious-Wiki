@@ -44,6 +44,7 @@ abilities:
         cost: 3
         category: offensive
         text: The ground buckles under every enemy who is Near, dealing [1d6 + MAG] EARTH damage to each.
+    category: debuff
   - section: Signature Ability
     name: Flight
     tags:
@@ -53,6 +54,7 @@ abilities:
     cost: null
     text: Azurmalachite can fly without wings. While flying, she counts as Far to anyone on the ground.
     moves: []
+    category: mobility
 role: >-
   Azurmalachite are a new Geode, and the Gempire hasn't settled on a job for them yet. For now, most are being tried out
   on terraforming crews, where they drain flooded kindergarten land, water dry ground, and dig the trenches and walls a

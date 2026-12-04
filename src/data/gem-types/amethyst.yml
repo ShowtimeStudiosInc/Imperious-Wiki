@@ -28,6 +28,7 @@ abilities:
     cost: null
     text: <:Act:1568035453842751618>ACTs that boost an ally's morale or break the tension are especially effective for her.
     moves: []
+    category: buff
   - section: Latent Ability
     name: Fire Generation
     tags:
@@ -35,6 +36,7 @@ abilities:
     cost: null
     text: Amethyst may learn to create a small amount of purple fire. Its moves and SP costs are set when it's unlocked.
     moves: []
+    category: offensive
 role: >-
   Amethysts are some of the rowdiest and most down to earth soldiers you could ever meet. They always seem to know how
   to lighten the mood, even in a serious situation. Despite being under a lot of pressure to perform well as a Quartz

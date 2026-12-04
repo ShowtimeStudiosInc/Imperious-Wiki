@@ -33,6 +33,7 @@ abilities:
         cost: 2
         category: offensive
         text: Her weapon lashes a jet of water at one target, even one who is Far, for 2d4 + MAG damage.
+    category: offensive
   - section: Signature Ability
     name: Fairy Wings
     tags:
@@ -43,6 +44,7 @@ abilities:
       From her Aquamarine half. Bluebird Azurite can manifest pixie wings made of water from her gemstone. While flying,
       she counts as Far to anyone on the ground, and she can carry one ally of her size or smaller with her.
     moves: []
+    category: mobility
   - section: Signature Ability
     name: Thermal Manipulation
     tags:
@@ -51,6 +53,7 @@ abilities:
     cost: null
     text: From her Ruby half. Each hit of her <:Fight:1568035371974135940>FIGHTs deals +1 Fire damage.
     moves: []
+    category: offensive
   - section: Fusion Ability
     name: Steam Veil
     tags:
@@ -70,6 +73,7 @@ abilities:
     cost: null
     text: Any Latent Ability either half has unlocked carries into the fusion.
     moves: []
+    category: offensive
 role: >-
   Bluebird Azurites are fusions of a Ruby and an Aquamarine, and almost all of them live among the Rogues. Most began as
   an Aquamarine sent out to bring a gem back and the Ruby assigned to guard her on the trip, who fell for each other

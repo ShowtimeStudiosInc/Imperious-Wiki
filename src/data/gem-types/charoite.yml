@@ -37,6 +37,7 @@ abilities:
         cost: 2
         category: buff
         text: The next ability one ally uses this round deals or heals 1d6 more.
+    category: buff
 role: >-
   Charoites are respected for their ability to boost the aura and powers of other gems. They serve as enhancers within
   the Empire, making sure allies reach their full potential in both ceremonial and combat settings.

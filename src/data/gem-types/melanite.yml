@@ -47,6 +47,7 @@ abilities:
         text: >-
           Melanite makes a <:Fight:1568035371974135940>FIGHT against one target. If it lands, one ally heals for half
           the damage dealt, rounded up.
+    category: offensive
   - section: Latent Ability
     name: Death Sense
     tags:
@@ -56,6 +57,7 @@ abilities:
     cost: null
     text: Melanite may learn to feel when a gem's end is near. They always know the HP of anyone they have touched.
     moves: []
+    category: utility
   - section: Latent Ability
     name: Selective Invisibility
     tags:
@@ -64,6 +66,7 @@ abilities:
     cost: null
     text: Melanite may learn to go invisible outside of combat. Gems that are close to shattering can still see them.
     moves: []
+    category: utility
 role: >-
   Melanites are funeral directors. When a gem is shattered, a Melanite collects the shards, keeps them safe, and plans
   the service with the gem's family and friends. They keep a record of every gem they have laid to rest, and those

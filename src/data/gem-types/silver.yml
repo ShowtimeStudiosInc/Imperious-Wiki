@@ -37,6 +37,7 @@ abilities:
         cost: 1
         category: offensive
         text: Silver shocks a target she's touching for 1d6 + MAG Electric damage.
+    category: offensive
 role: >-
   Silvers are one of the many technical gems in the Empire. These guys serve the Empire as electrical generators and
   conductors. They can generate their own electricity, making their work a whole lot easier. Most wear electrical

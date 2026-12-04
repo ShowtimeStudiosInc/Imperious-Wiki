@@ -30,6 +30,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that move an ally out of danger or keep a charge out of reach are especially
       effective for her.
     moves: []
+    category: mobility
   - section: Latent Ability
     name: Lava Manipulation
     tags:
@@ -37,6 +38,7 @@ abilities:
     cost: null
     text: Obsidian may learn to control and shape lava. Its moves and SP costs are set when it's unlocked.
     moves: []
+    category: offensive
 role: >-
   Obsidians serve as escorts for gems ranked higher on the military ladder. They are front line soldiers, sitting as the
   bridge between Topaz and Ruby in terms of role.

@@ -30,15 +30,17 @@ abilities:
       <:Act:1568035453842751618>ACTs that mock or provoke an enemy into attacking her or making a mistake are especially
       effective for her.
     moves: []
+    category: debuff
   - section: Latent Ability
     name: Corrosion Inducement
     tags:
-      - Entropy
+      - Alteration
     cost: null
     text: >-
       Citrine may learn to speed up rust and corrosion on metal surfaces a small amount. Many never realize they can.
       Its moves and SP costs are set when it's unlocked.
     moves: []
+    category: debuff
 role: >-
   Citrines run in the same circles as Cherry Quartzes, no doubt about that. But where a Cherry Quartz keeps her opinions
   behind your back, a Citrine will say them straight to your face. Most of the Citrines out there tend to act this way,

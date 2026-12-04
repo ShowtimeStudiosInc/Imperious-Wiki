@@ -40,6 +40,7 @@ abilities:
         text: >-
           Her next <:Fight:1568035371974135940>FIGHT that lands also leaves the target
           <:Poison:1569755788761894983>Poisoned for 2 turns. The target resists with DEF.
+    category: offensive
   - section: Latent Ability
     name: Fume Venting
     tags:
@@ -49,6 +50,7 @@ abilities:
       Bumblebee Jasper may learn to let off a cloud of sulfur fumes that makes it hard to breathe or see. Its moves and
       SP costs are set when it's unlocked.
     moves: []
+    category: debuff
 role: >-
   Bumblebee Jaspers are Quartz soldiers made to guard the places other gems can't stay in for long, like volcanic
   worlds, sulfur vents, and poisoned land that hasn't been cleaned up yet. The fumes that make other soldiers sick

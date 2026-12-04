@@ -36,6 +36,7 @@ abilities:
         cost: 2
         category: offensive
         text: Gold shapes a blade or spike of gold and strikes one target for 2d4 + MAG damage.
+    category: offensive
   - section: Signature Ability
     name: Corrosion Immunity
     tags:
@@ -44,6 +45,7 @@ abilities:
     cost: null
     text: Gold takes no damage from Corrosive attacks and can't be affected by corrosion.
     moves: []
+    category: defensive
 role: >-
   Golds are metals that serve the gempire as both aristocrats and mercenaries. They take on combat work only when they
   see fit or when paid. Since the empire has no standard currency, payment is whatever the Gold values most: an

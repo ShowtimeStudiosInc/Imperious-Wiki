@@ -262,6 +262,10 @@ for (const g of all) {
   for (const ab of doc.abilities ?? []) {
     const cls = ab.name && extras.abilityClasses?.[g.slug]?.[ab.name];
     if (cls && !ab.tags.some((t) => CLASSES.includes(t))) ab.tags = [...ab.tags, cls];
+    // Combat Type for the ability and its moves, from extras.yml.
+    const types = extras.abilityTypes?.[g.slug] ?? {};
+    if (ab.name && types[ab.name]) ab.category = types[ab.name];
+    for (const mv of ab.moves ?? []) if (ab.name && mv.name && types[`${ab.name} / ${mv.name}`]) mv.category = types[`${ab.name} / ${mv.name}`];
   }
   if (g.unparsed) console.warn('Unparsed lines in', g.slug, g.unparsed);
   if (g.unknownTags) console.warn('Unknown tags in', g.slug, g.unknownTags);

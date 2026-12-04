@@ -40,6 +40,7 @@ abilities:
         text: >-
           When an attack targets her, she saw it coming. The attack has disadvantage, and if it misses, she can
           <:Fight:1568035371974135940>FIGHT the attacker right away.
+    category: defensive
   - section: Signature Ability
     name: Cryokinesis
     tags:
@@ -50,6 +51,7 @@ abilities:
       Sapphire has a small amount of ice control, enough to add a chill to her strikes. Each hit of her
       <:Fight:1568035371974135940>FIGHTs deals +1 Ice damage.
     moves: []
+    category: offensive
 role: >-
   Sapphires are elite aristocratic gems who work under various Diamonds with the sole purpose of predicting the future.
   They can usually be found wandering diplomatic locations or other tightly guarded Gempire sites. Their powerful eyes

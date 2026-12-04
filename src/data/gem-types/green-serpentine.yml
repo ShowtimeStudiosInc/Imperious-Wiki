@@ -34,6 +34,7 @@ abilities:
         cost: 2
         category: offensive
         text: A whip of water strikes one target for 2d4 + MAG damage.
+    category: offensive
   - section: ACT Bonus
     name: Serenade
     tags: []
@@ -42,6 +43,7 @@ abilities:
       From her Scapolite half. <:Act:1568035453842751618>ACTs that sing to calm or charm are especially effective for
       her, and can reach every enemy at once instead of one.
     moves: []
+    category: utility
   - section: Fusion Ability
     name: Hypnotic Lullaby
     tags:

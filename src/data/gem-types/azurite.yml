@@ -30,6 +30,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that use records, laws, or paperwork to stop or stall someone are especially
       effective for her.
     moves: []
+    category: debuff
   - section: Latent Ability
     name: Water Constructs
     tags:
@@ -37,6 +38,7 @@ abilities:
     cost: null
     text: Azurite may learn to form constructs out of water. Its moves and SP costs are set when it's unlocked.
     moves: []
+    category: defensive
 role: >-
   Azurites handle the administrative and clerical work in court settings. They manage records and documents tied to
   trials and hearings, process legal forms, and schedule cases and hearings, making sure files stay complete and

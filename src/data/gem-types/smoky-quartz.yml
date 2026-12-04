@@ -28,6 +28,7 @@ abilities:
     cost: null
     text: <:Act:1568035453842751618>ACTs that use humor to throw an enemy off their game are especially effective for her.
     moves: []
+    category: debuff
   - section: Latent Ability
     name: Vibrokinesis
     tags:
@@ -37,6 +38,7 @@ abilities:
       Smoky Quartz may learn to create a small vibration or rumble, which can grow stronger over time. Its moves and SP
       costs are set when it's unlocked.
     moves: []
+    category: offensive
 role: >-
   Smoky Quartzes are the most down to earth soldiers you could meet. They are hilarious and can lift your spirits at any
   given moment. They serve the empire as brute soldiers in the militia, but even in the most serious moments, they can

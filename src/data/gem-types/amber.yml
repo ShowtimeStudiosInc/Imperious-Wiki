@@ -37,6 +37,7 @@ abilities:
         text: >-
           A glob of sap from her weapon hits one target. They resist with SPD. If they fail, they are
           <:Stuck:1569710918638510141> Stuck until the end of their next turn.
+    category: debuff
   - section: Signature Ability
     name: Flight
     tags:
@@ -47,6 +48,7 @@ abilities:
       Amber can manifest bee wings made of sap from her gemstone. While flying, she counts as Far to anyone on the
       ground.
     moves: []
+    category: mobility
   - section: Latent Ability
     name: Honey Manipulation
     tags:
@@ -56,6 +58,7 @@ abilities:
       Though not typical, most Ambers can learn to generate, control, and shape honey. Its moves and SP costs are set
       when it's unlocked.
     moves: []
+    category: debuff
 role: >-
   Ambers are authoritative gems operating under Court Saturn tasked with travelling from planet to planet to retrieve
   items or gems. When not hunting down their target they can be found wandering District 4 of Homeworld or any other

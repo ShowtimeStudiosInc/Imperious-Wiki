@@ -30,6 +30,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that give orders work better for her. A Lapis who follows her order gets advantage
       on their next roll. Underwater, any ally who follows her order gets it too.
     moves: []
+    category: buff
   - section: Latent Ability
     name: Aquatic Adaptation
     tags:
@@ -41,6 +42,7 @@ abilities:
       Orca Agate moves through water as easily as she walks on land. Underwater, moving between Near, Far, and Behind
       doesn't use her turn, and she never gets disadvantage for fighting in water.
     moves: []
+    category: mobility
   - section: Latent Ability
     name: Lateral Ampullae
     tags:
@@ -53,6 +55,7 @@ abilities:
       when an enemy attacks one of her Lapis, she can use her Reaction to call out a warning, giving that attack
       disadvantage.
     moves: []
+    category: defensive
 role: >-
   Orca Agates work as tour guides and in most jobs near water. On water colonies, they show visitors and new arrivals
   around the reefs, harbors, and coastlines, and between tours they take on harbor work, diving jobs, and water rescues.

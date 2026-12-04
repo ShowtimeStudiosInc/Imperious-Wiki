@@ -30,6 +30,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that herd, restrain, or move an organic without harming them are especially
       effective for her.
     moves: []
+    category: debuff
   - section: Latent Ability
     name: Containment Field
     tags:
@@ -39,6 +40,7 @@ abilities:
       Steel may learn to create a barrier that safely holds and moves an organic being. Its moves and SP costs are set
       when it's unlocked.
     moves: []
+    category: debuff
 role: >-
   Era 0-1 Steels are wranglers and organic rehabilitators. They respond to calls about organic beings that need to be
   moved elsewhere, gently keeping the organic safe the whole time, and bring them to rehabilitation facilities to see to

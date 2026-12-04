@@ -37,6 +37,7 @@ abilities:
         cost: 2
         category: offensive
         text: A lance of ice strikes one target for 2d4 + MAG Ice damage.
+    category: offensive
 role: >-
   Larimars split their time between two kinds of work. Some are sent out with terraforming crews to freeze over land or
   water on planets that call for it. Others are commissioned by higher ranked gems to carve ice sculptures and

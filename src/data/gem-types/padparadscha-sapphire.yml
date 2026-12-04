@@ -40,6 +40,7 @@ abilities:
         text: >-
           She draws one card at random (roll 1d20), and its outcome affects the battle. She can draw up to 5 times per
           battle.
+    category: utility
   - section: Signature Ability
     name: Fire Generation
     tags:
@@ -53,6 +54,7 @@ abilities:
         cost: 1
         category: offensive
         text: A small burst of fire hits one target who is Near for 1d4 + MAG Fire damage.
+    category: offensive
 extraBlocks:
   - title: Fated Draw
     lines:

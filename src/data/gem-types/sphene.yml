@@ -28,6 +28,7 @@ abilities:
       From her Pearl half. Sphene can tuck items into a pocket space and pull them back out. Equipping an item from it
       doesn't use her turn.
     moves: []
+    category: utility
   - section: Signature Ability
     name: Hologram Projection
     tags:
@@ -45,6 +46,7 @@ abilities:
     cost: null
     text: From her Peridot half. <:Act:1568035453842751618>ACTs that work with machines are especially effective for her.
     moves: []
+    category: utility
   - section: Latent Ability
     name: null
     tags: []

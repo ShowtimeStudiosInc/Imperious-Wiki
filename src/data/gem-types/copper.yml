@@ -32,6 +32,7 @@ abilities:
       Copper can pass electricity through her body without harm, letting her power up dead or inactive gem tech by
       touch. She takes half damage from Electric attacks.
     moves: []
+    category: utility
 role: Coppers specialize in assisting technical gems with conducting electricity and powering inactive gem technology.
 interactions: >-
   Coppers work with Silvers and other technical gems. A Silver makes the power, and a Copper carries it to the panels

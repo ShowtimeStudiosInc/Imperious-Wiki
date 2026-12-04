@@ -28,6 +28,7 @@ abilities:
     cost: null
     text: <:Act:1568035453842751618>ACTs that break structures, cover, or barriers are especially effective for her.
     moves: []
+    category: offensive
 role: Verdelites are gems that are made to demolish structures.
 interactions: >-
   Verdelites take their orders from Sugilites, who decide what comes down and in what order. They work with Citrines and

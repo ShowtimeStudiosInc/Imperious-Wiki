@@ -30,6 +30,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that sneak up on, corner, or keep watch on an enemy are especially effective for
       her.
     moves: []
+    category: mobility
   - section: Latent Ability
     name: Night Vision
     tags:
@@ -40,6 +41,7 @@ abilities:
       Tiger's Eye may learn to see clearly in dim light and darkness, the way her stone seems to glow when light hits
       it.
     moves: []
+    category: utility
 role: >-
   Tiger's Eyes are Quartz soldiers made for the night watch. They patrol bases, borders, and wild planets after dark,
   when most other soldiers are resting or can't see far. They move quietly, keep low, and would rather pounce on an

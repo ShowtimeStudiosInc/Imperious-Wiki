@@ -30,6 +30,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that bring down cover, open a path, collapse a tunnel, or knock an obstacle out of
       the way are especially effective for her.
     moves: []
+    category: utility
   - section: Latent Ability
     name: Seismic Sense
     tags:
@@ -39,6 +40,7 @@ abilities:
       Andesine may learn to feel movement through rock and soil, sensing weak points, hollow spaces, and anything moving
       under her feet. Its moves and SP costs are set when it's unlocked.
     moves: []
+    category: utility
 role: >-
   Andesines serve the Gempire as demolition workers and excavators. They're stationed at colony sites and sent in to
   clear land for building. With heavy tools and blasting charges, they break down boulders and rubble. Their job is only

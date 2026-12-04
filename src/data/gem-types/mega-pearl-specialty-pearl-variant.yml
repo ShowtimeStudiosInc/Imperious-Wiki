@@ -26,6 +26,7 @@ abilities:
     cost: null
     text: From both halves. Works the same as a Pearl's.
     moves: []
+    category: utility
   - section: Signature Ability
     name: Hologram Projection
     tags:
@@ -43,6 +44,7 @@ abilities:
     cost: null
     text: From her Specialty Pearl half. Works the same as her Specialty Pearl half's.
     moves: []
+    category: buff
   - section: Fusion Ability
     name: Extended Symbiosis
     tags:
@@ -51,6 +53,7 @@ abilities:
     cost: null
     text: Her Symbiosis also works on allies who are Far.
     moves: []
+    category: buff
   - section: Latent Ability
     name: null
     tags: []

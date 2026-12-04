@@ -30,6 +30,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that work with machines, like shutting one down, rewiring it, or finding its weak
       point, are especially effective for her.
     moves: []
+    category: utility
   - section: Latent Ability
     name: Ferrokinesis
     tags:
@@ -37,6 +38,7 @@ abilities:
     cost: null
     text: Peridot may learn to move and shape metal. Its moves and SP costs are set when it's unlocked.
     moves: []
+    category: offensive
 role: >-
   Peridots take on the role of Kindergarten Workers and Technicians. They monitor Kindergartens, maintain injectors, and
   make sure that the gem creation process goes smoothly. Because of their role as tech gems, they have knowledge of both

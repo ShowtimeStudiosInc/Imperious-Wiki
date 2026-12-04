@@ -35,6 +35,7 @@ abilities:
         cost: 2
         category: offensive
         text: A beam of sunlight strikes one target for 2d4 + MAG Light damage.
+    category: offensive
   - section: Signature Ability
     name: Corrosion Resistance
     tags:
@@ -43,6 +44,7 @@ abilities:
     cost: null
     text: Gold takes half damage from Corrosive attacks.
     moves: []
+    category: defensive
 role: >-
   Golds of Era 2A are the result of Theta Gold Diamond creating them primarily of his essence. Serving as
   Authoritatives. They serve as the Administrators & Sergeants for lower ranked metals. Often being seen as less pure

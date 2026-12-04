@@ -37,6 +37,7 @@ abilities:
         cost: 2
         category: offensive
         text: A burst of fire hits one target for 2d4 + MAG Fire damage.
+    category: offensive
   - section: Signature Ability
     name: Heat Resistance
     tags:
@@ -47,6 +48,7 @@ abilities:
       Clinohumite can handle extreme heat with ease, letting her work on boiling hot planets that would kill most
       others. She takes half damage from Fire.
     moves: []
+    category: defensive
 role: >-
   Clinohumites serve as fire terraformers, manipulating flames at their will to clear out obstacles. They have
   incredible heat tolerances, sent to boiling planets that most would perish in. Their abilities can be used in the

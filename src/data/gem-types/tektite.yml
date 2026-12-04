@@ -30,6 +30,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that read terrain, find a route, or spot an ambush are especially effective for
       her.
     moves: []
+    category: utility
 role: >-
   Gems that help Saturn Light Diamond with scouting out potential colonies for Homeworld, they are often seen working
   with Nephrites.

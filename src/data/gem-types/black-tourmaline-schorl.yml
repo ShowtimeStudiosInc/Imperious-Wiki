@@ -43,6 +43,7 @@ abilities:
       Black Tourmaline may learn to fill nearby allies with hope just by standing close. Allies Near her can't be
       <:Frightened:1568074311229644951>Frightened.
     moves: []
+    category: buff
 role: >-
   Black Tourmaline works as a personal bodyguard, usually assigned to a single high value target rather than a squad.
   Their the wall between their charge and whatever's trying to get to them.

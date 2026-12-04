@@ -30,6 +30,7 @@ abilities:
       When she spends an <:Act:1568035453842751618>ACT directing an ally's task, that ally's next
       <:Act:1568035453842751618>ACT is especially effective.
     moves: []
+    category: buff
 role: >-
   Demantoids are technical supervisors who run technical tasks and oversee material and gem production sites. They can
   usually be found wandering technically involved locations, often falling under Kandy Innovations, or handling

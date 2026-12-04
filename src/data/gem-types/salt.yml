@@ -32,6 +32,7 @@ abilities:
       When Salt fuses with another gem, the fusion's Signature Ability goes up one Rating step, on top of the usual
       combined stats. The fusion stays the same Gem-Type.
     moves: []
+    category: buff
 role: >-
   Salts are only ever used for their fusion boosting ability, deployed alongside groups of other gems for work or
   combat. Uniquely, they never change what gem type a fusion becomes, a Demantoid and a Salt will always make a bigger

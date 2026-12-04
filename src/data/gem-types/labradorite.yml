@@ -32,6 +32,7 @@ abilities:
       Labradorites have a keen eye, being able to notice or fill in details that the average gem wouldn't notice! This
       is rather helpful for completing their art pieces! This adds a +4 to their observation rolls.
     moves: []
+    category: utility
   - section: Latent Ability
     name: Paint Magic
     tags:
@@ -48,6 +49,7 @@ abilities:
         text: >-
           The Labradorite spins around, spinning paint everywhere to hit all enemies for 2d4 + MAG damage! Opposing
           units hit must roll a 1d20 to determine whether they become <:Blinded:1568081577429176350>Blinded for 2 turns.
+    category: offensive
 role: >-
   Labradorites work as the Gempire's artists, painting requests for fellow aristocrats and even Cubic Zirconias! They
   are also responsible for recording history visually in the form of their art. Many murals of today were made by a

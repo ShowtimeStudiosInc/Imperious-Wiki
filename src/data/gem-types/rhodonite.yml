@@ -26,6 +26,7 @@ abilities:
     cost: null
     text: From her Ruby half. Each hit of her <:Fight:1568035371974135940>FIGHTs deals +1 Fire damage.
     moves: []
+    category: offensive
   - section: Signature Ability
     name: Hammerspace
     tags:
@@ -36,6 +37,7 @@ abilities:
       From her Pearl half. Rhodonite can tuck items into a pocket space and pull them back out. Equipping an item from
       it doesn't use her turn.
     moves: []
+    category: utility
   - section: Signature Ability
     name: Hologram Projection
     tags:

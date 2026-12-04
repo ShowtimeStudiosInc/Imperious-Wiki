@@ -35,6 +35,7 @@ abilities:
         cost: 2
         category: offensive
         text: Her weapon lashes a jet of water at one target, even one who is Far, for 2d4 + MAG damage.
+    category: offensive
   - section: Signature Ability
     name: Fairy Wings
     tags:
@@ -45,6 +46,7 @@ abilities:
       Aquamarine can manifest pixie wings made of water from her gemstone. While flying, she counts as Far to anyone on
       the ground.
     moves: []
+    category: mobility
   - section: Latent Ability
     name: Cryokinesis
     tags:
@@ -54,6 +56,7 @@ abilities:
       Though not typical or easy to learn, most Aquamarines can learn to generate, control, and shape ice. Its moves and
       SP costs are set when it's unlocked.
     moves: []
+    category: offensive
 role: >-
   Aquamarines are bounty hunter gems operating under Court Epsilon, tasked with traveling from planet to planet to
   retrieve items or gems. When they are not hunting down a target, they can be found wandering the Canis Major station

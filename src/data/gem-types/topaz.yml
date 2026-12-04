@@ -30,6 +30,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that block a doorway, hold a position, or stop enemies from reaching someone are
       especially effective for her.
     moves: []
+    category: defensive
   - section: Latent Ability
     name: Shockwave Generation
     tags:
@@ -37,6 +38,7 @@ abilities:
     cost: null
     text: Topaz may learn to send out a burst of force from her body. Its moves and SP costs are set when it's unlocked.
     moves: []
+    category: offensive
 role: >-
   Topazes are high ranking soldiers within the Gempire. Their duties often take place on battlefields or in high class
   facilities as guards, using their strength to protect other gems from threats or danger. They fight with a pugil, used

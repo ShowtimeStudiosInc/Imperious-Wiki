@@ -33,6 +33,7 @@ abilities:
         text: >-
           One target resists with INT. If they fail, they can't speak, sing, or use <:Act:1568035453842751618>ACTs for 2
           turns.
+    category: debuff
   - section: Signature Ability
     name: Levitation
     tags:
@@ -41,6 +42,7 @@ abilities:
     cost: null
     text: From her Pyrope half. Ground traps and anything that targets the ground can't touch her.
     moves: []
+    category: mobility
   - section: Signature Ability
     name: Hammerspace
     tags:
@@ -49,6 +51,7 @@ abilities:
     cost: null
     text: From her Pearl half. Equipping an item from her pocket space doesn't use her turn.
     moves: []
+    category: utility
   - section: Signature Ability
     name: Hologram Projection
     tags:
@@ -66,6 +69,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that make people laugh are especially effective for her, and raise the
       <:Mercy:1568035723469127771>Mercy of everyone watching.
     moves: []
+    category: utility
   - section: Latent Ability
     name: null
     tags: []

@@ -28,6 +28,7 @@ abilities:
     cost: null
     text: <:Act:1568035453842751618>ACTs that read someone's strengths or weaknesses are especially effective for her.
     moves: []
+    category: utility
   - section: Latent Ability
     name: Serene Presence
     tags:
@@ -38,6 +39,7 @@ abilities:
       Astrophyllite may learn to give off an aura that eases the nerves of those around her.
       <:Frightened:1568074311229644951>Frightened allies Near her shake it off at the start of their turn.
     moves: []
+    category: buff
 role: >-
   Astrophyllites are career counselors. They meet young gems as they near adulthood and help them choose which school to
   finish in and which trade to follow. They also see adults whose path has fallen through and who need to choose a new

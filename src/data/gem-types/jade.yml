@@ -28,6 +28,7 @@ abilities:
     cost: null
     text: <:Act:1568035453842751618>ACTs that blend into a crowd or gather gossip are especially effective for her.
     moves: []
+    category: utility
 role: >-
   Jades are aristocrats and partygoers, seen at social events, balls, and high-ranking gatherings. They dance together
   and fill a room with their light and their outfits. Few gem-types vary as much in looks: short Jades tend to wear

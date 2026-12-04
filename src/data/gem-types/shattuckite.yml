@@ -30,6 +30,7 @@ abilities:
       Shattuckite talks one enemy down. The target resists with INT against a DC of 10 + half her INT. If they fail,
       they can't attack for 2 turns, which leaves room for conversation.
     moves: []
+    category: debuff
 role: >-
   Shattuckite cannot be found very often, not being made in bulk as the rest of the gempire is. When it is made however,
   its primary purpose is to enhance intellect and communication with gems, almost like speech therapy. They are great

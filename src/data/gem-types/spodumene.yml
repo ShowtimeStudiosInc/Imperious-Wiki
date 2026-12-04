@@ -34,12 +34,14 @@ abilities:
       she's in the party, total darkness counts as dim for the Star Gauge, so her party still gains marks at the start
       of each round.
     moves: []
+    category: utility
   - section: ACT Bonus
     name: Dance
     tags: []
     cost: null
     text: ACTs that dance to distract, charm, or draw attention are especially effective for her.
     moves: []
+    category: debuff
   - section: Latent Ability
     name: Pleochroism
     tags:
@@ -50,6 +52,7 @@ abilities:
       Spodumene may learn to make her colors change with every angle she's seen from, which makes her hard to track
       while she moves. The first attack made against her each round needs +1 to hit.
     moves: []
+    category: defensive
 role: >-
   Spodumenes are performers, made to fill the stage behind the main act at balls, festivals, and places like Club
   Imperious. They work in lines of five or more, and most of their day is spent learning routines, rehearsing them until

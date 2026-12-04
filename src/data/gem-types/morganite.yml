@@ -43,6 +43,7 @@ abilities:
         cost: 2
         category: defensive
         text: Morganite bubbles a Poofed ally's gemstone. It can't be Cracked or Shattered until the bubble is popped.
+    category: utility
 role: >-
   Morganites are one of the many aristocrats of Homeworld. They serve the gempire as bubble keepers and maintainers,
   making sure gems are properly bubbled and that ones already bubbled stay safe, especially over long periods of time. A

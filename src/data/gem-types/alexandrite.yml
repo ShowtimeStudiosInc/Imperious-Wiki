@@ -31,6 +31,7 @@ abilities:
         cost: 2
         category: defensive
         text: Works the same as her Sapphire half's Foresight.
+    category: defensive
   - section: Signature Ability
     name: Cryokinesis
     tags:
@@ -38,6 +39,7 @@ abilities:
     cost: null
     text: From her Sapphire half.
     moves: []
+    category: offensive
   - section: ACT Bonus
     name: null
     tags: []
@@ -56,6 +58,7 @@ abilities:
       Alexandrite floats a little above the ground at all times. She can't be knocked down, and ground hazards don't
       touch her.
     moves: []
+    category: mobility
   - section: Latent Ability
     name: null
     tags: []

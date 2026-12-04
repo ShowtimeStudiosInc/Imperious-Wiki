@@ -38,6 +38,7 @@ abilities:
         cost: 3
         category: buff
         text: Heals every ally who is Near for 1d6 + MAG.
+    category: buff
 role: >-
   Polyhedroid Agates mostly work as co heads for stations, taking charge of healing Quartz soldiers, or as an extra
   healer for ship fleets.

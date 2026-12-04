@@ -34,6 +34,7 @@ abilities:
       turns, every Gem and Metal Near them, Uranium included, takes 1d4 damage. Outside of battle, it affects others,
       but not Uranium themselves.
     moves: []
+    category: offensive
   - section: Signature Ability
     name: Color Shift
     tags:
@@ -42,6 +43,7 @@ abilities:
     cost: null
     text: Uranium look gray in most light, but glow neon green in the dark or under ultraviolet light.
     moves: []
+    category: utility
   - section: Latent Ability
     name: Radiogoop
     tags:
@@ -53,6 +55,7 @@ abilities:
       takes 1d4 damage at the start of each of their turns for 2 turns, even once they're no longer Near. Many Uranium
       don't know they can do this.
     moves: []
+    category: debuff
   - section: Latent Ability
     name: Nuclear Power
     tags:
@@ -62,6 +65,7 @@ abilities:
       Some Uranium can power machines just by touching them, for as long as they keep contact or until the battery is
       full. Many don't know they can do this.
     moves: []
+    category: utility
 role: >-
   Uranium have no real job on Homeworld. Their radiation makes anyone who spends long around them sick, including
   themselves. Most end up as test subjects in Kandy Diamond's labs, or wired into generators to keep the power running,

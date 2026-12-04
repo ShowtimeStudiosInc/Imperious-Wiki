@@ -37,12 +37,14 @@ abilities:
         cost: 2
         category: offensive
         text: Chunks of metal-heavy rock burst out of the ground at one target for 2d4 + MAG damage.
+    category: offensive
   - section: ACT Bonus
     name: Dig
     tags: []
     cost: null
     text: <:Act:1568035453842751618>ACTs that dig, tunnel, or uncover something buried are especially effective for her.
     moves: []
+    category: utility
 role: >-
   Snowflake Obsidians serve the empire as terraformers for metal-rich land, which makes them a perfect fit for
   construction and building sites. They're natural excavators, able to dig through soil full of metal with ease and

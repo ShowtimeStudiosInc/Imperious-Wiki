@@ -38,6 +38,7 @@ abilities:
         cost: 3
         category: buff
         text: Heals one ally for 2d4 + MAG. If they're Cracked, the crack can't get any worse for the rest of the battle.
+    category: buff
   - section: ACT Bonus
     name: Diagnose
     tags: []
@@ -46,6 +47,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that examine a wound, crack, or illness to find out what caused it are especially
       effective for her.
     moves: []
+    category: utility
   - section: Latent Ability
     name: Flight
     tags:
@@ -56,6 +58,7 @@ abilities:
       Celestite may learn to fly without wings, like the Celestines she was modeled on. While flying, she counts as Far
       to anyone on the ground.
     moves: []
+    category: mobility
 role: >-
   Celestites run the Gempire's med bays and medical wards. They were made in Era 1 from Era 0 records of the Celestine,
   since the empire could never produce a true Celestine of its own. The copy came out close, but not quite there. A

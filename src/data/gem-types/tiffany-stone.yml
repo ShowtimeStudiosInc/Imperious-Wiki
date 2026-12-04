@@ -36,12 +36,14 @@ abilities:
         text: >-
           Only after eating plant life, she shifts her color to better match her environment. It costs more as a fusion,
           since Quartzes were never meant to camouflage.
+    category: defensive
   - section: ACT Bonus
     name: Rally
     tags: []
     cost: null
     text: From her Rose Quartz half. <:Act:1568035453842751618>ACTs that lift group morale are especially effective for her.
     moves: []
+    category: buff
   - section: Fusion Ability
     name: Root Empathy
     tags:
@@ -52,6 +54,7 @@ abilities:
       The fusion of a Rose Quartz's empathy and an Orange Spodumene's pH Reader. She can see whatever a plant she
       consumes has seen in the past 42 hours.
     moves: []
+    category: utility
   - section: Latent Ability
     name: Rapid Fire
     tags:

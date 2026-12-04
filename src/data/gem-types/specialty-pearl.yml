@@ -32,6 +32,7 @@ abilities:
       A Specialty Pearl can tuck items away into a pocket space inside her gemstone and pull them back out later.
       Equipping an item from her pocket space doesn't use her turn.
     moves: []
+    category: utility
   - section: Signature Ability
     name: Symbiosis
     tags:
@@ -43,6 +44,7 @@ abilities:
       of that type, written on her own sheet. On top of that, while she is Near an ally of the gem-type she resembles,
       that ally's active Signature Ability costs 1 less SP, down to a minimum of 1.
     moves: []
+    category: buff
   - section: Latent Ability
     name: Self-Duplication
     tags:
@@ -63,6 +65,7 @@ abilities:
       Depending on her coloration, a Specialty Pearl may carry a power over one element tied to her color. Its moves and
       SP costs are set when it's unlocked.
     moves: []
+    category: offensive
 role: >-
   Specialty Pearls are a rare Pearl variant exclusive to Era 0 Reefs and their Nacre. Unlike standard Pearls, they
   cannot simply be gifted or assigned, they're won through Auction Events, making each one a genuine prize rather than a

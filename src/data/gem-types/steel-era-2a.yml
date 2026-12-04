@@ -37,6 +37,7 @@ abilities:
         text: >-
           Metal lines lash around one target who is Near. They resist with SPD. If they fail, they are
           <:Stuck:1569710918638510141>Stuck for 2 turns.
+    category: debuff
   - section: ACT Bonus
     name: Secure
     tags: []
@@ -45,6 +46,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that lock down an area, search a scene, or keep a captured target from escaping are
       especially effective for her.
     moves: []
+    category: utility
   - section: Latent Ability
     name: Containment Field
     tags:
@@ -54,6 +56,7 @@ abilities:
       Steel may learn to create a barrier that holds and moves a captured gem. Its moves and SP costs are set when it's
       unlocked.
     moves: []
+    category: debuff
 role: >-
   Era 2A Steels serve the empire as security and containment agents. They respond to calls about rebel attacks, enemy
   forces, and anything else that puts the empire's gems in danger. When a threat needs to be held, a Steel restrains it

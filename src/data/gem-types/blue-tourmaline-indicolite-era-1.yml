@@ -38,12 +38,14 @@ abilities:
         text: >-
           Indicolite bubbles one Cracked ally, taking her out of the fight. She can't be Shattered while the bubble
           holds, and the bubble can only be popped once the battle is over.
+    category: defensive
   - section: ACT Bonus
     name: Reverence
     tags: []
     cost: null
     text: <:Act:1568035453842751618>ACTs that call for respect, silence, or order are especially effective for her.
     moves: []
+    category: debuff
 role: >-
   Era 1 Indicolites serve the empire as shrine keepers, looking after sacred places like the Indigium Shrine where
   fallen gems are laid to rest. They keep order on the grounds and won't tolerate any disrespect toward the fallen. Like

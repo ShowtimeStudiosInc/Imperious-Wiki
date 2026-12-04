@@ -42,6 +42,7 @@ abilities:
         text: >-
           She makes a shape out of water to pull one target's attention. They resist with INT. If they fail, the next
           attack against them has advantage.
+    category: offensive
   - section: Signature Ability
     name: Silence Inducement
     tags:
@@ -57,6 +58,7 @@ abilities:
         text: >-
           One target resists with INT. If they fail, they can't speak, sing, or use <:Act:1568035453842751618>ACTs for 2
           turns.
+    category: debuff
   - section: Signature Ability
     name: Levitation
     tags:
@@ -67,6 +69,7 @@ abilities:
       From her Pyrope half. She floats a little above whatever is under her, so she can walk across water, and ground
       traps and anything that targets the ground can't touch her.
     moves: []
+    category: mobility
   - section: Fusion Ability
     name: Sole Announcer
     tags:
@@ -87,6 +90,7 @@ abilities:
       Purple Lepidolite may learn to quiet a whole area at once, so not even footsteps can be heard. Its moves and SP
       costs are set when it's unlocked.
     moves: []
+    category: debuff
   - section: Latent Ability
     name: Voice Recognition
     tags:
@@ -95,6 +99,7 @@ abilities:
     cost: null
     text: Purple Lepidolite may learn to recognize any gem she has heard speak before, just from their voice.
     moves: []
+    category: utility
 role: >-
   Purple Lepidolites are fusions between a Lapis Lazuli and a Pyrope. They're a rare fusion, and they usually form when
   a ball is held on a colony covered in water and the event needs a louder voice than one Pyrope can manage. The Pyrope

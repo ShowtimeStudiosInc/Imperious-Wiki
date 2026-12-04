@@ -35,6 +35,7 @@ abilities:
         cost: 3
         category: buff
         text: Heals one ally for 2d6 + MAG, and mends their cracks.
+    category: buff
   - section: Signature Ability
     name: Flight
     tags:
@@ -43,6 +44,7 @@ abilities:
     cost: null
     text: Celestine can fly without needing wings. While flying, she counts as Far to anyone who isn't flying.
     moves: []
+    category: mobility
 role: >-
   Celestines run the departments of hospitals across the United Frontier. Each one oversees several medical teams, with
   an Arch-Angelite leading each team and standard Angelites making up the rest. Celestines hold one of the two highest

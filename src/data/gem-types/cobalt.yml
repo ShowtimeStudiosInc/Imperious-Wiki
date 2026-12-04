@@ -39,6 +39,7 @@ abilities:
         text: >-
           Cobalt yanks a metal weapon out of a target's hands. The target resists with DEF. If they fail, they're
           disarmed until they spend a turn getting their weapon back.
+    category: debuff
 role: >-
   Cobalt handles high strength structural work and reinforcement jobs. Their capable of generates magnetic fields around
   themself and nearby metallic objects, which lets them stabilize structures, hold heavy loads in place, and move metal

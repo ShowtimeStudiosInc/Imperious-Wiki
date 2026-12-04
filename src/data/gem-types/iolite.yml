@@ -30,6 +30,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that explain a plan or an enemy's weakness to allies are especially effective for
       her. Those allies have advantage on their next roll against that enemy.
     moves: []
+    category: buff
   - section: Latent Ability
     name: Memory Anchoring
     tags:
@@ -39,6 +40,7 @@ abilities:
       Iolite may learn to plant a strong mental cue in someone's mind that helps them recall a lesson later. Its moves
       and SP costs are set when it's unlocked.
     moves: []
+    category: buff
 role: >-
   Iolites are teachers and tutors in the Frontier's schools. Frontier gems emerge as children and take about twenty
   years to reach full height, and Iolites teach them for most of that time, from reading and history to how the colonies

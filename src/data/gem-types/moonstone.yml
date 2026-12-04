@@ -33,6 +33,7 @@ abilities:
         cost: 2
         category: offensive
         text: A whip of water strikes one target for 2d4 + MAG damage.
+    category: offensive
   - section: Signature Ability
     name: Hammerspace
     tags:
@@ -43,6 +44,7 @@ abilities:
       From her Pearl half. Moonstone can tuck items into a pocket space and pull them back out. Equipping an item from
       it doesn't use her turn.
     moves: []
+    category: utility
   - section: Signature Ability
     name: Hologram Projection
     tags:

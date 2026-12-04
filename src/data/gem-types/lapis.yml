@@ -37,6 +37,7 @@ abilities:
         cost: 2
         category: offensive
         text: A whip of water strikes one target for 2d4 + MAG damage.
+    category: offensive
 role: >-
   Lapis Lazulis are the pride of the Empire's terraforming forces, used mostly for large, destructive projects. Work
   such as carving the canyons for kindergartens, redirecting water, and emptying or creating bodies of water generally

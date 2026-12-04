@@ -33,6 +33,7 @@ abilities:
       By touching another gem's gemstone, Selenite can sense their stress and hard feelings. She always knows the
       <:Mercy:1568035723469127771>Mercy of anyone whose gemstone she has touched.
     moves: []
+    category: utility
   - section: ACT Bonus
     name: Counsel
     tags: []
@@ -41,6 +42,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that talk someone down or raise their <:Mercy:1568035723469127771>Mercy are
       especially effective for her.
     moves: []
+    category: utility
 role: >-
   Selenites work as counsellors and have empathy powers, which means that they can feel the stressful feelings of their
   clients when touching their gem. They use these powers to build a sense of empathy and grow closer to their clients to

@@ -30,6 +30,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that wait for the right moment or outlast an enemy's patience are especially
       effective for her.
     moves: []
+    category: defensive
   - section: Latent Ability
     name: Tide Sense
     tags:
@@ -38,6 +39,7 @@ abilities:
     cost: null
     text: Ocean Jasper may learn to feel when nearby water is about to rise or fall, long before anyone can see it.
     moves: []
+    category: utility
 role: >-
   Ocean Jaspers are Quartz soldiers made for water worlds. They guard the empire's ocean colonies, from floating
   platforms and harbor stations to domes built on the sea floor, and they're the soldiers sent when a fight breaks out

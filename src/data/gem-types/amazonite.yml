@@ -31,6 +31,7 @@ abilities:
         cost: 2
         category: offensive
         text: A whip of water strikes one target for 2d4 + MAG damage.
+    category: offensive
   - section: Signature Ability
     name: Ferrokinesis
     tags:
@@ -40,12 +41,14 @@ abilities:
       From her Peridot half. In a fusion, the Peridot's latent metal control comes through on its own, so Amazonite can
       move and shape metal from the start.
     moves: []
+    category: offensive
   - section: ACT Bonus
     name: Tinker
     tags: []
     cost: null
     text: From her Peridot half.
     moves: []
+    category: utility
   - section: Fusion Ability
     name: Weather Manipulation
     tags:
@@ -64,6 +67,7 @@ abilities:
         text: >-
           A sudden storm hits the battlefield. Every enemy who is Near resists with SPD. Those who fail take 1d6 + MAG
           damage and are knocked Far.
+    category: offensive
   - section: Latent Ability
     name: null
     tags: []

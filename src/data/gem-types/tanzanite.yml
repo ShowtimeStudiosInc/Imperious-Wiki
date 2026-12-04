@@ -30,6 +30,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that spot intruders, turn someone away, or keep order on guarded ground are
       especially effective for her.
     moves: []
+    category: defensive
   - section: Latent Ability
     name: Crystal Blade
     tags:
@@ -39,6 +40,7 @@ abilities:
       Tanzanite may learn to grow her sword out of crystal from her own gemstone. Its moves and SP costs are set when
       it's unlocked.
     moves: []
+    category: offensive
 role: >-
   Tanzanites serve the empire as guardians for the Indigium Shrine and other shrines like it. Quartzes and Topazes can
   handle guard work, but shrines needed gems made for it, so Tanzanites were created as a specialty and are rarely sent

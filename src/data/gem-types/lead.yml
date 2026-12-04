@@ -44,15 +44,17 @@ abilities:
         cost: 2
         category: offensive
         text: She flicks a small, heavy pellet of lead at one target, even one who is Far, for 1d6 + ATK damage.
+    category: defensive
   - section: Latent Ability
     name: Poisonous Touch
     tags:
-      - Entropy
+      - Alteration
     cost: null
     text: >-
       Lead may learn to push the toxin in her body out through her skin, so touching her or being hit by her can leave a
       gem <:Poison:1569755788761894983>Poisoned. Its moves and SP costs are set when it's unlocked.
     moves: []
+    category: offensive
 role: >-
   Lead doesn't really fit into Homeworld, at least not the way they were made to. In the Metal Society they were the
   main makers of ammunition, producing small, forceful bullets for guns. Homeworld doesn't use bullets or guns, so that

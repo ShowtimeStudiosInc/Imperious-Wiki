@@ -40,6 +40,7 @@ abilities:
           Indicolite releases stored charge through a target she's touching, dealing 2d4 + MAG Electric damage. She must
           have drawn power from something since her last Discharge, like a machine, an ally such as a Silver or Copper,
           or an Electric attack.
+    category: offensive
 role: >-
   Indicolites are durable and speedy gems, deployed near generators and teleportation hubs where their toughness makes
   them ideal for conducting and producing the electricity needed to keep the machines running. Male presenting

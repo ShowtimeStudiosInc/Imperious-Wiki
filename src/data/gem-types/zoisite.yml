@@ -39,6 +39,7 @@ abilities:
         text: >-
           One target resists with INT. If they fail, the Special from their Era, Sole Essence, or Analogous Mix stops
           working for 2 turns.
+    category: debuff
 role: >-
   Zoisites are authoritative scientists. They serve the empire by working out the combinations of gem essence used in
   kindergartens. They have deep knowledge in their field, capable of creating gem types and studying how different

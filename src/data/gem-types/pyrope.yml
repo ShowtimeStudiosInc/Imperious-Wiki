@@ -37,6 +37,7 @@ abilities:
         text: >-
           One target resists with INT. If they fail, they can't speak, sing, or use <:Act:1568035453842751618>ACTs for 2
           turns.
+    category: debuff
   - section: Signature Ability
     name: Levitation
     tags:
@@ -47,6 +48,7 @@ abilities:
       Pyrope can float a few feet off the ground with her dress, so ground traps and anything that targets the ground
       can't touch her.
     moves: []
+    category: mobility
 role: >-
   Pyropes were created to organize gatherings, and most host the events they plan, usually for high-ranked gems. They
   can be found wandering high ranking locations and keeping an eye on the venues that make up the Empire's entertainment

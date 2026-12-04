@@ -31,6 +31,7 @@ abilities:
       Nacre can create Pearls, one of the only gems besides a Diamond who can make new life. This happens in the Reef,
       never in battle.
     moves: []
+    category: utility
   - section: Signature Ability
     name: Pearl Restoration
     tags:
@@ -48,6 +49,7 @@ abilities:
         text: >-
           Heals one Pearl, or a fusion with a Pearl half, for 2d4 + MAG. Unlike other healing, it can also mend a
           Pearl's cracks.
+    category: buff
 role: >-
   Nacres are the only gem type capable of creating life besides the Diamonds, and gems often call them the Mother of
   Pearls. While they do not hold much authority compared to other high ranking figures, they have full control within

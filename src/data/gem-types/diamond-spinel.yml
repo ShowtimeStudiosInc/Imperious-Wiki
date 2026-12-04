@@ -26,7 +26,7 @@ abilities:
     name: Cartoon Physics
     tags:
       - PASSIVE
-      - Shapeshifting
+      - Entropy
     cost: null
     text: >-
       Diamond Spinel's body doesn't follow the normal laws of physics. It runs on the whimsical, exaggerated rules of
@@ -35,6 +35,7 @@ abilities:
       her <:Flickering:1568050917310468238>Flicker flattens her instead. It deals no damage, and she pops back into
       shape on her next turn.
     moves: []
+    category: defensive
 role: >-
   Diamond Spinels are the highest ranking Spinel sub-type, serving directly under the Diamonds themselves. Like Diamond
   Pearls, they carry a faint trace of their Diamond's essence. Where a normal Spinel is a performer for the masses, and

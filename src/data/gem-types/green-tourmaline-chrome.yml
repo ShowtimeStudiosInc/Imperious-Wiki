@@ -39,6 +39,7 @@ abilities:
         text: >-
           Vines tangle one enemy who is Near. The target resists with SPD. If they fail, they are
           <:Stuck:1569710918638510141>Stuck until the end of their next turn.
+    category: debuff
   - section: Latent Ability
     name: Ecological Empathy
     tags:
@@ -47,6 +48,7 @@ abilities:
     cost: null
     text: Green Tourmaline may learn to tell how healthy soil or plant life is just by touching it.
     moves: []
+    category: utility
 role: >-
   Green Tourmaline handles the living decor for palaces and estates, growing and arranging gardens for events Pink
   Tourmaline is dressing up. The two are often hired as a pair.

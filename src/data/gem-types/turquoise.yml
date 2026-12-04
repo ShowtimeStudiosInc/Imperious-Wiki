@@ -30,6 +30,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that repair, sharpen, or adjust weapons and armor in the middle of a battle are
       especially effective for her.
     moves: []
+    category: buff
 role: >-
   Turquoises have long been made to craft weapons for the Gempire, bringing a long lineage of forge masterwork and
   armaments production. They run heavy foundries, weapons bays, and field armories, turning raw ores and alloys into

@@ -39,6 +39,7 @@ abilities:
         text: >-
           A flare of fire hits one target for 2d4 + MAG Fire damage. Using it two turns in a row burns Sunstone for 1d4
           damage.
+    category: offensive
   - section: ACT Bonus
     name: Advise
     tags: []
@@ -47,6 +48,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that offer someone wisdom or read a situation clearly are especially effective for
       her.
     moves: []
+    category: utility
 role: >-
   The purpose of a Sunstone is to offer not just deep wisdom and insight to those who ask for it, but real, useful
   advice as well. While Sunstones cannot see into the future like a Sapphire, they can use their natural intuition and

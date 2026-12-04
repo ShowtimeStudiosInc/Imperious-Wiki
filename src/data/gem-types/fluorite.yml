@@ -33,6 +33,7 @@ abilities:
       Fluorite is one of the few gem-types whose body makes its own light. While she's in the party, total darkness
       counts as dim for the Star Gauge, so her party still gains marks at the start of each round.
     moves: []
+    category: utility
   - section: ACT Bonus
     name: Call the Shot
     tags: []
@@ -41,6 +42,7 @@ abilities:
       When she spends an <:Act:1568035453842751618>ACT marking an enemy, the next ally to attack that enemy has
       advantage.
     moves: []
+    category: buff
   - section: Latent Ability
     name: Extrasensory Perception
     tags:
@@ -53,6 +55,7 @@ abilities:
       once per scene, she can ask staff one yes or no question about her surroundings. The answer is always true, but
       may be a gut feeling rather than a clear fact.
     moves: []
+    category: defensive
 role: >-
   Fluorites serve the empire as administrators and fleet admirals. They direct troops in battle under the instruction of
   higher ups such as Hessonites, and they don't mind joining the fight directly in melee combat. Off the battlefield,

@@ -35,12 +35,14 @@ abilities:
         cost: 1
         category: offensive
         text: Peridot flings a nearby piece of metal at one target for 1d6 + MAG damage.
+    category: offensive
   - section: ACT Bonus
     name: Tinker
     tags: []
     cost: null
     text: <:Act:1568035453842751618>ACTs that work with machines are especially effective for her.
     moves: []
+    category: utility
   - section: Latent Ability
     name: Technopathy
     tags:
@@ -48,6 +50,7 @@ abilities:
     cost: null
     text: Peridot may learn to talk to and interact with technology. Its moves and SP costs are set when it's unlocked.
     moves: []
+    category: utility
 role: >-
   In Era 1, Peridots were made far more often, specifically as kindergarten managers. Some remaining Era 1 Peridots kept
   these jobs into Era 2, while most others transferred to Court Mint for technological work. Since all of them have

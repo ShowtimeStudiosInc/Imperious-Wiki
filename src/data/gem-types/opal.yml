@@ -39,6 +39,7 @@ abilities:
         text: >-
           Once per battle, Opal searches her library for one enemy. The party learns one of its Abilities and one of its
           weaknesses.
+    category: utility
 role: >-
   Opals serve as librarians on Homeworld and several of their colonies. They are known for being able to store infinite
   knowledge. Many Opals have an ability to create holo books, which are stored in libraries and sanctuaries all across

@@ -37,6 +37,7 @@ abilities:
         text: >-
           Every enemy who is Near resists with INT. Those who fail are <:Frightened:1568074311229644951>Frightened for 2
           turns.
+    category: debuff
 role: >-
   Emeralds serve the empire as administrators and fleet commanders. In wartime they command whole fleets. The rest of
   the time, many run scouting vessels on their own or with a small command group. They can pilot their own ships, and

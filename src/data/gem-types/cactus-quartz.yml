@@ -33,6 +33,7 @@ abilities:
       Cactus Quartz can push tiny needle-like spikes out of her hands, adding a sting to every punch. Each hit of her
       <:Fight:1568035371974135940>FIGHTs deals +1 damage while she fights unarmed or with a Punch weapon.
     moves: []
+    category: offensive
   - section: Latent Ability
     name: Liquid Storage
     tags:
@@ -42,6 +43,7 @@ abilities:
       Cactus Quartz may learn to store small amounts of water, or any liquid that's needed, inside her form for later.
       Its moves and SP costs are set when it's unlocked.
     moves: []
+    category: utility
 role: >-
   Cactus Quartzes are Quartz soldiers made for dry worlds, where water is hard to find. Most of them learn to store
   water inside their forms, so they're assigned to squads that need it. Malachites and Lapises can't use their water

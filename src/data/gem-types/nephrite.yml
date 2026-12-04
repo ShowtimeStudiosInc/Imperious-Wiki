@@ -28,6 +28,7 @@ abilities:
     cost: null
     text: <:Act:1568035453842751618>ACTs that fly, steer, or maneuver a vehicle or ship are especially effective for her.
     moves: []
+    category: mobility
 role: >-
   Nephrites serve the empire as transport and cargo pilots. These gems have innate skills in aviation and piloting.
   They're also skilled technicians, adept with both the simple and incredible tech that the empire has to offer.

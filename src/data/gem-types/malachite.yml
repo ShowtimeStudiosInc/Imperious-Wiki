@@ -37,6 +37,7 @@ abilities:
         cost: 2
         category: offensive
         text: A spike of rock bursts up under one target for 2d4 + MAG damage.
+    category: offensive
   - section: Signature Ability
     name: Toxin Absorption
     tags:

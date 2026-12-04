@@ -38,6 +38,7 @@ abilities:
         cost: 2
         category: buff
         text: Heals one ally, who can be Near or Far, for 2d4 + MAG, and removes one negative status from them.
+    category: buff
 role: >-
   Rainbow Angelites were a specialized medical subtype produced within Omega White Diamond's empire. Their bodies were
   particularly suited to restorative abilities, allowing them to provide medical support to injured Gems in the field.

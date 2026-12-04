@@ -30,6 +30,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that dig, burrow, or take cover in sand or loose ground are especially effective
       for her.
     moves: []
+    category: defensive
   - section: Latent Ability
     name: Psammokinesis
     tags:
@@ -39,6 +40,7 @@ abilities:
       Carnelian may learn a light touch over sand, letting her shift and shape it a bit, or shield herself from it. Its
       moves and SP costs are set when it's unlocked.
     moves: []
+    category: defensive
 role: >-
   Carnelians do really well in desert like biomes. These soldiers are often assigned to guard facilities on organic
   planets with a lot of sand. They come from the Omicron Kindergarten, which produces gems that can handle some of the

@@ -36,6 +36,7 @@ abilities:
         text: >-
           When an attack targets her, she saw it coming. The attack has disadvantage, and if it misses, she can
           <:Fight:1568035371974135940>FIGHT the attacker right away.
+    category: defensive
   - section: Signature Ability
     name: Thermal Manipulation
     tags:
@@ -46,6 +47,7 @@ abilities:
       Merged from both halves: Ruby's heat and Sapphire's cold. Each hit of her <:Fight:1568035371974135940>FIGHTs deals
       +1 Fire and +1 Ice damage.
     moves: []
+    category: offensive
 role: >-
   Garnets are fusions between Rubies and Sapphires. They serve the Gempire as brawlers, fortune tellers, and boxers.
   Working both offense and defense, they are very good at predicting an opponent's next move and reacting fast in a

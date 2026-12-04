@@ -28,6 +28,7 @@ abilities:
     cost: null
     text: <:Act:1568035453842751618>ACTs that study a sample, substance, or wound up close are especially effective for her.
     moves: []
+    category: utility
 role: >-
   Serpentines work as scientists and researchers across the Gempire. Their goggles help them study small, delicate, or
   hazardous details up close, whether that's examining gem essence, running experiments, or breaking down data other

@@ -37,6 +37,7 @@ abilities:
         cost: 2
         category: buff
         text: Heals one ally for 2d4 + MAG. A Poofed ally healed above 0 HP reforms right away.
+    category: buff
 role: >-
   Created to serve the Empire as healers and combat medics, Angelites will always help those in need! Angelites may be
   assigned to a Med Bay or take part on the battlefield in aid of those they fight alongside with. Even if they are

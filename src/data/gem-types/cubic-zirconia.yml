@@ -25,13 +25,14 @@ abilities:
   - section: Signature Ability
     name: Sub-Domain
     tags:
-      - Alteration
+      - Entropy
     cost: null
     text: >-
       Cubic Zirconia carries a fragment of her Diamond sibling's essence. It gives her a lesser version of that
       Diamond's powers, or her own set of abilities drawn from a Sub-Domain of her Diamond's Domains. The umbrella has
       no SP cost. Each move built under it does, and is set on her own sheet.
     moves: []
+    category: utility
 role: >-
   Cubic Zirconias are Diamond-like transcendent gems, created as regional managers who oversee specific territories
   within the Empire. Though not true Diamonds, they carry a fragment of their sibling's essence, giving them powers that

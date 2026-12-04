@@ -30,6 +30,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that hide, sneak past an enemy, or slip away from a fight are especially effective
       for her.
     moves: []
+    category: mobility
   - section: Latent Ability
     name: Fog Generation
     tags:
@@ -39,6 +40,7 @@ abilities:
       Cloud Quartz may learn to gather a thin fog around herself, enough to hide a squad for a short while. Its moves
       and SP costs are set when it's unlocked.
     moves: []
+    category: defensive
 role: >-
   Cloud Quartzes are Quartz soldiers made for the empire's high places, like stations floating in gas giant skies,
   landing platforms above the cloud layer, and lookout towers on stormy worlds. They're used to thin air, strong winds,

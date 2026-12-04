@@ -10,15 +10,33 @@ import { getGems, fullName, rich, url, RANKS, FACTION_LABEL } from '../lib/gems'
 
 const gems = await getGems();
 
+const em = (id: string) => `https://cdn.discordapp.com/emojis/${id}.webp?size=48`;
 const CLASSES = [
-  { name: 'Physical', color: '#ff8a5c', note: 'Strength, speed and the body itself' },
-  { name: 'Elements', color: '#5cc8ff', note: 'Water, fire, ice, light, darkness and the like' },
-  { name: 'Alteration', color: '#b69cff', note: 'Changing space, matter or what something is' },
-  { name: 'Visions', color: '#ffd166', note: 'Seeing, sensing and knowing' },
-  { name: 'Enchantments', color: '#ff7ac6', note: 'Oaths, auras and effects laid on others' },
-  { name: 'Summoning', color: '#7fe0a8', note: 'Calling up copies, constructs and helpers' },
-  { name: 'Shapeshifting', color: '#e6a3ff', note: 'Changing form' },
-  { name: 'Entropy', color: '#ff5a6e', note: 'Decay, breaking down and ending things' },
+  { name: 'Physical', color: '#ff8a5c', icon: em('1545470953268707398'), note: 'The raw capability of the body itself: strength, reflexes and durability' },
+  { name: 'Elements', color: '#5cc8ff', icon: em('1545467786501947462'), note: 'Altering and creating a type of elemental matter' },
+  { name: 'Alteration', color: '#b69cff', icon: em('1545467664988897390'), note: 'Physically manipulating matter' },
+  { name: 'Visions', color: '#ffd166', icon: em('1545467723272953947'), note: 'Reaching other planes, the future or past, or another mind' },
+  { name: 'Enchantments', color: '#ff7ac6', icon: em('1545467956081987645'), note: 'Altering how another subject works, or casting spells' },
+  { name: 'Summoning', color: '#7fe0a8', icon: em('1545467552854056980'), note: 'Creating a physical body, like a weapon or a material' },
+  { name: 'Shapeshifting', color: '#e6a3ff', icon: em('1545467886057820191'), note: 'Changing your own body, into another form or with enhanced abilities' },
+  { name: 'Entropy', color: '#ff5a6e', icon: em('1545467834375741510'), note: 'Rare, chaotic powers that fit no other Class' },
+];
+const TYPES = [
+  { key: 'offensive', label: 'Offensive', color: '#ff6b6b', icon: em('1545460315938885682'), note: 'Deals damage to a target' },
+  { key: 'defensive', label: 'Defensive', color: '#6fb6ff', icon: em('1545460376819212298'), note: 'Protects, blocks or reduces incoming damage' },
+  { key: 'buff', label: 'Buffing', color: '#7fe0a8', icon: em('1545460423250415726'), note: 'Boosts a stat or ability for yourself or an ally' },
+  { key: 'debuff', label: 'Debuffing', color: '#c18cff', icon: em('1545460459854102628'), note: 'Weakens or hinders an enemy' },
+  { key: 'mobility', label: 'Mobility', color: '#ffd166', icon: em('1545460499355803688'), note: 'Affects movement, speed or positioning' },
+  { key: 'utility', label: 'Utility', color: '#a9b4cc', icon: em('1545600013063692308'), note: 'Sensing, crafting, storage, communication and other non-combat uses' },
+];
+const RATING_ICON = ['1545446057041731624', '1545446309996273795', '1545446357945557174', '1545446404934336512', '1545446459271286854', '1545446509351411813'].map(em);
+const RATING_NOTE = [
+  'A small, restricted version. Usually only one use of the power, like generating or shaping',
+  'A step up. More control over how the power is used',
+  'The standard version, no qualifiers attached',
+  'Stronger than Base, with new uses the Base version doesn\'t have',
+  'The same toolkit as Enhanced, pushed to a much bigger scale',
+  'The strongest version, usually only Diamonds or one of a kind cases',
 ];
 const RATINGS = ['Limited', 'Minor', 'Base', 'Enhanced', 'Advanced', 'Perfect'];
 const SECTIONS = [
@@ -36,8 +54,8 @@ const costOf = (tags: string[], cost: number | null | undefined) => {
 
 type Row = {
   id: string; name: string; inherited: boolean; section: string; sec: string; rating: string | null; cls: string | null;
-  passive: boolean; reaction: boolean; cost: string | null; text: string;
-  moves: { name: string | null; cost: string | null; text: string; tags: string[] }[];
+  type: string | null; passive: boolean; reaction: boolean; cost: string | null; text: string;
+  moves: { name: string | null; cost: string | null; text: string; tags: string[]; type: string | null }[];
   gem: (typeof gems)[number];
 };
 const rows: Row[] = [];
@@ -52,11 +70,12 @@ for (const g of gems) {
       sec: sectionKey(a.section),
       rating: RATINGS.find((r) => tags.includes(r)) ?? null,
       cls: CLASSES.find((c) => tags.includes(c.name))?.name ?? null,
+      type: a.category ?? null,
       passive: tags.includes('PASSIVE'),
       reaction: tags.includes('REACTION'),
       cost: costOf(tags, a.cost),
       text: a.text,
-      moves: (a.moves ?? []).map((m) => ({ name: m.name, cost: costOf(m.tags ?? [], m.cost), text: m.text, tags: m.tags ?? [] })),
+      moves: (a.moves ?? []).map((m) => ({ name: m.name, cost: costOf(m.tags ?? [], m.cost), text: m.text, tags: m.tags ?? [], type: m.category ?? null })),
       gem: g,
     });
   });
@@ -70,8 +89,12 @@ const GROUPS = {
     { v: 'none', label: 'No Class', c: '#9aa3c4', note: 'ACT Bonuses and fusion carry-overs' },
   ],
   rating: [
-    ...[...RATINGS].reverse().map((r, i) => ({ v: r, label: r, c: '#ffd166', note: `Rating ${RATINGS.length - i} of ${RATINGS.length}` })),
+    ...[...RATINGS].reverse().map((r) => ({ v: r, label: r, c: '#ffd166', note: RATING_NOTE[RATINGS.indexOf(r)] })),
     { v: '', label: 'No Rating yet', c: '#9aa3c4', note: 'ACT Bonuses and abilities not rated since the rebuild' },
+  ],
+  type: [
+    ...TYPES.map((t) => ({ v: t.key, label: t.label, c: t.color, note: t.note })),
+    { v: '', label: 'No Type', c: '#9aa3c4', note: 'Fusion carry-overs' },
   ],
   sec: [
     { v: 'Signature', label: 'Signature Abilities', c: '#b69cff', note: 'The power every gem of the type has' },
@@ -106,7 +129,7 @@ const search = (r: Row) => [r.name, r.text, r.gem.name, fullName(r.gem), r.secti
       </button>
       {CLASSES.map((c) => (
         <button type="button" class="cl" data-class={c.name} style={`--c:${c.color}`} title={c.note}>
-          <span class="cl-n">{c.name}</span><b>{count((r) => r.cls === c.name)}</b>
+          <span class="cl-n"><img class="ic" src={c.icon} alt="" />{c.name}</span><b>{count((r) => r.cls === c.name)}</b>
           <span class="cl-note">{c.note}</span>
         </button>
       ))}
@@ -124,7 +147,15 @@ const search = (r: Row) => [r.name, r.text, r.gem.name, fullName(r.gem), r.secti
         </label>
 
         <p class="rail-h">Type</p>
-        <div class="pills" id="sec" role="group" aria-label="Type">
+        <div class="ladder" id="type" role="group" aria-label="Type">
+          <button type="button" class="on" data-v="">Any</button>
+          {TYPES.map((t) => (
+            <button type="button" data-v={t.key} title={t.note}><img class="ic" src={t.icon} alt="" />{t.label} <b>{count((r) => r.type === t.key)}</b></button>
+          ))}
+        </div>
+
+        <p class="rail-h">Kind</p>
+        <div class="pills" id="sec" role="group" aria-label="Kind">
           <button type="button" class="on" data-v="">All</button>
           {SECTIONS.map((s) => <button type="button" data-v={s.key}>{s.label} <b>{count((r) => r.sec === s.key)}</b></button>)}
         </div>
@@ -134,7 +165,7 @@ const search = (r: Row) => [r.name, r.text, r.gem.name, fullName(r.gem), r.secti
           <button type="button" class="on" data-v="">Any</button>
           {RATINGS.map((r, i) => (
             <button type="button" data-v={r} style={`--lv:${i + 1}`}>
-              <span class="pips" aria-hidden="true">{RATINGS.map((_, j) => <i class={j <= i ? 'f' : ''} />)}</span>
+              <img class="ic" src={RATING_ICON[i]} alt="" title={RATING_NOTE[i]} />
               {r} <b>{count((x) => x.rating === r)}</b>
             </button>
           ))}
@@ -165,7 +196,8 @@ const search = (r: Row) => [r.name, r.text, r.gem.name, fullName(r.gem), r.secti
           <span class="br-h">Browse by</span>
           <button type="button" class="on" data-v="class">Class</button>
           <button type="button" data-v="rating">Rating</button>
-          <button type="button" data-v="sec">Type</button>
+          <button type="button" data-v="type">Type</button>
+          <button type="button" data-v="sec">Kind</button>
           <button type="button" data-v="">A to Z</button>
         </div>
         <p class="status" id="status"></p>
@@ -177,6 +209,7 @@ const search = (r: Row) => [r.name, r.text, r.gem.name, fullName(r.gem), r.secti
               data-sec={r.sec}
               data-class={r.cls ?? 'none'}
               data-rating={r.rating ?? ''}
+              data-type={r.type ?? ''}
               data-rlv={r.rating ? RATINGS.indexOf(r.rating) + 1 : 0}
               data-faction={r.gem.faction}
               data-passive={r.passive ? '1' : ''}
@@ -198,6 +231,7 @@ const search = (r: Row) => [r.name, r.text, r.gem.name, fullName(r.gem), r.secti
               </header>
               <h3 class:list={{ inh: r.inherited }}>{r.name}</h3>
               <p class="badges">
+                {r.type && (() => { const t = TYPES.find((x) => x.key === r.type)!; return <span class="b typ" style={`--t:${t.color}`} title={t.note}><img class="ic" src={t.icon} alt="" />{t.label}</span>; })()}
                 {r.rating && <span class="b rate" title="Rating">{r.rating}</span>}
                 {r.cls && <span class="b cls" title="Class">{r.cls}</span>}
                 {r.passive && <span class="b pas">Passive</span>}
@@ -211,7 +245,7 @@ const search = (r: Row) => [r.name, r.text, r.gem.name, fullName(r.gem), r.secti
                   <ul>
                     {r.moves.map((m) => (
                       <li>
-                        <p class="mv-h"><strong>{m.name}</strong>{m.cost && <span class="mv-sp">{m.cost}</span>}{m.tags.includes('REACTION') && <span class="mv-sp">Reaction</span>}</p>
+                        <p class="mv-h"><strong>{m.name}</strong>{m.cost && <span class="mv-sp">{m.cost}</span>}{m.tags.includes('REACTION') && <span class="mv-sp">Reaction</span>}{m.type && (() => { const t = TYPES.find((x) => x.key === m.type); return t && <span class="b typ" style={`--t:${t.color}`}><img class="ic" src={t.icon} alt="" />{t.label}</span>; })()}</p>
                         <p class="mv-t" set:html={rich(m.text)} />
                       </li>
                     ))}
@@ -236,7 +270,7 @@ const search = (r: Row) => [r.name, r.text, r.gem.name, fullName(r.gem), r.secti
   const sort = $('#sort') as HTMLSelectElement;
   const passive = $('#passive') as HTMLInputElement;
   const hasmoves = $('#hasmoves') as HTMLInputElement;
-  const state = { cls: '', sec: '', rating: '' };
+  const state = { cls: '', sec: '', rating: '', type: '' };
   const GROUPS: Record<string, { v: string; label: string; c: string; note?: string }[]> = JSON.parse(grid.dataset.groups!);
   let groupBy = 'class';
   $('#group').addEventListener('click', (e) => {
@@ -259,6 +293,7 @@ const search = (r: Row) => [r.name, r.text, r.gem.name, fullName(r.gem), r.secti
       const ok =
         (!state.cls || d.class === state.cls) &&
         (!state.sec || d.sec === state.sec) &&
+        (!state.type || d.type === state.type) &&
         (!state.rating || d.rating === state.rating) &&
         (!faction.value || d.faction === faction.value) &&
         (!passive.checked || d.passive === '1') &&
@@ -279,7 +314,7 @@ const search = (r: Row) => [r.name, r.text, r.gem.name, fullName(r.gem), r.secti
     if (!groupBy) sorted.forEach((c) => grid.appendChild(c));
     else {
       for (const g of GROUPS[groupBy]) {
-        const inG = sorted.filter((c) => (c.dataset[groupBy === 'class' ? 'class' : groupBy === 'rating' ? 'rating' : 'sec'] || '') === g.v);
+        const inG = sorted.filter((c) => (c.dataset[groupBy] || '') === g.v);
         const vis = inG.filter((c) => !c.hidden).length;
         const h = document.createElement('h2');
         h.className = 'grp';
@@ -296,7 +331,8 @@ const search = (r: Row) => [r.name, r.text, r.gem.name, fullName(r.gem), r.secti
       const p = new URLSearchParams();
       if (q.value.trim()) p.set('q', q.value.trim());
       if (state.cls) p.set('class', state.cls);
-      if (state.sec) p.set('section', state.sec);
+      if (state.sec) p.set('kind', state.sec);
+      if (state.type) p.set('type', state.type);
       if (state.rating) p.set('rating', state.rating);
       if (faction.value) p.set('faction', faction.value);
       if (sort.value !== 'name') p.set('sort', sort.value);
@@ -314,7 +350,7 @@ const search = (r: Row) => [r.name, r.text, r.gem.name, fullName(r.gem), r.secti
     pick(document.querySelector('.classes'), 'data-class', state.cls);
     apply();
   });
-  for (const [id, key] of [['#sec', 'sec'], ['#rating', 'rating']] as const) {
+  for (const [id, key] of [['#sec', 'sec'], ['#rating', 'rating'], ['#type', 'type']] as const) {
     $(id).addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest<HTMLElement>('[data-v]');
       if (!b) return;
@@ -326,7 +362,7 @@ const search = (r: Row) => [r.name, r.text, r.gem.name, fullName(r.gem), r.secti
   q.addEventListener('input', () => apply());
   [faction, sort, passive, hasmoves].forEach((el) => el.addEventListener('change', () => apply()));
   $('#reset').addEventListener('click', () => {
-    Object.assign(state, { cls: '', sec: '', rating: '' });
+    Object.assign(state, { cls: '', sec: '', rating: '', type: '' }); pick($('#type'), 'data-v', '');
     groupBy = 'class'; pick($('#group'), 'data-v', groupBy);
     q.value = ''; faction.value = ''; sort.value = 'name'; passive.checked = false; hasmoves.checked = false;
     pick(document.querySelector('.classes'), 'data-class', '');
@@ -337,7 +373,9 @@ const search = (r: Row) => [r.name, r.text, r.gem.name, fullName(r.gem), r.secti
   const p = new URLSearchParams(location.search);
   q.value = p.get('q') ?? '';
   state.cls = p.get('class') ?? '';
-  state.sec = p.get('section') ?? '';
+  state.sec = p.get('kind') ?? p.get('section') ?? '';
+  state.type = p.get('type') ?? '';
+  pick($('#type'), 'data-v', state.type);
   state.rating = p.get('rating') ?? '';
   faction.value = p.get('faction') ?? '';
   sort.value = p.get('sort') ?? 'name';
@@ -388,6 +426,10 @@ const search = (r: Row) => [r.name, r.text, r.gem.name, fullName(r.gem), r.secti
   .ladder { display: grid; gap: 3px; }
   .ladder button { display: flex; align-items: center; gap: 8px; text-align: left; }
   .ladder b { margin-left: auto; }
+  .ic { width: 18px; height: 18px; flex: none; object-fit: contain; vertical-align: -4px; }
+  .cl-n { display: flex; align-items: center; gap: 6px; }
+  .typ { display: inline-flex; align-items: center; gap: 4px; background: color-mix(in srgb, var(--t) 18%, transparent); color: var(--t); }
+  .typ .ic { width: 14px; height: 14px; }
   .pips { display: inline-flex; gap: 2px; }
   .pips i { width: 5px; height: 10px; border-radius: 1px; background: rgba(255, 255, 255, 0.12); }
   .pips i.f { background: #ffd166; }

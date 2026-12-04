@@ -38,12 +38,14 @@ abilities:
         cost: 2
         category: utility
         text: She touches one target who is Near and learns their HP, their statuses, and one of their abilities.
+    category: utility
   - section: ACT Bonus
     name: Recall
     tags: []
     cost: null
     text: <:Act:1568035453842751618>ACTs that remember a face, a name, or a record are especially effective for her.
     moves: []
+    category: utility
   - section: Latent Ability
     name: Aurora Flash
     tags:
@@ -53,6 +55,7 @@ abilities:
       Labradorite may learn to let out the light stored in her gemstone as a burst of changing color, like the northern
       lights. Its moves and SP costs are set when it's unlocked.
     moves: []
+    category: debuff
 role: >-
   Labradorites are the United Frontier's registrars. When a gem emerges, gets adopted, founds a colony, or is laid to
   rest, it goes on record with a Labradorite, and gems come back to them later to find out where they came from. Much of

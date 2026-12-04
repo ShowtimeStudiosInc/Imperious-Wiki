@@ -38,6 +38,7 @@ abilities:
         text: >-
           The ability to coalesce a dense shell of magma in their hands for an explosive punch. Deals 2d5 Burn damage,
           excluding the previous fire damage.
+    category: offensive
   - section: Latent Ability
     name: Volcanic Burrow
     tags:
@@ -60,6 +61,7 @@ abilities:
       The long lasting ability of a Cinnabar is to have a much denser body mass than it should, resulting in them being
       very slow yet very durable.
     moves: []
+    category: defensive
   - section: Fusion Ability
     name: Molten Weaving
     tags:

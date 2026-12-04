@@ -30,14 +30,16 @@ abilities:
       <:Act:1568035453842751618>ACTs that carry a message, relay orders, or bring help from across the field are
       especially effective for her.
     moves: []
+    category: utility
   - section: Latent Ability
     name: Enhanced Stamina
     tags:
       - PASSIVE
-      - Physical
+      - Shapeshifting
     cost: null
     text: Strawberry Quartz may learn to run for very long distances without slowing down.
     moves: []
+    category: mobility
 role: >-
   Strawberry Quartzes have two jobs in the militia. On the battlefield they're runners. When a battle cuts off
   communication, or a message is too important to send over a line someone could be listening to, a Strawberry Quartz

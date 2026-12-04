@@ -40,6 +40,7 @@ abilities:
         text: >-
           Almandine lifts one ally out of danger, moving them Behind or Far and freeing them if they're
           <:Stuck:1569710918638510141>Stuck.
+    category: mobility
   - section: Latent Ability
     name: Fire Generation
     tags:
@@ -49,6 +50,7 @@ abilities:
       Almandine may learn to create and control small fires with focus, or reignite a dying one, mostly to stop fires
       from spreading, clear a path, or provide heat in an emergency. Its moves and SP costs are set when it's unlocked.
     moves: []
+    category: offensive
 role: >-
   Almandines are first responders for the Frontier's emergency services. They go into collapsed buildings, disaster
   sites, and accidents to find trapped gems, get them out, and keep everyone else calm while it happens. Their minds let

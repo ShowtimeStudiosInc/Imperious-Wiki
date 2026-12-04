@@ -30,6 +30,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that coach an ally through a fight are especially effective for her. That ally's
       next <:Fight:1568035371974135940>FIGHT has advantage.
     moves: []
+    category: buff
   - section: Latent Ability
     name: Weapon Proficiency
     tags:
@@ -40,6 +41,7 @@ abilities:
       Onyx may grow a natural skill with all kinds of weapons. Switching weapons never uses her turn, and she lands
       critical hits on 1 lower than the weapon needs.
     moves: []
+    category: offensive
 role: >-
   Onyxes specialize in training other gems in group combat techniques. They are uniquely suited to teach gems the use of
   weaponry, thanks to an unusually calm demeanor.

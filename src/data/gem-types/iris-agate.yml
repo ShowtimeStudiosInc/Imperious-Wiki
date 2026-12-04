@@ -33,6 +33,7 @@ abilities:
       While Iris Agate is conscious and able to command, she keeps nearby gems organized and in step. Once per round,
       when an ally Near her misses an attack, they may reroll it.
     moves: []
+    category: buff
 role: >-
   Iris Agates were a specialized Agate subtype produced within Omega White Diamond's empire. Rather than focusing
   entirely on supervising and organizing other Gems, Iris Agates were designed to function as battlefield commanders.

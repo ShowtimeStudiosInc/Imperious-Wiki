@@ -30,6 +30,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that offer food or comfort to raise someone's Mercy are especially effective for
       her.
     moves: []
+    category: utility
   - section: Latent Ability
     name: Heat Generation
     tags:
@@ -39,6 +40,7 @@ abilities:
       Chrysoberyl may learn to heat her hands enough to cook or warm food on contact. Its moves and SP costs are set
       when it's unlocked.
     moves: []
+    category: utility
 role: Chrysoberyl run kitchens, restaurants, and community meals across the Gempire.
 interactions: >-
   Chrysoberyls feed every gem who eats, from Quartzes on leave to guests at a Pyrope's gala. They work with Aventurines,

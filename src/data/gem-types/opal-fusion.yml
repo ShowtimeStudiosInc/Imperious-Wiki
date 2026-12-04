@@ -28,6 +28,7 @@ abilities:
       From her Pearl half. Opal can tuck items into a pocket space and pull them back out. Equipping an item from it
       doesn't use her turn.
     moves: []
+    category: utility
   - section: Signature Ability
     name: Hologram Projection
     tags:

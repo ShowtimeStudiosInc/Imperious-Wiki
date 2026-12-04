@@ -43,6 +43,7 @@ abilities:
         cost: 4
         category: buff
         text: Heals every ally who is Near for 2d6 + MAG, and mends their cracks.
+    category: buff
   - section: Signature Ability
     name: Flight
     tags:
@@ -51,6 +52,7 @@ abilities:
     cost: null
     text: Seraphinite can fly. While flying, she counts as Far to anyone who isn't flying.
     moves: []
+    category: mobility
 role: >-
   Seraphinites run whole hospitals. They hold the highest medical rank in the United Frontier, set hospital policy,
   handle its administration, and oversee the Celestines who lead each department. They are also the strongest healers in

@@ -28,6 +28,7 @@ abilities:
     cost: null
     text: <:Act:1568035453842751618>ACTs that calm a panicking ally or shake off fear are especially effective for her.
     moves: []
+    category: buff
   - section: Latent Ability
     name: Cryokinesis
     tags:
@@ -37,6 +38,7 @@ abilities:
       Blue Quartz may learn a light touch over water and ice, letting her swim with ease and form small ice shards to
       throw. Its moves and SP costs are set when it's unlocked.
     moves: []
+    category: offensive
 role: >-
   Blue Quartz soldiers are honestly really chill, both in mood and in nature. These soldiers seem to be in tune with
   water and ice. They pair nicely with Aventurines, who know a lot about a planet's earthly matter and plant life. If

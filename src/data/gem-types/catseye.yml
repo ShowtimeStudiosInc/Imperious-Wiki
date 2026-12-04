@@ -33,6 +33,7 @@ abilities:
       They always land on their feet, can't be knocked down, and can slip free of being
       <:Stuck:1569710918638510141>Stuck at the start of their turn.
     moves: []
+    category: mobility
   - section: Latent Ability
     name: Liquidation
     tags:
@@ -42,6 +43,7 @@ abilities:
       Catseye may learn to touch a surface or an opposing gem and turn its texture into wet clay, mud, soaked sand, or
       loose dirt for a short time. Its moves and SP costs are set when it's unlocked.
     moves: []
+    category: debuff
 role: >-
   Catseyes serve as acrobatic performers and courtiers. Known throughout the Gempire for their striking chatoyancy and
   captivating stage presence, Catseyes are frequently deployed at high-ranking galas, balls, and entertainment districts

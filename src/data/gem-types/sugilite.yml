@@ -26,6 +26,7 @@ abilities:
     cost: null
     text: From her Ruby half. Each hit of her <:Fight:1568035371974135940>FIGHTs deals +1 Fire damage.
     moves: []
+    category: offensive
   - section: ACT Bonus
     name: null
     tags: []

@@ -32,6 +32,7 @@ abilities:
       A Pearl can tuck items away into a pocket space inside her gemstone and pull them back out later. Equipping an
       item from her pocket space doesn't use her turn.
     moves: []
+    category: utility
   - section: Signature Ability
     name: Hologram Projection
     tags:
@@ -69,6 +70,7 @@ abilities:
       Depending on her coloration, a Pearl may carry a power over one element tied to her color. Its moves and SP costs
       are set when it's unlocked.
     moves: []
+    category: offensive
 role: >-
   Pearls serve as the assistants of the empire. They work alongside or do tasks to help the gem they were assigned to,
   taking work off their hands. A Pearl is also a prize. Only high-ranked gems, or gems who have done something worthy of

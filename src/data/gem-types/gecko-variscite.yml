@@ -40,6 +40,7 @@ abilities:
         text: >-
           Variscite can apply their latent stickiness to another gem or object. Typically this results in the gem being
           immobile. Resists with SPD.
+    category: debuff
   - section: Latent Ability
     name: Super DexFlex
     tags:
@@ -50,6 +51,7 @@ abilities:
       Like geckos in the real world, they are extremely flexible. The only other Gem-Type that is more flexible is
       Catseye. They are able to squeeze and contort themselves into small gaps and cracks extremely easily.
     moves: []
+    category: mobility
   - section: ACT Bonus
     name: Window Cleaning
     tags: []
@@ -58,6 +60,7 @@ abilities:
       Variscites are typically the window cleaners of the Gempire. For every skyscraper, there is a Variscite climbing
       the side of it to clean the windows with a squeegee and sponge.
     moves: []
+    category: utility
 role: >-
   The moment the Gempire started building massive skyscrapers covered in glass absolutely everywhere, or when there was
   a location just too steep and hard to reach, that was when a new type was created specifically to reach and clean

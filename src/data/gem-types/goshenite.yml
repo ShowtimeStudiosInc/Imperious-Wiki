@@ -38,6 +38,7 @@ abilities:
         cost: 2
         category: offensive
         text: A bolt of plasma hits one target for 2d4 + MAG Electric damage.
+    category: offensive
   - section: Signature Ability
     name: Energy Perception
     tags:
@@ -49,6 +50,7 @@ abilities:
       tell holograms and light constructs from the real thing. Without her goggles, she loses this, and her plasma
       attacks need +2 to hit.
     moves: []
+    category: utility
 role: >-
   Goshenites are researchers and energy analysts. They study and get close to things that would destroy most other gems,
   like plasma storms, unstable ionic fields, and other high energy environments. Within the Northstar Research Institute

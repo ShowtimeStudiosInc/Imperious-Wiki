@@ -31,6 +31,7 @@ abilities:
         cost: 2
         category: offensive
         text: A lance of ice strikes one target for 2d4 + MAG Ice damage.
+    category: offensive
   - section: Signature Ability
     name: Hydrokinesis
     tags:
@@ -44,6 +45,7 @@ abilities:
         cost: 2
         category: offensive
         text: A whip of water strikes one target for 2d4 + MAG damage.
+    category: offensive
   - section: Fusion Ability
     name: Frozen Spire
     tags:

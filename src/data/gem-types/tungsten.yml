@@ -32,6 +32,7 @@ abilities:
       Tungsten can work near volcanic activity, stellar bodies, and high energy construction sites without harm. She
       takes no damage from Fire.
     moves: []
+    category: defensive
 role: >-
   Tungsten handles heavy debris movement and extreme temperature operations. She moves massive loads during colonization
   and terraforming in environments with extreme heat, and can work near volcanic activity, stellar bodies, and high

@@ -26,12 +26,13 @@ abilities:
     name: Enhanced Durability
     tags:
       - PASSIVE
-      - Physical
+      - Shapeshifting
     cost: null
     text: >-
       Iron can take hit after hit without going down. Once per battle, when a hit would make her
       <:Flickering:1568050917310468238>Flicker, she stays at 1 HP instead.
     moves: []
+    category: defensive
 role: >-
   Irons are training assistants, capable of training gems to be better fighters in service of the Gempire. This
   typically applies to militia, but they can also assist any gem with some combative ability. They're small, but they

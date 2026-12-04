@@ -29,9 +29,9 @@ abilities:
       - Base
       - Alteration
     cost: null
-    text: >-
-      The ability to quickly construct delicate and detailed costumes, gowns, and suits out of raw materials.
+    text: The ability to quickly construct delicate and detailed costumes, gowns, and suits out of raw materials.
     moves: []
+    category: utility
   - section: ACT Bonus
     name: Burrow
     tags: []
@@ -40,6 +40,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that involve digging, hiding, or sneaking through tight spaces are especially
       effective for them, and become quicker the more Pebbles there are present.
     moves: []
+    category: mobility
   - section: Latent Ability
     name: Takes a Team!
     tags:
@@ -48,8 +49,7 @@ abilities:
       - Shapeshifting
     cost: 2
     category: utility
-    text: >-
-      2 to 5 Pebbles fuse in battle. Every Pebble beyond the first two only adds +1 DEF and -1 SPD.
+    text: 2 to 5 Pebbles fuse in battle. Every Pebble beyond the first two only adds +1 DEF and -1 SPD.
     moves: []
 role: >-
   Pebbles are rarely made intentionally, as they're often the result of injector byproduct/kindergarten byproduct and

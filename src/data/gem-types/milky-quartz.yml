@@ -28,6 +28,7 @@ abilities:
     cost: null
     text: <:Act:1568035453842751618>ACTs that help an ally shake off stress or exhaustion are especially effective for her.
     moves: []
+    category: buff
   - section: Latent Ability
     name: Sleep Inducement
     tags:
@@ -37,6 +38,7 @@ abilities:
       Milky Quartz may learn to make others feel drowsy or fall <:Asleep:1569712124043857941>Asleep a little easier. Its
       moves and SP costs are set when it's unlocked.
     moves: []
+    category: debuff
 role: >-
   Milky Quartz soldiers are the bubbliest and kindest Quartz soldiers you will ever meet. They are compassionate and
   understanding, and they tend to goof off a lot, which has earned them a reputation for slacking off. If you have never

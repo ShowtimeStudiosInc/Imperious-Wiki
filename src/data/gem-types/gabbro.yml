@@ -43,6 +43,7 @@ abilities:
         text: >-
           Melanite makes a <:Fight:1568035371974135940>FIGHT against one target. If it lands, one ally heals for half
           the damage dealt, rounded up.
+    category: offensive
   - section: Signature Ability
     name: Pearl Restoration
     tags:
@@ -60,6 +61,7 @@ abilities:
         text: >-
           Heals one Pearl, or a fusion with a Pearl half, for 2d4 + MAG. Unlike other healing, it can also mend a
           Pearl's cracks.
+    category: buff
   - section: Signature Ability
     name: Life Creation
     tags:
@@ -69,6 +71,7 @@ abilities:
       Nacre can create Pearls, one of the only gems besides a Diamond who can make new life. This happens in the Reef,
       never in battle.
     moves: []
+    category: utility
   - section: Fusion Ability
     name: Reincarnate Life
     tags:
@@ -82,6 +85,7 @@ abilities:
       Though, if they succeed, the shattered Gem will be reborn and the Gabbro will be unable to repeat the ability for
       a full (in canon) month.
     moves: []
+    category: utility
   - section: Latent Ability
     name: Death Sense
     tags:
@@ -91,6 +95,7 @@ abilities:
     cost: null
     text: Melanite may learn to feel when a gem's end is near. They always know the HP of anyone they have touched.
     moves: []
+    category: utility
   - section: Latent Ability
     name: Selective Invisibility
     tags:
@@ -99,6 +104,7 @@ abilities:
     cost: null
     text: Melanite may learn to go invisible outside of combat. Gems that are close to shattering can still see them.
     moves: []
+    category: utility
 role: >-
   A Gabbro is a Nacre and a Melanite fused into one gem. One half comes from the Gempire and the other from the United
   Frontier, so she belongs to neither side and is counted as a Rogue. She can do the work of both halves: create and

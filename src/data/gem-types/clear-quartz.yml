@@ -34,6 +34,7 @@ abilities:
       type's stat modifiers and abilities. This never adds stats overall: any power they gain is paid for with stats, so
       every Quartz stays on equal footing. A Clear Quartz who hasn't found their path keeps their base stats.
     moves: []
+    category: utility
 role: >-
   Clear Quartz has no job of its own. Every Quartz in the Frontier emerges as a Clear Quartz, and their Prism settles on
   a type only once they choose what to do with their life. That gives Quartzes more freedom in school than any other

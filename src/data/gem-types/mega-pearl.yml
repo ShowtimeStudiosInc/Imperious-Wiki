@@ -26,6 +26,7 @@ abilities:
     cost: null
     text: From both halves. Works the same as a Pearl's, but with twice the room.
     moves: []
+    category: utility
   - section: Signature Ability
     name: Hologram Projection
     tags:

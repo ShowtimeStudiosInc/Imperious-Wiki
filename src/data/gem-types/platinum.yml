@@ -30,6 +30,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that arrange allies into a defensive formation are especially effective for her.
       Until her next turn, every ally Near her takes 1 less damage from each hit.
     moves: []
+    category: defensive
 role: >-
   Platinums are authoritative metals ranked as generals, overseeing soldiers. They specialize in tank tactics,
   supervising and controlling teams of Titaniums to defend other, less durable soldiers. Most float a short distance off

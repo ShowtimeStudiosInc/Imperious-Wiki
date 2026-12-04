@@ -34,6 +34,7 @@ abilities:
         text: >-
           When an attack targets her, she saw it coming. The attack has disadvantage, and if it misses, she can
           <:Fight:1568035371974135940>FIGHT the attacker right away.
+    category: defensive
   - section: Signature Ability
     name: Cryokinesis
     tags:
@@ -42,6 +43,7 @@ abilities:
     cost: null
     text: From her Sapphire half. Each hit of her <:Fight:1568035371974135940>FIGHTs deals +1 Ice damage.
     moves: []
+    category: offensive
   - section: Signature Ability
     name: Hammerspace
     tags:
@@ -50,6 +52,7 @@ abilities:
     cost: null
     text: From her Pearl half. Equipping an item from her pocket space doesn't use her turn.
     moves: []
+    category: utility
   - section: Signature Ability
     name: Hologram Projection
     tags:

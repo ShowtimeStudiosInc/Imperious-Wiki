@@ -33,6 +33,7 @@ abilities:
       taste for the length of an event. In a room she has dressed, <:Act:1568035453842751618>ACTs to hide or blend in
       have advantage.
     moves: []
+    category: utility
   - section: ACT Bonus
     name: Scandal
     tags: []
@@ -41,6 +42,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that use someone's secrets or reputation against them are especially effective for
       her.
     moves: []
+    category: debuff
 role: >-
   Pink Tourmaline is the go to gem when a high ranking gem wants their gala, palace, or show to look like money was no
   object. Between jobs she moonlights as a freelance gossip columnist, which conveniently keeps her in the loop on who's

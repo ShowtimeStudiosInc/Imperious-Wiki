@@ -37,6 +37,7 @@ abilities:
         text: >-
           One target resists with INT. If they fail, they forget how to use one of their Abilities, chosen by Hematite,
           for 2 turns.
+    category: debuff
 role: >-
   Hematites are dark, aristocratic gems originating from Court Crimson, though they travel across all courts to do their
   job. When needed, they can remove memories and emotions from a gem. Some think of them as a walking rejuvenator,

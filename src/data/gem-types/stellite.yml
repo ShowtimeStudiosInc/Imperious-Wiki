@@ -46,6 +46,7 @@ abilities:
           Stellite dissolves into nanites and merges with a vehicle or machine for up to 5 turns, then rolls 1d20. On a
           1 to 4, the merge backfires and she takes 3d3 Electric damage. On a 5 to 8, it fails. On a 9 or higher, the
           machine goes in her weapon slot with +3 ATK, or +6 ATK on a natural 20. Damage to the machine hurts her.
+    category: buff
 role: >-
   Stellite is an advanced technology integrator and field enhancement specialist. She researches, builds, and directly
   installs upgrades on imperial equipment, vehicles, and weapons. When regular maintenance and upgrades are not enough,

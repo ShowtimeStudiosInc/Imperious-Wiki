@@ -32,6 +32,7 @@ abilities:
       Watermelon Tourmaline can sense the emotional strain or harmony between two gems, helping her judge whether a
       fusion or marriage bond is likely to hold. She can always see how full any pair's fusion bond is.
     moves: []
+    category: utility
   - section: ACT Bonus
     name: Mediate
     tags: []
@@ -40,6 +41,7 @@ abilities:
       <:Act:1568035453842751618>ACTs that calm an argument between two characters are especially effective when she uses
       them.
     moves: []
+    category: utility
 role: >-
   Watermelon Tourmaline works alongside Kandy's Kyanites, testing compatibility for fusion and marriage license
   approvals. She's partially a counselor, partially a relationship screening test.

@@ -28,6 +28,7 @@ abilities:
     cost: null
     text: When she joins a group <:Act:1568035453842751618>ACT, it counts as having one more participant than it does.
     moves: []
+    category: buff
   - section: Latent Ability
     name: Echolocation
     tags:
@@ -36,6 +37,7 @@ abilities:
     cost: null
     text: Zebra Jasper may learn to sense her surroundings through sound, even without seeing them clearly.
     moves: []
+    category: utility
 role: >-
   Zebra Jaspers are mysterious. They stick together like a herd and do not speak much. They take their orders without
   question and go straight to work fulfilling their purpose. Once you get past their shyness and break the ice, they
