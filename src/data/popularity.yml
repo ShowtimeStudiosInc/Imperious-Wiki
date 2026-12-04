@@ -94,7 +94,7 @@ ruling:
       servants: 4.2
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 71
+    score: 72
     previous: 70
     votes: 29826
     groups:
@@ -141,7 +141,7 @@ regents:
       servants: -2.9
   - slug: magda
     score: 66
-    previous: 63
+    previous: 62
     votes: 9755
     groups:
       workers: -4.3
@@ -153,7 +153,7 @@ regents:
     previous: 54
     votes: 6389
     groups:
-      workers: 5.3
+      workers: 5.2
       soldiers: -3.9
       aristocrats: -0.9
       servants: -4.9
@@ -335,6 +335,11 @@ earlier_news:
         change: 2
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
+  - date: '2026-12-04'
+    who: bi-colored-kandy
+    change: +1
+    kind: small
+    text: Gems all over Homeworld have started copying an outfit Kandy wore last week.
   - date: '2026-12-04'
     who: reina
     change: -1

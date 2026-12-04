@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "same-outfit",
    "hallway-argument",
    "fast-reply",
    "fake-quote-kind",
@@ -20,8 +21,7 @@
    "holo-interview-bad",
    "sports-day",
    "misquoted-numbers",
-   "song",
-   "dante-rumor"
+   "song"
   ],
   "big": [
    "regent-summit",
@@ -33,26 +33,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1795798387580,
-   "scores": {
-    "alpha-black": 48,
-    "epsilon-blue": 73,
-    "theta-gold": 53,
-    "saturn-light": 78,
-    "nightshade-violet": 62,
-    "maroon-red": 63,
-    "bi-colored-kandy": 70,
-    "antton": 71,
-    "florentino": 70,
-    "tethys": 42,
-    "reina": 58,
-    "magda": 63,
-    "law": 54,
-    "ordr": 56,
-    "dante": 44
-   }
-  },
   {
    "t": 1795805587580,
    "scores": {
@@ -1600,6 +1580,28 @@
     "cotton": 53,
     "dante": 44
    }
+  },
+  {
+   "t": 1796414436829,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 73,
+    "theta-gold": 54,
+    "saturn-light": 76,
+    "nightshade-violet": 56,
+    "maroon-red": 59,
+    "bi-colored-kandy": 72,
+    "antton": 59,
+    "florentino": 70,
+    "tethys": 57,
+    "reina": 58,
+    "magda": 66,
+    "law": 60,
+    "ordr": 60,
+    "cece": 54,
+    "cotton": 53,
+    "dante": 44
+   }
   }
  ],
  "lastMedium": 1796298957466,
@@ -1620,7 +1622,7 @@
   "tv:spectator-cut/2026-12-03-the-madam-gold-special",
   "tv:crystal-hour/2026-12-04-we-would-need-a-bigger-couch"
  ],
- "lastRun": 1796407226261,
+ "lastRun": 1796414436829,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1731,7 +1733,8 @@
   },
   "bi-colored-kandy": {
    "missed-storm": 1796183463010,
-   "kandy-dig-find": 1796248557466
+   "kandy-dig-find": 1796248557466,
+   "same-outfit": 1796414436829
   },
   "ordr": {
    "kind-word-shift": 1796197863010,
