@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "theta-numbers",
    "warp-pad-chat",
    "court-supplies",
    "law-backed",
@@ -20,8 +21,7 @@
    "kandy-dig-find",
    "confusing-rule",
    "gift-returned",
-   "worst-dressed",
-   "pearl-complaint"
+   "worst-dressed"
   ],
   "big": [
    "regent-summit",
@@ -1568,6 +1568,28 @@
     "cotton": 53,
     "dante": 43
    }
+  },
+  {
+   "t": 1796371024058,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 73,
+    "theta-gold": 54,
+    "saturn-light": 77,
+    "nightshade-violet": 56,
+    "maroon-red": 59,
+    "bi-colored-kandy": 71,
+    "antton": 59,
+    "florentino": 70,
+    "tethys": 56,
+    "reina": 61,
+    "magda": 66,
+    "law": 60,
+    "ordr": 60,
+    "cece": 55,
+    "cotton": 53,
+    "dante": 43
+   }
   }
  ],
  "lastMedium": 1796298957466,
@@ -1587,7 +1609,7 @@
   "tv:crystal-hour/2026-12-03-it-had-pockets",
   "tv:spectator-cut/2026-12-03-the-madam-gold-special"
  ],
- "lastRun": 1796363817935,
+ "lastRun": 1796371024058,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1675,7 +1697,8 @@
    "misquoted-numbers": 1796277357466,
    "sports-day": 1796284557466,
    "theta-hours": 1796327782618,
-   "warp-pad-chat": 1796363817935
+   "warp-pad-chat": 1796363817935,
+   "theta-numbers": 1796371024058
   },
   "maroon-red": {
    "maroon-drills": 1796158910886,

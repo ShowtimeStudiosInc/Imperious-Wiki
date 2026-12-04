@@ -54,14 +54,14 @@ deity:
       aristocrats: -3.7
       servants: 3.3
   - slug: theta-gold
-    score: 53
+    score: 54
     previous: 53
     votes: 43604
     groups:
-      workers: 2.2
-      soldiers: -3.5
-      aristocrats: 4.2
-      servants: -3.8
+      workers: 3.5
+      soldiers: -4.2
+      aristocrats: 3.5
+      servants: -4.5
 ruling:
   - slug: saturn-light
     score: 77
@@ -153,7 +153,7 @@ regents:
     previous: 54
     votes: 6389
     groups:
-      workers: 5.9
+      workers: 5.8
       soldiers: -3.9
       aristocrats: -0.9
       servants: -4.9
@@ -337,7 +337,12 @@ earlier_news:
 log:
   - date: '2026-12-04'
     who: theta-gold
-    change: +2
+    change: +1
+    kind: small
+    text: Theta's production numbers came out, and they beat last cycle. Most of the credit is going to the workers in Canopus Reach.
+  - date: '2026-12-04'
+    who: theta-gold
+    change: 2
     kind: small
     text: Theta was seen on a warp pad platform talking with ordinary workers for almost an hour.
   - date: '2026-12-03'
