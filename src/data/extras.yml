@@ -257,6 +257,7 @@ types:
   bluebird-azurite: { components: [ruby, aquamarine], threatClass: Elite, height: "4'9\"", image: /images/gem-types/bluebird-azurite.webp }
   rhodonite: { components: [ruby, pearl], threatClass: Elite, image: /images/gem-types/rhodonite.webp }
   opal-fusion: { components: [quartz, pearl], threatClass: Elite, image: /images/gem-types/opal-fusion.webp }
+  rainbow-quartz-fusion: { components: [rose-quartz, pearl], threatClass: Elite }
   sardonyx-pyrope-variant: { components: [pyrope, pearl], threatClass: Elite, image: /images/gem-types/sardonyx-pyrope-variant.webp }
   sardonyx-hessonite-variant: { components: [hessonite-era-1, pearl], threatClass: Champion }
   tanzanite-fusion: { components: [sapphire, pearl], threatClass: Elite }
@@ -1472,3 +1473,10 @@ abilityTypes:
   zoisite:
     "Essence Manipulation / Essence Disruption": debuff
     Essence Manipulation: debuff
+  rainbow-quartz-fusion:
+    Flight/Descent Control: mobility
+    Acrobatic Combat: offensive
+    Hammerspace: utility
+    Hologram Projection: debuff
+    Rally: buff
+    Kindred of the Nature Spirits: offensive

@@ -161,6 +161,9 @@ GEMS = {
     'iris-agate': ('cab-oval', '#9b8cff', {'bands': '#ffb3e0', 'multi': ['#9b8cff', '#7fe0ff', '#ffd27f']}),
     'rainbow-angelite': ('oval', '#ff8fb0', {'multi': ['#ff8fb0', '#ffd27f', '#7fe0b0', '#7fb0ff', '#c08fff']}),
     'rainbow-obsidian': ('triangle', '#43355a', {'multi': ['#43355a', '#6a3f8a', '#2f6a7a', '#7a5a2f']}),
+    # Rainbow Quartz fusion halves: clear, glassy recolorings of a Rose Quartz and a Pearl that cast a rainbow.
+    'rainbow-quartz-rose': ('quartz', '#f4eefc', {'multi': ['#fbe9f3', '#fff3d6', '#e3f8ee', '#e3edff', '#efe3ff']}),
+    'rainbow-quartz-pearl': ('pearl', '#f6f2fb', {'multi': ['#fdeef5', '#eef6ff', '#f3fbea', '#f8efff']}),
     'rainbow-quartz': ('quartz', '#ff8fb0', {'multi': ['#ff8fb0', '#ffd27f', '#7fe0b0', '#7fb0ff', '#c08fff', '#ff9f7f']}),
     'titanium-aura-quartz': ('quartz', '#5a7fff', {'multi': ['#5a7fff', '#c95aff', '#5affd0', '#ffd25a', '#ff7ab0', '#7ad0ff']}),
     'wittichenite': ('hexagon', '#5a6a8a', {}),
@@ -467,6 +470,7 @@ FUSION_LAYOUTS = {
     'malachite-fusion': [('lapis', 68, 68, S), ('jasper', 0, 0, S)],
     'blue-halite': [('lapis', 68, 68, S), ('orca-agate', 0, 0, S)],
     'sphene': [('pearl', 36, 70, S), ('peridot-era-2a', 34, 0, S)],
+    'rainbow-quartz-fusion': [('rainbow-quartz-pearl', 0, 68, S), ('rainbow-quartz-rose', 68, 0, S)],
     'gabbro': [('melanite', 14, 52, S), ('nacre', 56, 14, S)],
 }
 

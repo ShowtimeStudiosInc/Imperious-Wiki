@@ -67,6 +67,31 @@ _``Interactions:``_
 ``Most Quartzes have never met a Rainbow Quartz and assume the stories are made up. Serpentines and Zoisites would give a lot to study one, since no one has managed to make another, so a Rainbow Quartz learns early to be careful about who she lets run tests on her.``
 
 
+# RAINBOW QUARTZ [FUSION] [LOST LIGHT]
+**``BASE STATS``**
+_``HP:``_ 56
+_``ATK:``_ 11
+_``DEF:``_ 8
+_``SPD:``_ 10
+_``INT:``_ 10
+_``MAG:``_ 9
+_``Signature Ability:``_ 
+`Flight/Descent Control [PASSIVE]` [Physical] - Using her weapon, Rainbow Quartz can take flight and hover above the ground. While flying, she counts as Far to anyone on the ground. She can carry other gems with her, and she can choose how fast or slow she comes back down.
+`Acrobatic Combat [PASSIVE]` [Physical] - Rainbow Quartz can bend, twist, and flex her body in ways most gems can't, though not as far as a Spinel and not as loosely as a Catseye. She can turn her body a long way before poofing, and she works her acrobatics into every attack, so each hit of her <:Fight:1568035371974135940>FIGHTs deals +1 damage.
+`Hammerspace [PASSIVE]` [Alteration] - From her Pearl half. Rainbow Quartz can tuck items into a pocket space and pull them back out. Equipping an item from it doesn't use her turn.
+`Hologram Projection [1 SP]` [Summoning] - From her Pearl half. Rainbow Quartz makes a harmless image of light appear. One enemy who doesn't see through it attacks the image instead of its real target.
+_``ACT Bonus:``_ 
+`Rally` - From her Rose Quartz half. <:Act:1568035453842751618>ACTs that bring the whole party together or lift the group's morale are especially effective for her.
+_``Latent Ability:``_ 
+`Kindred of the Nature Spirits [3 SP]` [Base] [Elements] [Summoning] - Her Pearl half's Elemental Affinity and her Rose Quartz half's Empathy come together, so she sees the elements as spirits she can talk to instead of matter to control. She can make a pact with spirits of the element she's attuned to. Summoning one costs 3 SP, and it fights beside her and casts elemental magic. The higher the spirit's rank, the higher the Rating of the abilities it can use.
+_``Gemstone Appearance:``_ A clear recoloring of both halves' gemstones. They stay glassy, and in certain light they change color and cast a rainbow.
+
+``Rainbow Quartzes are whimsical, showy fusions of a Rose Quartz and a Pearl, and they are rarely seen. The Pearl can be any Pearl, but the Rose Quartz has to be one of the Lost Light Rose Quartzes made by Omega White Diamond, which is why the fusion counts as a Lost Light too. They form on the spot in the middle of a fight and beat enemies with acrobatics rather than brute strength. After Omega White's defeat, only a few of her Rose Quartzes came into the Gempire under Alpha Black's rule, so Rainbow Quartzes are hard to come by. Not to be confused with the non-fusion Rainbow Quartzes, an old Quartz type from the same empire.``
+
+_``Interactions:``_
+``Rainbow Quartzes get along best with Pearls, since any Pearl could be her other half, and with the other Lost Lights still around. Spinels and Catseyes tend to treat one as competition the moment she starts showing off. Most gems mix her up with the non-fusion Rainbow Quartz, and the two of them have stopped bothering to correct anyone.``
+
+
 # RAINBOW OBSIDIAN [LOST LIGHT]
 **``BASE STATS``**
 _``HP:``_ 38

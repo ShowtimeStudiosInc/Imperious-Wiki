@@ -102,7 +102,7 @@ export function titleCase(s: string) {
 /** Display name with the bit that tells same-named types apart. */
 export function fullName(g: Gem) {
   if (g.variant) return `${g.name} (${g.variant} Variant)`;
-  if (g.kind === 'fusion' && ['Malachite', 'Opal'].includes(g.name)) return `${g.name} (Fusion)`;
+  if (g.kind === 'fusion' && ['Malachite', 'Opal', 'Rainbow Quartz'].includes(g.name)) return `${g.name} (Fusion)`;
   if (g.era && /-era-/.test(g.slug)) return `${g.name} (${g.era})`;
   return g.name;
 }
