@@ -95,7 +95,7 @@ ruling:
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 71
-    previous: 69
+    previous: 70
     votes: 29826
     groups:
       workers: 2.8
@@ -149,14 +149,14 @@ regents:
       aristocrats: 2.7
       servants: -2.3
   - slug: law
-    score: 59
+    score: 60
     previous: 56
     votes: 6389
     groups:
-      workers: 4.8
-      soldiers: -3.2
-      aristocrats: -0.2
-      servants: -4.2
+      workers: 6.1
+      soldiers: -3.9
+      aristocrats: -0.9
+      servants: -4.9
   - slug: ordr
     score: 60
     previous: 56
@@ -336,8 +336,13 @@ earlier_news:
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
   - date: '2026-12-03'
-    who: maroon-red
+    who: law
     change: +1
+    kind: small
+    text: Law backed a Service Trade gem in a dispute with her overseer, and the overseer had to apologize in front of everyone.
+  - date: '2026-12-03'
+    who: maroon-red
+    change: 1
     kind: small
     text: Maroon came up as a question on a Holovision game show. The contestant got it right and the crowd went wild.
   - date: '2026-12-03'
@@ -1105,13 +1110,3 @@ log:
     change: -1
     kind: small
     text: Younger gems keep asking why Alpha Black never shows herself anymore. Some of the answers going around aren't kind.
-  - date: '2026-11-20'
-    who: magda
-    change: 1
-    kind: small
-    text: A Tivcral told a crowd that Magda's court once helped her get a better assignment. The story spread fast.
-  - date: '2026-11-20'
-    who: theta-gold
-    change: -1
-    kind: small
-    text: A new schedule from Theta's court means longer work hours at Solstice Kindergarten.
