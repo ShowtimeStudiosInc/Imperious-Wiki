@@ -65,7 +65,7 @@ deity:
 ruling:
   - slug: saturn-light
     score: 76
-    previous: 78
+    previous: 79
     votes: 38358
     groups:
       workers: -4.9
@@ -131,7 +131,7 @@ regents:
       aristocrats: 0.3
       servants: -3.7
   - slug: reina
-    score: 58
+    score: 57
     previous: 58
     votes: 10690
     groups:
@@ -335,6 +335,11 @@ earlier_news:
         change: 2
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
+  - date: '2026-12-05'
+    who: reina
+    change: -1
+    kind: small
+    text: A senior gem in Court Nightshade did not enjoy being called "Sweetie" by Reina in front of her crew.
   - date: '2026-12-05'
     who: law
     change: -1
