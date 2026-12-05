@@ -94,7 +94,7 @@ ruling:
       servants: 4.2
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 72
+    score: 73
     previous: 69
     votes: 29826
     groups:
@@ -159,7 +159,7 @@ regents:
       servants: -4.9
   - slug: ordr
     score: 59
-    previous: 55
+    previous: 54
     votes: 5081
     groups:
       workers: 4.2
@@ -335,6 +335,11 @@ earlier_news:
         change: 2
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
+  - date: '2026-12-05'
+    who: bi-colored-kandy
+    change: +1
+    kind: small
+    text: A shipment that went missing in Kandy's territory turned up a week later with nothing gone. Gems were relieved.
   - date: '2026-12-05'
     who: reina
     change: -1

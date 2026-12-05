@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "lost-shipment-found",
    "reina-sweetie",
    "law-hard",
    "ignored-question",
@@ -20,8 +21,7 @@
    "law-backed",
    "game-show-mention",
    "off-color-reported",
-   "theta-hours",
-   "tethys-report"
+   "theta-hours"
   ],
   "big": [
    "regent-summit",
@@ -33,26 +33,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1795854025575,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 72,
-    "theta-gold": 53,
-    "saturn-light": 79,
-    "nightshade-violet": 62,
-    "maroon-red": 63,
-    "bi-colored-kandy": 69,
-    "antton": 69,
-    "florentino": 70,
-    "tethys": 42,
-    "reina": 58,
-    "magda": 62,
-    "law": 54,
-    "ordr": 55,
-    "dante": 44
-   }
-  },
   {
    "t": 1795864091919,
    "scores": {
@@ -1614,6 +1594,28 @@
     "cotton": 53,
     "dante": 44
    }
+  },
+  {
+   "t": 1796471841121,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 72,
+    "theta-gold": 53,
+    "saturn-light": 76,
+    "nightshade-violet": 58,
+    "maroon-red": 59,
+    "bi-colored-kandy": 73,
+    "antton": 59,
+    "florentino": 70,
+    "tethys": 57,
+    "reina": 57,
+    "magda": 66,
+    "law": 61,
+    "ordr": 59,
+    "cece": 54,
+    "cotton": 53,
+    "dante": 44
+   }
   }
  ],
  "lastMedium": 1796298957466,
@@ -1634,7 +1636,7 @@
   "tv:spectator-cut/2026-12-03-the-madam-gold-special",
   "tv:crystal-hour/2026-12-04-we-would-need-a-bigger-couch"
  ],
- "lastRun": 1796463873331,
+ "lastRun": 1796471841121,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1751,7 +1753,8 @@
   "bi-colored-kandy": {
    "missed-storm": 1796183463010,
    "kandy-dig-find": 1796248557466,
-   "same-outfit": 1796414436829
+   "same-outfit": 1796414436829,
+   "lost-shipment-found": 1796471841121
   },
   "ordr": {
    "kind-word-shift": 1796197863010,
