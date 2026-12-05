@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-04'
-unrest: 39
+unrest: 40
 crises:
   - id: outer-colonies-dark
     name: The Outer Colonies Are Dark
@@ -46,7 +46,7 @@ deity:
       servants: 1.3
   - slug: epsilon-blue
     score: 73
-    previous: 73
+    previous: 72
     votes: 51142
     groups:
       workers: -0.7
@@ -54,7 +54,7 @@ deity:
       aristocrats: -3.7
       servants: 3.3
   - slug: theta-gold
-    score: 54
+    score: 53
     previous: 53
     votes: 43604
     groups:
@@ -336,8 +336,13 @@ earlier_news:
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
   - date: '2026-12-04'
+    who: theta-gold
+    change: -1
+    kind: small
+    text: Someone painted over the face of a statue of Theta in a colony square. It was cleaned off by morning.
+  - date: '2026-12-04'
     who: nightshade-violet
-    change: +2
+    change: 2
     kind: small
     text: Every report Court Nightshade owed this month was handed in early. Again.
   - date: '2026-12-04'
