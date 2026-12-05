@@ -65,7 +65,7 @@ deity:
 ruling:
   - slug: saturn-light
     score: 76
-    previous: 77
+    previous: 76
     votes: 38358
     groups:
       workers: -4.9
@@ -94,14 +94,14 @@ ruling:
       servants: 4.2
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 74
+    score: 73
     previous: 69
     votes: 29826
     groups:
-      workers: 2.8
-      soldiers: -0.2
-      aristocrats: -3.2
-      servants: -1.2
+      workers: 1.5
+      soldiers: 0.5
+      aristocrats: -2.5
+      servants: -0.5
 regents:
   - slug: antton
     score: 59
@@ -337,7 +337,12 @@ earlier_news:
 log:
   - date: '2026-12-05'
     who: bi-colored-kandy
-    change: +1
+    change: -1
+    kind: small
+    text: A report says a kindergarten under Kandy made fewer gems than planned this cycle.
+  - date: '2026-12-05'
+    who: bi-colored-kandy
+    change: 1
     kind: small
     text: One of Kandy's digs turned up an old Era 0 tool that still works. The find is on display in District 3.
   - date: '2026-12-05'
