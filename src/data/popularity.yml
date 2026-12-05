@@ -45,14 +45,14 @@ deity:
       aristocrats: -4.7
       servants: 1.3
   - slug: epsilon-blue
-    score: 73
+    score: 72
     previous: 72
     votes: 51142
     groups:
-      workers: -0.7
-      soldiers: 1.3
-      aristocrats: -3.7
-      servants: 3.3
+      workers: -0.3
+      soldiers: 1.7
+      aristocrats: -3.3
+      servants: 1.7
   - slug: theta-gold
     score: 53
     previous: 53
@@ -95,7 +95,7 @@ ruling:
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 72
-    previous: 70
+    previous: 69
     votes: 29826
     groups:
       workers: 2.8
@@ -335,6 +335,11 @@ earlier_news:
         change: 2
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
+  - date: '2026-12-04'
+    who: epsilon-blue
+    change: -1
+    kind: small
+    text: A Specialty Pearl asked Epsilon a question in public and was walked past without an answer. The moment was caught on a recording.
   - date: '2026-12-04'
     who: theta-gold
     change: -1

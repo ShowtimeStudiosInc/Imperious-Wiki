@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "ignored-question",
    "statue-vandal",
    "nightshade-early-work",
    "poll-race",
@@ -20,8 +21,7 @@
    "theta-hours",
    "tethys-report",
    "mural",
-   "antton-contract",
-   "holo-interview-bad"
+   "antton-contract"
   ],
   "big": [
    "regent-summit",
@@ -33,26 +33,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1795832425575,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 72,
-    "theta-gold": 53,
-    "saturn-light": 78,
-    "nightshade-violet": 62,
-    "maroon-red": 63,
-    "bi-colored-kandy": 70,
-    "antton": 69,
-    "florentino": 70,
-    "tethys": 42,
-    "reina": 58,
-    "magda": 62,
-    "law": 54,
-    "ordr": 56,
-    "dante": 44
-   }
-  },
   {
    "t": 1795839625575,
    "scores": {
@@ -1608,6 +1588,28 @@
     "cotton": 53,
     "dante": 44
    }
+  },
+  {
+   "t": 1796446641964,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 72,
+    "theta-gold": 53,
+    "saturn-light": 76,
+    "nightshade-violet": 58,
+    "maroon-red": 59,
+    "bi-colored-kandy": 72,
+    "antton": 59,
+    "florentino": 70,
+    "tethys": 57,
+    "reina": 58,
+    "magda": 66,
+    "law": 62,
+    "ordr": 59,
+    "cece": 54,
+    "cotton": 53,
+    "dante": 44
+   }
   }
  ],
  "lastMedium": 1796298957466,
@@ -1628,7 +1630,7 @@
   "tv:spectator-cut/2026-12-03-the-madam-gold-special",
   "tv:crystal-hour/2026-12-04-we-would-need-a-bigger-couch"
  ],
- "lastRun": 1796439432590,
+ "lastRun": 1796446641964,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1692,7 +1694,8 @@
   },
   "epsilon-blue": {
    "quit-loudly": 1796086794801,
-   "court-supplies": 1796356610419
+   "court-supplies": 1796356610419,
+   "ignored-question": 1796446641964
   },
   "nightshade-violet": {
    "warp-delay": 1796093994801,
