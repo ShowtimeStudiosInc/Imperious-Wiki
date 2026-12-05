@@ -70,7 +70,7 @@ What each type is good at, in short: Slash is one clean, reliable hit. Quickslas
 
 ### Weapon ATK
 
-Weapons add to the wielder's ATK for FIGHTs. Most weapons give **+1 to +3 ATK**. Signature and One of a Kind weapons can go higher.
+Weapons add to the wielder's ATK for FIGHTs. A **starter weapon**, one a character already has when they're submitted, can give up to **+4 ATK**. Weapons found, earned, or made later in the story have no set limit and can go higher. Staff judge each one.
 
 ## Shields and Defend
 
