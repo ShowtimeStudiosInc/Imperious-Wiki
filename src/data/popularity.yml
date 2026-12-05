@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-04'
+updated: '2026-12-05'
 unrest: 40
 crises:
   - id: outer-colonies-dark
@@ -149,7 +149,7 @@ regents:
       aristocrats: 2.7
       servants: -2.3
   - slug: law
-    score: 62
+    score: 61
     previous: 54
     votes: 6389
     groups:
@@ -159,7 +159,7 @@ regents:
       servants: -4.9
   - slug: ordr
     score: 59
-    previous: 56
+    previous: 55
     votes: 5081
     groups:
       workers: 4.2
@@ -335,6 +335,11 @@ earlier_news:
         change: 2
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
+  - date: '2026-12-05'
+    who: law
+    change: -1
+    kind: small
+    text: Gems who have dealt with Law say he is hard to please and harder to argue with. Not everyone means it as a compliment.
   - date: '2026-12-04'
     who: epsilon-blue
     change: -1
