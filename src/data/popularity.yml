@@ -65,7 +65,7 @@ deity:
 ruling:
   - slug: saturn-light
     score: 76
-    previous: 79
+    previous: 77
     votes: 38358
     groups:
       workers: -4.9
@@ -94,7 +94,7 @@ ruling:
       servants: 4.2
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 73
+    score: 74
     previous: 69
     votes: 29826
     groups:
@@ -335,6 +335,11 @@ earlier_news:
         change: 2
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
+  - date: '2026-12-05'
+    who: bi-colored-kandy
+    change: +1
+    kind: small
+    text: One of Kandy's digs turned up an old Era 0 tool that still works. The find is on display in District 3.
   - date: '2026-12-05'
     who: magda
     change: -1
