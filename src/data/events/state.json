@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "help-after-storm",
    "lost-shipment-found",
    "reina-sweetie",
    "law-hard",
@@ -20,8 +21,7 @@
    "court-supplies",
    "law-backed",
    "game-show-mention",
-   "off-color-reported",
-   "theta-hours"
+   "off-color-reported"
   ],
   "big": [
    "regent-summit",
@@ -33,26 +33,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1795864091919,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 72,
-    "theta-gold": 53,
-    "saturn-light": 79,
-    "nightshade-violet": 62,
-    "maroon-red": 63,
-    "bi-colored-kandy": 69,
-    "antton": 69,
-    "florentino": 70,
-    "tethys": 42,
-    "reina": 58,
-    "magda": 62,
-    "law": 54,
-    "ordr": 54,
-    "dante": 44
-   }
-  },
   {
    "t": 1795871291919,
    "scores": {
@@ -1616,6 +1596,28 @@
     "cotton": 53,
     "dante": 44
    }
+  },
+  {
+   "t": 1796479046726,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 72,
+    "theta-gold": 53,
+    "saturn-light": 76,
+    "nightshade-violet": 59,
+    "maroon-red": 59,
+    "bi-colored-kandy": 73,
+    "antton": 59,
+    "florentino": 70,
+    "tethys": 57,
+    "reina": 57,
+    "magda": 66,
+    "law": 61,
+    "ordr": 59,
+    "cece": 54,
+    "cotton": 53,
+    "dante": 44
+   }
   }
  ],
  "lastMedium": 1796298957466,
@@ -1634,9 +1636,10 @@
   "tv:crystal-hour/2026-12-02-she-wasnt-even-in-the-room",
   "tv:crystal-hour/2026-12-03-it-had-pockets",
   "tv:spectator-cut/2026-12-03-the-madam-gold-special",
-  "tv:crystal-hour/2026-12-04-we-would-need-a-bigger-couch"
+  "tv:crystal-hour/2026-12-04-we-would-need-a-bigger-couch",
+  "tv:spectator-cut/2026-12-04-the-trial-of-centenary-diamond"
  ],
- "lastRun": 1796471841121,
+ "lastRun": 1796479046726,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1705,7 +1708,8 @@
   },
   "nightshade-violet": {
    "warp-delay": 1796093994801,
-   "nightshade-early-work": 1796432246960
+   "nightshade-early-work": 1796432246960,
+   "help-after-storm": 1796479046726
   },
   "antton": {
    "crowd-fight-handled": 1796130110886,

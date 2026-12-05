@@ -74,14 +74,14 @@ ruling:
       servants: 4.2
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 58
-    previous: 62
+    score: 59
+    previous: 61
     votes: 29657
     groups:
-      workers: -4.4
-      soldiers: 0.5
-      aristocrats: 4.6
-      servants: 2.6
+      workers: -3.1
+      soldiers: -0.2
+      aristocrats: 3.9
+      servants: 1.9
   - slug: maroon-red
     name: Maroon Red Diamond
     score: 59
@@ -336,8 +336,13 @@ earlier_news:
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
   - date: '2026-12-05'
-    who: bi-colored-kandy
+    who: nightshade-violet
     change: +1
+    kind: small
+    text: After a dust storm hit a colony, Nightshade's court had crews there before the storm had even finished.
+  - date: '2026-12-05'
+    who: bi-colored-kandy
+    change: 1
     kind: small
     text: A shipment that went missing in Kandy's territory turned up a week later with nothing gone. Gems were relieved.
   - date: '2026-12-05'
