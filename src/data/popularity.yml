@@ -74,7 +74,7 @@ ruling:
       servants: 4.2
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 56
+    score: 58
     previous: 62
     votes: 29657
     groups:
@@ -153,7 +153,7 @@ regents:
     previous: 54
     votes: 6389
     groups:
-      workers: 5.1
+      workers: 5
       soldiers: -3.9
       aristocrats: -0.9
       servants: -4.9
@@ -336,8 +336,13 @@ earlier_news:
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
   - date: '2026-12-04'
-    who: law
+    who: nightshade-violet
     change: +2
+    kind: small
+    text: Every report Court Nightshade owed this month was handed in early. Again.
+  - date: '2026-12-04'
+    who: law
+    change: 2
     kind: small
     text: Law passed Ordr in one district's poll this week. Their courts are both pretending not to care.
   - date: '2026-12-04'
@@ -1155,18 +1160,3 @@ log:
     change: -1
     kind: small
     text: Gems at court say Tethys can tell when they're lying. Some find that comforting. Others find it creepy.
-  - date: '2026-11-21'
-    who: bi-colored-kandy
-    change: 1
-    kind: small
-    text: Gems in Kandy's colonies say their workload got lighter this month.
-  - date: '2026-11-21'
-    who: nightshade-violet
-    change: -2
-    kind: small
-    text: A rumor says Nightshade hasn't answered a single petition this month. Nobody knows where it started.
-  - date: '2026-11-21'
-    who: alpha-black
-    change: -1
-    kind: small
-    text: Younger gems keep asking why Alpha Black never shows herself anymore. Some of the answers going around aren't kind.
