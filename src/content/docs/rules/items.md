@@ -76,7 +76,7 @@ Weapons add to the wielder's ATK for FIGHTs. How much a weapon can add depends o
 | --- | --- | --- |
 | Early Game | +1 to +4 | Starter weapons for Gempire gems, Rogues, and Metals. Common gear sold or handed out anywhere in the empire. |
 | Early Mid Game | +5 to +6 | Starter weapons for gems born in the United Frontier, where this is the most a citizen can carry with a permit, and for S.T.O.R.M. members. In the Gempire, gear only a trusted smith or a court armory can make. |
-| Mid Game | +7 to +9 | Weapons found, earned, or commissioned through the story. |
+| Mid Game | +7 to +9 | Starter weapons for soldiers of the United Frontier's military. Otherwise, weapons found, earned, or commissioned through the story. |
 | Late Mid Game | +10 to +12 | Rare weapons from big story moments, bosses, and long arcs. |
 | Late Game | +13 to +15 | Very rare weapons. Usually tied to one owner or one place in the story. |
 | End Game | +16 and up | Signature and One of a Kind weapons of legend, the kind Diamonds and Cubic Zirconias carry. |
@@ -85,9 +85,10 @@ Weapons add to the wielder's ATK for FIGHTs. How much a weapon can add depends o
 
 - **Gempire gems, Rogues, and Metals** start in **Early Game**, up to +4 ATK.
 - **Gems born in the United Frontier** and **S.T.O.R.M. members** start in **Early Mid Game**, up to +6 ATK.
+- **Soldiers in the United Frontier's military** start in **Mid Game**, up to +9 ATK, since they carry military-grade weapons.
 - A gem who left the Gempire for the Frontier or S.T.O.R.M. keeps the weapon she left with. She starts in Early Game, and better gear comes through the story.
 
-**Why the Gempire starts so low.** During Era 1, the Diamonds limited how strong a weapon could be forged, so that any armed gem could still be brought down by a squad of soldiers. Gempire weapons are still made to that standard. The United Frontier has a limit of its own, since citizens need a permit to carry a weapon at all, but its limit sits higher. S.T.O.R.M.'s smiths ignore the Diamonds' limit entirely. Military weapons, in the Gempire or the Frontier, are made for war and sit past every starter stage. See Nugget #16 in [Nuggets of Lore](../../lore/nuggets/#nugget-16) for more.
+**Why the Gempire starts so low.** During Era 1, the Diamonds limited how strong a weapon could be forged, so that any armed gem could still be brought down by a squad of soldiers. Gempire weapons are still made to that standard. The United Frontier has a limit of its own, since citizens need a permit to carry a weapon at all, but its limit sits higher. S.T.O.R.M.'s smiths ignore the Diamonds' limit entirely. The Frontier's military carries weapons made for war, which is why its soldiers start a stage higher than its citizens. See Nugget #16 in [Nuggets of Lore](../../lore/nuggets/#nugget-16) for more.
 
 **Moving up.** Weapons past a character's starting stage are found, earned, bought, or commissioned in RP. Staff decide what stage a new weapon belongs in, and a weapon's stage should fit how hard it was to get. Signature and One of a Kind weapons can sit in any stage, but most belong in Late Game or End Game.
 

@@ -184,7 +184,7 @@ const TABS = [
           { k: 'name', label: 'Name', ph: 'Dawnbreaker' },
           { k: 'abbr', label: 'Abbreviated Name', ph: 'DWNBR', half: true },
           { k: 'type', label: 'Type', type: 'select', opts: D.weapons.map((x) => x.name), half: true, hint: `${w.examples}. ${w.damage} per hit, Hit No. ${w.hit}, Crit No. ${w.crit ?? 'none'}.` },
-          { k: 'power', label: s.type === 'Shield' ? 'DEF' : 'ATK', type: 'number', half: true, hint: s.type === 'Shield' ? 'What the shield adds to DEF.' : 'Gempire starters go up to +4, Frontier and S.T.O.R.M. starters up to +6.' },
+          { k: 'power', label: s.type === 'Shield' ? 'DEF' : 'ATK', type: 'number', half: true, hint: s.type === 'Shield' ? 'What the shield adds to DEF.' : 'Gempire starters go up to +4, Frontier and S.T.O.R.M. starters up to +6, Frontier military up to +9.' },
           { k: 'hits', label: 'Hit Count', type: 'select', opts: hitOpts, half: true, hint: `One number from ${w.hits[0] === w.hits[1] ? w.hits[0] : `${w.hits[0]} to ${w.hits[1]}`}.` },
           { k: 'sig', label: 'Signature Item or One of a Kind', type: 'check' },
           { k: 'owner', label: 'Owner', when: (x) => x.sig },
@@ -220,7 +220,8 @@ const TABS = [
         if (!s.abbr.trim()) r.push(['bad', 'Add an abbreviated name.']);
         if (!s.desc.trim()) r.push(['bad', 'Add a description or flavor text.']);
         if (s.type !== 'Shield' && n < 1) r.push(['bad', 'A weapon adds at least +1 ATK.']);
-        else if (s.type !== 'Shield' && n > 6) r.push(['warn', `ATK +${n} is past every starter stage. That's fine for a weapon found, earned, or made later in the story, but no character can start with it.`]);
+        else if (s.type !== 'Shield' && n > 9) r.push(['warn', `ATK +${n} is past every starter stage. That's fine for a weapon found, earned, or made later in the story, but no character can start with it.`]);
+        else if (s.type !== 'Shield' && n > 6) r.push(['warn', `ATK +${n} is Mid Game. Only soldiers in the United Frontier's military can start with it. Anyone else needs to get it through the story.`]);
         else if (s.type !== 'Shield' && n > 4) r.push(['warn', `ATK +${n} is Early Mid Game. Only gems born in the United Frontier and S.T.O.R.M. members can start with it. A Gempire gem needs to get it through the story.`]);
         else if (s.type !== 'Shield') r.push(['ok', `ATK +${n} is in range.`]);
         const h = Number(s.hits);
