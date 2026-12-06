@@ -46,7 +46,7 @@ deity:
       servants: 1.3
   - slug: epsilon-blue
     score: 72
-    previous: 71
+    previous: 72
     votes: 51142
     groups:
       workers: -0.3
@@ -74,7 +74,7 @@ ruling:
       servants: 4.4
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 59
+    score: 58
     previous: 61
     votes: 29657
     groups:
@@ -335,6 +335,11 @@ earlier_news:
         change: 2
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
+  - date: '2026-12-05'
+    who: nightshade-violet
+    change: -1
+    kind: small
+    text: Warp pads in Nightshade's territory ran hours behind all day. Most gems blamed the court, fair or not.
   - date: '2026-12-05'
     who: cece
     change: -2
