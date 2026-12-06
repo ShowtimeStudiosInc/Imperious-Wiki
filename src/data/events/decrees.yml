@@ -89,4 +89,8 @@ players:
   cotton: ["788832095669452800"]
 
 # Keep `pending` as the last thing in this file. Astrid and the weekly run both expect it here.
-pending: []
+pending:
+  - who: "tethys"
+    decree: "lie-low"
+    by: "1095119383367532594"
+    at: "2026-12-06T16:16:33.503Z"
