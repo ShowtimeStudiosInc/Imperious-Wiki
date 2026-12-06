@@ -9,7 +9,7 @@
 
 - halves: [Sapphire, Lapis]
   name: Glacier Shaping
-  idea: She freezes large amounts of water as she moves it, building ice walls, bridges and spikes that stay solid until she lets them melt.
+  idea: She freezes large amounts of water as she moves it, building ice walls, bridges and spikes that last until she lets them melt.
 
 - halves: [Peridot, Sapphire]
   name: Predictive Override
@@ -33,7 +33,7 @@
 
 - halves: [Aquamarine, Sapphire]
   name: Frostwing Flight
-  idea: Her water wings freeze solid. She flies a little slower but sheds sharp ice shards on anything she passes over.
+  idea: Her water wings freeze over. She flies a little slower but sheds sharp ice shards on anything she passes over.
 
 - halves: [Emerald, Agate]
   name: Unbroken Order
@@ -50,3 +50,83 @@
 - halves: [Topaz, Bismuth]
   name: Living Fortress
   idea: She raises a wall of cover in the middle of a fight and holds it with her own body. Allies behind it are hard to reach until she is knocked back.
+
+- halves: [Ruby, Sapphire]
+  name: Thermal Shock
+  idea: She heats one target up and freezes it in the same move. The sudden change cracks armor, and the target takes extra damage from FIGHTs for a few turns.
+
+- halves: [Amethyst, Pearl]
+  name: Burning Decoy
+  idea: She makes a hologram of herself that bursts into flame when something hits it. Whoever struck it takes a burn, and the real her gets a free turn to move.
+
+- halves: [Rose Quartz, Pearl]
+  name: Shared Heart
+  idea: She can feel how hurt each ally is. When one of them would start Flickering, she takes part of that hit herself so they stay up.
+
+- halves: [Peridot, Lapis]
+  name: Rust Wave
+  idea: She sends a wave of water full of iron dust that rusts any metal it touches. Weapons and armor caught in it get weaker, and Metals hate it.
+
+- halves: [Jasper, Ruby]
+  name: Heat of Battle
+  idea: Every hit she takes makes her hotter. Once she has taken enough, her next FIGHT hits much harder and leaves a burn.
+
+- halves: [Topaz, Sapphire]
+  name: Braced in Advance
+  idea: She sees an attack coming before it lands and puts herself in front of it. One ally she picks takes no damage from the next hit aimed at them.
+
+- halves: [Fluorite, Agate]
+  name: Marked Target
+  idea: She calls out one enemy and lights them up so everyone can see. Allies who follow her order get a bonus to hit that enemy until it falls.
+
+- halves: [Catseye, Spinel]
+  name: Rubber Pounce
+  idea: She coils up and springs across the room in one leap, going from Far to Near and FIGHTing in the same turn.
+
+- halves: [Calcite, Rose Quartz]
+  name: Calm the Room
+  idea: She talks the whole party down at once. Fear and Charm end on every ally who can hear her, and they can't be Frightened again for a round.
+
+- halves: [Cloud Quartz, Smoky Quartz]
+  name: Rattling Fog
+  idea: She fills the area with fog and shakes the air inside it so every sound comes from the wrong direction. Enemies in it can't tell where her party is attacking from.
+
+- halves: [Obsidian, Malachite]
+  name: Magma Rift
+  idea: She splits the floor open in a line and lets lava up through the crack. Anyone standing on it burns, and nobody can cross it until it cools.
+
+- halves: [Milky Quartz, Spodumene]
+  name: Lullaby Waltz
+  idea: She dances slowly through the fight, and every enemy who watches her starts to nod off. The longer they watch, the harder it is to stay awake.
+
+- halves: [Silver, Copper]
+  name: Chain Lightning
+  idea: She sends a bolt into one enemy, and it jumps to every other enemy standing Near them. The more they bunch up, the more of them it hits.
+
+- halves: [Steel, Iron]
+  name: Iron Cage
+  idea: She builds a containment field out of plated bars. Allies inside it take less damage, and enemies inside it can't get out until the bars are broken.
+
+- halves: [Uranium, Lead]
+  name: Fallout Shield
+  idea: She soaks up her own radiation into lead plating. Her allies are safe from it, and any enemy who hits her gets Poisoned.
+
+- halves: [Nephrite, Rutile]
+  name: Pocket Retreat
+  idea: She finds a small fold of space and tucks a hurt ally inside it for a round. They come back out Behind the party, safe from anything that happened while they were gone.
+
+- halves: [Cloud Quartz, Lapis]
+  name: Thunder Night
+  idea: She brings a storm in under the night sky. While it is night, lightning strikes a random enemy at the start of each round.
+
+- halves: [Melanite, Tiger's Eye]
+  name: Unseen Hunter
+  idea: She turns invisible to one enemy and stalks them through the fight. Her first FIGHT on that enemy while she is unseen can't miss.
+
+- halves: [Ruby, Sardonyx]
+  name: Victory Lap
+  idea: When one of her Routines finishes, she runs a lap of the battlefield. Every ally gets +1 SPD until the end of the next round.
+
+- halves: [Kyanite, Zircon]
+  name: Binding Promise
+  idea: She gets an enemy to agree to a deal in the middle of a fight, like no hitting her healer. If they break it, they take damage and lose their next turn.
