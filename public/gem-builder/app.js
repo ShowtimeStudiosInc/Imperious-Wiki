@@ -343,7 +343,7 @@ const blankState = () => ({
   v: 1, mode: 'single',
   single: blankGem(), a: blankGem(), b: blankGem(),
   facet: { diamond: '', kg: '', fl: '', cl: '' },
-  fusionFacet: '', fusionType: '', fusionAbilityName: '', fusionAbilityDesc: '', dropped: [],
+  fusionFacet: '', fusionType: '', fusionLevel: '1', fusionAbilityName: '', fusionAbilityDesc: '', dropped: [],
   fields: {}, updated: 0
 });
 let state = blankState();
@@ -582,14 +582,17 @@ function computeFusion() {
   const name = typed || chosen?.name || '';
   const sum = inches(A.height) !== null && inches(B.height) !== null ? feet(inches(A.height) + inches(B.height)) : '';
   const height = chosen?.height || sum;
-  const stats = combine(A.final, B.final);
+  // She levels up on her own, starting from LVL 1, with the normal growth for Gems.
+  const level = Math.min(database.rules.levelCap, Math.max(1, Number.parseInt(state.fusionLevel, 10) || 1));
+  const growth = levelGrowth(level, 'Gem');
+  const stats = combine(A.final, B.final, growth);
   const halves = [['a', A], ['b', B]];
   const kept = halves.flatMap(([half, g]) => g.sheetAbilities.filter(n => !state.dropped.includes(abilityKey(half, n))));
   const fusionAbility = state.fusionAbilityName.trim();
   const abilities = [...new Set(kept), fusionAbility ? `${fusionAbility} (Fusion Ability)` : ''].filter(Boolean);
   const metalClash = A.metal !== B.metal;
   const eras = [...new Set([A.era, B.era].filter(Boolean))];
-  return { A, B, matches, chosen, name, height, sumHeight: sum, stats, abilities, metalClash, eras, noFacet: A.noFacet && B.noFacet };
+  return { A, B, matches, chosen, name, height, sumHeight: sum, stats, level, growth, abilities, metalClash, eras, noFacet: A.noFacet && B.noFacet };
 }
 function halfSummary(target, g) {
   if (!g) { target.replaceChildren(); return; }
@@ -609,8 +612,8 @@ function renderFusion(F) {
         return b;
       })]
     : [h('span', { class: 'field-note', text: 'No fusion Gem-Type on the wiki matches this pair yet. Type the one you are submitting.' })]));
-  metaCards($('fusion-profile'), [['Gem-Type', F.name], ['Height', F.height], ['Era', F.eras.join(' / ')], ['Halves', `${F.A.name} + ${F.B.name}`]]);
-  statTiles($('fusion-stats'), F.stats, k => `${F.A.final[k]} + ${F.B.final[k]}`);
+  metaCards($('fusion-profile'), [['Gem-Type', F.name], ['Height', F.height], ['Era', F.eras.join(' / ')], ['Halves', `${F.A.name} + ${F.B.name}`], ['Level', `${F.level} / ${database.rules.levelCap}`], ['EXP to next level', expToNextLevel(F.level) === null ? 'Level cap reached' : expToNextLevel(F.level).toLocaleString()]]);
+  statTiles($('fusion-stats'), F.stats, k => `${F.A.final[k]} + ${F.B.final[k]}${F.growth[k] ? ` + ${F.growth[k]} from her level` : ''}`);
   $('fusion-ability-picks').replaceChildren(...[['a', F.A], ['b', F.B]].map(([half, g]) => h('article', {},
     h('h3', { text: `From ${g.name}` }),
     g.sheetAbilities.length ? h('div', { class: 'ability-ticks' }, g.sheetAbilities.map(n => {
@@ -627,7 +630,7 @@ function renderFusion(F) {
   if (F.metalClash) notes.push('A Gem and a Metal can never fuse. Metals can only fuse with other Metals.');
   if (F.chosen && F.chosen.height && F.sumHeight && F.chosen.height !== F.sumHeight) notes.push(`${F.chosen.name}'s Gem-Type page lists her at ${F.chosen.height}, so that is used instead of the halves added together (${F.sumHeight}).`);
   if (!F.height) notes.push('One half has no set height, so type her Natural Height yourself in Step 3.');
-  notes.push('Her stats are both halves added together, including each half\'s Era and cut. A fusion always starts at LVL 1, so her halves\' levels don\'t count. A fusion that is played again needs her own sheet, and a permanent fusion needs staff approval.');
+  notes.push('Her stats are both halves added together, including each half\'s Era and cut. Her halves\' levels don\'t count. She starts at LVL 1 and levels up on her own, using the same level-up rules on the Stats page, so set her Fusion level below if she has leveled. A fusion that is played again needs her own sheet, and a permanent fusion needs staff approval.');
   $('notice-f').textContent = notes.join(' ');
   $('notice-f').classList.toggle('bad', F.metalClash);
   $('fusion-suggestions').replaceChildren(...fusionIdeasFor(F.A, F.B).map(s => h('article', { class: `suggestion-card${s.tag === 'For this pair' ? ' pair' : ''}` },
@@ -756,7 +759,7 @@ function buildSheet() {
     '## Behavior', line('Personality', v('personality')), line('Likes', v('likes')), line('Dislikes', v('dislikes')), line('Attraction towards(Male Presenting or Female Presenting Gems?)', v('attraction')), line('Relationships', v('relationships')), line('Fear', v('fear')), line('Alignment', v('alignment')),
     '## Capabilities', line('Gem Type', gemType), line('Gem Placement', v('placement')), line('Place of Birth', v('birthplace')), line('Powers & Abilities', powers.join(', ')),
     '## Stats', line('HP', st('HP')), line('ATK', st('ATK')), sub('Weapon 1 (Optional)', v('weapon1')), sub('Weapon 2 (Optional)', v('weapon2')), line('DEF', st('DEF')), sub('Armor (Optional)', v('armor')), sub('Accessories 1 (Optional)', v('acc1')), sub('Accessories 2 (Optional)', v('acc2')),
-    line('SPD', st('SPD')), line('INT', st('INT')), line('MAG', st('MAG')), line('LVL', fusion ? 1 : lvl), sub('EXP', 0),
+    line('SPD', st('SPD')), line('INT', st('INT')), line('MAG', st('MAG')), line('LVL', fusion ? (F ? F.level : 1) : lvl), sub('EXP', 0),
     '## Appearance', line('Natural Height', height), line('Appearance (Image/Description)', v('appearance'))
   ].join('\n');
   const checks = [
