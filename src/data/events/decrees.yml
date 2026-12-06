@@ -127,3 +127,8 @@ pending:
     decree: "aid"
     by: "980092236417081347"
     at: "2026-12-06T18:03:31.301Z"
+  - who: "ordr"
+    decree: "aid"
+    note: "Ordr sends a lot of supplies to colonies effected by the storm"
+    by: "432401110599335957"
+    at: "2026-12-06T18:06:56.345Z"
