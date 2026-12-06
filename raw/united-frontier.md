@@ -643,3 +643,32 @@ _``Signature Ability:``_
 
 _``Interactions:``_
 ``Once a Rutile finds a fold, a squad of Lapises gives the new colony its first sky. Aventurines plan their harvests around the seasons a Lapis sets, and Cloud Quartzes bring in weather under that sky. Tiger's Eyes start their night rounds when the night squad takes over. Sardonyxes often ask a Lapis for a special sky on opening night.``
+
+# SPECTROLITE [FUSION] [UNITED FRONTIER]
+**``BASE STATS``**
+_``HP:``_ [Look at the two components]
+_``ATK:``_ [Look at the two components]
+_``DEF:``_ [Look at the two components]
+_``SPD:``_ [Look at the two components]
+_``INT:``_ [Look at the two components]
+_``MAG:``_ [Look at the two components]
+_``Signature Ability:``_ 
+`War Planning` [Enhanced] [Physical] - From her Hessonite half. Before a battle, Spectrolite writes up to 2 Contingencies. Each pairs one trigger with one response, and goes off on its own once per battle when its trigger happens. Triggers: an ally drops below half HP, an ally starts Flickering, an enemy moves Behind the party, or the first enemy SPELL is cast. Responses: that ally moves Behind without using their turn, every ally who is Near gains +2 DEF until the end of the round, Spectrolite <:Fight:1568035371974135940>FIGHTs whoever caused the trigger, or the party's Star Gauge gains 2 marks.
+> - `Revise the Plan [2 SP]` - Spectrolite rewrites one Contingency.
+> - `Hold the Line [3 SP]` - Every ally who is Near can't be moved against their will, and takes 2 less damage from each hit, until the end of the round.
+`Umbrakinesis` [Base] [Elements] - From her Hessonite half. Spectrolite can create and control darkness around herself, useful for stealth, sneaking past guards, and staying hidden during long assignments.
+> - `Shroud [2 SP]` - Spectrolite is hidden until she attacks or her next turn ends, and her next attack has advantage. The area around her counts as dim while it lasts.
+`Healing` [Alteration] - From her Seraphinite half. Spectrolite can heal wounds, repair severe physical trauma, and reverse light-form instability at an absolute masterclass level, surpassing even Celestines.
+> - `Restore [3 SP]` - Heals one ally for 3d6 + MAG, and mends their cracks.
+> - `Mass Restore [4 SP]` - Heals every ally who is Near for 2d6 + MAG, and mends their cracks.
+`Flight [PASSIVE]` [Physical] - From her Seraphinite half. Spectrolite can fly. While flying, she counts as Far to anyone who isn't flying.
+_``Fusion Ability:``_ 
+`Red Light, Green Light` [Base] [Entropy] - Spectrolite's Hessonite gem glows red and her Seraphinite gem glows green, but she can't choose which one lights up.
+> - `Red Light, Green Light [4 SP]` - Roll 1d2. On a 1, her red gem glows and every enemy rolls FIGHTs with disadvantage for 3 turns. On a 2, her green gem glows and every ally rolls FIGHTs with advantage for 3 turns.
+_``Latent Ability:``_ 
+Any Latent Ability either half has unlocked carries into the fusion.
+
+``Spectrolites are fusions of an Era 0 Hessonite and a Seraphinite. Most of them work for the Agency as field medics, either in WARD or on a HUNTER team. A Spectrolite plans for what can go wrong before a mission starts, then keeps her team standing once it does. She can fight, hold a line, and heal in the same battle, so HUNTER teams want one along on their most dangerous jobs. Spectrolites are known for showing mercy to the gems they're sent after, but they never let it get in the way of the mission.``
+
+_``Interactions:``_
+``WARD's Attending Physicians assign Spectrolites to HUNTER teams, and a Team Captain who has worked with one will ask for her by name. Wounded operatives she brings home go to hospitals run by Seraphinites, where Celestines take over their care. INTEL hands her what it knows about a target before a mission so she can write her Contingencies ahead of time.``

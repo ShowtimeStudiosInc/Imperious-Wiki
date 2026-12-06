@@ -229,6 +229,7 @@ heights:
   pyrope: 7'10"
   sapphire: 3'10"
   sardonyx-hessonite-variant: 13'8"
+  spectrolite: 17'0"
   sardonyx-pyrope-variant: 13'10"
   tanzanite-fusion: 9'10"
   zoisite: 8'0"
@@ -259,6 +260,7 @@ types:
   rhodonite: { components: [ruby, pearl], threatClass: Elite, image: /images/gem-types/rhodonite.webp }
   opal-fusion: { components: [quartz, pearl], threatClass: Elite, image: /images/gem-types/opal-fusion.webp }
   rainbow-quartz-fusion: { components: [rose-quartz, pearl], threatClass: Elite }
+  spectrolite: { components: [hessonite-era-0, seraphinite], threatClass: Champion, description: "She has two sets of arms and a lot of wings. Two pairs on her back work for flying, and the rest are for show or for blocking hits. At least one pair always covers her face, growing where her ears would be, even if she wears a veil over her eyes. The others grow at her hips and ankles, sometimes at her wrists, and can show up on her head and neck. She has two sets of eyes, and is usually seen in a military-style uniform, ready for a fight." }
   sardonyx-pyrope-variant: { components: [pyrope, pearl], threatClass: Elite, image: /images/gem-types/sardonyx-pyrope-variant.webp }
   sardonyx-hessonite-variant: { components: [hessonite-era-1, pearl], threatClass: Champion }
   tanzanite-fusion: { components: [sapphire, pearl], threatClass: Elite }
@@ -744,6 +746,18 @@ abilityClasses:
 # Combat Type (offensive, defensive, buff, debuff, mobility, utility) for every ability and move.
 # "Ability / Move" keys are moves. The importer fills these in, since the rank posts don't hold them.
 abilityTypes:
+  spectrolite:
+    War Planning: utility
+    "War Planning / Revise the Plan": utility
+    "War Planning / Hold the Line": defensive
+    Umbrakinesis: utility
+    "Umbrakinesis / Shroud": utility
+    Healing: buff
+    "Healing / Restore": buff
+    "Healing / Mass Restore": buff
+    Flight: mobility
+    "Red Light, Green Light": utility
+    "Red Light, Green Light / Red Light, Green Light": utility
   agate:
     Command: buff
   alexandrite:

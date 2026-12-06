@@ -469,6 +469,7 @@ FUSION_LAYOUTS = {
     'sugilite': [('ruby', 68, 68, S), ('amethyst', 0, 0, S)],
     'malachite-fusion': [('lapis', 68, 68, S), ('jasper', 0, 0, S)],
     'blue-halite': [('lapis', 68, 68, S), ('orca-agate', 0, 0, S)],
+    'spectrolite': [('hessonite-era-0', 68, 68, S), ('seraphinite', 0, 0, S)],
     'sphene': [('pearl', 36, 70, S), ('peridot-era-2a', 34, 0, S)],
     'rainbow-quartz-fusion': [('rainbow-quartz-pearl', 0, 68, S), ('rainbow-quartz-rose', 68, 0, S)],
     'gabbro': [('melanite', 14, 52, S), ('nacre', 56, 14, S)],
