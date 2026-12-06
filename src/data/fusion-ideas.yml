@@ -130,3 +130,281 @@
 - halves: [Kyanite, Zircon]
   name: Binding Promise
   idea: She gets an enemy to agree to a deal in the middle of a fight, like no hitting her healer. If they break it, they take damage and lose their next turn.
+
+# ----- Big batch: Gempire -----
+
+- halves: [Agate, Quartz]
+  name: Drill Sergeant
+  idea: She barks one order at the whole squad. Every ally who follows it gets +1 ATK on their next FIGHT, and one who ignores it gets nothing.
+
+- halves: [Amber, Aquamarine]
+  name: Sticky Bubble
+  idea: She wraps one enemy in a bubble of sap. They're Stuck until they break out, and every hit they take while stuck makes the sap thinner.
+
+- halves: [Amber, Beryl]
+  name: Sap Crystal
+  idea: She seals a Flickering enemy inside hardened sap that grows crystal on the outside. It counts as a Bubble, and it holds longer than most.
+
+- halves: [Andesine, Carnelian]
+  name: Sinkhole
+  idea: She loosens the sand under one area until it caves in. Enemies standing there drop and are Knocked Down, and the hole stays for the rest of the fight.
+
+- halves: [Angelite, Celestite]
+  name: Triage Sweep
+  idea: She checks the whole party in one glance and heals the most hurt ally first. Whatever healing is left over goes to the next most hurt.
+
+- halves: [Aragonite, Tektite]
+  name: Strafing Run
+  idea: She flies low across the battlefield in a straight line and FIGHTs every enemy she passes, ending her turn Far on the other side.
+
+- halves: [Aventurine, Green Tourmaline]
+  name: Overgrowth
+  idea: Plants burst up around her and grab at everything nearby. Every enemy who is Near is Entangled, and the vines grow back if they're cut too soon.
+
+- halves: [Azurite, Kyanite]
+  name: Read the Charges
+  idea: She names one rule for the fight, like no attacking a poofed gem. Any enemy who breaks it while she's watching can't cast SPELLs for a round.
+
+- halves: [Azurmalachite, Aquamarine]
+  name: Mudslide
+  idea: She mixes earth and water into a wave of mud and sends it at the enemy. Anyone it hits is slowed and has a harder time dodging.
+
+- halves: [Black Tourmaline, Rose Quartz]
+  name: Carry the Pain
+  idea: When an ally gets hit, she can take the damage for them. She only takes half of it, since she was ready for it.
+
+- halves: [Blue Quartz, Larimar]
+  name: Whiteout
+  idea: She fills the air with blowing snow. Nobody can see past Near, and every enemy who starts their turn in it gets Chilled.
+
+- halves: [Bumblebee Jasper, Citrine]
+  name: Acid Sting
+  idea: Her venom eats through armor. Each sting adds Poison and knocks 1 point off the target's DEF until the fight ends.
+
+- halves: [Cactus Quartz, Chrysoberyl]
+  name: Canteen Brew
+  idea: She keeps a hot, filling drink stored inside her. Once per round she can hand it to an ally without using her turn, healing them a little.
+
+- halves: [Carnelian, Clinohumite]
+  name: Glass Storm
+  idea: She heats a cloud of sand until it turns to sharp glass in the air. Every enemy caught in it takes cuts, and the glass stays on the floor as a hazard.
+
+- halves: [Charoite, Ruby]
+  name: Overheat
+  idea: She pushes her own heat past what's safe. Her next SPELL or FIGHT does double damage, but she takes a burn too.
+
+- halves: [Cherry Quartz, Serpentine]
+  name: Find the Flaw
+  idea: She studies one enemy until she spots the weakest point in their armor or gem. Her party's next hit on them ignores DEF.
+
+- halves: [Coal, Flint]
+  name: Kindling
+  idea: She throws sparks onto anything that can burn. Every enemy with a burn spreads it to one other enemy Near them at the end of their turn.
+
+- halves: [Crocoite, Zebra Jasper]
+  name: Stampede
+  idea: She calls every animal nearby and sends the herd through the enemy line. Enemies in the way are Knocked Down unless they get out of it.
+
+- halves: [Demantoid, Hessonite]
+  name: Overwatch
+  idea: She watches the whole fight from Behind. The first enemy who moves Near any ally gets hit by a FIGHT from her before they can act.
+
+- halves: [Dragon's Breath Fire Opal, Ruby]
+  name: Inferno Breath
+  idea: She breathes a cone of fire hot enough to melt weapons. Every enemy who is Near takes a burn, and their weapon does less damage until they cool it off.
+
+- halves: [Emerald, Jasper]
+  name: Terror Charge
+  idea: She runs straight at the enemy line. Every enemy she passes has to resist or be Frightened, and she FIGHTs the last one in the line.
+
+- halves: [Eucryptite, Fluorite]
+  name: Flashbang
+  idea: She lets off a burst of light that blinds everyone looking at her. Her allies know it's coming and look away first.
+
+- halves: [Gecko Variscite, Spinel]
+  name: Wall Crawl
+  idea: She sticks to walls and ceilings and stretches down from above. She counts as Far to enemies on the floor, but can still FIGHT anyone Near.
+
+- halves: [Hematite, Pink Tourmaline]
+  name: Breaking News
+  idea: She spreads a nasty rumor about one enemy across the whole battlefield. That enemy's allies stop helping them, and they lose any buffs from their party.
+
+- halves: [Jade, Watermelon Tourmaline]
+  name: Read the Room
+  idea: She can tell which enemy is closest to giving up. That enemy can be Spared a round sooner than normal.
+
+- halves: [Labradorite, Rhodochrosite]
+  name: Living Painting
+  idea: She paints something in the air and it becomes a hologram that moves. Enemies who don't see through it think it's real and react to it.
+
+- halves: [Morganite, Blue Tourmaline]
+  name: Bubble Wall
+  idea: She puts up a line of bubbles across the battlefield. Attacks from Far can't get through until each bubble is popped.
+
+- halves: [Nephrite, Peridot]
+  name: Ship Sync
+  idea: She flies and repairs a ship at the same time. Damage the ship takes during a fight goes down by half while she's at the controls.
+
+- halves: [Ocean Jasper, Lapis]
+  name: Riptide
+  idea: She pulls the water back toward her in a fast current. Every enemy caught in it is dragged from Far to Near.
+
+- halves: [Onyx, Tanzanite]
+  name: Crystal Volley
+  idea: She grows a handful of crystal blades and throws them all at once. Each one picks a different enemy, so the more enemies there are, the more get hit.
+
+- halves: [Orange Spodumene, Citrine]
+  name: Acid Rain
+  idea: She spits acid into the air and it comes down over the enemy side. Everyone under it takes damage, and their armor wears down each round it keeps falling.
+
+- halves: [Padparadscha Sapphire, Sapphire]
+  name: Fate Card
+  idea: She draws a card and sees which way the fight is going. Depending on the card, the party gets a bonus, the enemy gets a penalty, or she gets a warning about what's coming.
+
+- halves: [Pyrope, Milky Quartz]
+  name: Lights Out
+  idea: She takes every sound out of the air and then sings without a voice. Enemies who can't hear anything start falling Asleep one by one.
+
+- halves: [Richterite, Topaz]
+  name: Hard-Light Barrier
+  idea: She builds a wall of hard light and braces it with her own body. It takes hits for the whole party until it breaks or she's knocked back.
+
+- halves: [Scapolite, Spodumene]
+  name: Encore Performance
+  idea: She puts on a show in the middle of the fight. Allies who watch get SP back, and enemies who watch lose their next turn.
+
+- halves: [Smoky Quartz, Topaz]
+  name: Aftershock
+  idea: Every hit she lands sends a second shake through the floor a round later. Enemies near where she hit are Knocked Down.
+
+- halves: [Snowflake Obsidian, Bismuth]
+  name: Ore Armor
+  idea: She pulls ore out of the walls and builds it onto an ally as extra armor. It gives +2 DEF until it takes enough hits to fall apart.
+
+- halves: [Strawberry Quartz, Quartz]
+  name: Second Wind
+  idea: When she would start Flickering for the first time in a fight, she stays up with a little HP instead and gets one more turn.
+
+- halves: [Sunstone, Amethyst]
+  name: Bonfire Rally
+  idea: She lights a big fire and gives the party a speech around it. Every ally Near the fire gets +1 to their rolls while it burns.
+
+- halves: [Tiger's Eye, Catseye]
+  name: Night Ambush
+  idea: In dim light or darkness, she can move from Far to Behind an enemy without being seen. Her first FIGHT from there has advantage.
+
+- halves: [Willemite, Zebra Jasper]
+  name: Sonar Ping
+  idea: She sends out a pulse and hears everything that bounces back. Hidden and invisible enemies are revealed, even in total darkness.
+
+- halves: [Yooperlite, Obsidian]
+  name: Glowing Flow
+  idea: She lights up the lava she controls so her party can see by it. The area stops counting as dark, and enemies standing in the light can't hide.
+
+- halves: [Zircon, Azurite]
+  name: Objection
+  idea: She calls out an enemy's move as against the rules. That move fails, and the enemy loses the SP they spent on it.
+
+# ----- Big batch: Metals -----
+
+- halves: [Titanium, Steel]
+  name: Double Barrier
+  idea: She puts up a barrier with a containment field behind it. Enemies have to break through both before they can reach anyone inside.
+
+- halves: [Platinum, Gold]
+  name: Gilded Formation
+  idea: She coats her squad's weapons in a thin layer of gold. Every ally in formation with her does +1 damage per hit until the gold wears off.
+
+- halves: [Tungsten, Iron]
+  name: Furnace Walk
+  idea: She walks straight through fire and lava without slowing down. Anyone she carries with her is safe from the heat as well.
+
+- halves: [Graphene, Copper]
+  name: Microcircuit
+  idea: She shrinks down and slips inside a machine, then runs a current through it. The machine stops working, or works for her party for a round.
+
+- halves: [Cobalt, Steel]
+  name: Magnet Lock
+  idea: She magnetizes the restraint lines she throws. Any enemy wearing metal armor or holding a metal weapon can't break free on their own.
+
+# ----- Big batch: United Frontier -----
+
+- halves: [Almandine, Celestine]
+  name: Fireline Rescue
+  idea: She walks into the fire, lifts a hurt ally out with her mind, and heals them on the way back. The ally ends up Behind the party with some HP back.
+
+- halves: [Astrophyllite, Iolite]
+  name: Lesson Learned
+  idea: After an enemy uses a move once, she teaches her party how to deal with it. Allies get a bonus to resist or dodge that move for the rest of the fight.
+
+- halves: [Blue Quartz, Ocean Jasper]
+  name: Pressure Wave
+  idea: She packs water under heavy pressure and lets it go all at once. It hits one enemy hard and pushes them Far.
+
+- halves: [Cactus Quartz, Ruby]
+  name: Heat Sink
+  idea: She soaks up the heat from an Olympian's sprint and keeps it stored. She can release it later as a blast of heat on one enemy.
+
+- halves: [Carnelian, Zebra Jasper]
+  name: Dune Runner
+  idea: She turns to sand and runs across the desert faster than anything else. In a fight, she can move from Far to Near without using her turn.
+
+- halves: [Chrysoberyl, Aventurine]
+  name: Harvest Feast
+  idea: She grows food and cooks it on the spot. Every ally who eats it heals a little at the start of each round for 3 rounds.
+
+- halves: [Citrine, Bumblebee Jasper]
+  name: Numbing Acid
+  idea: Her acid carries a paralyzing venom. Each hit adds a Dose, and enemies with any Doses take extra acid damage.
+
+- halves: [Clear Quartz, Scapolite]
+  name: Spotlight Prism
+  idea: She splits a spotlight into a rainbow and points each color at a different ally. Every ally in the light gets a small bonus to whatever they do next.
+
+- halves: [Labradorite, Sapphire]
+  name: Full Recall
+  idea: She touches an object and sees its whole past at once. She can tell who used it last, where they went, and what they were planning.
+
+- halves: [Melanite, Celestine]
+  name: Borrowed Life
+  idea: She drains life from one enemy and heals an ally with it in the same move.
+
+- halves: [Milky Quartz, Smoky Quartz]
+  name: Rumbling Lullaby
+  idea: She shakes the air at a low, slow rhythm that makes everyone sleepy. Enemies who are Near have to resist every round or fall Asleep.
+
+- halves: [Nephrite, Pearl]
+  name: Folded Pocket
+  idea: Her pocket space sits inside a fold of space, so it holds far more than a normal one. She can store a whole ship's worth of supplies.
+
+- halves: [Prasiolite, Jasper]
+  name: Quick Barricade
+  idea: She puts together a barricade in seconds and makes it as tough as her own body. Allies Behind it take less damage from Far.
+
+- halves: [Rose Quartz, Kyanite]
+  name: Honest Heart
+  idea: She can feel when someone is lying and how they feel about it. An enemy caught lying to her is shaken and loses their next ACT.
+
+- halves: [Tiger's Eye, Rutile]
+  name: Rooftop Path
+  idea: She finds the fastest way across any town or colony, over the rooftops. She can lead her whole party anywhere in town before anyone else gets there.
+
+- halves: [Amethyst, Ruby]
+  name: Plasma Sprint
+  idea: She runs so fast she leaves a trail of plasma behind her. Any enemy who crosses the trail takes a burn.
+
+- halves: [Lapis, Scapolite]
+  name: Starlight Show
+  idea: She paints a night sky and puts on a show under it. Her party's Star Gauge gains extra marks each round while the show runs.
+
+- halves: [Seraphinite, Celestine]
+  name: Field Hospital
+  idea: She turns one area of the battlefield into a hospital. Every ally who starts their turn there heals, and Flickering allies there don't Poof.
+
+- halves: [Yellow Tourmaline, Zircon]
+  name: Back Room Deal
+  idea: She makes an enemy an offer they can't easily turn down. If they take it, they skip their next turn, and her party gets something out of it.
+
+- halves: [Sardonyx, Scapolite]
+  name: Headliner
+  idea: She puts herself at the center of every Routine. Her party only needs 2 steps to set off the Finale instead of 3.
