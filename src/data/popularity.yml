@@ -16,7 +16,10 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-06'
-unrest: 41
+unrest: 31
+issue:
+  text: The Outer Colonies Are Dark
+  date: '2026-12-06'
 crises:
   - id: outer-colonies-dark
     name: The Outer Colonies Are Dark
@@ -28,55 +31,57 @@ crises:
       - bi-colored-kandy
     answered:
       - epsilon-blue
+      - saturn-light
+      - maroon-red
     answers:
       - aid
       - reform
     opened: '2026-11-30'
-    weeks: 0
+    weeks: 1
 stories: []
 deity:
   - slug: alpha-black
-    score: 48
+    score: 47
     previous: 47
-    votes: 49409
+    votes: 48243
     groups:
       workers: 5
       soldiers: -4.7
       aristocrats: -4.7
       servants: 1.3
   - slug: epsilon-blue
-    score: 72
+    score: 70
     previous: 72
-    votes: 51142
+    votes: 51912
     groups:
       workers: -0.3
       soldiers: 1.7
       aristocrats: -3.3
       servants: 1.7
   - slug: theta-gold
-    score: 52
+    score: 55
     previous: 53
-    votes: 43604
+    votes: 45690
     groups:
-      workers: 3.5
-      soldiers: -4.2
-      aristocrats: 3.5
-      servants: -4.5
+      workers: 5.6
+      soldiers: -4.1
+      aristocrats: 0.6
+      servants: -5.4
 ruling:
   - slug: saturn-light
-    score: 75
+    score: 80
     previous: 78
-    votes: 38358
+    votes: 37982
     groups:
-      workers: -4.7
-      soldiers: 0.4
-      aristocrats: 3.4
-      servants: 4.4
+      workers: -2.1
+      soldiers: -1
+      aristocrats: -0.0
+      servants: 5
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 58
     previous: 61
-    votes: 29657
+    votes: 29407
     groups:
       workers: -3.1
       soldiers: -0.2
@@ -84,110 +89,110 @@ ruling:
       servants: 1.9
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 59
-    previous: 63
-    votes: 32356
+    score: 64
+    previous: 64
+    votes: 32822
     groups:
-      workers: -2.8
-      soldiers: 1.2
-      aristocrats: -0.8
-      servants: 4.2
+      workers: 0.6
+      soldiers: 0.6
+      aristocrats: -4.4
+      servants: 2.6
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 73
+    score: 72
     previous: 69
-    votes: 29826
+    votes: 29973
     groups:
-      workers: 1.5
-      soldiers: 0.5
-      aristocrats: -2.5
-      servants: -0.5
+      workers: 0.2
+      soldiers: 1.2
+      aristocrats: -1.8
+      servants: 0.2
 regents:
   - slug: antton
-    score: 59
-    previous: 67
-    votes: 11651
-    groups:
-      workers: 2.8
-      soldiers: -0.2
-      aristocrats: 0.8
-      servants: -4.9
-  - slug: florentino
-    score: 72
-    previous: 70
-    votes: 10884
-    groups:
-      workers: 0.4
-      soldiers: -2.6
-      aristocrats: 3.4
-      servants: -0.6
-  - slug: tethys
-    score: 57
-    previous: 42
-    votes: 2152
-    groups:
-      workers: 0.3
-      soldiers: 2.3
-      aristocrats: 0.3
-      servants: -3.7
-  - slug: reina
-    score: 59
-    previous: 58
-    votes: 10690
-    groups:
-      workers: 2.1
-      soldiers: 1.1
-      aristocrats: -1.9
-      servants: -2.9
-  - slug: magda
-    score: 65
-    previous: 61
-    votes: 9755
-    groups:
-      workers: -4.3
-      soldiers: 5
-      aristocrats: 2.7
-      servants: -2.3
-  - slug: law
     score: 61
-    previous: 54
-    votes: 6389
+    previous: 67
+    votes: 11495
     groups:
-      workers: 5
-      soldiers: -3.9
-      aristocrats: -0.9
-      servants: -4.9
+      workers: 2.2
+      soldiers: 1.2
+      aristocrats: 0.2
+      servants: -5.5
+  - slug: florentino
+    score: 76
+    previous: 70
+    votes: 11511
+    groups:
+      workers: -0.4
+      soldiers: -0.4
+      aristocrats: 2.6
+      servants: -1.4
+  - slug: tethys
+    score: 62
+    previous: 42
+    votes: 2076
+    groups:
+      workers: 1.7
+      soldiers: 4.7
+      aristocrats: -3.3
+      servants: -5.3
+  - slug: reina
+    score: 63
+    previous: 58
+    votes: 11090
+    groups:
+      workers: 1.3
+      soldiers: 3.3
+      aristocrats: -2.7
+      servants: -3.7
+  - slug: magda
+    score: 71
+    previous: 61
+    votes: 9543
+    groups:
+      workers: -5.1
+      soldiers: 8.2
+      aristocrats: 1.9
+      servants: -3.1
+  - slug: law
+    score: 65
+    previous: 54
+    votes: 6347
+    groups:
+      workers: 4.9
+      soldiers: -2
+      aristocrats: -1
+      servants: -5
   - slug: ordr
-    score: 59
+    score: 63
     previous: 54
-    votes: 5081
+    votes: 5061
     groups:
-      workers: 4.2
-      soldiers: -2.8
-      aristocrats: -1.8
-      servants: -1.8
+      workers: 3.2
+      soldiers: 0.2
+      aristocrats: -2.8
+      servants: -2.8
   - slug: cece
-    score: 52
+    score: 55
     previous: 56
-    votes: 3120
+    votes: 3283
     groups:
-      workers: 0.5
-      soldiers: -0.5
-      aristocrats: 2.5
-      servants: -2.5
+      workers: 1.8
+      soldiers: 1.8
+      aristocrats: -1.2
+      servants: -4.2
   - slug: cotton
-    score: 53
+    score: 52
     previous: 54
-    votes: 2870
+    votes: 2987
     groups:
-      workers: -3.2
-      soldiers: 0.8
-      aristocrats: 1.8
-      servants: 2.8
+      workers: -4.2
+      soldiers: 3.8
+      aristocrats: 0.8
+      servants: 1.8
   - slug: dante
-    score: 44
+    score: 45
     previous: 44
-    votes: 951
+    votes: 1000
     groups:
       workers: -0.5
       soldiers: -2.5
@@ -334,7 +339,236 @@ earlier_news:
       - who: epsilon-blue
         change: 2
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
+  - title: Weekly Report, December 6, 2026
+    weekly: true
+    headline: Off-duty Militia gems held a parade for the Grand Regents. Nobody organized it officially, and it was bigger than any planned parade this year.
+    unrest: -2
+    changes:
+      - who: antton
+        change: 2
+      - who: florentino
+        change: 3
+      - who: tethys
+        change: 3
+      - who: reina
+        change: 3
+      - who: magda
+        change: 4
+      - who: law
+        change: 2
+      - who: ordr
+        change: 4
+      - who: cece
+        change: 3
+      - who: cotton
+        change: 4
+      - who: saturn-light
+        change: 1
+        text: 'Decree: Reform'
+      - who: tethys
+        change: 2
+        text: 'Decree: Send Aid'
+      - who: nightshade-violet
+        change: 0
+        text: 'Decree: Lie Low'
+      - who: theta-gold
+        change: 2
+        text: 'Decree: Send Aid'
+      - who: maroon-red
+        change: 1
+        text: 'Decree: Send Aid'
+      - who: cece
+        change: 2
+        text: 'Decree: Send Aid'
+      - who: cotton
+        change: -3
+        text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-06'
+    who: antton
+    change: +2
+    kind: big
+    text: Off-duty Militia gems held a parade for the Grand Regents. Nobody organized it officially, and it was bigger than any planned parade this year.
+  - date: '2026-12-06'
+    who: florentino
+    change: +3
+    kind: big
+    text: 'Also part of this week''s headline: Off-duty Militia gems held a parade for the Grand Regents. Nobody organized it officially, and it was bigger than any planned parade this year.'
+  - date: '2026-12-06'
+    who: tethys
+    change: +3
+    kind: big
+    text: 'Also part of this week''s headline: Off-duty Militia gems held a parade for the Grand Regents. Nobody organized it officially, and it was bigger than any planned parade this year.'
+  - date: '2026-12-06'
+    who: reina
+    change: +3
+    kind: big
+    text: 'Also part of this week''s headline: Off-duty Militia gems held a parade for the Grand Regents. Nobody organized it officially, and it was bigger than any planned parade this year.'
+  - date: '2026-12-06'
+    who: magda
+    change: +4
+    kind: big
+    text: 'Also part of this week''s headline: Off-duty Militia gems held a parade for the Grand Regents. Nobody organized it officially, and it was bigger than any planned parade this year.'
+  - date: '2026-12-06'
+    who: maroon-red
+    change: +1
+    kind: ripple
+    text: Magda's news reached Maroon's side of the court too.
+  - date: '2026-12-06'
+    who: law
+    change: +2
+    kind: big
+    text: 'Also part of this week''s headline: Off-duty Militia gems held a parade for the Grand Regents. Nobody organized it officially, and it was bigger than any planned parade this year.'
+  - date: '2026-12-06'
+    who: ordr
+    change: +4
+    kind: big
+    text: 'Also part of this week''s headline: Off-duty Militia gems held a parade for the Grand Regents. Nobody organized it officially, and it was bigger than any planned parade this year.'
+  - date: '2026-12-06'
+    who: theta-gold
+    change: +1
+    kind: ripple
+    text: Ordr's news reached Theta's side of the court too.
+  - date: '2026-12-06'
+    who: cece
+    change: +3
+    kind: big
+    text: 'Also part of this week''s headline: Off-duty Militia gems held a parade for the Grand Regents. Nobody organized it officially, and it was bigger than any planned parade this year.'
+  - date: '2026-12-06'
+    who: cotton
+    change: +4
+    kind: big
+    text: 'Also part of this week''s headline: Off-duty Militia gems held a parade for the Grand Regents. Nobody organized it officially, and it was bigger than any planned parade this year.'
+  - date: '2026-12-06'
+    who: bi-colored-kandy
+    change: +1
+    kind: ripple
+    text: Cotton's news reached Kandy's side of the court too.
+  - date: '2026-12-06'
+    who: saturn-light
+    change: +1
+    kind: decree
+    text: 'Decree, Reform: Saturn announced a reform in their court. Most gems are waiting to see if it does anything.'
+  - date: '2026-12-06'
+    who: tethys
+    change: +2
+    kind: decree
+    text: 'Decree, Send Aid: Tethys sent supplies and crews to struggling colonies.'
+  - date: '2026-12-06'
+    who: nightshade-violet
+    change: +0
+    kind: decree
+    text: 'Decree, Lie Low: Nightshade kept out of the public eye this week.'
+  - date: '2026-12-06'
+    who: theta-gold
+    change: +2
+    kind: decree
+    text: 'Decree, Send Aid: Theta sent supplies and crews to struggling colonies. Theta Gold has sent aid to workers in his kindergartens to try and find the source of the off color gems as well as filling requests put in by workers'
+  - date: '2026-12-06'
+    who: maroon-red
+    change: +1
+    kind: decree
+    text: 'Decree, Send Aid: Maroon sent supplies and crews to struggling colonies. Maroon Red sends supplies and militia to the outer colonies.'
+  - date: '2026-12-06'
+    who: cece
+    change: +2
+    kind: decree
+    text: 'Decree, Send Aid: Cece sent supplies and crews to struggling colonies. This has taken too long! Cece is sending help and supplies to colonies still struggling to recover from the storm!'
+  - date: '2026-12-06'
+    who: cotton
+    change: -3
+    kind: decree
+    text: 'Decree, Public Appearance: Cotton made a public appearance on Homeworld, and it didn''t go the way their court hoped.'
+  - date: '2026-12-06'
+    who: saturn-light
+    change: +5
+    kind: crisis
+    text: Saturn answered the crisis in the outer colonies. Their crews are rebuilding the relays.
+  - date: '2026-12-06'
+    who: florentino
+    change: +2
+    kind: ripple
+    text: Saturn's news reached Florentino's side of the court too.
+  - date: '2026-12-06'
+    who: maroon-red
+    change: +5
+    kind: crisis
+    text: Maroon answered the crisis in the outer colonies. Their crews are rebuilding the relays.
+  - date: '2026-12-06'
+    who: magda
+    change: +2
+    kind: ripple
+    text: Maroon's news reached Magda's side of the court too.
+  - date: '2026-12-06'
+    who: bi-colored-kandy
+    change: -3
+    kind: crisis
+    text: The Outer Colonies Are Dark is still open, and gems are waiting on Kandy.
+  - date: '2026-12-06'
+    who: cece
+    change: -1
+    kind: ripple
+    text: Kandy's news reached Cece's side of the court too.
+  - date: '2026-12-06'
+    who: cotton
+    change: -1
+    kind: ripple
+    text: Kandy's news reached Cotton's side of the court too.
+  - date: '2026-12-06'
+    who: alpha-black
+    change: -1
+    kind: roll
+    text: Their numbers dipped a little in this week's poll.
+  - date: '2026-12-06'
+    who: epsilon-blue
+    change: -2
+    kind: roll
+    text: Their numbers dipped a little in this week's poll.
+  - date: '2026-12-06'
+    who: saturn-light
+    change: -1
+    kind: roll
+    text: Their numbers dipped a little in this week's poll.
+  - date: '2026-12-06'
+    who: maroon-red
+    change: -2
+    kind: roll
+    text: Their numbers dipped a little in this week's poll.
+  - date: '2026-12-06'
+    who: bi-colored-kandy
+    change: +1
+    kind: roll
+    text: Their numbers went up a little in this week's poll.
+  - date: '2026-12-06'
+    who: florentino
+    change: -1
+    kind: roll
+    text: Their numbers dipped a little in this week's poll.
+  - date: '2026-12-06'
+    who: reina
+    change: +1
+    kind: roll
+    text: Their numbers went up a little in this week's poll.
+  - date: '2026-12-06'
+    who: law
+    change: +2
+    kind: roll
+    text: Their numbers went up a little in this week's poll.
+  - date: '2026-12-06'
+    who: cece
+    change: -1
+    kind: roll
+    text: Their numbers dipped a little in this week's poll.
+  - date: '2026-12-06'
+    who: cotton
+    change: -1
+    kind: roll
+    text: Their numbers dipped a little in this week's poll.
+  - date: '2026-12-06'
+    who: dante
+    change: +1
+    kind: roll
+    text: Their numbers went up a little in this week's poll.
   - date: '2026-12-06'
     who: theta-gold
     change: -1

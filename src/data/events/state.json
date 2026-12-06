@@ -24,6 +24,7 @@
    "fast-reply"
   ],
   "big": [
+   "regent-parade",
    "regent-summit",
    "solar-flares"
   ],
@@ -33,26 +34,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1795938791613,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 72,
-    "theta-gold": 53,
-    "saturn-light": 78,
-    "nightshade-violet": 61,
-    "maroon-red": 63,
-    "bi-colored-kandy": 69,
-    "antton": 67,
-    "florentino": 70,
-    "tethys": 42,
-    "reina": 58,
-    "magda": 61,
-    "law": 54,
-    "ordr": 54,
-    "dante": 44
-   }
-  },
   {
    "t": 1795950449456,
    "scores": {
@@ -1656,12 +1637,44 @@
     "cotton": 53,
     "dante": 44
    }
+  },
+  {
+   "t": 1796557407652,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 70,
+    "theta-gold": 55,
+    "saturn-light": 80,
+    "nightshade-violet": 58,
+    "maroon-red": 64,
+    "bi-colored-kandy": 72,
+    "antton": 61,
+    "florentino": 76,
+    "tethys": 62,
+    "reina": 63,
+    "magda": 71,
+    "law": 65,
+    "ordr": 63,
+    "cece": 55,
+    "cotton": 52,
+    "dante": 45
+   }
   }
  ],
- "lastMedium": 1796298957466,
- "lastBig": 1796006135757,
- "nextMediumGap": 294231076,
- "post": null,
+ "lastMedium": 1796557407652,
+ "lastBig": 1796557407652,
+ "nextMediumGap": 242049287,
+ "post": {
+  "run": "47645303002",
+  "embeds": [
+   {
+    "title": "Weekly Approval Report",
+    "url": "https://showtimestudiosinc.github.io/Imperious-Wiki/approval-rating/",
+    "color": 16732067,
+    "description": "Off-duty Militia gems held a parade for the Grand Regents. Nobody organized it officially, and it was bigger than any planned parade this year.\n\n**Decrees**\n◈ Decree, Reform: Saturn announced a reform in their court. Most gems are waiting to see if it does anything. (Saturn +1)\n◈ Decree, Send Aid: Tethys sent supplies and crews to struggling colonies. (Tethys +2)\n◈ Decree, Lie Low: Nightshade kept out of the public eye this week. (Nightshade +0)\n◈ Decree, Send Aid: Theta sent supplies and crews to struggling colonies. Theta Gold has sent aid to workers in his kindergartens to try and find the source of the off color gems as well as filling requests put in by workers (Theta +2)\n◈ Decree, Send Aid: Maroon sent supplies and crews to struggling colonies. Maroon Red sends supplies and militia to the outer colonies. (Maroon +1)\n◈ Decree, Send Aid: Cece sent supplies and crews to struggling colonies. This has taken too long! Cece is sending help and supplies to colonies still struggling to recover from the storm! (Cece +2)\n◈ Decree, Public Appearance: Cotton made a public appearance on Homeworld, and it didn't go the way their court hoped. (Cotton -3)\n\n**Crises**\n◈ Saturn answered the crisis in the outer colonies. Their crews are rebuilding the relays. (Saturn +5)\n◈ Maroon answered the crisis in the outer colonies. Their crews are rebuilding the relays. (Maroon +5)\n◈ The Outer Colonies Are Dark is still open, and gems are waiting on Kandy. (Kandy -3)\n\n**Still open**\n◈ The Outer Colonies Are Dark: waiting on Kandy\n\n**Top issue in this week's poll:** The Outer Colonies Are Dark\n\n**Deity Diamonds**\n1. Epsilon: 70 (▼ 2)\n2. Theta: 55 (▲ 2)\n3. Alpha: 47 (–)\n\n**Ruling Diamonds**\n1. Saturn: 80 (▲ 2)\n2. Kandy: 72 (▲ 3)\n3. Maroon: 64 (–)\n4. Nightshade: 58 (▼ 3)\n\n**Grand Regents**\n1. Florentino: 76 (▲ 6)\n2. Magda: 71 (▲ 10)\n3. Law: 65 (▲ 11)\n4. Reina: 63 (▲ 5)\n5. Ordr: 63 (▲ 9)\n6. Tethys: 62 (▲ 20)\n7. Antton: 61 (▼ 6)\n8. Cece: 55 (▼ 1)\n9. Cotton: 52 (▼ 2)\n10. Dante: 45 (▲ 1)\n\nUnrest: **31/100** (Uneasy)"
+   }
+  ]
+ },
  "appliedNews": [
   "regent-summit-and-reconnection",
   "tv:crystal-hour/2026-11-24-it-was-half-a-joke",
@@ -1677,9 +1690,17 @@
   "tv:crystal-hour/2026-12-04-we-would-need-a-bigger-couch",
   "tv:spectator-cut/2026-12-04-the-trial-of-centenary-diamond"
  ],
- "lastRun": 1796549169422,
+ "lastRun": 1796557407652,
  "unrestLevel": "Uneasy",
- "reforms": {},
+ "reforms": {
+  "saturn-light": {
+   "follow": [
+    3,
+    5
+   ],
+   "text": "{short}'s reform from last week is starting to show results. Gems in their court have noticed the difference."
+  }
+ },
  "decreeUsed": {
   "alpha-black": {
    "lie-low": 1796006135757
@@ -1688,25 +1709,30 @@
    "appearance": 1796006135757
   },
   "nightshade-violet": {
-   "aid": 1796006135757
+   "aid": 1796006135757,
+   "lie-low": 1796557407652
   },
   "antton": {
    "appearance": 1796006135757
   },
   "theta-gold": {
-   "festival": 1796006135757
+   "festival": 1796006135757,
+   "aid": 1796557407652
   },
   "tethys": {
-   "appearance": 1796006135757
+   "appearance": 1796006135757,
+   "aid": 1796557407652
   },
   "maroon-red": {
-   "appearance": 1796006135757
+   "appearance": 1796006135757,
+   "aid": 1796557407652
   },
   "epsilon-blue": {
    "aid": 1796006135757
   },
   "saturn-light": {
-   "appearance": 1796006135757
+   "appearance": 1796006135757,
+   "reform": 1796557407652
   },
   "reina": {
    "festival": 1796006135757
@@ -1719,11 +1745,18 @@
   },
   "ordr": {
    "appearance": 1796006135757
+  },
+  "cece": {
+   "aid": 1796557407652
+  },
+  "cotton": {
+   "appearance": 1796557407652
   }
  },
  "shield": {
   "alpha-black": 1796610935757,
-  "dante": 1796610935757
+  "dante": 1796610935757,
+  "nightshade-violet": 1797162207652
  },
  "seen": {
   "law": {
