@@ -54,7 +54,7 @@ deity:
       aristocrats: -3.3
       servants: 1.7
   - slug: theta-gold
-    score: 53
+    score: 52
     previous: 53
     votes: 43604
     groups:
@@ -141,7 +141,7 @@ regents:
       servants: -2.9
   - slug: magda
     score: 65
-    previous: 62
+    previous: 61
     votes: 9755
     groups:
       workers: -4.3
@@ -336,8 +336,13 @@ earlier_news:
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
   - date: '2026-12-06'
+    who: theta-gold
+    change: -1
+    kind: small
+    text: Theta sent his Cubic Zirconia to another social event in his place. Some gems respect the work ethic. Some feel brushed off.
+  - date: '2026-12-06'
     who: florentino
-    change: +2
+    change: 2
     kind: small
     text: Florentino raced a delivery crew across District 4 for fun and lost. He paid for their whole night out.
   - date: '2026-12-05'
