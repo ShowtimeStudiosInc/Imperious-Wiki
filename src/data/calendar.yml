@@ -2,6 +2,6 @@ era: Era 2A
 year: 1
 month: 12
 day: 15
-running: true
-since: 2026-12-04
+running: false
+since: 2026-12-05
 pace: 1
