@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "best-dressed",
    "crowd-fight-poorly",
    "kindergarten-short",
    "kandy-dig-find",
@@ -20,8 +21,7 @@
    "fake-quote-kind",
    "reina-couch",
    "slow-reply",
-   "theta-numbers",
-   "warp-pad-chat"
+   "theta-numbers"
   ],
   "big": [
    "regent-summit",
@@ -33,26 +33,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1795902889128,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 71,
-    "theta-gold": 53,
-    "saturn-light": 76,
-    "nightshade-violet": 61,
-    "maroon-red": 63,
-    "bi-colored-kandy": 69,
-    "antton": 68,
-    "florentino": 70,
-    "tethys": 42,
-    "reina": 58,
-    "magda": 62,
-    "law": 54,
-    "ordr": 54,
-    "dante": 44
-   }
-  },
   {
    "t": 1795910089128,
    "scores": {
@@ -1626,6 +1606,28 @@
     "cotton": 53,
     "dante": 44
    }
+  },
+  {
+   "t": 1796517471563,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 72,
+    "theta-gold": 53,
+    "saturn-light": 75,
+    "nightshade-violet": 59,
+    "maroon-red": 59,
+    "bi-colored-kandy": 73,
+    "antton": 59,
+    "florentino": 70,
+    "tethys": 57,
+    "reina": 59,
+    "magda": 65,
+    "law": 61,
+    "ordr": 59,
+    "cece": 54,
+    "cotton": 53,
+    "dante": 44
+   }
   }
  ],
  "lastMedium": 1796298957466,
@@ -1647,7 +1649,7 @@
   "tv:crystal-hour/2026-12-04-we-would-need-a-bigger-couch",
   "tv:spectator-cut/2026-12-04-the-trial-of-centenary-diamond"
  ],
- "lastRun": 1796510273303,
+ "lastRun": 1796517471563,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1730,7 +1732,8 @@
    "reina-visor": 1796137310886,
    "reina-couch": 1796385609931,
    "hallway-argument": 1796407226261,
-   "reina-sweetie": 1796463873331
+   "reina-sweetie": 1796463873331,
+   "best-dressed": 1796517471563
   },
   "magda": {
    "magda-ranks": 1796144510886,

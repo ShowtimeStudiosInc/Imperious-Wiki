@@ -105,7 +105,7 @@ ruling:
 regents:
   - slug: antton
     score: 59
-    previous: 68
+    previous: 67
     votes: 11651
     groups:
       workers: 2.8
@@ -131,7 +131,7 @@ regents:
       aristocrats: 0.3
       servants: -3.7
   - slug: reina
-    score: 57
+    score: 59
     previous: 58
     votes: 10690
     groups:
@@ -335,6 +335,11 @@ earlier_news:
         change: 2
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
+  - date: '2026-12-05'
+    who: reina
+    change: +2
+    kind: small
+    text: A Holovision segment ranked the best-dressed rulers in the Gempire. Reina came in first.
   - date: '2026-12-05'
     who: saturn-light
     change: -1
@@ -1195,18 +1200,3 @@ log:
     change: -1
     kind: small
     text: A report says a kindergarten under Theta made fewer gems than planned this cycle.
-  - date: '2026-11-22'
-    who: florentino
-    change: -2
-    kind: small
-    text: Florentino turned down a petition from a group of Service Trade gems in front of everyone.
-  - date: '2026-11-22'
-    who: theta-gold
-    change: 2
-    kind: small
-    text: Theta's production numbers came out, and they beat last cycle. Most of the credit is going to the workers in Canopus Reach.
-  - date: '2026-11-22'
-    who: tethys
-    change: -1
-    kind: small
-    text: Gems at court say Tethys can tell when they're lying. Some find that comforting. Others find it creepy.
