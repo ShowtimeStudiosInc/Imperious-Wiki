@@ -668,6 +668,10 @@ function renderFacet(g, F) {
   $('facet-single').hidden = fusion || none;
   $('facet-fusion').hidden = !fusion || none;
   $('facet-none').hidden = !none;
+  if (none) {
+    const who = fusion ? 'This fusion' : `${g.record.name} is ${g.record.faction === 'United Frontier' ? 'a United Frontier Gem' : 'a Cubic Zirconia'}, so she`;
+    $('facet-none').innerHTML = `<strong>No Facet &amp; Cut needed.</strong> ${fusion ? "Neither half has one, so you can skip this step." : who + " doesn't have one. You can skip this step."} Picked the wrong Gem-Type? Go back to <a href="#gem">step 1</a> and change it.`;
+  }
   if (fusion || !g) return;
   const r = (g.rank.match(/^\d/) || [''])[0];
   $('facet-auto').textContent = r

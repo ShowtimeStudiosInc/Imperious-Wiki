@@ -353,3 +353,5 @@
 .gb .idea-tag { display: inline-block; margin-bottom: 6px; color: var(--muted); font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .gb .suggestion-card.pair { border-left-color: var(--accent); background: rgba(201, 162, 74, .07); }
 .gb .suggestion-card.pair .idea-tag { color: var(--accent); }
+.gb .facet-none-note { margin: 4px 0 0; padding: 12px 14px; font-size: .9rem; line-height: 1.5; color: var(--text, #e8e4f0); background: rgba(120, 170, 255, .08); border: 1px solid rgba(120, 170, 255, .35); border-radius: 8px; }
+.gb .facet-none-note strong { color: #9cc4ff; }
