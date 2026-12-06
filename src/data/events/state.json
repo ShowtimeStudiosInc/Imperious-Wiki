@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "off-color-reported",
    "kandy-coffee",
    "court-supplies",
    "theta-workaholic",
@@ -20,8 +21,7 @@
    "ignored-question",
    "statue-vandal",
    "nightshade-early-work",
-   "poll-race",
-   "same-outfit"
+   "poll-race"
   ],
   "big": [
    "regent-parade",
@@ -34,26 +34,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1795964849456,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 73,
-    "theta-gold": 53,
-    "saturn-light": 78,
-    "nightshade-violet": 60,
-    "maroon-red": 64,
-    "bi-colored-kandy": 69,
-    "antton": 67,
-    "florentino": 70,
-    "tethys": 42,
-    "reina": 58,
-    "magda": 61,
-    "law": 54,
-    "ordr": 54,
-    "dante": 44
-   }
-  },
   {
    "t": 1795972049456,
    "scores": {
@@ -1663,6 +1643,28 @@
     "cotton": 52,
     "dante": 45
    }
+  },
+  {
+   "t": 1796579014437,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 69,
+    "theta-gold": 55,
+    "saturn-light": 80,
+    "nightshade-violet": 58,
+    "maroon-red": 64,
+    "bi-colored-kandy": 72,
+    "antton": 61,
+    "florentino": 74,
+    "tethys": 62,
+    "reina": 63,
+    "magda": 71,
+    "law": 65,
+    "ordr": 63,
+    "cece": 55,
+    "cotton": 52,
+    "dante": 45
+   }
   }
  ],
  "lastMedium": 1796557407652,
@@ -1684,7 +1686,7 @@
   "tv:crystal-hour/2026-12-04-we-would-need-a-bigger-couch",
   "tv:spectator-cut/2026-12-04-the-trial-of-centenary-diamond"
  ],
- "lastRun": 1796571813082,
+ "lastRun": 1796579014437,
  "unrestLevel": "Uneasy",
  "reforms": {
   "saturn-light": {
@@ -1844,7 +1846,8 @@
   },
   "florentino": {
    "holo-interview-bad": 1796291757466,
-   "florentino-race": 1796539087924
+   "florentino-race": 1796539087924,
+   "off-color-reported": 1796579014437
   }
  },
  "arcs": []
