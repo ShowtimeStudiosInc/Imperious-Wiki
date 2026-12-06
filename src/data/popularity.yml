@@ -59,14 +59,14 @@ deity:
       aristocrats: -2.6
       servants: 2.4
   - slug: theta-gold
-    score: 55
+    score: 54
     previous: 53
     votes: 45690
     groups:
-      workers: 5.2
-      soldiers: -4.1
-      aristocrats: 0.6
-      servants: -5
+      workers: 3.9
+      soldiers: -3.3
+      aristocrats: 1.4
+      servants: -4.1
 ruling:
   - slug: saturn-light
     score: 80
@@ -116,7 +116,7 @@ regents:
       workers: 2.2
       soldiers: 1.2
       aristocrats: 0.2
-      servants: -5.1
+      servants: -5
   - slug: florentino
     score: 74
     previous: 70
@@ -150,7 +150,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.9
-      soldiers: 7.8
+      soldiers: 7.7
       aristocrats: 1.9
       servants: -3.1
   - slug: law
@@ -384,6 +384,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-06'
+    who: theta-gold
+    change: -1
+    kind: small
+    text: A new schedule from Theta's court means longer work hours at Solstice Kindergarten.
   - date: '2026-12-06'
     who: epsilon-blue
     change: -1
