@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "old-promise",
    "best-dressed",
    "crowd-fight-poorly",
    "kindergarten-short",
@@ -20,8 +21,7 @@
    "fast-reply",
    "fake-quote-kind",
    "reina-couch",
-   "slow-reply",
-   "theta-numbers"
+   "slow-reply"
   ],
   "big": [
    "regent-summit",
@@ -1628,6 +1628,28 @@
     "cotton": 53,
     "dante": 44
    }
+  },
+  {
+   "t": 1796524675544,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 72,
+    "theta-gold": 53,
+    "saturn-light": 75,
+    "nightshade-violet": 59,
+    "maroon-red": 59,
+    "bi-colored-kandy": 73,
+    "antton": 59,
+    "florentino": 70,
+    "tethys": 57,
+    "reina": 59,
+    "magda": 65,
+    "law": 61,
+    "ordr": 59,
+    "cece": 52,
+    "cotton": 53,
+    "dante": 44
+   }
   }
  ],
  "lastMedium": 1796298957466,
@@ -1649,7 +1671,7 @@
   "tv:crystal-hour/2026-12-04-we-would-need-a-bigger-couch",
   "tv:spectator-cut/2026-12-04-the-trial-of-centenary-diamond"
  ],
- "lastRun": 1796517471563,
+ "lastRun": 1796524675544,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1780,7 +1802,8 @@
   },
   "cece": {
    "worst-dressed": 1796226957466,
-   "slow-reply": 1796378404609
+   "slow-reply": 1796378404609,
+   "old-promise": 1796524675544
   },
   "alpha-black": {
    "alpha-old-gem": 1796255757466

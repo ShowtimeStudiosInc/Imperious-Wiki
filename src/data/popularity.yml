@@ -167,7 +167,7 @@ regents:
       aristocrats: -1.8
       servants: -1.8
   - slug: cece
-    score: 54
+    score: 52
     previous: 56
     votes: 3120
     groups:
@@ -336,8 +336,13 @@ earlier_news:
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
   - date: '2026-12-05'
+    who: cece
+    change: -2
+    kind: small
+    text: Someone dug up a promise Cece made a long time ago and never kept. It's being passed around again.
+  - date: '2026-12-05'
     who: reina
-    change: +2
+    change: 2
     kind: small
     text: A Holovision segment ranked the best-dressed rulers in the Gempire. Reina came in first.
   - date: '2026-12-05'
