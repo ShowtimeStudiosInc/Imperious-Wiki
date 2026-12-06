@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-05'
+updated: '2026-12-06'
 unrest: 41
 crises:
   - id: outer-colonies-dark
@@ -65,7 +65,7 @@ deity:
 ruling:
   - slug: saturn-light
     score: 75
-    previous: 76
+    previous: 78
     votes: 38358
     groups:
       workers: -4.7
@@ -113,7 +113,7 @@ regents:
       aristocrats: 0.8
       servants: -4.9
   - slug: florentino
-    score: 70
+    score: 72
     previous: 70
     votes: 10884
     groups:
@@ -335,6 +335,11 @@ earlier_news:
         change: 2
         text: The Homeworld Times reported that Epsilon Blue had repair crews on their way to the outer colonies within hours of the storm hitting.
 log:
+  - date: '2026-12-06'
+    who: florentino
+    change: +2
+    kind: small
+    text: Florentino raced a delivery crew across District 4 for fun and lost. He paid for their whole night out.
   - date: '2026-12-05'
     who: nightshade-violet
     change: -1
