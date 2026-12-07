@@ -145,12 +145,12 @@ regents:
       aristocrats: -2.7
       servants: -3.7
   - slug: magda
-    score: 71
+    score: 72
     previous: 64
     votes: 9543
     groups:
       workers: -4.9
-      soldiers: 7.3
+      soldiers: 7.2
       aristocrats: 1.9
       servants: -3.1
   - slug: law
@@ -164,7 +164,7 @@ regents:
       servants: -4.9
   - slug: ordr
     score: 62
-    previous: 59
+    previous: 58
     votes: 5061
     groups:
       workers: 3.2
@@ -384,6 +384,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-07'
+    who: magda
+    change: +1
+    kind: small
+    text: Magda came up as a question on a Holovision game show. The contestant got it right and the crowd went wild.
   - date: '2026-12-07'
     who: saturn-light
     change: -1

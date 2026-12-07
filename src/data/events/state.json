@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "game-show-mention",
    "hallway-argument",
    "dante-rumor",
    "florentino-crash",
@@ -20,8 +21,7 @@
    "kindergarten-short",
    "kandy-dig-find",
    "magda-blunt",
-   "help-after-storm",
-   "lost-shipment-found"
+   "help-after-storm"
   ],
   "big": [
    "regent-parade",
@@ -34,26 +34,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796018962814,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 75,
-    "theta-gold": 52,
-    "saturn-light": 82,
-    "nightshade-violet": 60,
-    "maroon-red": 60,
-    "bi-colored-kandy": 70,
-    "antton": 66,
-    "florentino": 72,
-    "tethys": 48,
-    "reina": 59,
-    "magda": 64,
-    "law": 60,
-    "ordr": 59,
-    "dante": 43
-   }
-  },
   {
    "t": 1796026162814,
    "scores": {
@@ -1697,6 +1677,28 @@
     "cotton": 52,
     "dante": 46
    }
+  },
+  {
+   "t": 1796633687754,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 68,
+    "theta-gold": 54,
+    "saturn-light": 79,
+    "nightshade-violet": 56,
+    "maroon-red": 64,
+    "bi-colored-kandy": 72,
+    "antton": 61,
+    "florentino": 73,
+    "tethys": 62,
+    "reina": 63,
+    "magda": 72,
+    "law": 65,
+    "ordr": 62,
+    "cece": 55,
+    "cotton": 52,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1796557407652,
@@ -1718,7 +1720,7 @@
   "tv:crystal-hour/2026-12-04-we-would-need-a-bigger-couch",
   "tv:spectator-cut/2026-12-04-the-trial-of-centenary-diamond"
  ],
- "lastRun": 1796625547092,
+ "lastRun": 1796633687754,
  "unrestLevel": "Uneasy",
  "reforms": {
   "saturn-light": {
@@ -1826,7 +1828,8 @@
   },
   "magda": {
    "magda-ranks": 1796144510886,
-   "magda-blunt": 1796486261387
+   "magda-blunt": 1796486261387,
+   "game-show-mention": 1796633687754
   },
   "theta-gold": {
    "theta-defect-turned-away": 1796151710886,
