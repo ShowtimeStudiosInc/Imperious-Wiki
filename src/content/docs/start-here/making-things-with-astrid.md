@@ -7,6 +7,8 @@ sidebar:
 
 Astrid is the server's combat bot. She runs battles and holds your characters, their moves, and their items.
 
+Astrid also has a website: [Astrid](https://project-astrid-production.up.railway.app/). Log in with Discord there to make and edit characters, look through the ability library, design new abilities, and request items. Fights still happen in Discord.
+
 This page is a full walkthrough. It takes you from an approved character sheet to a working character inside Astrid, one step at a time, and explains every word as it comes up. Keep your approved sheet open next to you. You will copy from it as you go.
 
 If you have not submitted a character yet, start with [Templates](../../rules/templates/) and get your sheet approved first. Come back here after that.

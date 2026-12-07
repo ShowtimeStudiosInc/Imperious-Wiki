@@ -1,3 +1,6 @@
+/** Astrid, the server's combat bot, has its own website for characters, items and abilities. */
+export const ASTRID_URL = 'https://project-astrid-production.up.railway.app/';
+
 /** The wiki's main menu. `short` is shown instead of `label` on narrow screens.
  * Every top bar (site pages, Rules/Lore docs, Diamond and Regent pages) reads this list. */
 export const NAV: { href: string; label: string; short?: string; key: string }[] = [
@@ -8,6 +11,7 @@ export const NAV: { href: string; label: string; short?: string; key: string }[]
   { href: '/lore/', label: 'Lore', key: 'lore' },
   { href: '/events/', label: 'Events', key: 'events' },
   { href: '/gem-builder/', label: 'Submission Builder', short: 'Builder', key: 'builder' },
+  { href: ASTRID_URL, label: 'Astrid', key: 'astrid' },
 ];
 
 /** Which menu item a page belongs to, from its path. */

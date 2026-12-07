@@ -6,7 +6,7 @@
 import Search from 'virtual:starlight/components/Search';
 import { NAV, navKey } from '../lib/nav';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const link = (h: string) => base + h.replace(/^\//, '');
+const link = (h: string) => (/^https?:\/\//.test(h) ? h : base + h.replace(/^\//, ''));
 const here = navKey(Astro.url.pathname);
 ---
 <div class="ia-header">

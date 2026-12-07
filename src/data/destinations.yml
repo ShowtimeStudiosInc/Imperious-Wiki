@@ -113,3 +113,4 @@ quick:
   - { name: Glossary, href: /lore/glossary/, icon: book }
   - { name: Nuggets of Lore, href: /lore/nuggets/, icon: nugget }
   - { name: Status Effects, href: /rules/status-effects/, icon: bolt }
+  - { name: Astrid, href: 'https://project-astrid-production.up.railway.app/', icon: astrid }

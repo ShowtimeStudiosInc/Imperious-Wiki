@@ -17,6 +17,7 @@ export type Gem = CollectionEntry<'gemTypes'>['data'];
 
 /** Prefix a site path with the base path (needed on GitHub Pages project sites). */
 export function url(path: string) {
+  if (/^https?:\/\//.test(path)) return path;
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   return base + (path.startsWith('/') ? path : '/' + path);
 }
