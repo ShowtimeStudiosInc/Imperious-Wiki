@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "florentino-crash",
    "nightshade-eyes-creepy",
    "theta-hours",
    "wall-crack",
@@ -20,8 +21,7 @@
    "help-after-storm",
    "lost-shipment-found",
    "reina-sweetie",
-   "law-hard",
-   "ignored-question"
+   "law-hard"
   ],
   "big": [
    "regent-parade",
@@ -34,46 +34,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1795987091362,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 73,
-    "theta-gold": 53,
-    "saturn-light": 79,
-    "nightshade-violet": 60,
-    "maroon-red": 64,
-    "bi-colored-kandy": 68,
-    "antton": 67,
-    "florentino": 70,
-    "tethys": 42,
-    "reina": 58,
-    "magda": 61,
-    "law": 54,
-    "ordr": 54,
-    "dante": 44
-   }
-  },
-  {
-   "t": 1795999264100,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 73,
-    "theta-gold": 53,
-    "saturn-light": 79,
-    "nightshade-violet": 60,
-    "maroon-red": 64,
-    "bi-colored-kandy": 68,
-    "antton": 67,
-    "florentino": 70,
-    "tethys": 42,
-    "reina": 58,
-    "magda": 60,
-    "law": 54,
-    "ordr": 54,
-    "dante": 44
-   }
-  },
   {
    "t": 1796006135757,
    "scores": {
@@ -1691,6 +1651,28 @@
     "cotton": 52,
     "dante": 45
    }
+  },
+  {
+   "t": 1796611128109,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 68,
+    "theta-gold": 54,
+    "saturn-light": 80,
+    "nightshade-violet": 56,
+    "maroon-red": 64,
+    "bi-colored-kandy": 72,
+    "antton": 61,
+    "florentino": 73,
+    "tethys": 62,
+    "reina": 63,
+    "magda": 71,
+    "law": 65,
+    "ordr": 63,
+    "cece": 55,
+    "cotton": 52,
+    "dante": 45
+   }
   }
  ],
  "lastMedium": 1796557407652,
@@ -1712,7 +1694,7 @@
   "tv:crystal-hour/2026-12-04-we-would-need-a-bigger-couch",
   "tv:spectator-cut/2026-12-04-the-trial-of-centenary-diamond"
  ],
- "lastRun": 1796603721432,
+ "lastRun": 1796611128109,
  "unrestLevel": "Uneasy",
  "reforms": {
   "saturn-light": {
@@ -1776,8 +1758,6 @@
   }
  },
  "shield": {
-  "alpha-black": 1796610935757,
-  "dante": 1796610935757,
   "nightshade-violet": 1797162207652
  },
  "seen": {
@@ -1875,7 +1855,8 @@
   "florentino": {
    "holo-interview-bad": 1796291757466,
    "florentino-race": 1796539087924,
-   "off-color-reported": 1796579014437
+   "off-color-reported": 1796579014437,
+   "florentino-crash": 1796611128109
   }
  },
  "arcs": []
