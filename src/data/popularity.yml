@@ -150,7 +150,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.9
-      soldiers: 7.1
+      soldiers: 7
       aristocrats: 1.9
       servants: -3.1
   - slug: law
@@ -181,7 +181,7 @@ regents:
       aristocrats: -1.2
       servants: -4.2
   - slug: cotton
-    score: 52
+    score: 50
     previous: 54
     votes: 2987
     groups:
@@ -384,6 +384,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-07'
+    who: cotton
+    change: -2
+    kind: small
+    text: A short Holovision interview with Cotton was cut off early. Nobody has explained why, which only made gems talk more.
   - date: '2026-12-07'
     who: epsilon-blue
     change: -1
