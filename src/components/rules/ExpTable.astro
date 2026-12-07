@@ -1,9 +1,9 @@
 ---
-// Level 2 needs 100 EXP, each level after needs 25 more than the last. EXP is a running total. Cap 30.
+// Level 2 needs 100 EXP, each level after needs 50 more than the last. EXP is a running total. Cap 30.
 const rows: { lvl: number; step: number; total: number }[] = [];
 let step = 0, total = 0;
 for (let lvl = 2; lvl <= 30; lvl++) {
-  step = lvl === 2 ? 100 : step + 25;
+  step = lvl === 2 ? 100 : step + 50;
   total += step;
   rows.push({ lvl, step, total });
 }
