@@ -1,0 +1,80 @@
+# The Agency's five divisions, for the Agency page (src/components/lore/AgencyCouncil.astro).
+# chain: top to bottom. members: only Gems the lore names; add more as they're confirmed.
+# x, y: where the division's marker sits on the Agency picture (1600 x 900 scene).
+divisions:
+  - key: hunter
+    name: HUNTER
+    seat: Council Member-01
+    color: '#ff7a7a'
+    icon: crosshair
+    x: 455
+    y: 650
+    blurb: Field operatives who carry out missions.
+    chain:
+      - { rank: Council Member-01 }
+      - { rank: Head Directors }
+      - { rank: Directors, role: Lead multiple teams and hand down assignments. }
+      - { rank: Team Captains, role: Lead a single team. }
+      - { rank: Operatives, role: Sent out to deal with problems. }
+    members: []
+  - key: intel
+    name: INTEL
+    seat: Council Member-02
+    color: '#7fb4ff'
+    icon: eye
+    x: 505
+    y: 395
+    blurb: Spies, surveillance, codebreaking, and information gathering.
+    chain:
+      - { rank: Council Member-02 }
+      - { rank: Chief Analysts, role: Oversee the whole intelligence picture. }
+      - { rank: Section Handlers, role: Run specific regions or targets. }
+      - { rank: Case Officers, role: Manage individual assignments or assets. }
+      - { rank: Assets, role: Informants and agents placed in the field. }
+    members: []
+  - key: archive
+    name: ARCHIVE
+    seat: Council Member-03
+    color: '#e8c46a'
+    icon: book
+    x: 800
+    y: 262
+    blurb: Records and knowledge keeping.
+    chain:
+      - { rank: Council Member-03, role: Lady Seraphine. }
+      - { rank: Head Archivist }
+      - { rank: Archivists, role: Oversee entire collections or subjects. }
+      - { rank: Curators, role: Maintain and organize specific archives. }
+      - { rank: Registrars, role: Log, catalog, and track incoming material. }
+    members:
+      - { name: Lady Seraphine, post: Council Member-03 }
+  - key: forge
+    name: FORGE
+    seat: Council Member-04
+    color: '#ffb35c'
+    icon: gear
+    x: 1095
+    y: 395
+    blurb: Engineering, technology, and gear.
+    chain:
+      - { rank: Council Member-04 }
+      - { rank: Chief Engineer }
+      - { rank: Lead Engineers, role: Design and oversee major projects. }
+      - { rank: Technicians, role: Build and maintain equipment. }
+      - { rank: Fabricators, role: Handle raw production and repairs. }
+    members: []
+  - key: ward
+    name: WARD
+    seat: Council Member-05
+    color: '#7fe0a8'
+    icon: cross
+    x: 1145
+    y: 650
+    blurb: Medicine, healing, and field care.
+    chain:
+      - { rank: Council Member-05 }
+      - { rank: Chief Physician }
+      - { rank: Attending Physicians, role: Run specific wings or units. }
+      - { rank: Field Medics, role: Deployed with HUNTER teams and other divisions. }
+      - { rank: Aides, role: Support staff and basic care. }
+    members: []

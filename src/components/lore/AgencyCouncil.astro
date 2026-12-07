@@ -1,0 +1,183 @@
+---
+/**
+ * The Agency's five Council seats, drawn on the Agency logo's sphere.
+ * Each division is a marker on the picture. Picking one opens its chain of
+ * command and the Gems the lore names in it. Without JavaScript every
+ * division is shown, one after another. Data: src/data/agency.yml.
+ */
+import { load } from 'js-yaml';
+import fs from 'node:fs';
+import { agencySceneSvg } from '../../lib/agencyScene';
+interface Member { name: string; post?: string; href?: string }
+interface Division {
+  key: string; name: string; seat: string; color: string; icon: string; x: number; y: number;
+  blurb: string; chain: { rank: string; role?: string }[]; members: Member[];
+}
+const { divisions } = load(fs.readFileSync('src/data/agency.yml', 'utf8')) as { divisions: Division[] };
+// The part of the 1600 x 900 scene shown on this page: the sphere and its wings.
+const VB = { x: 250, y: 190, w: 1100, h: 619 };
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const href = (h?: string) => (h ? (/^https?:/.test(h) ? h : base + h.replace(/^\//, '')) : undefined);
+const ICONS: Record<string, string> = {
+  crosshair: '<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/>',
+  eye: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  book: '<path d="M4 5.5C6.5 4 9.5 4 12 5.5v14c-2.5-1.5-5.5-1.5-8 0z"/><path d="M20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z"/>',
+  gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+  cross: '<path d="M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5z"/>',
+};
+const glyph = (k: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICONS[k] ?? ''}</svg>`;
+---
+<section class="ag not-content" data-agency>
+  <div class="ag-stage">
+    <Fragment set:html={agencySceneSvg(`${VB.x} ${VB.y} ${VB.w} ${VB.h}`)} />
+    {divisions.map((d) => (
+      <button type="button" class="ag-mark" data-div={d.key} style={`left:${((d.x - VB.x) / VB.w) * 100}%;top:${((d.y - VB.y) / VB.h) * 100}%;--c:${d.color}`} aria-controls={`division-${d.key}`}>
+        <span class="hex"><Fragment set:html={glyph(d.icon)} /></span>
+        <span class="lbl">{d.name}</span>
+      </button>
+    ))}
+    <p class="ag-cap">Director-General <strong>Alpha Black Diamond</strong></p>
+  </div>
+  <div class="ag-tabs" role="tablist" aria-label="Divisions">
+    {divisions.map((d) => (
+      <button type="button" role="tab" class="ag-tab" data-div={d.key} style={`--c:${d.color}`} aria-controls={`division-${d.key}`}>
+        <Fragment set:html={glyph(d.icon)} />{d.name}
+      </button>
+    ))}
+  </div>
+  {divisions.map((d) => (
+    <article class="ag-panel" id={`division-${d.key}`} data-div={d.key} style={`--c:${d.color}`}>
+      <header>
+        <span class="hex big"><Fragment set:html={glyph(d.icon)} /></span>
+        <div>
+          <p class="seat">{d.seat}</p>
+          <h3>{d.name}</h3>
+          <p class="blurb">{d.blurb}</p>
+        </div>
+      </header>
+      <div class="cols">
+        <div>
+          <p class="sub">Chain of command</p>
+          <ol class="ladder">
+            {d.chain.map((c, i) => (
+              <li style={`--i:${i}`}><strong>{c.rank}</strong>{c.role && <span>{c.role}</span>}</li>
+            ))}
+          </ol>
+        </div>
+        <div>
+          <p class="sub">Known members</p>
+          {d.members.length ? (
+            <ul class="members">
+              {d.members.map((m) => (
+                <li>{href(m.href) ? <a href={href(m.href)}>{m.name}</a> : <strong>{m.name}</strong>}{m.post && <span>{m.post}</span>}</li>
+              ))}
+            </ul>
+          ) : (
+            <p class="none">No members of {d.name} are on record yet.</p>
+          )}
+        </div>
+      </div>
+    </article>
+  ))}
+</section>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-agency]')) {
+    const panels = [...root.querySelectorAll<HTMLElement>('.ag-panel')];
+    const pickers = [...root.querySelectorAll<HTMLButtonElement>('.ag-mark, .ag-tab')];
+    const pick = (key: string, push = false) => {
+      if (!panels.some((p) => p.dataset.div === key)) return;
+      for (const p of panels) p.hidden = p.dataset.div !== key;
+      for (const b of pickers) {
+        const on = b.dataset.div === key;
+        b.classList.toggle('on', on);
+        if (b.classList.contains('ag-tab')) b.setAttribute('aria-selected', String(on));
+        else b.setAttribute('aria-pressed', String(on));
+      }
+      if (push) history.replaceState(null, '', `#division-${key}`);
+    };
+    root.classList.add('js');
+    for (const b of pickers) b.addEventListener('click', () => pick(b.dataset.div!, true));
+    const fromHash = location.hash.replace('#division-', '');
+    pick(panels.some((p) => p.dataset.div === fromHash) ? fromHash : panels[0].dataset.div!);
+  }
+</script>
+
+<style>
+  .ag { margin: 1.5rem 0 2rem; }
+  .ag-stage { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid rgba(201, 184, 255, 0.28);
+    box-shadow: 0 0 30px rgba(120, 90, 255, 0.18); background: #07050d; }
+  .ag-stage :global(svg.agency-scene) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .ag-stage :global(.city) { fill: #0e1229; }
+  .ag-stage :global(.windows) { fill: #ffd98a; opacity: 0.75; }
+  .ag-stage :global(.forest.f1) { fill: #1d4840; }
+  .ag-stage :global(.forest.f2) { fill: #22594a; }
+  .ag-stage :global(.forest.f3) { fill: #2a6c53; }
+  .ag-stage :global(.forest.f4) { fill: #33825f; }
+  .ag-stage :global(.cr.a) { fill: #a98bff; opacity: 0.8; }
+  .ag-stage :global(.cr.b) { fill: #6fe3d0; opacity: 0.7; }
+  .ag-stage :global(.glint) { fill: #fff; opacity: 0.8; }
+  .ag-stage :global(.tw), .ag-stage :global(.glint), .ag-stage :global(.tip) { animation: ag-tw 5s ease-in-out infinite; }
+  .ag-stage :global(.wings) { animation: ag-breath 9s ease-in-out infinite; }
+  .ag-stage :global(.seam) { animation: ag-seam 6s ease-in-out infinite; }
+  @keyframes ag-tw { 50% { opacity: 0.25; } }
+  @keyframes ag-breath { 50% { opacity: 0.55; } }
+  @keyframes ag-seam { 50% { stroke-opacity: 0.35; } }
+
+  .hex { display: grid; place-items: center; width: 44px; height: 50px; color: var(--c);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 30%, #1a1230), #0b0816 75%); }
+  .hex :global(svg) { width: 22px; height: 22px; }
+  .hex.big { width: 58px; height: 66px; flex: none; }
+  .hex.big :global(svg) { width: 28px; height: 28px; }
+
+  .ag-mark { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 0.25rem;
+    background: none; border: 0; padding: 0; cursor: pointer; color: #fff; font: inherit; }
+  .ag-mark .hex { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--c) 60%, transparent)); transition: transform 0.15s; }
+  .ag-mark .lbl { font-size: 0.68rem; letter-spacing: 0.22em; padding: 0.1rem 0.45rem; border-radius: 999px; background: rgba(7, 5, 13, 0.7);
+    border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); color: var(--c); }
+  .ag-mark:hover .hex, .ag-mark:focus-visible .hex, .ag-mark.on .hex { transform: scale(1.14); }
+  .ag-mark.on .lbl { background: var(--c); color: #120c20; }
+  .ag-mark:focus-visible { outline: none; }
+  .ag-mark:focus-visible .lbl { outline: 2px solid var(--c); outline-offset: 2px; }
+  .ag-cap { position: absolute; left: 50%; bottom: 2.5%; transform: translateX(-50%); margin: 0; font-size: 0.72rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: #cfc6e8; background: rgba(7, 5, 13, 0.6); padding: 0.2rem 0.7rem; border-radius: 999px; white-space: nowrap; }
+  .ag-cap strong { color: #fff; font-weight: 600; }
+
+  .ag-tabs { display: none; }
+  .ag.js .ag-tabs { display: none; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; justify-content: center; }
+  .ag-tab { display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid color-mix(in srgb, var(--c) 50%, transparent); color: var(--c);
+    background: rgba(12, 8, 24, 0.7); border-radius: 999px; padding: 0.3rem 0.75rem; font: inherit; font-size: 0.75rem; letter-spacing: 0.14em; cursor: pointer; }
+  .ag-tab :global(svg) { width: 15px; height: 15px; }
+  .ag-tab.on { background: var(--c); color: #120c20; }
+
+  .ag-panel { margin-top: 1rem; padding: 1.1rem 1.2rem; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, rgba(20, 13, 38, 0.92)), rgba(10, 7, 20, 0.92)); }
+  .ag-panel[hidden] { display: none; }
+  .ag-panel header { display: flex; gap: 1rem; align-items: center; margin-bottom: 0.9rem; }
+  .ag-panel h3 { margin: 0; font-size: 1.5rem; letter-spacing: 0.2em; color: var(--c); }
+  .ag-panel .seat { margin: 0; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: #a99fc4; }
+  .ag-panel .blurb { margin: 0.15rem 0 0; color: #e6e0f5; }
+  .cols { display: grid; grid-template-columns: 3fr 2fr; gap: 1.2rem; }
+  .sub { margin: 0 0 0.5rem; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: #a99fc4; }
+  .ladder { list-style: none; margin: 0; padding: 0; position: relative; }
+  .ladder::before { content: ''; position: absolute; left: 7px; top: 0.6rem; bottom: 0.6rem; width: 2px; background: color-mix(in srgb, var(--c) 40%, transparent); }
+  .ladder li { position: relative; padding: 0.3rem 0 0.3rem 1.6rem; }
+  .ladder li::before { content: ''; position: absolute; left: 1px; top: 0.62rem; width: 10px; height: 10px; transform: rotate(45deg);
+    background: #0b0816; border: 2px solid var(--c); }
+  .ladder li:first-child::before { background: var(--c); }
+  .ladder strong { color: #fff; display: block; font-size: 0.92rem; }
+  .ladder span { color: #bdb4d6; font-size: 0.84rem; }
+  .members { list-style: none; margin: 0; padding: 0; }
+  .members li { padding: 0.4rem 0.6rem; border-radius: 8px; background: rgba(255, 255, 255, 0.04); margin-bottom: 0.35rem; }
+  .members a, .members strong { color: var(--c); font-weight: 600; }
+  .members span { display: block; color: #bdb4d6; font-size: 0.82rem; }
+  .none { margin: 0; color: #8f86aa; font-size: 0.86rem; font-style: italic; }
+
+  @media (max-width: 720px) {
+    .ag-mark { display: none; }
+    .ag.js .ag-tabs { display: flex; }
+    .cols { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ag-stage :global(*) { animation: none !important; } }
+</style>
