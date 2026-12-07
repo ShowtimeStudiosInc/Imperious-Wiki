@@ -100,7 +100,7 @@ terms:
     href: /lore/factions/storm/
   - term: The Agency
     match: [the Agency, The Agency]
-    def: The intelligence organization serving both the Gempire and the United Frontier, with Alpha Black as Director-General.
+    def: The intelligence organization serving both the Gempire and the United Frontier, with Vivienne Helena Aldrich (Alpha Black Diamond) as Director-General.
     href: /lore/factions/the-agency/
   - term: United Frontier
     match: [United Frontier]
@@ -148,7 +148,7 @@ terms:
     href: /lore/nuggets/#nugget-8
   - term: Director-General
     match: [Director-General]
-    def: The head of the Agency, a title held by Alpha Black Diamond. The five Council Members run it day to day.
+    def: The head of the Agency, a title held by Vivienne Helena Aldrich, the name Alpha Black Diamond goes by outside Gempire business. The five Council Members run it day to day.
     href: /lore/factions/the-agency/
   - term: HUNTER
     match: [HUNTER]
@@ -170,3 +170,7 @@ terms:
     match: [WARD]
     def: The Agency's division for medicine, healing, and field care.
     href: /lore/factions/the-agency/
+  - term: Vivienne Helena Aldrich
+    match: [Vivienne Helena Aldrich, Vivienne Aldrich]
+    def: The name Alpha Black Diamond has officially given herself. She goes by it everywhere outside official business in the Gempire.
+    href: /diamonds/alpha-black/
