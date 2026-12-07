@@ -150,11 +150,11 @@ regents:
     votes: 9543
     groups:
       workers: -4.9
-      soldiers: 6.7
+      soldiers: 6.6
       aristocrats: 1.9
       servants: -3.1
   - slug: law
-    score: 65
+    score: 67
     previous: 59
     votes: 6347
     groups:
@@ -182,7 +182,7 @@ regents:
       servants: -4.2
   - slug: cotton
     score: 50
-    previous: 54
+    previous: 53
     votes: 2987
     groups:
       workers: -4.2
@@ -385,8 +385,13 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2026-12-07'
-    who: saturn-light
+    who: law
     change: +2
+    kind: small
+    text: Law ruled against one of his own court's gems in a dispute. Gems were surprised he didn't take her side.
+  - date: '2026-12-07'
+    who: saturn-light
+    change: 2
     kind: small
     text: Saturn stopped at an accident near a warp hub and patched up three gems himself before medics arrived.
   - date: '2026-12-07'
