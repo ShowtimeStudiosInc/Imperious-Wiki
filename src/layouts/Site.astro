@@ -6,8 +6,9 @@ import '../styles/site.css';
 import '../styles/seasons.css';
 import SeasonScript from '../components/SeasonScript.astro';
 import { url } from '../lib/gems';
-interface Props { title: string; description?: string; current?: string; bare?: boolean; image?: string }
-const { title, description = 'The rulebook and setting wiki for the Imperious Authorities roleplay.', current, bare = false, image } = Astro.props;
+import GlossaryTips from '../components/GlossaryTips.astro';
+interface Props { title: string; description?: string; current?: string; bare?: boolean; image?: string; glossary?: boolean }
+const { title, description = 'The rulebook and setting wiki for the Imperious Authorities roleplay.', current, bare = false, image, glossary = false } = Astro.props;
 const ogImage = new URL(url(image || '/images/brand/og-logo.png'), Astro.site).href;
 const fullTitle = title === 'Imperious Authorities' ? title : `${title} | Imperious Authorities`;
 const nav = NAV;
@@ -44,5 +45,6 @@ const nav = NAV;
     <slot />
     {!bare && <footer class="site">Imperious Authorities Wiki · Stats are out-of-character mechanics. Gems can't see them in-world.</footer>}
     <PresenceBadge />
+    {glossary && <GlossaryTips root="main" />}
   </body>
 </html>

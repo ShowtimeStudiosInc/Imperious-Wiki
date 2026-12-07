@@ -80,7 +80,7 @@ const attached = (g.attachments ?? []).map((a) => resolveSlug(all, a)).filter(Bo
 const builder = url(`/gem-builder/?type=${encodeURIComponent(g.slug)}`);
 const desc = g.role.split('. ').slice(0, 2).join('. ').slice(0, 200);
 ---
-<Site title={fullName(g)} description={desc} current="gem-types">
+<Site title={fullName(g)} description={desc} current="gem-types" glossary>
   <main class="wrap codex" data-pagefind-body data-pagefind-meta="section:Gem-Types">
     <p class="crumbs" data-pagefind-ignore><a href={url('/gem-types/')}>Gem-Types</a> <span>/</span> {rank && g.faction !== 'lost' ? <span>Rank {g.rank} · {rank.name}</span> : <span>{g.faction === 'lost' ? 'Discontinued Types' : g.faction === 'united-frontier' ? 'United Frontier' : g.faction === 'rogue' ? 'Rogues' : ''}</span>}</p>
 

@@ -18,7 +18,7 @@ export function getStaticPaths() {
 }
 const { node, page, prev, next } = Astro.props;
 ---
-<Site title={`${node.title}: ${node.name ?? ''}`} description={node.tagline}>
+<Site title={`${node.title}: ${node.name ?? ''}`} description={node.tagline} glossary>
   {THEMED.includes(node.slug) && <div class={`tt tt-page tt-${node.slug}`} aria-hidden="true"></div>}
   <main class="era-page" data-pagefind-body>
     <a class="back" href={url(`/timeline/#${page?.key ?? ''}`)}>‹ Timeline · {page?.title}</a>

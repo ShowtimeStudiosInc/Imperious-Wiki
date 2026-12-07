@@ -2,6 +2,7 @@
 import PresenceBadge from '../../components/PresenceBadge.astro';
 import { NAV, navKey } from '../../lib/nav';
 import SiteSearch from '../../components/SiteSearch.astro';
+import GlossaryTips from '../../components/GlossaryTips.astro';
 /**
  * Grand Regent (Cubic Zirconia) pages. Same layout as the Diamond pages
  * (src/styles/diamond-page.css), with character-sheet sections.
@@ -304,5 +305,6 @@ const nav = NAV;
       })();
     </script>
     <PresenceBadge />
-</body>
+  <GlossaryTips root="main" />
+  </body>
 </html>

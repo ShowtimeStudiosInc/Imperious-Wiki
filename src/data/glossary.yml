@@ -126,3 +126,47 @@ terms:
     match: [Crystal Crabs, Crystal Crab, Crystal Crocodiles, Crystal Crocodile, Crystal Shrimp]
     def: Creatures with crystal bodies that grow on their own across the colonies. Most leave gems alone unless provoked.
     href: /lore/world/wildlife/
+  - term: Hades 9
+    match: [Hades 9, Hades-9]
+    def: The world the United Frontier moved to and rebuilt on. It's split into republics, each with its own provinces and cities.
+    href: /lore/factions/united-frontier/
+  - term: High Council
+    match: [High Council]
+    def: The United Frontier's government. The whole Frontier votes for it, and whether it runs things or just argues about them depends on who you ask.
+    href: /lore/factions/united-frontier/
+  - term: Side-B
+    match: [Side-B]
+    def: Omega White Diamond's Gems from Era 0. They were made as puppets worked by one hand, and only got thoughts of their own after the war.
+    href: /lore/nuggets/#nugget-18
+  - term: Sennaites
+    match: [Sennaites, Sennaite]
+    def: Followers of Senna, a Defective Peridot, who teach that every kindergarten is a wound in Universe Diamond's body. Preaching it counts as sedition.
+    href: /lore/gempire-life/religion/
+  - term: Arch-Angelite
+    match: [Arch-Angelites, Arch-Angelite]
+    def: A Perfect Cut Angelite with two sets of wings, in shades of yellow to gold. They act as administrators over normal Angelites.
+    href: /lore/nuggets/#nugget-8
+  - term: Director-General
+    match: [Director-General]
+    def: The head of the Agency, a title held by Alpha Black Diamond. The five Council Members run it day to day.
+    href: /lore/factions/the-agency/
+  - term: HUNTER
+    match: [HUNTER]
+    def: The Agency's field division. Its operatives are sent out on missions to deal with problems.
+    href: /lore/factions/the-agency/
+  - term: INTEL
+    match: [INTEL]
+    def: The Agency's division for spies, surveillance, codebreaking, and information gathering.
+    href: /lore/factions/the-agency/
+  - term: ARCHIVE
+    match: [ARCHIVE]
+    def: The Agency's division for records and knowledge keeping, headed by Lady Seraphine.
+    href: /lore/factions/the-agency/
+  - term: FORGE
+    match: [FORGE]
+    def: The Agency's division for engineering, technology, and gear.
+    href: /lore/factions/the-agency/
+  - term: WARD
+    match: [WARD]
+    def: The Agency's division for medicine, healing, and field care.
+    href: /lore/factions/the-agency/

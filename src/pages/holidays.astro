@@ -24,7 +24,7 @@ const client = {
   cal: { era: cal.era, year: Number(cal.year), month: Number(cal.month), day: Number(cal.day), running: !!cal.running, since: cal.since instanceof Date ? cal.since.toISOString().slice(0, 10) : String(cal.since ?? ''), pace: Number(cal.pace ?? 1) },
 };
 ---
-<Site title="Holidays" description="Every holiday of the Gempire, and the roleplay calendar with today's date.">
+<Site title="Holidays" description="Every holiday of the Gempire, and the roleplay calendar with today's date." glossary>
   <div class="sky" aria-hidden="true"><div class="layer a"></div><div class="layer b"></div><canvas id="motes"></canvas></div>
   <main class="hol" data-pagefind-body>
     <a class="back" href={url('/lore/#gempire-life')}>‹ The Archive · Gempire Life</a>

@@ -16,7 +16,7 @@ const chip = (n: number) => (n > 0 ? 'up' : n < 0 ? 'down' : '');
 const arrow = (n: number) => (n > 0 ? `▲ ${n}` : n < 0 ? `▼ ${-n}` : '–');
 const role = (s: string | null) => (s === b.anchor ? 'Anchor' : guests.has(s ?? '') ? 'Guest' : 'On air');
 ---
-<Site title={`${b.title} · The Homeworld Times`} description={b.summary}>
+<Site title={`${b.title} · The Homeworld Times`} description={b.summary} glossary>
   <main class="wrap ht" data-pagefind-body>
     <a class="ht-back" href={url('/news/')}>← The Homeworld Times</a>
     <header class="ht-head">

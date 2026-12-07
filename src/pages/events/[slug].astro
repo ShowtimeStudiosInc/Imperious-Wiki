@@ -65,7 +65,7 @@ const MENU = [
   { id: 'tools', label: 'Tools', sub: 'What this event can do, and what is coming', icon: '<path d="M14 7l3-3 3 3-3 3"/><path d="M17 4L8 13"/><path d="M4 20l4-4 3 3-4 4z"/>' },
 ];
 ---
-<Site title={s.title} description={s.tagline} current="events">
+<Site title={s.title} description={s.tagline} current="events" glossary>
   {/* The event's own world, behind everything (replaces the wiki background on this page). */}
   <div class={`world look-${s.look ?? 'wilds'}`} aria-hidden="true">
     <div class="w-sky"></div>

@@ -65,7 +65,7 @@ const spine = (b: Book) => {
   return { w: Math.round(Math.min(78, 40 + Math.sqrt(words) * 1.1)), h: 176 + (h % 5) * 8, color: b.color ?? LEATHER[h % LEATHER.length], band: h % 3 };
 };
 ---
-<Site title="The Imperial Library" description="Records, scriptures, poems, and lore of the Gempire, shelved as books.">
+<Site title="The Imperial Library" description="Records, scriptures, poems, and lore of the Gempire, shelved as books." glossary>
   <div class="hall-bg" aria-hidden="true">
     <div class="windows"></div>
     <div class="stacks left"></div>
