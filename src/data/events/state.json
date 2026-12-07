@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "saturn-healer",
    "reina-drink",
    "empty-open-day",
    "holo-interview-bad",
@@ -20,8 +21,7 @@
    "florentino-race",
    "warp-delay",
    "old-promise",
-   "best-dressed",
-   "crowd-fight-poorly"
+   "best-dressed"
   ],
   "big": [
    "regent-parade",
@@ -1727,6 +1727,28 @@
     "cotton": 50,
     "dante": 46
    }
+  },
+  {
+   "t": 1796675214411,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 67,
+    "theta-gold": 54,
+    "saturn-light": 81,
+    "nightshade-violet": 56,
+    "maroon-red": 64,
+    "bi-colored-kandy": 72,
+    "antton": 61,
+    "florentino": 73,
+    "tethys": 62,
+    "reina": 62,
+    "magda": 72,
+    "law": 65,
+    "ordr": 61,
+    "cece": 55,
+    "cotton": 50,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1796557407652,
@@ -1752,7 +1774,7 @@
   "tv:spectator-cut/2026-12-07-the-trial-of-pyrope",
   "tv:spectator-cut/2026-12-07-the-trial-of-silver-grey-diamond"
  ],
- "lastRun": 1796668006165,
+ "lastRun": 1796675214411,
  "unrestLevel": "Uneasy",
  "reforms": {
   "saturn-light": {
@@ -1886,7 +1908,8 @@
    "saturn-noise": 1796166110886,
    "confusing-rule": 1796241357466,
    "crowd-fight-poorly": 1796510273303,
-   "hallway-argument": 1796625547092
+   "hallway-argument": 1796625547092,
+   "saturn-healer": 1796675214411
   },
   "tethys": {
    "tethys-library": 1796176263010,

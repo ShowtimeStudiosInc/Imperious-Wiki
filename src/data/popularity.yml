@@ -69,7 +69,7 @@ deity:
       servants: -4.1
 ruling:
   - slug: saturn-light
-    score: 79
+    score: 81
     previous: 80
     votes: 37982
     groups:
@@ -150,7 +150,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.9
-      soldiers: 6.8
+      soldiers: 6.7
       aristocrats: 1.9
       servants: -3.1
   - slug: law
@@ -384,6 +384,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-07'
+    who: saturn-light
+    change: +2
+    kind: small
+    text: Saturn stopped at an accident near a warp hub and patched up three gems himself before medics arrived.
   - date: '2026-12-07'
     who: reina
     change: -1
