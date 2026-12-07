@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "nightshade-eyes-creepy",
    "theta-hours",
    "wall-crack",
    "off-color-reported",
@@ -20,8 +21,7 @@
    "lost-shipment-found",
    "reina-sweetie",
    "law-hard",
-   "ignored-question",
-   "statue-vandal"
+   "ignored-question"
   ],
   "big": [
    "regent-parade",
@@ -1669,6 +1669,28 @@
     "cotton": 52,
     "dante": 45
    }
+  },
+  {
+   "t": 1796603721432,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 68,
+    "theta-gold": 54,
+    "saturn-light": 80,
+    "nightshade-violet": 56,
+    "maroon-red": 64,
+    "bi-colored-kandy": 72,
+    "antton": 61,
+    "florentino": 74,
+    "tethys": 62,
+    "reina": 63,
+    "magda": 71,
+    "law": 65,
+    "ordr": 63,
+    "cece": 55,
+    "cotton": 52,
+    "dante": 45
+   }
   }
  ],
  "lastMedium": 1796557407652,
@@ -1690,7 +1712,7 @@
   "tv:crystal-hour/2026-12-04-we-would-need-a-bigger-couch",
   "tv:spectator-cut/2026-12-04-the-trial-of-centenary-diamond"
  ],
- "lastRun": 1796596714578,
+ "lastRun": 1796603721432,
  "unrestLevel": "Uneasy",
  "reforms": {
   "saturn-light": {
@@ -1781,7 +1803,8 @@
   "nightshade-violet": {
    "warp-delay": 1796531888132,
    "nightshade-early-work": 1796432246960,
-   "help-after-storm": 1796479046726
+   "help-after-storm": 1796479046726,
+   "nightshade-eyes-creepy": 1796603721432
   },
   "antton": {
    "crowd-fight-handled": 1796130110886,

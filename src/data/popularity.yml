@@ -79,7 +79,7 @@ ruling:
       servants: 5
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 58
+    score: 56
     previous: 60
     votes: 29407
     groups:
@@ -116,7 +116,7 @@ regents:
       workers: 2.2
       soldiers: 1.2
       aristocrats: 0.2
-      servants: -5
+      servants: -4.9
   - slug: florentino
     score: 74
     previous: 70
@@ -150,7 +150,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.9
-      soldiers: 7.7
+      soldiers: 7.6
       aristocrats: 1.9
       servants: -3.1
   - slug: law
@@ -384,6 +384,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-06'
+    who: nightshade-violet
+    change: -2
+    kind: small
+    text: Gems in District 1 have started covering their windows. They say they're tired of being watched.
   - date: '2026-12-06'
     who: theta-gold
     change: -1
@@ -1399,83 +1404,3 @@ log:
     change: 1
     kind: small
     text: Work schedules sent out by Ordr's office are clearer than the old ones. Gems in Court Theta noticed.
-  - date: '2026-11-23'
-    who: magda
-    change: -3
-    kind: big
-    text: Solar flares knocked out warp pads across many colonies for days. Gems praised the courts that fixed theirs fast and blamed the ones that didn't.
-  - date: '2026-11-23'
-    who: epsilon-blue
-    change: 4
-    kind: big
-    text: 'Also part of this week''s headline: Solar flares knocked out warp pads across many colonies for days. Gems praised the courts that fixed theirs fast and blamed the ones that didn''t.'
-  - date: '2026-11-23'
-    who: bi-colored-kandy
-    change: 2
-    kind: big
-    text: 'Also part of this week''s headline: Solar flares knocked out warp pads across many colonies for days. Gems praised the courts that fixed theirs fast and blamed the ones that didn''t.'
-  - date: '2026-11-23'
-    who: ordr
-    change: -4
-    kind: big
-    text: 'Also part of this week''s headline: Solar flares knocked out warp pads across many colonies for days. Gems praised the courts that fixed theirs fast and blamed the ones that didn''t.'
-  - date: '2026-11-23'
-    who: alpha-black
-    change: -2
-    kind: roll
-    text: Their numbers dipped a little in this week's poll.
-  - date: '2026-11-23'
-    who: epsilon-blue
-    change: -2
-    kind: roll
-    text: Their numbers dipped a little in this week's poll.
-  - date: '2026-11-23'
-    who: theta-gold
-    change: 2
-    kind: roll
-    text: Their numbers went up a little in this week's poll.
-  - date: '2026-11-23'
-    who: nightshade-violet
-    change: -1
-    kind: roll
-    text: Their numbers dipped a little in this week's poll.
-  - date: '2026-11-23'
-    who: maroon-red
-    change: 1
-    kind: roll
-    text: Their numbers went up a little in this week's poll.
-  - date: '2026-11-23'
-    who: antton
-    change: -2
-    kind: roll
-    text: Their numbers dipped a little in this week's poll.
-  - date: '2026-11-23'
-    who: florentino
-    change: -2
-    kind: roll
-    text: Their numbers dipped a little in this week's poll.
-  - date: '2026-11-23'
-    who: tethys
-    change: 2
-    kind: roll
-    text: Their numbers went up a little in this week's poll.
-  - date: '2026-11-23'
-    who: magda
-    change: -1
-    kind: roll
-    text: Their numbers dipped a little in this week's poll.
-  - date: '2026-11-23'
-    who: law
-    change: 1
-    kind: roll
-    text: Their numbers went up a little in this week's poll.
-  - date: '2026-11-23'
-    who: ordr
-    change: 2
-    kind: roll
-    text: Their numbers went up a little in this week's poll.
-  - date: '2026-11-23'
-    who: theta-gold
-    change: -1
-    kind: small
-    text: A report says a kindergarten under Theta made fewer gems than planned this cycle.
