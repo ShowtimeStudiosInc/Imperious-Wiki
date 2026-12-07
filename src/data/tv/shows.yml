@@ -58,7 +58,7 @@
   kind: Interview show
   color: '#ff8a5c'
   accent: '#ffd27a'
-  status: coming-soon
+  status: on-air
   order: 4
 
 - slug: spectator-cut
