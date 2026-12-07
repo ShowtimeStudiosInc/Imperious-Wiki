@@ -2,7 +2,9 @@
 # happened.yml are not case files.
 #
 # Header fields: id, title, alias (optional second name), subject, opened,
-# classification (shown as CL), alignment (shown as AL, optional), summary.
+# classification (Open, Restricted or Sealed; shown on the file line), summary.
+# aggression: Aggression Level, shown as AL, like "A3 - Hostile" (optional).
+# containment: Containment Level, shown as CL, like "C5 - Uncontainable" (optional).
 # image: optional picture path, like /images/gem-types/ruby.webp.
 # caption: the line under the picture, like "Whereabouts Unknown".
 # addenda: optional notes added later by a named Gem:

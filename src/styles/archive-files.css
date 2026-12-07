@@ -43,6 +43,7 @@
 .af-ids div { display: flex; gap: 0.4rem; align-items: baseline; }
 .af-ids dt { font-size: 1.35rem; color: #fff; }
 .af-ids dd { margin: 0; color: #f3ead6; }
+.af-ids abbr { text-decoration: none; cursor: help; }
 .af-line { margin: 0.6rem 0 1.2rem !important; font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: #bfae86 !important; }
 .af-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 42%); gap: 1.6rem; align-items: start; }
 .af-summary { margin: 0 0 1rem; color: #cfc4a8 !important; font-style: italic; }

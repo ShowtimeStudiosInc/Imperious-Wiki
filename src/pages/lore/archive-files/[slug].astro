@@ -21,11 +21,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
         </div>
         <dl class="af-ids no-gloss">
           <div><dt>NAME:</dt><dd>"{f.title}"{f.alias && <> | {f.alias}</>}</dd></div>
-          {f.alignment && <div><dt>AL:</dt><dd>{f.alignment}</dd></div>}
-          <div><dt>CL:</dt><dd class={`c-${f.classification.toLowerCase()}`}>{f.classification}</dd></div>
+          {f.aggression && <div><dt><abbr title="Aggression Level">AL:</abbr></dt><dd>{f.aggression}</dd></div>}
+          {f.containment && <div><dt><abbr title="Containment Level">CL:</abbr></dt><dd>{f.containment}</dd></div>}
         </dl>
       </header>
-      <p class="af-line no-gloss">File {f.id} · {f.subject} · Opened {f.opened}{f.sealed ? ` · ${f.sealed} part${f.sealed === 1 ? '' : 's'} sealed` : ''}</p>
+      <p class="af-line no-gloss">File {f.id} · <span class={`c-${f.classification.toLowerCase()}`}>{f.classification}</span> · {f.subject} · Opened {f.opened}{f.sealed ? ` · ${f.sealed} part${f.sealed === 1 ? '' : 's'} sealed` : ''}</p>
 
       <div class="af-main">
         <div class="af-body">
