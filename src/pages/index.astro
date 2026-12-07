@@ -2,6 +2,14 @@
 import Site from '../layouts/Site.astro';
 import HoloScreen from '../components/HoloScreen.astro';
 import StarMap from '../components/StarMap.astro';
+import { load } from 'js-yaml';
+import fs from 'node:fs';
+import { url } from '../lib/gems';
+// Every Nugget of Lore, for the random one on the home page.
+const nuggets = ((load(fs.readFileSync('src/data/nuggets.yml', 'utf8')) as any).nuggets as any[]).map((x) => ({
+  n: x.n, tags: x.tags ?? [], text: (x.text ?? []).map((t: string) => String(t).replace(/\s+/g, ' ').trim()),
+}));
+const nuggetsHref = url('/lore/nuggets/');
 const repo = import.meta.env.PUBLIC_REPO || 'ShowtimeStudiosInc/Imperious-Wiki';
 ---
 <Site title="Imperious Authorities">
@@ -12,8 +20,42 @@ const repo = import.meta.env.PUBLIC_REPO || 'ShowtimeStudiosInc/Imperious-Wiki';
       <div class="ch-head"><span class="ch-dot"></span>Latest Changes</div>
       <ol id="log"><li class="muted">Loading the latest changes…</li></ol>
     </div>
+    <div slot="left" class="nugget" id="nugget" hidden>
+      <div class="ch-head"><span class="nug-dot"></span><span id="nug-title">Nugget of Lore</span></div>
+      <p class="nug-tags" id="nug-tags"></p>
+      <div class="nug-text" id="nug-text"></div>
+      <div class="nug-foot">
+        <button type="button" id="nug-next">Another one</button>
+        <a id="nug-link" href={nuggetsHref}>Read in full ›</a>
+      </div>
+    </div>
   </StarMap>
 </Site>
+<script type="application/json" id="nugget-data" set:html={JSON.stringify({ nuggets, href: nuggetsHref })} />
+<script>
+  // A random Nugget of Lore, different on every visit.
+  const data = JSON.parse(document.getElementById('nugget-data')?.textContent || '{"nuggets":[]}');
+  const box = document.getElementById('nugget');
+  const list = data.nuggets as { n: number; tags: string[]; text: string[] }[];
+  if (box && list.length) {
+    let last = -1;
+    const show = () => {
+      let i = Math.floor(Math.random() * list.length);
+      if (list.length > 1 && i === last) i = (i + 1) % list.length;
+      last = i;
+      const x = list[i];
+      document.getElementById('nug-title')!.textContent = `Nugget of Lore #${x.n}`;
+      document.getElementById('nug-tags')!.textContent = x.tags.join(' · ');
+      const text = document.getElementById('nug-text')!;
+      text.replaceChildren(...x.text.map((t) => { const p = document.createElement('p'); p.textContent = t; return p; }));
+      text.scrollTop = 0;
+      (document.getElementById('nug-link') as HTMLAnchorElement).href = `${data.href}#nugget-${x.n}`;
+    };
+    show();
+    box.hidden = false;
+    document.getElementById('nug-next')?.addEventListener('click', show);
+  }
+</script>
 <script define:vars={{ repo }}>
   // Reads the update log from the commit history, so a fresh edit shows up before the site finishes rebuilding.
   // Only lines in the update format that point at a page on this site are shown:
@@ -57,6 +99,19 @@ const repo = import.meta.env.PUBLIC_REPO || 'ShowtimeStudiosInc/Imperious-Wiki';
   .changes :global(a) { color: var(--lav-2); }
   .changes :global(small) { display: block; margin-top: 0.12rem; color: var(--muted); font-size: 0.7rem; }
   :global(.muted) { color: var(--muted); }
+  .nugget { position: relative; margin-top: 14px; padding: 0.9rem 1rem; border-radius: 14px;
+    background: linear-gradient(160deg, rgba(70, 48, 18, 0.78), rgba(14, 9, 20, 0.9)); border: 1px solid rgba(232, 196, 106, 0.5);
+    box-shadow: 0 0 0 1px rgba(7, 4, 15, 0.8), 0 0 24px rgba(232, 196, 106, 0.18); backdrop-filter: blur(6px); }
+  .nugget[hidden] { display: none; }
+  .nugget .ch-head { color: #f0cf8a; margin-bottom: 0.25rem; }
+  .nug-dot { width: 8px; height: 8px; transform: rotate(45deg); background: #e8c46a; box-shadow: 0 0 8px #e8c46a; }
+  .nug-tags { margin: 0 0 0.4rem; font-size: 0.68rem; letter-spacing: 0.06em; color: var(--muted); }
+  .nug-text { max-height: 7.4rem; overflow-y: auto; scrollbar-width: thin; font-size: 0.8rem; line-height: 1.45; }
+  .nug-text :global(p) { margin: 0 0 0.45rem; }
+  .nug-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; font-size: 0.74rem; }
+  .nug-foot button { background: none; border: 1px solid rgba(232, 196, 106, 0.45); color: #f0cf8a; border-radius: 999px; padding: 0.22rem 0.7rem; font: inherit; cursor: pointer; }
+  .nug-foot button:hover { background: rgba(232, 196, 106, 0.12); }
+  .nug-foot a { color: #f0cf8a; }
   :global(.side-left .holo) { margin-top: 14px; }
 
 </style>
