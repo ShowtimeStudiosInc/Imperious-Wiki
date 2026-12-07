@@ -75,6 +75,7 @@ const glyph = (k: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="curre
           ) : (
             <p class="none">No members of {d.name} are on record yet.</p>
           )}
+          {d.key === 'archive' && <p class="files"><a href={href('/lore/archive-files/')}>Open the Archive Files ›</a></p>}
         </div>
       </div>
     </article>
@@ -172,6 +173,8 @@ const glyph = (k: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="curre
   .members li { padding: 0.4rem 0.6rem; border-radius: 8px; background: rgba(255, 255, 255, 0.04); margin-bottom: 0.35rem; }
   .members a, .members strong { color: var(--c); font-weight: 600; }
   .members span { display: block; color: #bdb4d6; font-size: 0.82rem; }
+  .files { margin: 0.8rem 0 0; }
+  .files a { color: var(--c); font-weight: 600; }
   .none { margin: 0; color: #8f86aa; font-size: 0.86rem; font-style: italic; }
 
   @media (max-width: 720px) {

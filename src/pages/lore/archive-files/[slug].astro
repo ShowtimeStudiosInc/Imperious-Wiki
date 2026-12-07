@@ -1,0 +1,45 @@
+---
+import Site from '../../../layouts/Site.astro';
+import { getArchiveFiles } from '../../../lib/archiveFiles';
+import { url } from '../../../lib/gems';
+import '../../../styles/archive-files.css';
+export function getStaticPaths() {
+  const all = getArchiveFiles();
+  return all.map((f, i) => ({ params: { slug: f.slug }, props: { f, prev: all[i - 1] ?? null, next: all[i + 1] ?? null } }));
+}
+const { f, prev, next } = Astro.props;
+---
+<Site title={`${f.title} · Archive File ${f.id}`} description={f.summary} current="lore" glossary>
+  <main class="wrap af" data-pagefind-body>
+    <a class="af-back" href={url('/lore/archive-files/')}>← Archive Files</a>
+    <article class="af-doc">
+      <span class={`af-stamp c-${f.classification.toLowerCase()}`} aria-hidden="true">{f.classification}</span>
+      <dl class="af-meta no-gloss">
+        <div><dt>File</dt><dd>{f.id}</dd></div>
+        <div><dt>Subject</dt><dd>{f.subject}</dd></div>
+        <div><dt>Opened</dt><dd>{f.opened}</dd></div>
+        <div><dt>Kept by</dt><dd>ARCHIVE</dd></div>
+        <div><dt>Status</dt><dd>{f.sealed ? `${f.sealed} part${f.sealed === 1 ? '' : 's'} sealed` : 'Fully open'}</dd></div>
+      </dl>
+      <h1>{f.title}</h1>
+      <p class="af-summary">{f.summary}</p>
+      {f.sections.map((s) => (
+        <section>
+          <h2>{s.heading}</h2>
+          {s.paras.map((p) => (
+            <p>{p.map((x) =>
+              x.kind === 'text' ? x.text
+              : x.kind === 'open' ? <mark class="af-open" title={x.how}>{x.text}</mark>
+              : <span class="af-seal" style={`--len:${x.length}ch`} role="img" aria-label="Sealed by ARCHIVE" title="Sealed by ARCHIVE"></span>
+            )}</p>
+          ))}
+        </section>
+      ))}
+      <p class="af-foot no-gloss">End of file. Logged and kept by the Registrars of ARCHIVE.</p>
+    </article>
+    <nav class="af-nav" aria-label="More files">
+      {prev ? <a href={url(`/lore/archive-files/${prev.slug}/`)}>‹ {prev.id} · {prev.title}</a> : <span></span>}
+      {next && <a href={url(`/lore/archive-files/${next.slug}/`)}>{next.id} · {next.title} ›</a>}
+    </nav>
+  </main>
+</Site>

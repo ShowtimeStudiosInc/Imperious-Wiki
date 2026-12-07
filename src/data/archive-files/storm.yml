@@ -1,0 +1,36 @@
+id: AF-1B-0001
+title: S.T.O.R.M.
+subject: Rebel organization
+classification: Restricted
+opened: Era 1B
+summary: The largest and most organized Rebel group in existence, and what the Agency knows about how it works.
+sections:
+  - heading: First signs
+    paras:
+      - S.T.O.R.M. was first noted during Era 1B. Three reports reached the network in the same season. A Jasper left her post and was never found. Supplies went missing between worlds. The same unsigned mark was found scratched into walls on colonies in two different galaxies.
+      - The Director-General judged that a network was no longer enough. The Agency was founded in answer to these reports.
+  - heading: Structure
+    paras:
+      - Members work in cells of three to ten. A cell knows its own members, its own hideout, and one Gem above them, called a Handler. Each Handler takes orders from someone they have never met.
+      - At the top sits a Council. No captured member has ever seen it. Estimated number of Council members is [[council-count]].
+      - Every cell keeps two rules. Members do not ask about anything above their Handler, and members do not leave. [[leavers]]
+  - heading: Assessment
+    paras:
+      - Raids on hideouts return a few Rebels and very little else. Shattering them has made neighboring cells larger and angrier.
+      - HUNTER has logged a pattern of thefts across several galaxies. Each one is small. Taken together, ARCHIVE believes they are parts of a single project. The project is [[project]].
+seals:
+  council-count:
+    length: 8
+    opens: manual
+    open: false
+    text: ''
+  leavers:
+    length: 44
+    opens: manual
+    open: true
+    text: Gems who leave S.T.O.R.M. are usually not seen again.
+  project:
+    length: 36
+    opens: manual
+    open: false
+    text: ''

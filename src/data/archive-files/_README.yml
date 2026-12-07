@@ -1,0 +1,17 @@
+# Agency Archive files. One file per case, named <slug>.yml. This file and
+# happened.yml are not case files.
+#
+# Write [[key]] anywhere in a paragraph to black out a part of it. Each key
+# needs an entry under seals:
+#
+#   seals:
+#     key:
+#       text: The words that show once the seal opens.
+#       length: 30            # how long the black bar is, in letters (optional)
+#       opens: manual         # manual, date, or event
+#       open: false           # manual seals: set to true to open it
+#       date: 2027-01-15      # date seals: opens on this day (the site rebuilds every couple of hours)
+#       event: the-crash      # event seals: opens once this key is listed in happened.yml
+#
+# A seal that has not opened never reaches the page, so its text can't be
+# found by viewing the page source.

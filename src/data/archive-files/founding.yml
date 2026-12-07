@@ -1,0 +1,21 @@
+id: AF-1A-0000
+title: The Founding of the Agency
+subject: Agency history
+classification: Open
+opened: Era 1A
+summary: How a quiet intelligence network became an organization serving both the Gempire and the United Frontier.
+sections:
+  - heading: The network
+    paras:
+      - During Era 1A, Alpha Black Diamond set up an intelligence network to track anything unusual across the empire. She gave it to Hester, an Era 0 Ruby, to run. The network had no name in the records of the time.
+      - Hester's current post is [[hester]].
+  - heading: The Agency
+    paras:
+      - In Era 1B, after the first signs of S.T.O.R.M. (see file AF-1B-0001), the Director-General built the network into the Agency. It was opened to the United Frontier as much as the Gempire.
+      - The Agency answers to no single court. Its agents are chosen for their skills rather than their caste, from both sides of the border. Day to day it is run by five Council Members, one for each division.
+seals:
+  hester:
+    length: 26
+    opens: manual
+    open: false
+    text: ''

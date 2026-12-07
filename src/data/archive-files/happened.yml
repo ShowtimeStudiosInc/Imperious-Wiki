@@ -1,0 +1,6 @@
+# Story events that have happened. Event seals in the Archive files open
+# once their event key is listed here. Add a line when the story gets there.
+happened:
+  - orientation-day
+  - below-the-surface
+  - the-execution

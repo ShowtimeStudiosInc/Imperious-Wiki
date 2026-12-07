@@ -9,6 +9,8 @@ wings:
     blurb: Who holds power, who hides from it, and who fights it.
     color: '#ff8a8a'
     icon: factions
+    extras:
+      - { title: Agency Archive Files, href: /lore/archive-files/, description: Case files kept by the Agency's ARCHIVE division. Some parts are still sealed., minutes: 5 }
   - id: gempire-life
     dir: gempire-life
     title: Gempire Life

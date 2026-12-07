@@ -1,0 +1,22 @@
+id: AF-0-0004
+title: Omega White's Gems
+subject: Era 0 Side-B
+classification: Restricted
+opened: Era 0
+summary: The Gems Omega White Diamond worked like puppets, and what happened when the strings were cut.
+sections:
+  - heading: During the war
+    paras:
+      - When Omega White's Gems emerged in Era 0, they had no wants, no opinions, and no personality. Every one of them was worked by the same hand.
+      - They felt no pain, so a cracked Gem kept coming until she poofed. They all spoke with one voice and could copy any other. Field reports note that they would call out in the voice of a soldier who had just fallen.
+  - heading: After the war
+    paras:
+      - After the war, the strings were cut. Most Side-B Gems did not want the thoughts and feelings they were left with. Many were terrified, and many asked to go back.
+      - Many still say "We" and "Us" when speaking of themselves.
+      - "Current ARCHIVE assessment: [[assessment]]"
+seals:
+  assessment:
+    length: 52
+    opens: manual
+    open: false
+    text: ''

@@ -1,0 +1,35 @@
+---
+import Site from '../../../layouts/Site.astro';
+import { getArchiveFiles } from '../../../lib/archiveFiles';
+import { url } from '../../../lib/gems';
+import '../../../styles/archive-files.css';
+const files = getArchiveFiles();
+---
+<Site title="Agency Archive Files" description="Case files kept by the Agency's ARCHIVE division. Some parts are still sealed." current="lore">
+  <main class="wrap af" data-pagefind-body>
+    <a class="af-back" href={url('/lore/')}>← The Archive</a>
+    <header class="af-head">
+      <p class="af-eyebrow">The Agency · ARCHIVE division</p>
+      <h1>Archive Files</h1>
+      <p class="af-lede">Case files kept by the Agency's Registrars. Parts of each file are sealed. Sealed parts open as the story moves forward, so check back.</p>
+    </header>
+    <ul class="af-drawer">
+      {files.map((f) => (
+        <li>
+          <a class="af-folder" href={url(`/lore/archive-files/${f.slug}/`)}>
+            <span class="af-tab">{f.id}</span>
+            <span class={`af-class c-${f.classification.toLowerCase()}`}>{f.classification}</span>
+            <strong>{f.title}</strong>
+            <span class="af-sub">{f.subject} · Opened {f.opened}</span>
+            <span class="af-sum">{f.summary}</span>
+            <span class="af-count">
+              {f.sealed > 0 && <span class="sealed">{f.sealed} sealed</span>}
+              {f.declassified > 0 && <span class="open">{f.declassified} declassified</span>}
+              {f.sealed === 0 && f.declassified === 0 && <span>Nothing sealed</span>}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </main>
+</Site>
