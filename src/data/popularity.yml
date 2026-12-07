@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-06'
+updated: '2026-12-07'
 unrest: 35
 issue:
   text: The Outer Colonies Are Dark
@@ -69,7 +69,7 @@ deity:
       servants: -4.1
 ruling:
   - slug: saturn-light
-    score: 80
+    score: 79
     previous: 82
     votes: 37982
     groups:
@@ -150,7 +150,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.9
-      soldiers: 7.4
+      soldiers: 7.3
       aristocrats: 1.9
       servants: -3.1
   - slug: law
@@ -163,8 +163,8 @@ regents:
       aristocrats: -1
       servants: -4.9
   - slug: ordr
-    score: 63
-    previous: 60
+    score: 62
+    previous: 59
     votes: 5061
     groups:
       workers: 3.2
@@ -384,9 +384,19 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-07'
+    who: saturn-light
+    change: -1
+    kind: small
+    text: Saturn and Ordr were seen arguing in a hallway. The story gets bigger every time someone retells it.
+  - date: '2026-12-07'
+    who: ordr
+    change: -1
+    kind: small
+    text: 'Also part of this: Saturn and Ordr were seen arguing in a hallway. The story gets bigger every time someone retells it.'
   - date: '2026-12-06'
     who: dante
-    change: +1
+    change: 1
     kind: small
     text: Gems keep trading guesses about Grand Regent Dante. Nobody they know has seen him, and the guesses get stranger every week.
   - date: '2026-12-06'
