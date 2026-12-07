@@ -1,6 +1,17 @@
 # Agency Archive files. One file per case, named <slug>.yml. This file and
 # happened.yml are not case files.
 #
+# Header fields: id, title, alias (optional second name), subject, opened,
+# classification (shown as CL), alignment (shown as AL, optional), summary.
+# image: optional picture path, like /images/gem-types/ruby.webp.
+# caption: the line under the picture, like "Whereabouts Unknown".
+# addenda: optional notes added later by a named Gem:
+#   addenda:
+#     - author: Lady Seraphine
+#       role: Council Member-03, ARCHIVE
+#       paras: [ ... ]
+#       sign: L. Seraphine
+#
 # Write [[key]] anywhere in a paragraph to black out a part of it. Each key
 # needs an entry under seals:
 #

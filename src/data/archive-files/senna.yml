@@ -2,6 +2,8 @@ id: AF-2A-0031
 title: Senna
 subject: Person of interest
 classification: Restricted
+alignment: Unknown
+caption: Whereabouts Unknown
 opened: Era 2A
 summary: The Defective Peridot whose teaching started the Sennaites.
 sections:
@@ -12,7 +14,7 @@ sections:
   - heading: Whereabouts
     paras:
       - No court has a record of what happened to Senna. Her last confirmed sighting was [[sighting]].
-      - Some Sennaites have joined S.T.O.R.M. ARCHIVE's finding on any tie between Senna herself and S.T.O.R.M.: [[storm-link]]
+      - "Some Sennaites have joined S.T.O.R.M. ARCHIVE's finding on any tie between Senna herself and S.T.O.R.M.: [[storm-link]]"
 seals:
   sighting:
     length: 30
