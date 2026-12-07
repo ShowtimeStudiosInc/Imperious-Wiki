@@ -1,0 +1,101 @@
+---
+import Site from '../layouts/Site.astro';
+import { RANKS, FACTION_LABEL, url } from '../lib/gems';
+import { ASTRID_URL } from '../lib/nav';
+// The roster is read live from Astrid, so a character shows up as soon as
+// its owner ticks "Show this character on the wiki's roster" on Astrid.
+const feed = new URL('api/roster', ASTRID_URL).href;
+const ranks = Object.fromEntries(Object.entries(RANKS).map(([k, v]) => [k, v.name]));
+const base = url('/');
+---
+<Site title="The Roster" description="Player characters of the Imperious Authorities roleplay, as their players chose to show them." current="gem-types">
+  <main class="wrap ro">
+    <header class="ro-head">
+      <p class="ro-eyebrow">Imperious Authorities</p>
+      <h1>The Roster</h1>
+      <p class="ro-lede">Characters played on the server. Players choose who appears here, from their character's Edit page on <a href={ASTRID_URL}>Astrid</a>.</p>
+      <div class="ro-tools">
+        <input type="search" id="ro-find" placeholder="Find a character or Gem-Type" aria-label="Find a character or Gem-Type" />
+        <select id="ro-sort" aria-label="Sort">
+          <option value="name">A to Z</option>
+          <option value="level">Highest level</option>
+          <option value="rank">By rank</option>
+        </select>
+      </div>
+    </header>
+    <p class="ro-status" id="ro-status">Loading the roster from Astrid…</p>
+    <ul class="ro-grid" id="ro-grid"></ul>
+  </main>
+</Site>
+<script type="application/json" id="ro-data" set:html={JSON.stringify({ feed, ranks, factions: FACTION_LABEL, base })} />
+<script>
+  type Entry = { id: number; name: string; kind: 'gem' | 'organic'; gemType: string | null; gemSlug: string | null; gemstone: string | null;
+    rank: string | null; faction: string | null; level: number; nicknames: string; about: string };
+  const cfg = JSON.parse(document.getElementById('ro-data')!.textContent!);
+  const grid = document.getElementById('ro-grid')!;
+  const status = document.getElementById('ro-status')!;
+  const find = document.getElementById('ro-find') as HTMLInputElement;
+  const sort = document.getElementById('ro-sort') as HTMLSelectElement;
+  let all: Entry[] = [];
+  const el = (tag: string, cls?: string, text?: string) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const card = (c: Entry) => {
+    const li = el('li', 'ro-card');
+    const art = el('div', 'ro-art');
+    if (c.gemstone) { const img = document.createElement('img'); img.src = cfg.base + c.gemstone.replace(/^\//, ''); img.alt = ''; img.loading = 'lazy'; art.append(img); }
+    else art.append(el('span', 'ro-org', c.kind === 'organic' ? 'Organic' : '?'));
+    const body = el('div', 'ro-body');
+    body.append(el('strong', 'ro-name', c.name));
+    if (c.nicknames) body.append(el('span', 'ro-nick', c.nicknames));
+    const line = el('p', 'ro-line');
+    if (c.gemType && c.gemSlug) { const a = document.createElement('a'); a.href = `${cfg.base}gem-types/${c.gemSlug}/`; a.textContent = c.gemType; line.append(a); }
+    else line.append(document.createTextNode(c.gemType ?? (c.kind === 'organic' ? 'Organic' : 'Gem')));
+    line.append(document.createTextNode(` · Level ${c.level}`));
+    body.append(line);
+    const meta = [c.rank && cfg.ranks[c.rank], c.faction && cfg.factions[c.faction]].filter(Boolean).join(' · ');
+    if (meta) body.append(el('p', 'ro-meta', meta));
+    if (c.about) body.append(el('p', 'ro-about', c.about));
+    li.append(art, body);
+    return li;
+  };
+  const render = () => {
+    const q = find.value.trim().toLowerCase();
+    let list = all.filter((c) => !q || `${c.name} ${c.nicknames} ${c.gemType ?? ''}`.toLowerCase().includes(q));
+    if (sort.value === 'level') list = [...list].sort((a, b) => b.level - a.level || a.name.localeCompare(b.name));
+    else if (sort.value === 'rank') list = [...list].sort((a, b) => (a.rank ?? '9').localeCompare(b.rank ?? '9') || a.name.localeCompare(b.name));
+    grid.replaceChildren(...list.map(card));
+    status.textContent = all.length === 0 ? 'Nobody has added a character to the roster yet.'
+      : list.length === 0 ? 'No characters match that search.'
+      : `${list.length} character${list.length === 1 ? '' : 's'}`;
+  };
+  fetch(cfg.feed)
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((d) => { all = d.characters ?? []; render(); })
+    .catch(() => { status.textContent = 'The roster could not be loaded from Astrid right now. Try again in a little while.'; });
+  find.addEventListener('input', render);
+  sort.addEventListener('change', render);
+</script>
+<style>
+  .ro { max-width: 1100px; padding-top: 1.4rem; padding-bottom: 3rem; }
+  .ro-eyebrow { margin: 0; font-size: 0.72rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--lav, #c9b8ff); }
+  .ro-head h1 { margin: 0.35rem 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: clamp(1.9rem, 4vw, 2.6rem); }
+  .ro-lede { margin: 0 0 1rem; color: var(--muted, #a99fc4); max-width: 64ch; }
+  .ro-lede a { color: var(--lav-2, #c9b8ff); }
+  .ro-tools { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; }
+  .ro-tools input, .ro-tools select { font: inherit; font-size: 0.9rem; color: #fff; background: rgba(20, 13, 38, 0.8); border: 1px solid rgba(201, 184, 255, 0.3);
+    border-radius: 8px; padding: 0.45rem 0.7rem; }
+  .ro-tools input { flex: 1; min-width: 220px; }
+  .ro-status { color: var(--muted, #a99fc4); font-size: 0.85rem; margin: 0 0 1rem; }
+  .ro-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+  :global(.ro-card) { display: flex; gap: 0.9rem; padding: 1rem; border-radius: 12px; background: var(--panel, rgba(28, 18, 48, 0.72)); border: 1px solid rgba(201, 184, 255, 0.2); }
+  :global(.ro-art) { flex: none; width: 64px; height: 72px; display: grid; place-items: center;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: radial-gradient(circle at 50% 35%, #3a2a66, #120c20 75%); }
+  :global(.ro-art img) { width: 46px; height: 46px; object-fit: contain; }
+  :global(.ro-org) { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: #7fe0a8; }
+  :global(.ro-body) { min-width: 0; }
+  :global(.ro-name) { display: block; font-family: 'Libre Baskerville', Georgia, serif; font-size: 1.1rem; color: #fff; }
+  :global(.ro-nick) { display: block; font-size: 0.78rem; color: #a99fc4; font-style: italic; }
+  :global(.ro-line) { margin: 0.3rem 0 0; font-size: 0.86rem; color: #e6e0f5; }
+  :global(.ro-line a) { color: var(--gold, #e8c46a); }
+  :global(.ro-meta) { margin: 0.15rem 0 0; font-size: 0.74rem; color: #a99fc4; }
+  :global(.ro-about) { margin: 0.5rem 0 0; font-size: 0.84rem; line-height: 1.5; color: #d8d0ea; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+</style>
