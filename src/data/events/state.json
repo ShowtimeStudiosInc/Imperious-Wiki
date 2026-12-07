@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "empty-open-day",
    "holo-interview-bad",
    "epsilon-long-line",
    "game-show-mention",
@@ -20,8 +21,7 @@
    "old-promise",
    "best-dressed",
    "crowd-fight-poorly",
-   "kindergarten-short",
-   "kandy-dig-find"
+   "kindergarten-short"
   ],
   "big": [
    "regent-parade",
@@ -1703,6 +1703,28 @@
     "cotton": 50,
     "dante": 46
    }
+  },
+  {
+   "t": 1796660800402,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 67,
+    "theta-gold": 54,
+    "saturn-light": 79,
+    "nightshade-violet": 56,
+    "maroon-red": 64,
+    "bi-colored-kandy": 72,
+    "antton": 61,
+    "florentino": 73,
+    "tethys": 62,
+    "reina": 63,
+    "magda": 72,
+    "law": 65,
+    "ordr": 61,
+    "cece": 55,
+    "cotton": 50,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1796557407652,
@@ -1728,7 +1750,7 @@
   "tv:spectator-cut/2026-12-07-the-trial-of-pyrope",
   "tv:spectator-cut/2026-12-07-the-trial-of-silver-grey-diamond"
  ],
- "lastRun": 1796653584466,
+ "lastRun": 1796660800402,
  "unrestLevel": "Uneasy",
  "reforms": {
   "saturn-light": {
@@ -1880,7 +1902,8 @@
   },
   "ordr": {
    "kind-word-shift": 1796197863010,
-   "mural": 1796313376516
+   "mural": 1796313376516,
+   "empty-open-day": 1796660800402
   },
   "cece": {
    "worst-dressed": 1796226957466,

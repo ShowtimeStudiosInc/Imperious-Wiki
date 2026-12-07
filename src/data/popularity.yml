@@ -150,7 +150,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.9
-      soldiers: 7
+      soldiers: 6.9
       aristocrats: 1.9
       servants: -3.1
   - slug: law
@@ -163,7 +163,7 @@ regents:
       aristocrats: -1
       servants: -4.9
   - slug: ordr
-    score: 62
+    score: 61
     previous: 58
     votes: 5061
     groups:
@@ -384,6 +384,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-07'
+    who: ordr
+    change: -1
+    kind: small
+    text: Ordr's court held an open day for visitors. Far fewer gems showed up than they planned for.
   - date: '2026-12-07'
     who: cotton
     change: -2
