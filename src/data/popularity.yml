@@ -150,7 +150,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.9
-      soldiers: 7.5
+      soldiers: 7.4
       aristocrats: 1.9
       servants: -3.1
   - slug: law
@@ -190,7 +190,7 @@ regents:
       aristocrats: 0.8
       servants: 1.8
   - slug: dante
-    score: 45
+    score: 46
     previous: 43
     votes: 1000
     groups:
@@ -384,6 +384,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-06'
+    who: dante
+    change: +1
+    kind: small
+    text: Gems keep trading guesses about Grand Regent Dante. Nobody they know has seen him, and the guesses get stranger every week.
   - date: '2026-12-06'
     who: florentino
     change: -1

@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "dante-rumor",
    "florentino-crash",
    "nightshade-eyes-creepy",
    "theta-hours",
@@ -20,8 +21,7 @@
    "magda-blunt",
    "help-after-storm",
    "lost-shipment-found",
-   "reina-sweetie",
-   "law-hard"
+   "reina-sweetie"
   ],
   "big": [
    "regent-parade",
@@ -1673,6 +1673,28 @@
     "cotton": 52,
     "dante": 45
    }
+  },
+  {
+   "t": 1796618336973,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 68,
+    "theta-gold": 54,
+    "saturn-light": 80,
+    "nightshade-violet": 56,
+    "maroon-red": 64,
+    "bi-colored-kandy": 72,
+    "antton": 61,
+    "florentino": 73,
+    "tethys": 62,
+    "reina": 63,
+    "magda": 71,
+    "law": 65,
+    "ordr": 63,
+    "cece": 55,
+    "cotton": 52,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1796557407652,
@@ -1694,7 +1716,7 @@
   "tv:crystal-hour/2026-12-04-we-would-need-a-bigger-couch",
   "tv:spectator-cut/2026-12-04-the-trial-of-centenary-diamond"
  ],
- "lastRun": 1796611128109,
+ "lastRun": 1796618336973,
  "unrestLevel": "Uneasy",
  "reforms": {
   "saturn-light": {
@@ -1771,7 +1793,7 @@
   },
   "dante": {
    "dante-feared": 1796079594801,
-   "dante-rumor": 1796262957466,
+   "dante-rumor": 1796618336973,
    "fake-quote-kind": 1796392810618
   },
   "epsilon-blue": {
