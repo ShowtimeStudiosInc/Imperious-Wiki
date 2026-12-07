@@ -1,0 +1,88 @@
+---
+import Site from '../../layouts/Site.astro';
+import { load } from 'js-yaml';
+import fs from 'node:fs';
+import { url } from '../../lib/gems';
+interface Rumor { text: string; heard?: string; status: 'unconfirmed' | 'confirmed' | 'debunked'; verdict?: string; link?: { label: string; href: string }; tags?: string[] }
+const { rumors } = load(fs.readFileSync('src/data/rumors.yml', 'utf8')) as { rumors: Rumor[] };
+const LABEL = { unconfirmed: 'Unconfirmed', confirmed: 'Confirmed', debunked: 'Debunked' } as const;
+const count = (s: Rumor['status']) => rumors.filter((r) => r.status === s).length;
+// a small, steady tilt per note so the board looks pinned by hand
+const tilt = (i: number) => [-1.6, 1.1, -0.6, 1.8, -1.2, 0.7, -1.9, 1.4][i % 8];
+---
+<Site title="The Rumor Mill" description="Things Gems say to each other. Some are true, some aren't, and some nobody knows yet." current="lore" glossary>
+  <main class="wrap rm" data-pagefind-body>
+    <a class="rm-back" href={url('/lore/')}>← The Archive</a>
+    <header class="rm-head">
+      <p class="rm-eyebrow">Heard around the Gempire</p>
+      <h1>The Rumor Mill</h1>
+      <p class="rm-lede">Things Gems say to each other. Some turn out to be true, some don't, and some nobody knows yet. Unconfirmed rumors are things characters might believe, not facts about the world.</p>
+      <div class="rm-filter no-gloss" role="group" aria-label="Show rumors">
+        <button type="button" data-f="all" aria-pressed="true">All <span>{rumors.length}</span></button>
+        <button type="button" data-f="unconfirmed" aria-pressed="false">Unconfirmed <span>{count('unconfirmed')}</span></button>
+        <button type="button" data-f="confirmed" aria-pressed="false">Confirmed <span>{count('confirmed')}</span></button>
+        <button type="button" data-f="debunked" aria-pressed="false">Debunked <span>{count('debunked')}</span></button>
+      </div>
+    </header>
+    <ul class="rm-board">
+      {rumors.map((r, i) => (
+        <li class={`rm-note s-${r.status}`} data-status={r.status} style={`--tilt:${tilt(i)}deg`}>
+          <span class="pin" aria-hidden="true"></span>
+          <span class="rm-stamp">{LABEL[r.status]}</span>
+          <blockquote>“{r.text}”</blockquote>
+          {r.heard && <p class="heard">{r.heard}</p>}
+          {r.status !== 'unconfirmed' && r.verdict && (
+            <p class="verdict"><b>{r.status === 'confirmed' ? 'True.' : 'Not quite.'}</b> {r.verdict}{r.link && <> <a href={url(r.link.href)}>{r.link.label} ›</a></>}</p>
+          )}
+          {r.tags && <p class="tags no-gloss">{r.tags.join(' · ')}</p>}
+        </li>
+      ))}
+    </ul>
+  </main>
+</Site>
+
+<script>
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('.rm-filter button')];
+  const notes = [...document.querySelectorAll<HTMLElement>('.rm-note')];
+  for (const b of btns) b.addEventListener('click', () => {
+    for (const x of btns) x.setAttribute('aria-pressed', String(x === b));
+    for (const n of notes) n.hidden = b.dataset.f !== 'all' && n.dataset.status !== b.dataset.f;
+  });
+</script>
+
+<style>
+  .rm { max-width: 1100px; padding-top: 1.4rem; padding-bottom: 3rem; }
+  .rm-back { display: inline-block; margin-bottom: 1rem; color: var(--lav-2, #c9b8ff); font-size: 0.85rem; text-decoration: none; }
+  .rm-eyebrow { margin: 0; font-size: 0.72rem; letter-spacing: 0.26em; text-transform: uppercase; color: #ff9ecf; }
+  .rm-head h1 { margin: 0.35rem 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: clamp(1.9rem, 4vw, 2.6rem); }
+  .rm-lede { margin: 0 0 1rem; color: var(--muted, #a99fc4); max-width: 64ch; }
+  .rm-filter { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.6rem; }
+  .rm-filter button { font: inherit; font-size: 0.8rem; padding: 0.32rem 0.8rem; border-radius: 999px; cursor: pointer; color: #e6e0f5;
+    background: rgba(20, 13, 38, 0.7); border: 1px solid rgba(201, 184, 255, 0.3); }
+  .rm-filter button span { opacity: 0.6; margin-left: 0.2rem; }
+  .rm-filter button[aria-pressed='true'] { background: #ff9ecf; color: #1a0f22; border-color: #ff9ecf; }
+  .rm-board { list-style: none; margin: 0; padding: 8px 0 0; columns: 3 260px; column-gap: 1.3rem; }
+  .rm-note { position: relative; display: inline-block; width: 100%; box-sizing: border-box; break-inside: avoid; margin: 0 0 1.4rem; padding: 1.3rem 1.1rem 0.9rem; border-radius: 4px;
+    transform: rotate(var(--tilt)); background: linear-gradient(170deg, #2a2140, #1a1429); border: 1px solid rgba(201, 184, 255, 0.22);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4); transition: transform 0.15s; }
+  .rm-note:hover { transform: rotate(0deg) scale(1.02); z-index: 2; }
+  .rm-note[hidden] { display: none; }
+  .pin { position: absolute; top: -7px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ffd0e6, #d6458f 60%, #7a1f4f); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); }
+  .rm-stamp { display: inline-block; margin-bottom: 0.55rem; font: 700 0.64rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.18em;
+    text-transform: uppercase; padding: 0.25rem 0.45rem; border: 1.5px solid currentColor; border-radius: 3px; transform: rotate(-3deg); }
+  .s-unconfirmed .rm-stamp { color: #c9b8ff; }
+  .s-confirmed .rm-stamp { color: #7fe0a8; }
+  .s-debunked .rm-stamp { color: #ff8a8a; }
+  .s-confirmed { border-color: rgba(127, 224, 168, 0.35); }
+  .s-debunked { border-color: rgba(255, 138, 138, 0.35); }
+  .s-debunked blockquote { text-decoration: line-through; text-decoration-color: rgba(255, 138, 138, 0.7); text-decoration-thickness: 2px; }
+  blockquote { margin: 0; padding: 0; border: 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: 1.02rem; line-height: 1.5; color: #fff; }
+  .heard { margin: 0.55rem 0 0; font-size: 0.78rem; font-style: italic; color: #a99fc4; }
+  .verdict { margin: 0.7rem 0 0; padding-top: 0.6rem; border-top: 1px dashed rgba(201, 184, 255, 0.25); font-size: 0.84rem; line-height: 1.5; color: #e6e0f5; }
+  .s-confirmed .verdict b { color: #7fe0a8; }
+  .s-debunked .verdict b { color: #ff8a8a; }
+  .verdict a { color: #c9b8ff; white-space: nowrap; }
+  .tags { margin: 0.6rem 0 0; font-size: 0.68rem; letter-spacing: 0.05em; color: #8f86aa; }
+  @media (prefers-reduced-motion: reduce) { .rm-note { transform: none; transition: none; } }
+</style>

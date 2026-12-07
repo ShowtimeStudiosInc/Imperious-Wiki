@@ -1,0 +1,55 @@
+# The Rumor Mill (/lore/rumors/). Things Gems say to each other in-world.
+# status: unconfirmed, confirmed, or debunked.
+# verdict: shown once a rumor is confirmed or debunked; say what's actually true.
+# link: optional page that settles it.
+rumors:
+  - text: Alpha Black never really left. She's just somewhere the empire can't see her.
+    heard: Whispered by an Alphist at the Festival of the First Light
+    status: unconfirmed
+    tags: [Alpha Black Diamond, Religion]
+  - text: Alpha Black left because she knew what the kindergartens were doing.
+    heard: Chalked under a bridge in a Sennaite hand
+    status: unconfirmed
+    tags: [Alpha Black Diamond, Sennaites]
+  - text: S.T.O.R.M.'s Council is just one Gem. Everyone else is a story she tells.
+    heard: A Quartz on guard duty, late in her shift
+    status: unconfirmed
+    tags: [S.T.O.R.M.]
+  - text: Nobody quits S.T.O.R.M. If you try, they come for you.
+    heard: A Rogue at Drift who won't give her name
+    status: unconfirmed
+    tags: [S.T.O.R.M., Rogues]
+  - text: Side-B Gems still say "we" because someone is still listening.
+    heard: Muttered in a Med Bay queue
+    status: unconfirmed
+    tags: [Side-B, Omega White Diamond]
+  - text: Every Gem can tell exactly how strong you are, just by looking at you.
+    heard: Something every new Ruby has been told at least once
+    status: debunked
+    verdict: Most Gems only guess from Gem-Type, rank, and how someone carries herself. Only some can CHECK another Gem and see the aura that shows real strength.
+    link: { label: Nugget of Lore 13, href: /lore/nuggets/#nugget-13 }
+    tags: [Gems]
+  - text: The Rogues have a hidden camp out in an ice canyon.
+    heard: A Peridot back from a survey run, very sure of herself
+    status: confirmed
+    verdict: It's called Drift. Some Rogues on Homeworld shelter there.
+    link: { label: Rogues & Rebels, href: /lore/factions/rogues-and-rebels/ }
+    tags: [Rogues, Homeworld]
+  - text: The Metal Society sells its own people to the Gempire.
+    heard: An Era 0-1 Steel, after one drink too many at Club Imperious
+    status: confirmed
+    verdict: It does, in exchange for being left alone to grow and govern itself. It still does it today.
+    link: { label: Nugget of Lore 6, href: /lore/nuggets/#nugget-6 }
+    tags: [Metal Society, Metals]
+  - text: Out in the Frontier, Gems come out as babies and take twenty years to grow up.
+    heard: Laughed off at a Holovision watch party
+    status: confirmed
+    verdict: Frontier Gems emerge as infants and reach full height after about twenty years, raised by Gems who asked for a child.
+    link: { label: The United Frontier, href: /lore/factions/united-frontier/ }
+    tags: [United Frontier]
+  - text: You can tell a Grand Regent from her Diamond by the eyes alone.
+    heard: A Pearl who has served in two courts
+    status: confirmed
+    verdict: A Diamond's pupils are diamond shaped. A Cubic Zirconia's are triangles.
+    link: { label: Nugget of Lore 19, href: /lore/nuggets/#nugget-19 }
+    tags: [Cubic Zirconias, Diamonds]
