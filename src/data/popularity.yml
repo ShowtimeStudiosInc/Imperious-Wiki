@@ -150,11 +150,11 @@ regents:
     votes: 9543
     groups:
       workers: -4.9
-      soldiers: 6.2
+      soldiers: 6.1
       aristocrats: 1.9
       servants: -3.1
   - slug: law
-    score: 67
+    score: 69
     previous: 59
     votes: 6347
     groups:
@@ -385,8 +385,13 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2026-12-08'
-    who: nightshade-violet
+    who: law
     change: +2
+    kind: small
+    text: Someone dug up a promise Law made a long time ago. Turns out it was kept, quietly, years back.
+  - date: '2026-12-08'
+    who: nightshade-violet
+    change: 2
     kind: small
     text: A song about Nightshade is going around the colonies. Most gems take it as a compliment.
   - date: '2026-12-08'
