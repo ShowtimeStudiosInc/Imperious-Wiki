@@ -41,7 +41,7 @@ crises:
 stories: []
 deity:
   - slug: alpha-black
-    score: 47
+    score: 45
     previous: 47
     votes: 48243
     groups:
@@ -146,11 +146,11 @@ regents:
       servants: -3.7
   - slug: magda
     score: 72
-    previous: 64
+    previous: 66
     votes: 9543
     groups:
       workers: -4.9
-      soldiers: 5.8
+      soldiers: 5.7
       aristocrats: 1.9
       servants: -3.1
   - slug: law
@@ -385,8 +385,13 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2026-12-08'
+    who: alpha-black
+    change: -2
+    kind: small
+    text: Alpha Black's seat sat empty at another public ceremony. Gems are starting to ask what she's for.
+  - date: '2026-12-08'
     who: theta-gold
-    change: +1
+    change: 1
     kind: small
     text: A Richterite from Theta's court won a race at a Militia sports day. The whole court made a big deal of it.
   - date: '2026-12-08'
