@@ -50,7 +50,7 @@ deity:
       aristocrats: -4.7
       servants: 1.3
   - slug: epsilon-blue
-    score: 68
+    score: 67
     previous: 75
     votes: 51912
     groups:
@@ -60,7 +60,7 @@ deity:
       servants: 2.4
   - slug: theta-gold
     score: 55
-    previous: 52
+    previous: 51
     votes: 45690
     groups:
       workers: 3.4
@@ -150,7 +150,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.9
-      soldiers: 5.7
+      soldiers: 5.6
       aristocrats: 1.9
       servants: -3.1
   - slug: law
@@ -384,6 +384,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-08'
+    who: epsilon-blue
+    change: -1
+    kind: small
+    text: Epsilon called A Zebra Jasper by the wrong name at a public event. The clip has been shared all week.
   - date: '2026-12-08'
     who: alpha-black
     change: -2
