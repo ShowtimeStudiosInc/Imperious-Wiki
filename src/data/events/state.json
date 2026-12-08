@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "ignored-question",
    "law-fair",
    "saturn-healer",
    "reina-drink",
@@ -20,8 +21,7 @@
    "court-supplies",
    "theta-workaholic",
    "florentino-race",
-   "warp-delay",
-   "old-promise"
+   "warp-delay"
   ],
   "big": [
    "regent-parade",
@@ -34,28 +34,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796072394801,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 77,
-    "theta-gold": 52,
-    "saturn-light": 80,
-    "nightshade-violet": 59,
-    "maroon-red": 60,
-    "bi-colored-kandy": 70,
-    "antton": 66,
-    "florentino": 72,
-    "tethys": 48,
-    "reina": 59,
-    "magda": 64,
-    "law": 59,
-    "ordr": 58,
-    "cece": 56,
-    "cotton": 53,
-    "dante": 43
-   }
-  },
   {
    "t": 1796079594801,
    "scores": {
@@ -1749,6 +1727,28 @@
     "cotton": 50,
     "dante": 46
    }
+  },
+  {
+   "t": 1796689624560,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 67,
+    "theta-gold": 54,
+    "saturn-light": 81,
+    "nightshade-violet": 56,
+    "maroon-red": 64,
+    "bi-colored-kandy": 71,
+    "antton": 61,
+    "florentino": 73,
+    "tethys": 62,
+    "reina": 62,
+    "magda": 72,
+    "law": 67,
+    "ordr": 61,
+    "cece": 55,
+    "cotton": 50,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1796557407652,
@@ -1774,7 +1774,7 @@
   "tv:spectator-cut/2026-12-07-the-trial-of-pyrope",
   "tv:spectator-cut/2026-12-07-the-trial-of-silver-grey-diamond"
  ],
- "lastRun": 1796682417458,
+ "lastRun": 1796689624560,
  "unrestLevel": "Uneasy",
  "reforms": {
   "saturn-light": {
@@ -1925,7 +1925,8 @@
    "same-outfit": 1796414436829,
    "lost-shipment-found": 1796471841121,
    "kindergarten-short": 1796500662750,
-   "kandy-coffee": 1796571813082
+   "kandy-coffee": 1796571813082,
+   "ignored-question": 1796689624560
   },
   "ordr": {
    "kind-word-shift": 1796197863010,
