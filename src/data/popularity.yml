@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-08'
-unrest: 36
+unrest: 37
 issue:
   text: The Outer Colonies Are Dark
   date: '2026-12-06'
@@ -69,7 +69,7 @@ deity:
       servants: -4.1
 ruling:
   - slug: saturn-light
-    score: 81
+    score: 80
     previous: 80
     votes: 37982
     groups:
@@ -150,7 +150,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.9
-      soldiers: 6.1
+      soldiers: 6
       aristocrats: 1.9
       servants: -3.1
   - slug: law
@@ -385,8 +385,13 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2026-12-08'
+    who: saturn-light
+    change: -1
+    kind: small
+    text: Someone painted over the face of a statue of Saturn in a colony square. It was cleaned off by morning.
+  - date: '2026-12-08'
     who: law
-    change: +2
+    change: 2
     kind: small
     text: Someone dug up a promise Law made a long time ago. Turns out it was kept, quietly, years back.
   - date: '2026-12-08'
