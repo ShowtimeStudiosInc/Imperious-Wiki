@@ -79,7 +79,7 @@ ruling:
       servants: 5
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 56
+    score: 58
     previous: 58
     votes: 29407
     groups:
@@ -150,7 +150,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.9
-      soldiers: 6.3
+      soldiers: 6.2
       aristocrats: 1.9
       servants: -3.1
   - slug: law
@@ -384,6 +384,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-08'
+    who: nightshade-violet
+    change: +2
+    kind: small
+    text: A song about Nightshade is going around the colonies. Most gems take it as a compliment.
   - date: '2026-12-08'
     who: antton
     change: -2

@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "song",
    "crowd-fight-poorly",
    "pearl-praise",
    "ignored-question",
@@ -20,8 +21,7 @@
    "wall-crack",
    "off-color-reported",
    "kandy-coffee",
-   "court-supplies",
-   "theta-workaholic"
+   "court-supplies"
   ],
   "big": [
    "regent-parade",
@@ -1749,6 +1749,28 @@
     "cotton": 50,
     "dante": 46
    }
+  },
+  {
+   "t": 1796717572605,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 67,
+    "theta-gold": 54,
+    "saturn-light": 81,
+    "nightshade-violet": 58,
+    "maroon-red": 64,
+    "bi-colored-kandy": 71,
+    "antton": 59,
+    "florentino": 73,
+    "tethys": 62,
+    "reina": 62,
+    "magda": 72,
+    "law": 67,
+    "ordr": 63,
+    "cece": 55,
+    "cotton": 50,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1796557407652,
@@ -1775,7 +1797,7 @@
   "tv:spectator-cut/2026-12-07-the-trial-of-silver-grey-diamond",
   "tv:spectator-cut/2026-12-07-the-trial-of-lucius"
  ],
- "lastRun": 1796710369244,
+ "lastRun": 1796717572605,
  "unrestLevel": "Uneasy",
  "reforms": {
   "saturn-light": {
@@ -1868,7 +1890,8 @@
    "warp-delay": 1796531888132,
    "nightshade-early-work": 1796432246960,
    "help-after-storm": 1796479046726,
-   "nightshade-eyes-creepy": 1796603721432
+   "nightshade-eyes-creepy": 1796603721432,
+   "song": 1796717572605
   },
   "antton": {
    "crowd-fight-handled": 1796130110886,
