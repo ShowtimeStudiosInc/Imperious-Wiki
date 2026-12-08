@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "epsilon-sees-through",
    "statue-vandal",
    "old-promise-kept",
    "song",
@@ -20,8 +21,7 @@
    "florentino-crash",
    "nightshade-eyes-creepy",
    "theta-hours",
-   "wall-crack",
-   "off-color-reported"
+   "wall-crack"
   ],
   "big": [
    "regent-parade",
@@ -34,28 +34,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796093994801,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 75,
-    "theta-gold": 52,
-    "saturn-light": 80,
-    "nightshade-violet": 58,
-    "maroon-red": 60,
-    "bi-colored-kandy": 70,
-    "antton": 66,
-    "florentino": 72,
-    "tethys": 48,
-    "reina": 59,
-    "magda": 64,
-    "law": 59,
-    "ordr": 58,
-    "cece": 56,
-    "cotton": 53,
-    "dante": 42
-   }
-  },
   {
    "t": 1796130110886,
    "scores": {
@@ -1815,6 +1793,28 @@
     "cotton": 50,
     "dante": 46
    }
+  },
+  {
+   "t": 1796739196146,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 68,
+    "theta-gold": 54,
+    "saturn-light": 80,
+    "nightshade-violet": 58,
+    "maroon-red": 64,
+    "bi-colored-kandy": 71,
+    "antton": 59,
+    "florentino": 73,
+    "tethys": 62,
+    "reina": 62,
+    "magda": 72,
+    "law": 69,
+    "ordr": 63,
+    "cece": 55,
+    "cotton": 50,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1796557407652,
@@ -1841,7 +1841,7 @@
   "tv:spectator-cut/2026-12-07-the-trial-of-silver-grey-diamond",
   "tv:spectator-cut/2026-12-07-the-trial-of-lucius"
  ],
- "lastRun": 1796731985985,
+ "lastRun": 1796739196146,
  "unrestLevel": "Uneasy",
  "reforms": {
   "saturn-light": {
@@ -1929,7 +1929,8 @@
    "court-supplies": 1796564606344,
    "ignored-question": 1796446641964,
    "wall-crack": 1796586221788,
-   "epsilon-long-line": 1796646380559
+   "epsilon-long-line": 1796646380559,
+   "epsilon-sees-through": 1796739196146
   },
   "nightshade-violet": {
    "warp-delay": 1796531888132,
