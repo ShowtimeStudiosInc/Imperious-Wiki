@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "crowd-fight-poorly",
    "pearl-praise",
    "ignored-question",
    "law-fair",
@@ -20,8 +21,7 @@
    "off-color-reported",
    "kandy-coffee",
    "court-supplies",
-   "theta-workaholic",
-   "florentino-race"
+   "theta-workaholic"
   ],
   "big": [
    "regent-parade",
@@ -1727,6 +1727,28 @@
     "cotton": 50,
     "dante": 46
    }
+  },
+  {
+   "t": 1796710369244,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 67,
+    "theta-gold": 54,
+    "saturn-light": 81,
+    "nightshade-violet": 56,
+    "maroon-red": 64,
+    "bi-colored-kandy": 71,
+    "antton": 59,
+    "florentino": 73,
+    "tethys": 62,
+    "reina": 62,
+    "magda": 72,
+    "law": 67,
+    "ordr": 63,
+    "cece": 55,
+    "cotton": 50,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1796557407652,
@@ -1753,7 +1775,7 @@
   "tv:spectator-cut/2026-12-07-the-trial-of-silver-grey-diamond",
   "tv:spectator-cut/2026-12-07-the-trial-of-lucius"
  ],
- "lastRun": 1796703160906,
+ "lastRun": 1796710369244,
  "unrestLevel": "Uneasy",
  "reforms": {
   "saturn-light": {
@@ -1853,7 +1875,8 @@
    "antton-prank": 1796205063010,
    "regent-sibling-feud": 1796298957466,
    "antton-contract": 1796306154955,
-   "off-color-reported": 1796334995188
+   "off-color-reported": 1796334995188,
+   "crowd-fight-poorly": 1796710369244
   },
   "reina": {
    "reina-visor": 1796137310886,

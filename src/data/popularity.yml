@@ -15,8 +15,8 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-07'
-unrest: 35
+updated: '2026-12-08'
+unrest: 36
 issue:
   text: The Outer Colonies Are Dark
   date: '2026-12-06'
@@ -109,14 +109,14 @@ ruling:
       servants: 0.2
 regents:
   - slug: antton
-    score: 61
+    score: 59
     previous: 66
     votes: 11495
     groups:
-      workers: 2.2
-      soldiers: 1.2
-      aristocrats: 0.2
-      servants: -4.9
+      workers: 2.6
+      soldiers: -0.4
+      aristocrats: 0.6
+      servants: -4.5
   - slug: florentino
     score: 73
     previous: 72
@@ -150,7 +150,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.9
-      soldiers: 6.4
+      soldiers: 6.3
       aristocrats: 1.9
       servants: -3.1
   - slug: law
@@ -384,9 +384,14 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-08'
+    who: antton
+    change: -2
+    kind: small
+    text: A fight broke out at an event in Antton's name, and two gems were poofed before the guards stepped in.
   - date: '2026-12-07'
     who: ordr
-    change: +2
+    change: 2
     kind: small
     text: Pearls who have served in Ordr's court say they were treated well there. Word gets around among Pearls fast.
   - date: '2026-12-07'
