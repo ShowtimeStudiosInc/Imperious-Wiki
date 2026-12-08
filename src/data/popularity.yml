@@ -90,7 +90,7 @@ ruling:
   - slug: maroon-red
     name: Maroon Red Diamond
     score: 64
-    previous: 60
+    previous: 58
     votes: 32822
     groups:
       workers: 0.6
@@ -136,7 +136,7 @@ regents:
       aristocrats: -3.3
       servants: -4.9
   - slug: reina
-    score: 62
+    score: 60
     previous: 61
     votes: 11090
     groups:
@@ -150,7 +150,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.9
-      soldiers: 5.6
+      soldiers: 5.5
       aristocrats: 1.9
       servants: -3.1
   - slug: law
@@ -384,6 +384,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-08'
+    who: reina
+    change: -2
+    kind: small
+    text: A rumor says Reina hasn't answered a single petition this month. Nobody knows where it started.
   - date: '2026-12-08'
     who: epsilon-blue
     change: -1
