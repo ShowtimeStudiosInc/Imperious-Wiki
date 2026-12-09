@@ -74,7 +74,7 @@ deity:
 ruling:
   - slug: saturn-light
     score: 79
-    previous: 78
+    previous: 77
     votes: 37982
     groups:
       workers: -2.1
@@ -149,7 +149,7 @@ regents:
       aristocrats: -2.7
       servants: -3.7
   - slug: magda
-    score: 72
+    score: 71
     previous: 66
     votes: 9543
     groups:
@@ -388,6 +388,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-09'
+    who: magda
+    change: -1
+    kind: small
+    text: A Holovision segment ranked the best-dressed rulers in the Gempire. Magda came in last, and the hosts had a lot to say about it.
   - date: '2026-12-09'
     who: theta-gold
     change: -2
