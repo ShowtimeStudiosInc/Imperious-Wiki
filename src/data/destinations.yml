@@ -59,6 +59,7 @@ destinations:
       - { label: How Gems Work, href: /lore/#how-gems-work }
       - { label: The Imperial Library, href: /timeline/library/ }
       - { label: Holidays & Calendar, href: /holidays/ }
+      - { label: Galaxy Map, href: /galaxy-map/ }
       - { label: The Timeline, href: /timeline/ }
       - { label: Glossary, href: /lore/glossary/ }
 
@@ -114,4 +115,5 @@ quick:
   - { name: Nuggets of Lore, href: /lore/nuggets/, icon: nugget }
   - { name: Status Effects, href: /rules/status-effects/, icon: bolt }
   - { name: The Roster, href: /roster/, icon: roster }
+  - { name: Galaxy Map, href: /galaxy-map/, icon: galaxy }
   - { name: Astrid, href: 'https://project-astrid-production.up.railway.app/', icon: astrid }

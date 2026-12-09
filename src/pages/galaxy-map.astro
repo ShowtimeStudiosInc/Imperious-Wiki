@@ -1,0 +1,430 @@
+---
+/**
+ * The Galaxy Map: every star system in Gempire territory, across two and a half galaxies.
+ * Systems and planets come from fixed seeds in src/lib/galaxy.ts, so they never change between visits.
+ * Links: /galaxy-map/#sys-1234 opens a system.
+ */
+import Site from '../layouts/Site.astro';
+import { url } from '../lib/gems';
+import { GALAXY_TYPES } from '../lib/galaxy';
+---
+<Site title="Galaxy Map" description="Explore every star system the Gempire holds, across two and a half galaxies, down to each planet and colony." current="lore">
+  <main class="gm" data-pagefind-body>
+    <a class="back" href={url('/lore/#world')}>‹ The Archive · The World</a>
+    <header class="gm-head">
+      <p class="kicker">The World</p>
+      <h1>Galaxy Map</h1>
+      <p class="sub">The Gempire holds two galaxies and half of a third. Every star on this map is a system in its territory. Drag to move, scroll or pinch to zoom, and tap a star to see its planets.</p>
+      <p class="sub small" id="gm-count">Charting systems…</p>
+    </header>
+
+    <div class="gm-shell">
+      <div class="gm-stage" id="gm-stage">
+        <canvas id="gm-canvas" aria-label="Map of Gempire territory"></canvas>
+        <div class="gm-tools">
+          <div class="gm-find">
+            <input type="search" id="gm-search" placeholder="Find a system or designation" aria-label="Find a system or designation" autocomplete="off" />
+            <ul id="gm-results" hidden></ul>
+          </div>
+          <div class="gm-btns">
+            <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+            <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+            <button type="button" data-zoom="reset" aria-label="Show everything">⤢</button>
+          </div>
+        </div>
+        <div class="gm-jump" id="gm-jump"></div>
+        <div class="gm-hover" id="gm-hover" hidden></div>
+      </div>
+
+      <aside class="gm-panel" id="gm-panel">
+        <div class="gm-empty" id="gm-empty">
+          <h2>Pick a star</h2>
+          <p>Tap any star to open its system. Gold markers are places from the lore.</p>
+          <h3>How a designation reads</h3>
+          <p class="code">7G3Q-12M</p>
+          <ul class="legend">
+            <li><b>7</b> Galactic Class (Type 7, Forest planet)</li>
+            <li><b>G</b> Home Star's Class (Yellow dwarf)</li>
+            <li><b>3</b> Third planet from the star</li>
+            <li><b>Q</b> A random letter</li>
+            <li><b>-</b> A dash</li>
+            <li><b>1</b> Planet Size (0 Small, 1 Medium, 2 Large)</li>
+            <li><b>2</b> Number of moons</li>
+            <li><b>M</b> A random letter</li>
+          </ul>
+          <h3>Galactic Classes</h3>
+          <ul class="types">{GALAXY_TYPES.map((t, i) => <li><b>Type {i}</b> {t}</li>)}</ul>
+        </div>
+        <div id="gm-system" hidden></div>
+      </aside>
+    </div>
+  </main>
+</Site>
+
+<script>
+  import { GALAXIES, HOMEWORLD, STAR_CLASSES, GALAXY_TYPES, SIZES, SECTOR_SIZE, buildSystems, planetsOf, planetSheet, sectorOf, type System } from '../lib/galaxy';
+
+  const systems = buildSystems();
+  const claimed = systems.filter((s) => s.claimed);
+  const planetTotal = claimed.reduce((n, s) => n + s.planets, 0);
+  document.getElementById('gm-count')!.textContent =
+    `${claimed.length.toLocaleString('en-US')} systems and ${planetTotal.toLocaleString('en-US')} planets charted. Every one of them stays where it is between visits.`;
+
+  const canvas = document.getElementById('gm-canvas') as HTMLCanvasElement;
+  const stage = document.getElementById('gm-stage')!;
+  const ctx = canvas.getContext('2d')!;
+  const hover = document.getElementById('gm-hover')!;
+  const panel = document.getElementById('gm-system')!;
+  const empty = document.getElementById('gm-empty')!;
+  const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+
+  // Camera: world point at the screen center, and pixels per light year.
+  const cam = { x: 0, y: 22000, s: 0.004 };
+  let W = 0, H = 0, dpr = 1;
+  let selected: System | null = null;
+  let hovered: System | null = null;
+
+  // A coarse grid of systems for fast picking.
+  const CELL = 2000;
+  const grid = new Map<string, System[]>();
+  for (const s of claimed) {
+    const k = `${Math.floor(s.x / CELL)},${Math.floor(s.y / CELL)}`;
+    (grid.get(k) ?? grid.set(k, []).get(k)!).push(s);
+  }
+
+  const toScreen = (x: number, y: number) => [(x - cam.x) * cam.s + W / 2, (y - cam.y) * cam.s + H / 2];
+  const toWorld = (sx: number, sy: number) => [(sx - W / 2) / cam.s + cam.x, (sy - H / 2) / cam.s + cam.y];
+
+  function fit() {
+    const xs = [-118000, 110000], ys = [-76000, 124000];
+    cam.x = (xs[0] + xs[1]) / 2; cam.y = (ys[0] + ys[1]) / 2;
+    cam.s = Math.min(W / (xs[1] - xs[0]), H / (ys[1] - ys[0]));
+  }
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = stage.clientWidth; H = stage.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+
+  // A soft field of far background stars, fixed to the screen.
+  const dust = Array.from({ length: 260 }, (_, i) => ({ x: (i * 7919) % 1000 / 1000, y: (i * 104729) % 997 / 997, a: 0.15 + ((i * 31) % 50) / 120 }));
+
+  let raf = 0;
+  const draw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); };
+
+  function paint() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#06050d'; ctx.fillRect(0, 0, W, H);
+    for (const d of dust) { ctx.fillStyle = `rgba(200,200,255,${d.a})`; ctx.fillRect(d.x * W, d.y * H, 1, 1); }
+
+    // Galaxy glows.
+    for (const g of GALAXIES) {
+      const [sx, sy] = toScreen(g.x, g.y);
+      const rr = g.r * cam.s * 1.05;
+      const grad = ctx.createRadialGradient(sx, sy, 0, sx, sy, rr);
+      grad.addColorStop(0, g.color + '55'); grad.addColorStop(0.25, g.color + '22'); grad.addColorStop(1, 'transparent');
+      ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(sx, sy, rr, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Sector grid, once zoomed in a little.
+    if (cam.s > 0.012) {
+      const [x0, y0] = toWorld(0, 0), [x1, y1] = toWorld(W, H);
+      ctx.strokeStyle = 'rgba(160,150,255,0.08)'; ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let gx = Math.floor(x0 / SECTOR_SIZE) * SECTOR_SIZE; gx < x1; gx += SECTOR_SIZE) { const [sx] = toScreen(gx, 0); ctx.moveTo(sx, 0); ctx.lineTo(sx, H); }
+      for (let gy = Math.floor(y0 / SECTOR_SIZE) * SECTOR_SIZE; gy < y1; gy += SECTOR_SIZE) { const [, sy] = toScreen(0, gy); ctx.moveTo(0, sy); ctx.lineTo(W, sy); }
+      ctx.stroke();
+    }
+
+    // Stars.
+    const zoomed = cam.s > 0.03;
+    const r = Math.max(0.8, Math.min(3.2, cam.s * 60));
+    for (const s of systems) {
+      const [sx, sy] = toScreen(s.x, s.y);
+      if (sx < -10 || sy < -10 || sx > W + 10 || sy > H + 10) continue;
+      if (!s.claimed) { ctx.fillStyle = 'rgba(140,140,160,0.25)'; ctx.fillRect(sx, sy, 1, 1); continue; }
+      ctx.fillStyle = STAR_CLASSES[s.star].color;
+      if (zoomed) { ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill(); }
+      else ctx.fillRect(sx - r / 2, sy - r / 2, r, r);
+    }
+
+    // Lore markers.
+    for (const s of systems) {
+      if (!s.pin) continue;
+      const [sx, sy] = toScreen(s.x, s.y);
+      ctx.strokeStyle = '#f2cd6a'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(sx, sy, 7, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#f2cd6a'; ctx.beginPath(); ctx.arc(sx, sy, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '600 12px system-ui, sans-serif'; ctx.fillStyle = '#ffe7a3';
+      ctx.fillText(s.pin === 'blue7' ? `${s.name} (Sector Blue-7)` : s.name, sx + 10, sy + 4);
+    }
+
+    // Names of nearby systems when close in.
+    if (cam.s > 0.06) {
+      ctx.font = '11px system-ui, sans-serif'; ctx.fillStyle = 'rgba(230,225,255,0.75)';
+      let n = 0;
+      const taken = new Set<string>();
+      for (const s of systems) {
+        if (!s.pin) continue;
+        const [px, py] = toScreen(s.x, s.y);
+        for (let dx = -1; dx <= 2; dx++) taken.add(`${Math.floor(px / 90) + dx},${Math.floor(py / 16)}`);
+      }
+      for (const s of claimed) {
+        if (s.pin) continue;
+        const [sx, sy] = toScreen(s.x, s.y);
+        if (sx < 0 || sy < 0 || sx > W || sy > H) continue;
+        const key = `${Math.floor(sx / 90)},${Math.floor(sy / 16)}`;
+        const right = `${Math.floor(sx / 90) + 1},${Math.floor(sy / 16)}`;
+        if (taken.has(key) || taken.has(right)) continue;
+        taken.add(key); taken.add(right);
+        ctx.fillText(s.name, sx + 6, sy + 3);
+        if (++n > 260) break;
+      }
+    }
+    // Sector names when close in.
+    if (cam.s > 0.03) {
+      const [x0, y0] = toWorld(0, 0), [x1, y1] = toWorld(W, H);
+      ctx.font = '600 11px system-ui, sans-serif'; ctx.fillStyle = 'rgba(180,170,255,0.45)';
+      const seen = new Set<string>();
+      for (let gx = Math.floor(x0 / SECTOR_SIZE); gx * SECTOR_SIZE < x1; gx++) for (let gy = Math.floor(y0 / SECTOR_SIZE); gy * SECTOR_SIZE < y1; gy++) {
+        const name = sectorOf(gx * SECTOR_SIZE + 1, gy * SECTOR_SIZE + 1);
+        if (seen.has(name + gx + gy)) continue;
+        seen.add(name + gx + gy);
+        const [sx, sy] = toScreen(gx * SECTOR_SIZE, gy * SECTOR_SIZE);
+        ctx.fillText(`Sector ${name}`, sx + 6, sy + 14);
+      }
+    }
+
+    // Galaxy names when far out.
+    if (cam.s < 0.02) {
+      ctx.textAlign = 'center';
+      for (const g of GALAXIES) {
+        const [sx, sy] = toScreen(g.x, g.y - g.r * 1.08);
+        ctx.font = '700 15px system-ui, sans-serif'; ctx.fillStyle = g.color; ctx.fillText(g.name, sx, sy);
+        if (g.half) { ctx.font = '11px system-ui, sans-serif'; ctx.fillStyle = 'rgba(220,220,240,0.6)'; ctx.fillText('Near half claimed', sx, sy + 15); }
+      }
+      ctx.textAlign = 'left';
+    }
+
+    for (const s of [hovered, selected]) {
+      if (!s) continue;
+      const [sx, sy] = toScreen(s.x, s.y);
+      ctx.strokeStyle = s === selected ? '#ffffff' : 'rgba(255,255,255,0.6)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(sx, sy, 10, 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+
+  function nearest(sx: number, sy: number): System | null {
+    const [wx, wy] = toWorld(sx, sy);
+    const reach = 14 / cam.s;
+    let best: System | null = null, bd = reach * reach;
+    const c0 = Math.floor((wx - reach) / CELL), c1 = Math.floor((wx + reach) / CELL);
+    const r0 = Math.floor((wy - reach) / CELL), r1 = Math.floor((wy + reach) / CELL);
+    if ((c1 - c0) * (r1 - r0) > 4000) return null;
+    for (let cx = c0; cx <= c1; cx++) for (let cy = r0; cy <= r1; cy++) {
+      for (const s of grid.get(`${cx},${cy}`) ?? []) {
+        const d = (s.x - wx) ** 2 + (s.y - wy) ** 2;
+        if (d < bd) { bd = d; best = s; }
+      }
+    }
+    return best;
+  }
+
+  const galaxyName = (s: System) => (s.g < 0 ? 'Between the galaxies' : GALAXIES[s.g].name);
+
+  function open(s: System, fly = false) {
+    selected = s;
+    history.replaceState(null, '', `#sys-${s.id}`);
+    const planets = planetsOf(s);
+    const st = STAR_CLASSES[s.star];
+    const colonies = planets.filter((p) => p.status === 'Colony' || p.status === 'Capital').length;
+    panel.innerHTML = `
+      <p class="kicker">${esc(galaxyName(s))} · Sector ${esc(s.sector)}</p>
+      <h2>${esc(s.name)} System</h2>
+      <p class="star"><span class="dot" style="background:${st.color}"></span>Class ${s.star} · ${esc(st.name)}</p>
+      <p class="meta">${s.planets} planet${s.planets === 1 ? '' : 's'} · ${colonies} settled</p>
+      <ul class="planets">${planets.map((p, i) => `
+        <li class="planet st-${p.status.toLowerCase()}">
+          <h3><span class="ord">${p.order}</span><b>${esc(p.title)}</b></h3>
+          <p class="tag">${esc(p.status)} · ${esc(p.use)}</p>
+          <dl>
+            <dt>Galactic Class</dt><dd>Type ${p.type} · ${esc(GALAXY_TYPES[p.type])}</dd>
+            <dt>Size</dt><dd>${p.size} · ${SIZES[p.size]}</dd>
+            <dt>Moons</dt><dd>${p.moons}</dd>
+            ${p.population ? `<dt>Population</dt><dd>${esc(p.population)}</dd>` : ''}
+            ${p.feature ? `<dt>Notable</dt><dd>${esc(p.feature)}</dd>` : ''}
+          </dl>
+          <p class="about">${esc(p.about)}</p>
+          <button type="button" class="copy" data-i="${i}">Copy for Discord</button>
+        </li>`).join('')}</ul>`;
+    panel.querySelectorAll<HTMLButtonElement>('.copy').forEach((b) => b.addEventListener('click', async () => {
+      const text = planetSheet(planets[Number(b.dataset.i)], s, galaxyName(s));
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Copy failed'; }
+      setTimeout(() => (b.textContent = 'Copy for Discord'), 1600);
+    }));
+    empty.hidden = true; panel.hidden = false;
+    if (fly) flyTo(s.x, s.y, Math.max(cam.s, 0.08));
+    draw();
+  }
+
+  function flyTo(x: number, y: number, s: number) {
+    const from = { ...cam }, t0 = performance.now(), dur = 700;
+    const step = (t: number) => {
+      const k = Math.min(1, (t - t0) / dur), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+      cam.x = from.x + (x - from.x) * e; cam.y = from.y + (y - from.y) * e;
+      cam.s = Math.exp(Math.log(from.s) + (Math.log(s) - Math.log(from.s)) * e);
+      paint();
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function zoomAt(sx: number, sy: number, f: number) {
+    const [wx, wy] = toWorld(sx, sy);
+    cam.s = Math.min(0.5, Math.max(0.0015, cam.s * f));
+    cam.x = wx - (sx - W / 2) / cam.s; cam.y = wy - (sy - H / 2) / cam.s;
+    draw();
+  }
+
+  // Pointer input: drag to pan, pinch to zoom, tap to open.
+  const pts = new Map<number, { x: number; y: number }>();
+  let moved = 0, pinch = 0;
+  canvas.addEventListener('pointerdown', (e) => { canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.offsetX, y: e.offsetY }); moved = 0; });
+  canvas.addEventListener('pointermove', (e) => {
+    const p = pts.get(e.pointerId);
+    if (!p) {
+      const s = nearest(e.offsetX, e.offsetY);
+      if (s !== hovered) {
+        hovered = s; draw();
+        if (s) { hover.hidden = false; hover.textContent = `${s.name} · Class ${s.star} · ${s.planets} planet${s.planets === 1 ? '' : 's'}`; }
+        else hover.hidden = true;
+      }
+      if (s) { hover.style.left = e.offsetX + 14 + 'px'; hover.style.top = e.offsetY + 14 + 'px'; }
+      return;
+    }
+    if (pts.size === 2) {
+      const [a, b] = [...pts.values()];
+      const before = Math.hypot(a.x - b.x, a.y - b.y);
+      pts.set(e.pointerId, { x: e.offsetX, y: e.offsetY });
+      const [c, d] = [...pts.values()];
+      const after = Math.hypot(c.x - d.x, c.y - d.y);
+      if (before > 0) zoomAt((c.x + d.x) / 2, (c.y + d.y) / 2, after / before);
+      pinch = 1; return;
+    }
+    cam.x -= (e.offsetX - p.x) / cam.s; cam.y -= (e.offsetY - p.y) / cam.s;
+    moved += Math.abs(e.offsetX - p.x) + Math.abs(e.offsetY - p.y);
+    pts.set(e.pointerId, { x: e.offsetX, y: e.offsetY });
+    draw();
+  });
+  const end = (e: PointerEvent) => {
+    const had = pts.delete(e.pointerId);
+    if (had && pts.size === 0 && moved < 6 && !pinch) { const s = nearest(e.offsetX, e.offsetY); if (s) open(s); }
+    if (pts.size === 0) pinch = 0;
+  };
+  canvas.addEventListener('pointerup', end);
+  canvas.addEventListener('pointercancel', end);
+  canvas.addEventListener('pointerleave', () => { hovered = null; hover.hidden = true; draw(); });
+  canvas.addEventListener('wheel', (e) => { e.preventDefault(); zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.zoom === 'reset') { const old = { ...cam }; fit(); const t = { ...cam }; Object.assign(cam, old); flyTo(t.x, t.y, t.s); return; }
+    zoomAt(W / 2, H / 2, b.dataset.zoom === 'in' ? 1.6 : 1 / 1.6);
+  }));
+
+  // Jump buttons for each galaxy and for Homeworld.
+  const jump = document.getElementById('gm-jump')!;
+  const jumps = [...GALAXIES.map((g) => ({ label: g.name, x: g.x, y: g.y, s: Math.min(W, H) / (g.r * 2.3), color: g.color, blurb: g.blurb })),
+    { label: 'Homeworld', x: HOMEWORLD.x, y: HOMEWORLD.y, s: 0.06, color: '#f2cd6a', blurb: 'The rogue planet at the heart of the empire.' }];
+  for (const j of jumps) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = j.label; b.title = j.blurb; b.style.setProperty('--c', j.color);
+    b.addEventListener('click', () => {
+      if (j.label === 'Homeworld') { const s = systems.find((x) => x.pin === 'homeworld'); if (s) open(s); }
+      flyTo(j.x, j.y, j.label === 'Homeworld' ? j.s : Math.min(W, H) / ((GALAXIES.find((g) => g.name === j.label)!.r) * 2.3));
+    });
+    jump.append(b);
+  }
+
+  // Search by system name, or by a planet designation like "Kessara 7G3Q-12M".
+  const search = document.getElementById('gm-search') as HTMLInputElement;
+  const results = document.getElementById('gm-results')!;
+  search.addEventListener('input', () => {
+    const q = search.value.trim().toLowerCase();
+    if (q.length < 2) { results.hidden = true; return; }
+    const head = q.split(/\s+/)[0];
+    const hits = claimed.filter((s) => s.name.toLowerCase().startsWith(q) || s.name.toLowerCase() === head).slice(0, 8);
+    if (hits.length < 8) for (const s of claimed) { if (hits.length >= 8) break; if (!hits.includes(s) && s.name.toLowerCase().includes(q)) hits.push(s); }
+    results.innerHTML = hits.length ? hits.map((s) => `<li><button type="button" data-id="${s.id}"><b>${esc(s.name)}</b><span>${esc(galaxyName(s))} · Sector ${esc(s.sector)}</span></button></li>`).join('') : '<li class="none">No system by that name.</li>';
+    results.hidden = false;
+    results.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => { open(systems[Number(b.dataset.id)], true); results.hidden = true; search.blur(); }));
+  });
+  search.addEventListener('keydown', (e) => { if (e.key === 'Enter') (results.querySelector('button') as HTMLButtonElement | null)?.click(); });
+
+  window.addEventListener('resize', resize);
+  resize(); fit(); draw();
+  const m = location.hash.match(/^#sys-(\d+)$/);
+  if (m && systems[Number(m[1])]?.claimed) open(systems[Number(m[1])], true);
+</script>
+
+<style is:global>
+  .gm { max-width: 1400px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .gm .back { font-size: 0.85rem; opacity: 0.8; }
+  .gm-head { margin: 0.8rem 0 1rem; }
+  .gm-head .kicker { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.75rem; color: #7fe0c8; margin: 0; }
+  .gm-head h1 { margin: 0.2rem 0 0.4rem; }
+  .gm-head .sub { max-width: 60rem; margin: 0.2rem 0; opacity: 0.9; }
+  .gm-head .small { font-size: 0.85rem; opacity: 0.7; }
+  .gm-shell { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 1rem; }
+  .gm-stage { position: relative; height: min(78vh, 820px); min-height: 460px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(180,160,255,0.25); background: #06050d; touch-action: none; }
+  .gm-stage canvas { display: block; cursor: grab; }
+  .gm-stage canvas:active { cursor: grabbing; }
+  .gm-tools { position: absolute; top: 0.7rem; left: 0.7rem; right: 0.7rem; display: flex; gap: 0.5rem; justify-content: space-between; pointer-events: none; }
+  .gm-tools > * { pointer-events: auto; }
+  .gm-find { position: relative; width: min(320px, 70%); }
+  .gm-find input { width: 100%; padding: 0.5rem 0.7rem; border-radius: 8px; border: 1px solid rgba(180,160,255,0.35); background: rgba(12,10,26,0.9); color: inherit; }
+  .gm-find ul { position: absolute; top: 2.6rem; left: 0; right: 0; list-style: none; margin: 0; padding: 0.3rem; background: rgba(12,10,26,0.97); border: 1px solid rgba(180,160,255,0.3); border-radius: 8px; z-index: 3; }
+  .gm-find li button { width: 100%; text-align: left; background: none; border: 0; color: inherit; padding: 0.4rem 0.5rem; border-radius: 6px; display: flex; flex-direction: column; cursor: pointer; }
+  .gm-find li button:hover { background: rgba(180,160,255,0.15); }
+  .gm-find li button span { font-size: 0.78rem; opacity: 0.7; }
+  .gm-find li.none { padding: 0.4rem 0.5rem; opacity: 0.7; font-size: 0.85rem; }
+  .gm-btns { display: flex; gap: 0.3rem; }
+  .gm-btns button, .gm-jump button { background: rgba(12,10,26,0.9); color: inherit; border: 1px solid rgba(180,160,255,0.35); border-radius: 8px; cursor: pointer; }
+  .gm-btns button { width: 2.2rem; height: 2.2rem; font-size: 1.1rem; }
+  .gm-jump { position: absolute; bottom: 0.7rem; left: 0.7rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .gm-jump button { padding: 0.35rem 0.7rem; font-size: 0.82rem; border-color: var(--c); color: var(--c); }
+  .gm-hover { position: absolute; pointer-events: none; background: rgba(12,10,26,0.92); border: 1px solid rgba(180,160,255,0.3); padding: 0.25rem 0.5rem; border-radius: 6px; font-size: 0.8rem; white-space: nowrap; }
+  .gm-panel { border: 1px solid rgba(180,160,255,0.25); border-radius: 14px; padding: 1rem; background: rgba(14,12,30,0.6); max-height: min(78vh, 820px); overflow: auto; }
+  .gm-panel h2 { margin: 0.1rem 0 0.4rem; font-size: 1.3rem; }
+  .gm-panel h3 { font-size: 0.95rem; margin: 1rem 0 0.3rem; }
+  .gm-panel .kicker { margin: 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.7; }
+  .gm-panel .code { font-family: ui-monospace, monospace; font-size: 1.3rem; letter-spacing: 0.08em; color: #f2cd6a; margin: 0.2rem 0; }
+  .gm-panel .legend, .gm-panel .types { list-style: none; padding: 0; margin: 0; font-size: 0.85rem; }
+  .gm-panel .legend li, .gm-panel .types li { padding: 0.15rem 0; }
+  .gm-panel .legend b, .gm-panel .types b { display: inline-block; min-width: 3.6rem; color: #c9b8ff; font-family: ui-monospace, monospace; }
+  .gm-panel .star { display: flex; align-items: center; gap: 0.45rem; margin: 0.2rem 0; }
+  .gm-panel .star .dot { width: 0.8rem; height: 0.8rem; border-radius: 50%; box-shadow: 0 0 8px currentColor; }
+  .gm-panel .meta { font-size: 0.85rem; opacity: 0.7; margin: 0 0 0.6rem; }
+  .gm-panel .planets { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.7rem; }
+  .gm-panel .planet { border: 1px solid rgba(180,160,255,0.2); border-left: 3px solid #8a83b8; border-radius: 10px; padding: 0.6rem 0.75rem; background: rgba(255,255,255,0.02); }
+  .gm-panel .planet.st-colony { border-left-color: #7fe0c8; }
+  .gm-panel .planet.st-capital { border-left-color: #f2cd6a; }
+  .gm-panel .planet.st-outpost { border-left-color: #8ab4ff; }
+  .gm-panel .planet.st-abandoned { border-left-color: #b07a6a; }
+  .gm-panel .planet.st-protected { border-left-color: #ff8ab0; }
+  .gm-panel .planet h3 { margin: 0; display: flex; gap: 0.5rem; align-items: baseline; font-size: 1rem; }
+  .gm-panel .planet .ord { font-size: 0.75rem; opacity: 0.6; }
+  .gm-panel .planet .tag { margin: 0.15rem 0 0.4rem; font-size: 0.82rem; color: #c9b8ff; }
+  .gm-panel .planet dl { display: grid; grid-template-columns: auto 1fr; gap: 0.1rem 0.7rem; margin: 0; font-size: 0.82rem; }
+  .gm-panel .planet dt { opacity: 0.65; }
+  .gm-panel .planet dd { margin: 0; }
+  .gm-panel .planet .about { margin: 0.45rem 0; font-size: 0.88rem; }
+  .gm-panel .planet .copy { font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: 6px; border: 1px solid rgba(180,160,255,0.35); background: none; color: inherit; cursor: pointer; }
+  @media (max-width: 900px) {
+    .gm-shell { grid-template-columns: 1fr; }
+    .gm-stage { height: 62vh; }
+    .gm-panel { max-height: none; }
+  }
+</style>
