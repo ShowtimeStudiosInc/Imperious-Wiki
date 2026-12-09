@@ -83,7 +83,7 @@ ruling:
       servants: 5
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 58
+    score: 57
     previous: 58
     votes: 29407
     groups:
@@ -132,7 +132,7 @@ regents:
       servants: -1.4
   - slug: tethys
     score: 61
-    previous: 50
+    previous: 52
     votes: 2076
     groups:
       workers: 1.7
@@ -388,6 +388,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-09'
+    who: nightshade-violet
+    change: -1
+    kind: small
+    text: Gems in District 1 have started covering their windows. They say they're tired of being watched.
   - date: '2026-12-09'
     who: bi-colored-kandy
     change: -1
