@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-09'
-unrest: 37
+unrest: 38
 issue:
   text: The Outer Colonies Are Dark
   date: '2026-12-06'
@@ -38,7 +38,11 @@ crises:
       - reform
     opened: '2026-11-30'
     weeks: 1
-stories: []
+stories:
+  - id: work-hearing
+    who: bi-colored-kandy
+    story:
+      - A group of gems filed a formal complaint against Kandy's court over their work hours.
 deity:
   - slug: alpha-black
     score: 45
@@ -89,28 +93,28 @@ ruling:
       servants: 1.9
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 64
+    score: 63
     previous: 58
     votes: 32822
     groups:
-      workers: 0.6
-      soldiers: 0.6
-      aristocrats: -4.4
-      servants: 2.6
+      workers: 1.1
+      soldiers: -0.9
+      aristocrats: -3.9
+      servants: 3.1
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 71
+    score: 70
     previous: 69
     votes: 29973
     groups:
-      workers: 0.2
-      soldiers: 1.2
-      aristocrats: -1.8
-      servants: 0.2
+      workers: 1.5
+      soldiers: 0.5
+      aristocrats: -2.5
+      servants: -0.5
 regents:
   - slug: antton
     score: 59
-    previous: 67
+    previous: 65
     votes: 11495
     groups:
       workers: 2.6
@@ -150,7 +154,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.9
-      soldiers: 5.2
+      soldiers: 5
       aristocrats: 1.9
       servants: -3.1
   - slug: law
@@ -164,7 +168,7 @@ regents:
       servants: -4.9
   - slug: ordr
     score: 63
-    previous: 58
+    previous: 59
     votes: 5061
     groups:
       workers: 2.8
@@ -384,6 +388,16 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-09'
+    who: bi-colored-kandy
+    change: -1
+    kind: arc
+    text: A group of gems filed a formal complaint against Kandy's court over their work hours.
+  - date: '2026-12-09'
+    who: maroon-red
+    change: -1
+    kind: small
+    text: Maroon's troops ran training drills next to a mining colony. The miners say the noise went on for days.
   - date: '2026-12-09'
     who: theta-gold
     change: -1
