@@ -69,8 +69,8 @@ deity:
       servants: -4.6
 ruling:
   - slug: saturn-light
-    score: 80
-    previous: 80
+    score: 79
+    previous: 78
     votes: 37982
     groups:
       workers: -2.1
@@ -150,7 +150,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.9
-      soldiers: 5.5
+      soldiers: 5.4
       aristocrats: 1.9
       servants: -3.1
   - slug: law
@@ -384,6 +384,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-08'
+    who: saturn-light
+    change: -1
+    kind: small
+    text: A report from Saturn's court had the wrong numbers in it. The fix came out quickly, but the first version spread further.
   - date: '2026-12-08'
     who: reina
     change: -2
@@ -1414,63 +1419,3 @@ log:
     change: 1
     kind: small
     text: A lost gem in District 1 says one of Nightshade's watching eyes led her guards right to her.
-  - date: '2026-11-25'
-    who: florentino
-    change: -2
-    kind: small
-    text: Someone dug up a promise Florentino made a long time ago and never kept. It's being passed around again.
-  - date: '2026-11-25'
-    who: antton
-    change: -1
-    kind: small
-    text: A parody song about Antton is going around the colonies. It isn't kind, but it is catchy.
-  - date: '2026-11-25'
-    who: epsilon-blue
-    change: 1
-    kind: small
-    text: A gem who testified in Epsilon's courtroom says she felt heard for the first time in her life.
-  - date: '2026-11-25'
-    who: saturn-light
-    change: -1
-    kind: small
-    text: Warp pads in Saturn's territory ran hours behind all day. Most gems blamed the court, fair or not.
-  - date: '2026-11-25'
-    who: florentino
-    change: -1
-    kind: small
-    text: Florentino told an Aristocrat to her face that she was lying to herself. Her friends are not happy about it.
-  - date: '2026-11-25'
-    who: bi-colored-kandy
-    change: -1
-    kind: small
-    text: Kandy called An Andesine by the wrong name at a public event. The clip has been shared all week.
-  - date: '2026-11-25'
-    who: nightshade-violet
-    change: 2
-    kind: small
-    text: Nightshade visited a kindergarten and spent time with the newest gems. The staff there are still talking about it.
-  - date: '2026-11-25'
-    who: saturn-light
-    change: -1
-    kind: small
-    text: A fight broke out in the line outside Club Imperious. Gems blame the club for letting it get that crowded.
-  - date: '2026-11-25'
-    who: reina
-    change: 2
-    kind: small
-    text: A mobile game Reina was seen playing shot to the top of the Holovision charts overnight.
-  - date: '2026-11-25'
-    who: florentino
-    change: -1
-    kind: small
-    text: Florentino ran into a market stall at full speed. He apologized and paid for it, but the stall owner is still annoyed.
-  - date: '2026-11-25'
-    who: theta-gold
-    change: -1
-    kind: small
-    text: A defective gem from one of Theta's kindergartens was turned away from his court. Others saw it happen.
-  - date: '2026-11-25'
-    who: ordr
-    change: 1
-    kind: small
-    text: Ordr reorganized Court Theta's public records. For the first time, gems can actually find what they're looking for.

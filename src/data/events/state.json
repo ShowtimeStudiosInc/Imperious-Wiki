@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "misquoted-numbers",
    "petition-rumor",
    "wrong-name",
    "alpha-empty-seat",
@@ -20,8 +21,7 @@
    "holo-interview-bad",
    "epsilon-long-line",
    "game-show-mention",
-   "hallway-argument",
-   "dante-rumor"
+   "hallway-argument"
   ],
   "big": [
    "regent-parade",
@@ -34,28 +34,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796158910886,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 75,
-    "theta-gold": 51,
-    "saturn-light": 80,
-    "nightshade-violet": 58,
-    "maroon-red": 58,
-    "bi-colored-kandy": 70,
-    "antton": 67,
-    "florentino": 72,
-    "tethys": 48,
-    "reina": 61,
-    "magda": 66,
-    "law": 59,
-    "ordr": 58,
-    "cece": 56,
-    "cotton": 53,
-    "dante": 42
-   }
-  },
   {
    "t": 1796166110886,
    "scores": {
@@ -1815,6 +1793,28 @@
     "cotton": 50,
     "dante": 46
    }
+  },
+  {
+   "t": 1796776813755,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 67,
+    "theta-gold": 55,
+    "saturn-light": 79,
+    "nightshade-violet": 58,
+    "maroon-red": 64,
+    "bi-colored-kandy": 71,
+    "antton": 59,
+    "florentino": 73,
+    "tethys": 62,
+    "reina": 60,
+    "magda": 72,
+    "law": 69,
+    "ordr": 63,
+    "cece": 55,
+    "cotton": 50,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1796557407652,
@@ -1841,7 +1841,7 @@
   "tv:spectator-cut/2026-12-07-the-trial-of-silver-grey-diamond",
   "tv:spectator-cut/2026-12-07-the-trial-of-lucius"
  ],
- "lastRun": 1796769609223,
+ "lastRun": 1796776813755,
  "unrestLevel": "Uneasy",
  "reforms": {
   "saturn-light": {
@@ -1984,7 +1984,8 @@
    "crowd-fight-poorly": 1796510273303,
    "hallway-argument": 1796625547092,
    "saturn-healer": 1796675214411,
-   "statue-vandal": 1796731985985
+   "statue-vandal": 1796731985985,
+   "misquoted-numbers": 1796776813755
   },
   "tethys": {
    "tethys-library": 1796176263010,
