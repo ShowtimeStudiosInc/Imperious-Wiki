@@ -63,8 +63,8 @@ deity:
       aristocrats: -2.6
       servants: 2.4
   - slug: theta-gold
-    score: 54
-    previous: 51
+    score: 52
+    previous: 53
     votes: 45690
     groups:
       workers: 2.1
@@ -388,6 +388,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-09'
+    who: theta-gold
+    change: -2
+    kind: small
+    text: After a dust storm hit a colony, it took Theta's court three days to send anyone. Gems there remember.
   - date: '2026-12-09'
     who: law
     change: -1
