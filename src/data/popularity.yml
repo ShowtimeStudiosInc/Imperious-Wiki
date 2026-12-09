@@ -158,7 +158,7 @@ regents:
       aristocrats: 1.9
       servants: -3.1
   - slug: law
-    score: 69
+    score: 68
     previous: 59
     votes: 6347
     groups:
@@ -177,7 +177,7 @@ regents:
       servants: -1.2
   - slug: cece
     score: 55
-    previous: 56
+    previous: 55
     votes: 3283
     groups:
       workers: 1.8
@@ -388,6 +388,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-09'
+    who: law
+    change: -1
+    kind: small
+    text: Gems who have dealt with Law say he is hard to please and harder to argue with. Not everyone means it as a compliment.
   - date: '2026-12-09'
     who: ordr
     change: -1
