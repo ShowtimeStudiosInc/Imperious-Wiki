@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "theta-hours",
    "tethys-lies",
    "misquoted-numbers",
    "petition-rumor",
@@ -20,8 +21,7 @@
    "reina-drink",
    "empty-open-day",
    "holo-interview-bad",
-   "epsilon-long-line",
-   "game-show-mention"
+   "epsilon-long-line"
   ],
   "big": [
    "regent-parade",
@@ -34,50 +34,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796176263010,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 75,
-    "theta-gold": 51,
-    "saturn-light": 78,
-    "nightshade-violet": 58,
-    "maroon-red": 58,
-    "bi-colored-kandy": 70,
-    "antton": 67,
-    "florentino": 72,
-    "tethys": 50,
-    "reina": 61,
-    "magda": 66,
-    "law": 59,
-    "ordr": 58,
-    "cece": 56,
-    "cotton": 53,
-    "dante": 42
-   }
-  },
-  {
-   "t": 1796183463010,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 75,
-    "theta-gold": 51,
-    "saturn-light": 78,
-    "nightshade-violet": 58,
-    "maroon-red": 58,
-    "bi-colored-kandy": 69,
-    "antton": 67,
-    "florentino": 72,
-    "tethys": 50,
-    "reina": 61,
-    "magda": 66,
-    "law": 59,
-    "ordr": 58,
-    "cece": 56,
-    "cotton": 53,
-    "dante": 42
-   }
-  },
   {
    "t": 1796190663010,
    "scores": {
@@ -1815,6 +1771,28 @@
     "cotton": 50,
     "dante": 46
    }
+  },
+  {
+   "t": 1796796289989,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 67,
+    "theta-gold": 54,
+    "saturn-light": 79,
+    "nightshade-violet": 58,
+    "maroon-red": 64,
+    "bi-colored-kandy": 71,
+    "antton": 59,
+    "florentino": 73,
+    "tethys": 61,
+    "reina": 60,
+    "magda": 72,
+    "law": 69,
+    "ordr": 63,
+    "cece": 55,
+    "cotton": 50,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1796557407652,
@@ -1841,7 +1819,7 @@
   "tv:spectator-cut/2026-12-07-the-trial-of-silver-grey-diamond",
   "tv:spectator-cut/2026-12-07-the-trial-of-lucius"
  ],
- "lastRun": 1796784020408,
+ "lastRun": 1796796289989,
  "unrestLevel": "Uneasy",
  "reforms": {
   "saturn-light": {
@@ -1969,7 +1947,7 @@
    "gift-returned": 1796234157466,
    "misquoted-numbers": 1796277357466,
    "sports-day": 1796746401233,
-   "theta-hours": 1796596714578,
+   "theta-hours": 1796796289989,
    "warp-pad-chat": 1796363817935,
    "theta-numbers": 1796371024058,
    "statue-vandal": 1796439432590

@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-08'
+updated: '2026-12-09'
 unrest: 37
 issue:
   text: The Outer Colonies Are Dark
@@ -59,14 +59,14 @@ deity:
       aristocrats: -2.6
       servants: 2.4
   - slug: theta-gold
-    score: 55
-    previous: 51
+    score: 54
+    previous: 52
     votes: 45690
     groups:
-      workers: 3.4
-      soldiers: -1.8
-      aristocrats: 0.9
-      servants: -4.6
+      workers: 2.1
+      soldiers: -1.1
+      aristocrats: 1.6
+      servants: -3.9
 ruling:
   - slug: saturn-light
     score: 79
@@ -100,7 +100,7 @@ ruling:
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 71
-    previous: 70
+    previous: 69
     votes: 29973
     groups:
       workers: 0.2
@@ -150,7 +150,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.9
-      soldiers: 5.3
+      soldiers: 5.2
       aristocrats: 1.9
       servants: -3.1
   - slug: law
@@ -384,6 +384,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-09'
+    who: theta-gold
+    change: -1
+    kind: small
+    text: A new schedule from Theta's court means longer work hours at Solstice Kindergarten.
   - date: '2026-12-08'
     who: tethys
     change: -1
