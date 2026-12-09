@@ -127,8 +127,8 @@ regents:
       aristocrats: 2.6
       servants: -1.4
   - slug: tethys
-    score: 62
-    previous: 48
+    score: 61
+    previous: 50
     votes: 2076
     groups:
       workers: 1.7
@@ -150,7 +150,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.9
-      soldiers: 5.4
+      soldiers: 5.3
       aristocrats: 1.9
       servants: -3.1
   - slug: law
@@ -384,6 +384,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-08'
+    who: tethys
+    change: -1
+    kind: small
+    text: Gems at court say Tethys can tell when they're lying. Some find that comforting. Others find it creepy.
   - date: '2026-12-08'
     who: saturn-light
     change: -1
