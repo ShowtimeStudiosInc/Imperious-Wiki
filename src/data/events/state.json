@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "crowd-fight-poorly",
    "fast-reply",
    "parody-song",
    "skipped-appearance",
@@ -20,8 +21,7 @@
    "petition-rumor",
    "wrong-name",
    "alpha-empty-seat",
-   "sports-day",
-   "epsilon-sees-through"
+   "sports-day"
   ],
   "big": [
    "regent-parade",
@@ -34,28 +34,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796291757466,
-   "scores": {
-    "alpha-black": 48,
-    "epsilon-blue": 75,
-    "theta-gold": 53,
-    "saturn-light": 77,
-    "nightshade-violet": 58,
-    "maroon-red": 58,
-    "bi-colored-kandy": 71,
-    "antton": 65,
-    "florentino": 70,
-    "tethys": 54,
-    "reina": 61,
-    "magda": 66,
-    "law": 59,
-    "ordr": 59,
-    "cece": 55,
-    "cotton": 53,
-    "dante": 43
-   }
-  },
   {
    "t": 1796298957466,
    "scores": {
@@ -1771,6 +1749,28 @@
     "cotton": 50,
     "dante": 46
    }
+  },
+  {
+   "t": 1796908529252,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 64,
+    "theta-gold": 52,
+    "saturn-light": 77,
+    "nightshade-violet": 57,
+    "maroon-red": 63,
+    "bi-colored-kandy": 70,
+    "antton": 60,
+    "florentino": 72,
+    "tethys": 59,
+    "reina": 60,
+    "magda": 71,
+    "law": 69,
+    "ordr": 62,
+    "cece": 55,
+    "cotton": 50,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1796816139938,
@@ -1800,7 +1800,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1796901327511,
+ "lastRun": 1796908529252,
  "unrestLevel": "Uneasy",
  "reforms": {
   "saturn-light": {
@@ -1958,7 +1958,8 @@
    "song": 1796270157466,
    "tethys-report": 1796320577373,
    "fast-reply": 1796400035436,
-   "tethys-lies": 1796784020408
+   "tethys-lies": 1796784020408,
+   "crowd-fight-poorly": 1796908529252
   },
   "bi-colored-kandy": {
    "missed-storm": 1796183463010,

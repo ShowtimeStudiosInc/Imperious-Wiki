@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-10'
-unrest: 38
+unrest: 39
 issue:
   text: The Outer Colonies Are Dark
   date: '2026-12-06'
@@ -84,7 +84,7 @@ ruling:
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 57
-    previous: 58
+    previous: 56
     votes: 29407
     groups:
       workers: -3.1
@@ -114,7 +114,7 @@ ruling:
 regents:
   - slug: antton
     score: 60
-    previous: 65
+    previous: 63
     votes: 11495
     groups:
       workers: 2.6
@@ -131,14 +131,14 @@ regents:
       aristocrats: 2.6
       servants: -1.4
   - slug: tethys
-    score: 61
+    score: 59
     previous: 54
     votes: 2076
     groups:
-      workers: 1.7
-      soldiers: 4.7
-      aristocrats: -3.3
-      servants: -4.9
+      workers: 2.1
+      soldiers: 3.1
+      aristocrats: -2.9
+      servants: -4.5
   - slug: reina
     score: 60
     previous: 61
@@ -389,8 +389,13 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2026-12-10'
+    who: tethys
+    change: -2
+    kind: small
+    text: A fight broke out at an event in Tethys's name, and two gems were poofed before the guards stepped in.
+  - date: '2026-12-10'
     who: antton
-    change: +1
+    change: 1
     kind: small
     text: Gems say Antton's office has been answering messages the same day. Nobody is sure what changed.
   - date: '2026-12-10'
