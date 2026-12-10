@@ -63,14 +63,14 @@ deity:
       aristocrats: -2.6
       servants: 2.4
   - slug: theta-gold
-    score: 52
+    score: 53
     previous: 53
     votes: 45690
     groups:
-      workers: 2.1
-      soldiers: -1.1
-      aristocrats: 1.6
-      servants: -3.9
+      workers: 3.4
+      soldiers: -1.8
+      aristocrats: 0.9
+      servants: -4.6
 ruling:
   - slug: saturn-light
     score: 77
@@ -114,7 +114,7 @@ ruling:
 regents:
   - slug: antton
     score: 60
-    previous: 63
+    previous: 61
     votes: 11495
     groups:
       workers: 2.6
@@ -388,6 +388,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-10'
+    who: theta-gold
+    change: +1
+    kind: small
+    text: After a dust storm hit a colony, Theta's court had crews there before the storm had even finished.
   - date: '2026-12-10'
     who: tethys
     change: -2
