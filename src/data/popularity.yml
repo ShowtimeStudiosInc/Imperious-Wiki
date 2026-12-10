@@ -113,7 +113,7 @@ ruling:
       servants: -0.5
 regents:
   - slug: antton
-    score: 60
+    score: 59
     previous: 61
     votes: 11495
     groups:
@@ -168,7 +168,7 @@ regents:
       servants: -4.9
   - slug: ordr
     score: 62
-    previous: 59
+    previous: 60
     votes: 5061
     groups:
       workers: 2.8
@@ -389,8 +389,13 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2026-12-10'
+    who: antton
+    change: -1
+    kind: small
+    text: A contestant says she was tricked into signing something on Antton's show. Antton says that's the fun part.
+  - date: '2026-12-10'
     who: theta-gold
-    change: +1
+    change: 1
     kind: small
     text: After a dust storm hit a colony, Theta's court had crews there before the storm had even finished.
   - date: '2026-12-10'
