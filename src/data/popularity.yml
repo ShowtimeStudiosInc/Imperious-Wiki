@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-09'
+updated: '2026-12-10'
 unrest: 38
 issue:
   text: The Outer Colonies Are Dark
@@ -73,7 +73,7 @@ deity:
       servants: -3.9
 ruling:
   - slug: saturn-light
-    score: 79
+    score: 77
     previous: 77
     votes: 37982
     groups:
@@ -132,7 +132,7 @@ regents:
       servants: -1.4
   - slug: tethys
     score: 61
-    previous: 52
+    previous: 54
     votes: 2076
     groups:
       workers: 1.7
@@ -195,7 +195,7 @@ regents:
       servants: 1.8
   - slug: dante
     score: 46
-    previous: 42
+    previous: 43
     votes: 1000
     groups:
       workers: -0.5
@@ -388,9 +388,14 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-10'
+    who: saturn-light
+    change: -2
+    kind: small
+    text: A fight broke out in the line outside Club Imperious. Gems blame the club for letting it get that crowded.
   - date: '2026-12-09'
     who: law
-    change: +1
+    change: 1
     kind: small
     text: Law ruled against one of his own court's gems in a dispute. Gems were surprised he didn't take her side.
   - date: '2026-12-09'

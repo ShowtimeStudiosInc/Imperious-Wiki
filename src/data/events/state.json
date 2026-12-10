@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "club-line",
    "law-fair",
    "epsilon-strict-sentence",
    "worst-dressed",
@@ -20,8 +21,7 @@
    "epsilon-sees-through",
    "statue-vandal",
    "old-promise-kept",
-   "song",
-   "crowd-fight-poorly"
+   "song"
   ],
   "big": [
    "regent-parade",
@@ -34,50 +34,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796255757466,
-   "scores": {
-    "alpha-black": 48,
-    "epsilon-blue": 75,
-    "theta-gold": 53,
-    "saturn-light": 77,
-    "nightshade-violet": 58,
-    "maroon-red": 58,
-    "bi-colored-kandy": 71,
-    "antton": 65,
-    "florentino": 72,
-    "tethys": 52,
-    "reina": 61,
-    "magda": 66,
-    "law": 59,
-    "ordr": 59,
-    "cece": 55,
-    "cotton": 53,
-    "dante": 42
-   }
-  },
-  {
-   "t": 1796262957466,
-   "scores": {
-    "alpha-black": 48,
-    "epsilon-blue": 75,
-    "theta-gold": 53,
-    "saturn-light": 77,
-    "nightshade-violet": 58,
-    "maroon-red": 58,
-    "bi-colored-kandy": 71,
-    "antton": 65,
-    "florentino": 72,
-    "tethys": 52,
-    "reina": 61,
-    "magda": 66,
-    "law": 59,
-    "ordr": 59,
-    "cece": 55,
-    "cotton": 53,
-    "dante": 43
-   }
-  },
   {
    "t": 1796270157466,
    "scores": {
@@ -1793,6 +1749,28 @@
     "cotton": 50,
     "dante": 46
    }
+  },
+  {
+   "t": 1796879712037,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 66,
+    "theta-gold": 52,
+    "saturn-light": 77,
+    "nightshade-violet": 57,
+    "maroon-red": 63,
+    "bi-colored-kandy": 70,
+    "antton": 59,
+    "florentino": 73,
+    "tethys": 61,
+    "reina": 60,
+    "magda": 71,
+    "law": 69,
+    "ordr": 62,
+    "cece": 55,
+    "cotton": 50,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1796816139938,
@@ -1822,7 +1800,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1796866587330,
+ "lastRun": 1796879712037,
  "unrestLevel": "Uneasy",
  "reforms": {
   "saturn-light": {
@@ -1969,7 +1947,8 @@
    "hallway-argument": 1796625547092,
    "saturn-healer": 1796675214411,
    "statue-vandal": 1796731985985,
-   "misquoted-numbers": 1796776813755
+   "misquoted-numbers": 1796776813755,
+   "club-line": 1796879712037
   },
   "tethys": {
    "tethys-library": 1796176263010,
