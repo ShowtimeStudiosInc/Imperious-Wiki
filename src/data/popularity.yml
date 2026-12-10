@@ -103,14 +103,14 @@ ruling:
       servants: 3.1
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 70
+    score: 72
     previous: 71
     votes: 29973
     groups:
-      workers: 1.5
-      soldiers: 0.5
-      aristocrats: -2.5
-      servants: -0.5
+      workers: 2.8
+      soldiers: -0.2
+      aristocrats: -3.2
+      servants: -1.2
 regents:
   - slug: antton
     score: 59
@@ -132,7 +132,7 @@ regents:
       servants: -1.4
   - slug: tethys
     score: 59
-    previous: 54
+    previous: 56
     votes: 2076
     groups:
       workers: 2.1
@@ -388,6 +388,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-10'
+    who: bi-colored-kandy
+    change: +2
+    kind: small
+    text: Kandy's dig team uncovered carvings on the wall of an old, abandoned kindergarten. Gems are trading guesses about what they mean.
   - date: '2026-12-10'
     who: antton
     change: -1
