@@ -113,7 +113,7 @@ ruling:
       servants: -0.5
 regents:
   - slug: antton
-    score: 59
+    score: 60
     previous: 65
     votes: 11495
     groups:
@@ -123,7 +123,7 @@ regents:
       servants: -4.5
   - slug: florentino
     score: 72
-    previous: 72
+    previous: 70
     votes: 11511
     groups:
       workers: -0.4
@@ -388,6 +388,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-10'
+    who: antton
+    change: +1
+    kind: small
+    text: Gems say Antton's office has been answering messages the same day. Nobody is sure what changed.
   - date: '2026-12-10'
     who: florentino
     change: -1
