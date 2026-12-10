@@ -46,7 +46,7 @@ stories:
 deity:
   - slug: alpha-black
     score: 45
-    previous: 47
+    previous: 48
     votes: 48243
     groups:
       workers: 5
@@ -158,7 +158,7 @@ regents:
       aristocrats: 1.9
       servants: -3.1
   - slug: law
-    score: 68
+    score: 69
     previous: 59
     votes: 6347
     groups:
@@ -388,6 +388,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-09'
+    who: law
+    change: +1
+    kind: small
+    text: Law ruled against one of his own court's gems in a dispute. Gems were surprised he didn't take her side.
   - date: '2026-12-09'
     who: epsilon-blue
     change: -1
@@ -1423,53 +1428,3 @@ log:
     change: 1
     kind: small
     text: Kandy's labs ran out of coffee for a whole day. District 3 is calling it the worst day of the year.
-  - date: '2026-11-26'
-    who: theta-gold
-    change: -5
-    kind: medium
-    text: A whole batch from one of Theta's kindergartens came out off-color. The court is looking into what went wrong.
-  - date: '2026-11-26'
-    who: nightshade-violet
-    change: 1
-    kind: small
-    text: Every report Court Nightshade owed this month was handed in early. Again.
-  - date: '2026-11-26'
-    who: florentino
-    change: 1
-    kind: small
-    text: Florentino raced a delivery crew across District 4 for fun and lost. He paid for their whole night out.
-  - date: '2026-11-26'
-    who: tethys
-    change: -1
-    kind: small
-    text: Gems at court say Tethys can tell when they're lying. Some find that comforting. Others find it creepy.
-  - date: '2026-11-26'
-    who: theta-gold
-    change: -1
-    kind: small
-    text: A fight broke out at an event in Theta's name, and two gems were poofed before the guards stepped in.
-  - date: '2026-11-26'
-    who: bi-colored-kandy
-    change: -1
-    kind: small
-    text: Gems living near Kandy's labs in District 3 say the noise hasn't stopped in four days.
-  - date: '2026-11-26'
-    who: theta-gold
-    change: -1
-    kind: small
-    text: Someone painted over the face of a statue of Theta in a colony square. It was cleaned off by morning.
-  - date: '2026-11-26'
-    who: alpha-black
-    change: 1
-    kind: small
-    text: Someone claims to have seen Alpha Black in District 0 late at night. Half the gems who hear it don't believe it.
-  - date: '2026-11-26'
-    who: ordr
-    change: 2
-    kind: small
-    text: A Holovision segment ranked the best-dressed rulers in the Gempire. Ordr came in first.
-  - date: '2026-11-26'
-    who: nightshade-violet
-    change: 1
-    kind: small
-    text: A lost gem in District 1 says one of Nightshade's watching eyes led her guards right to her.
