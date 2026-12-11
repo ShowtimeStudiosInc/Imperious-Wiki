@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-10'
+updated: '2026-12-11'
 unrest: 39
 issue:
   text: The Outer Colonies Are Dark
@@ -43,6 +43,7 @@ stories:
     who: bi-colored-kandy
     story:
       - A group of gems filed a formal complaint against Kandy's court over their work hours.
+      - The complaint against Kandy's court went to the Kyanites for a hearing.
 deity:
   - slug: alpha-black
     score: 45
@@ -64,7 +65,7 @@ deity:
       servants: 2.4
   - slug: theta-gold
     score: 53
-    previous: 51
+    previous: 53
     votes: 45690
     groups:
       workers: 3.4
@@ -107,10 +108,10 @@ ruling:
     previous: 71
     votes: 29973
     groups:
-      workers: 1.5
-      soldiers: 0.5
-      aristocrats: -2.5
-      servants: -0.5
+      workers: 1.3
+      soldiers: 0.3
+      aristocrats: -1.7
+      servants: -0.7
 regents:
   - slug: antton
     score: 59
@@ -388,6 +389,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-11'
+    who: bi-colored-kandy
+    change: +0
+    kind: arc
+    text: The complaint against Kandy's court went to the Kyanites for a hearing.
   - date: '2026-12-10'
     who: bi-colored-kandy
     change: -1
