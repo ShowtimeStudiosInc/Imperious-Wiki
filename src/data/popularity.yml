@@ -74,14 +74,14 @@ deity:
       servants: -4.6
 ruling:
   - slug: saturn-light
-    score: 77
-    previous: 77
+    score: 76
+    previous: 76
     votes: 37982
     groups:
-      workers: -2.1
-      soldiers: -1
-      aristocrats: -0.0
-      servants: 5
+      workers: -1.6
+      soldiers: -2.5
+      aristocrats: 0.5
+      servants: 5.5
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 57
@@ -142,7 +142,7 @@ regents:
       servants: -4.5
   - slug: reina
     score: 61
-    previous: 59
+    previous: 58
     votes: 11090
     groups:
       workers: 1.3
@@ -389,6 +389,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-11'
+    who: saturn-light
+    change: -1
+    kind: small
+    text: A Cherry Quartz says she sent Saturn a gift months ago and never heard anything back.
   - date: '2026-12-11'
     who: bi-colored-kandy
     change: -1
