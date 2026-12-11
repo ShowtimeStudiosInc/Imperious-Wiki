@@ -1,0 +1,78 @@
+// Shared helpers for the Break Room: saving, gem art, daily seeds, and achievements.
+
+const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+export const gemImg = (slug: string) => `${BASE}/images/gemstones/${slug}.svg`;
+export const pageUrl = (path: string) => `${BASE}${path}`;
+
+export const store = {
+  get<T>(k: string, d: T): T { try { const v = localStorage.getItem('gx-' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k: string, v: unknown) { try { localStorage.setItem('gx-' + k, JSON.stringify(v)); } catch {} },
+};
+
+export const $ = (id: string) => document.getElementById(id)!;
+export const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+export const fmt = (n: number) => n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e4 ? (n / 1e3).toFixed(1) + 'K' : n >= 100 ? Math.floor(n).toLocaleString('en-US') : (Math.floor(n * 10) / 10).toString();
+
+/** Seeded random numbers, so a daily board or card is the same for everyone. */
+export function rng(seed: number) {
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+export function hash(s: string) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+/** Today's date in the Gempire's home time zone (US Eastern), as YYYY-MM-DD. */
+export function today() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+
+export async function copy(text: string, btn?: HTMLElement) {
+  try { await navigator.clipboard.writeText(text); if (btn) { const o = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => (btn.textContent = o), 1500); } } catch {}
+}
+
+// ---------- Achievements ----------
+export type Ach = { id: string; game: string; name: string; text: string };
+export const ACHIEVEMENTS: Ach[] = [
+  { id: 'sim-first', game: 'Kindergarten Simulator', name: 'First Light', text: 'Grow your first gem.' },
+  { id: 'sim-50', game: 'Kindergarten Simulator', name: 'Full Canyon', text: 'Have 50 gems working at once.' },
+  { id: 'sim-perfect', game: 'Kindergarten Simulator', name: 'Highly Praised', text: 'Grow a Perfect Cut.' },
+  { id: 'sim-sapphire', game: 'Kindergarten Simulator', name: 'Saw It Coming', text: 'Grow a Sapphire.' },
+  { id: 'sim-planet', game: 'Kindergarten Simulator', name: 'Moving On', text: 'Spend your first planet.' },
+  { id: 'sim-planet5', game: 'Kindergarten Simulator', name: 'Colonizer', text: 'Spend 5 planets.' },
+  { id: 'sim-million', game: 'Kindergarten Simulator', name: 'Essence Baron', text: 'Hold 1,000,000 Essence at once.' },
+  { id: 'sv-win', game: 'Kindergarten Survey', name: 'Site Cleared', text: 'Clear any survey.' },
+  { id: 'sv-big', game: 'Kindergarten Survey', name: 'Whole Planet', text: 'Clear a Whole Planet survey.' },
+  { id: 'sv-fast', game: 'Kindergarten Survey', name: 'Speed Surveyor', text: 'Clear a Canyon Wall in under 90 seconds.' },
+  { id: 'sv-daily', game: 'Kindergarten Survey', name: 'Daily Duty', text: 'Clear a Daily Survey.' },
+  { id: 'fu-agate', game: 'Fusion Ladder', name: 'Officer Material', text: 'Fuse an Agate.' },
+  { id: 'fu-sapphire', game: 'Fusion Ladder', name: 'Blue Blood', text: 'Fuse a Sapphire.' },
+  { id: 'fu-cz', game: 'Fusion Ladder', name: 'Grand Regent', text: 'Fuse a Cubic Zirconia.' },
+  { id: 'fu-diamond', game: 'Fusion Ladder', name: 'Diamond', text: 'Fuse a Diamond.' },
+  { id: 'mt-win', game: 'Facet Match', name: 'Sharp Eye', text: 'Clear a Facet Match board.' },
+  { id: 'mt-12', game: 'Facet Match', name: 'Perfect Recall', text: 'Clear a board in 12 moves or fewer.' },
+  { id: 'fd-fuse', game: 'Fusion Dance', name: 'In Sync', text: 'Finish a dance and fuse.' },
+  { id: 'fd-perfect', game: 'Fusion Dance', name: 'Ballroom Star', text: 'Finish a dance with 90% or better.' },
+  { id: 'fd-caught', game: 'Fusion Dance', name: 'Breach of Protocol', text: 'Get broken up by the court Agates.' },
+  { id: 'bk-60', game: 'Bubble Keeper', name: 'Night Watch', text: 'Last 60 seconds in the Mausoleum.' },
+  { id: 'bk-180', game: 'Bubble Keeper', name: 'Head Morganite', text: 'Last 3 minutes in the Mausoleum.' },
+  { id: 'qz-10', game: 'Name That Gem', name: 'Gem Scholar', text: 'Get 10 right in a row.' },
+  { id: 'qz-25', game: 'Name That Gem', name: 'Walking Archive', text: 'Get 25 right in a row.' },
+  { id: 'tr-draw', game: 'Court Tarot', name: 'Seen the Cards', text: 'Draw your first daily card.' },
+  { id: 'tr-7', game: 'Court Tarot', name: 'Regular', text: 'Draw cards on 7 different days.' },
+  { id: 'st-buy', game: 'Approval Stocks', name: 'Investor', text: 'Buy your first shares.' },
+  { id: 'st-up', game: 'Approval Stocks', name: 'In the Green', text: 'Get your total worth past 1,200 Chips.' },
+  { id: 'rr-win', game: 'Rogue Run', name: 'Signal Sent', text: 'Build the communicator and call for help.' },
+  { id: 'rr-lose', game: 'Rogue Run', name: 'Taken In', text: 'Get caught by the Maroon Outpost.' },
+  { id: 'rr-storm', game: 'Rogue Run', name: 'Bad Company', text: 'Join up with the S.T.O.R.M. recruiter.' },
+];
+let toastEl: HTMLElement | null = null;
+const listeners: Array<() => void> = [];
+export function onAch(fn: () => void) { listeners.push(fn); }
+export function unlocked(): Record<string, string> { return store.get<Record<string, string>>('ach', {}); }
+export function unlock(id: string) {
+  const got = unlocked();
+  if (got[id]) return;
+  const a = ACHIEVEMENTS.find((x) => x.id === id); if (!a) return;
+  got[id] = today(); store.set('ach', got);
+  if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'gx-toast'; document.body.append(toastEl); }
+  toastEl.innerHTML = `<span>Achievement</span><b>${esc(a.name)}</b><i>${esc(a.text)}</i>`;
+  toastEl.classList.add('on');
+  setTimeout(() => toastEl?.classList.remove('on'), 3500);
+  listeners.forEach((f) => f());
+}

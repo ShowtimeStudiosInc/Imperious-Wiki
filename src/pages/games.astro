@@ -4,8 +4,18 @@
  * Kindergarten Simulator (an idle game, saved in the browser), Kindergarten Survey (minesweeper),
  * Fusion Ladder (2048 with gems) and Facet Match (memory). Links: /games/#survey opens a tab.
  */
+import fs from 'node:fs';
 import Site from '../layouts/Site.astro';
-import { url } from '../lib/gems';
+import { url, getGems } from '../lib/gems';
+import { groups, trend, colorFor, updated } from '../lib/popularity';
+
+const seen = new Set<string>();
+const quizGems = (await getGems())
+  .sort((a, b) => (a.faction === 'gempire' ? -1 : 1) - (b.faction === 'gempire' ? -1 : 1))
+  .filter((g) => { const n = g.name.replace(/\s*\(.*\)$/, ''); if (seen.has(n) || g.kind === 'fusion') return false; seen.add(n); return true; })
+  .map((g) => ({ slug: g.slug, name: g.name.replace(/\s*\(.*\)$/, ''), art: fs.existsSync(`public/images/gemstones/${g.slug}.svg`), role: String((g as any).role ?? '').replace(/\s+/g, ' ').trim() }));
+const stockRows = groups.flatMap((gr) => gr.rows.map((r: any) => ({ slug: r.slug, name: r.short ?? r.name, score: r.score, change: r.change, trend: trend(r.slug, r.score).slice(-24), color: colorFor(r.slug), group: gr.title })));
+const gameData = JSON.stringify({ quizGems, stockRows, updated });
 ---
 <Site title="Break Room" description="Gempire games: run a Kindergarten, survey for corrupted nests, fuse gems up the ranks, and match facets.">
   <main class="gx">
@@ -19,6 +29,13 @@ import { url } from '../lib/gems';
         <button type="button" role="tab" data-tab="survey">Kindergarten Survey</button>
         <button type="button" role="tab" data-tab="fusion">Fusion Ladder</button>
         <button type="button" role="tab" data-tab="match">Facet Match</button>
+        <button type="button" role="tab" data-tab="dance">Fusion Dance</button>
+        <button type="button" role="tab" data-tab="bubble">Bubble Keeper</button>
+        <button type="button" role="tab" data-tab="quiz">Name That Gem</button>
+        <button type="button" role="tab" data-tab="tarot">Court Tarot</button>
+        <button type="button" role="tab" data-tab="stocks">Approval Stocks</button>
+        <button type="button" role="tab" data-tab="rogue">Rogue Run</button>
+        <button type="button" role="tab" data-tab="ach">Achievements <span id="ach-count"></span></button>
       </nav>
     </header>
 
@@ -59,6 +76,7 @@ import { url } from '../lib/gems';
           <option value="9,9,10">Small dig site</option>
           <option value="14,14,32" selected>Canyon wall</option>
           <option value="16,24,75">Whole planet</option>
+          <option value="daily">Daily Survey</option>
         </select>
         <button type="button" id="sv-new">New survey</button>
         <button type="button" id="sv-mode">Marking: off</button>
@@ -90,11 +108,68 @@ import { url } from '../lib/gems';
       <p class="hint">Find the matching gemstones. Each pair you find shows the Gem-Type's name.</p>
       <div class="mt-board" id="mt-board"></div>
     </section>
+
+    <!-- FUSION DANCE -->
+    <section class="gx-pane" data-pane="dance" hidden>
+      <div class="row"><button type="button" id="fd-start">Start the dance</button><span class="pill">Best <b id="fd-best">–</b></span></div>
+      <p class="hint" id="fd-info">A licensed pair takes the ballroom floor. Hit each step as it reaches the circles, with D F J K or by tapping the lanes. Land enough steps to get past the line on the sync meter by the end of the song and they fuse. Fall all the way out of step and the court Agates walk them off the floor.</p>
+      <canvas id="fd-canvas" class="gx-canvas tall"></canvas>
+    </section>
+
+    <!-- BUBBLE KEEPER -->
+    <section class="gx-pane" data-pane="bubble" hidden>
+      <div class="row"><button type="button" id="bk-start">Start the watch</button><span class="pill">Best <b id="bk-best">0s</b></span></div>
+      <p class="hint" id="bk-info">You are a Morganite on night watch at the Cosmic Mausoleum. Every bubble has a seal that wears down. Tap a bubble to reseal it before it pops. If one pops, the corrupted gem inside gets loose. Tap it three times to bubble it again. Three loose at once and your watch is over.</p>
+      <canvas id="bk-canvas" class="gx-canvas"></canvas>
+    </section>
+
+    <!-- NAME THAT GEM -->
+    <section class="gx-pane" data-pane="quiz" hidden>
+      <div class="row"><span class="pill">In a row <b id="qz-streak">0</b></span><span class="pill">Best <b id="qz-best">0</b></span></div>
+      <p class="hint">Every Gem-Type on the wiki is in here. Pick the right one from its gemstone, or from a line about its job.</p>
+      <div id="qz-box" class="qz-box"></div>
+    </section>
+
+    <!-- COURT TAROT -->
+    <section class="gx-pane" data-pane="tarot" hidden>
+      <p class="hint">Carolina's stall is open. Give a name, yours or your character's, and draw today's card. Everyone who gives the same name on the same day draws the same card.</p>
+      <div class="row"><input id="tr-name" type="text" placeholder="Your character's name" maxlength="40" /><button type="button" id="tr-draw">Draw today's card</button></div>
+      <div id="tr-card" class="tr-wrap"></div>
+    </section>
+
+    <!-- APPROVAL STOCKS -->
+    <section class="gx-pane" data-pane="stocks" hidden>
+      <p class="hint">Buy and sell play-money shares in the Diamonds and Grand Regents. A share costs their current Approval Rating, which moves on its own every couple of hours with the world events. Buy low, sell high. <button type="button" class="link" id="st-reset">Start over</button></p>
+      <div id="st-wallet" class="st-wallet"></div>
+      <div id="st-list" class="st-list"></div>
+    </section>
+
+    <!-- ROGUE RUN -->
+    <section class="gx-pane" data-pane="rogue" hidden>
+      <p class="hint">A new Rogue at the settlement out in the Wilds. Cole needs 8 parts to build a communicator and call the Frontier. Find them in 14 days without freezing, and without the Maroon Outpost noticing you. This is just a game, not part of the story.</p>
+      <div id="rr-stats" class="rr-stats"></div>
+      <div id="rr-box" class="rr-box card"></div>
+      <ol id="rr-log" class="log rr-log"></ol>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section class="gx-pane" data-pane="ach" hidden>
+      <p class="hint">Every achievement across the Break Room. They're saved in this browser.</p>
+      <div id="ach-list" class="ach-list"></div>
+    </section>
   </main>
+  <script type="application/json" id="gx-data" set:html={gameData}></script>
 </Site>
 
 <script>
   import { buildSystems, planetsOf } from '../lib/galaxy';
+  import { ACHIEVEMENTS, unlock, unlocked, onAch, today, hash, rng as seeded, copy } from '../scripts/games/common';
+  import { initTarot } from '../scripts/games/tarot';
+  import { initQuiz } from '../scripts/games/quiz';
+  import { initDance } from '../scripts/games/dance';
+  import { initBubble } from '../scripts/games/bubble';
+  import { initStocks } from '../scripts/games/stocks';
+  import { initRogue } from '../scripts/games/rogue';
 
   const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
   const gemImg = (slug: string) => `${BASE}/images/gemstones/${slug}.svg`;
@@ -178,6 +253,7 @@ import { url } from '../lib/gems';
     else if (q < 0.11) { c.defective++; note = ' Defective, but still willing to work.'; }
     else if (q < 0.21) { c.off++; note = ' Off-color, which is fine.'; }
     if (note || gem.tier >= 3 || c.n === 1) log(`A ${gem.name} came out of the wall.${note}`);
+    unlock('sim-first'); if (note.includes('Perfect')) unlock('sim-perfect'); if (gem.slug === 'sapphire') unlock('sim-sapphire'); if (totalGems() >= 50) unlock('sim-50');
     sim.soil = Math.max(0, sim.soil - (1.2 + gem.tier * 0.6));
     if (sim.soil === 0) log(`${sim.planet.name}'s soil is used up. Time to move to a new planet.`);
   }
@@ -203,6 +279,7 @@ import { url } from '../lib/gems';
 
   function tick(dt: number) {
     sim.essence += rate() * dt; sim.planetEssence += rate() * dt;
+    if (sim.essence >= 1e6) unlock('sim-million');
     while (sim.progress.length < sim.injectors) sim.progress.push(0);
     if (sim.soil > 0) {
       for (let i = 0; i < sim.progress.length; i++) {
@@ -247,6 +324,7 @@ import { url } from '../lib/gems';
     const old = sim.planet.name;
     sim = newSim(favor, done, next);
     sim.essence = 10 + favor * 5;
+    unlock('sim-planet'); if (done >= 5) unlock('sim-planet5');
     log(`You left ${old} behind and earned ${earned} Court Favor. Your new site is ${next.name} ${next.code}, in ${next.where}. It's on the Galaxy Map.`);
     renderSim(true);
   }
@@ -311,14 +389,15 @@ import { url } from '../lib/gems';
   // ================= KINDERGARTEN SURVEY =================
   {
     const gridEl = $('sv-grid'), statusEl = $('sv-status'), sizeSel = $('sv-size') as HTMLSelectElement, modeBtn = $('sv-mode');
-    let R = 14, C = 14, M = 32, nests: boolean[] = [], open: boolean[] = [], marks: boolean[] = [];
+    let R = 14, C = 14, M = 32, nests: boolean[] = [], open: boolean[] = [], marks: boolean[] = [], daily = false;
     let started = false, over = false, marking = false, t0 = 0, timer = 0;
     const near = (i: number) => { const r = Math.floor(i / C), c = i % C, out: number[] = [];
       for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { if (!a && !b) continue; const rr = r + a, cc = c + b; if (rr >= 0 && rr < R && cc >= 0 && cc < C) out.push(rr * C + cc); }
       return out; };
     const count = (i: number) => near(i).filter((j) => nests[j]).length;
     function setup() {
-      [R, C, M] = sizeSel.value.split(',').map(Number);
+      daily = sizeSel.value === 'daily';
+      [R, C, M] = (daily ? '14,14,32' : sizeSel.value).split(',').map(Number);
       nests = Array(R * C).fill(false); open = Array(R * C).fill(false); marks = Array(R * C).fill(false);
       started = false; over = false; clearInterval(timer);
       gridEl.style.gridTemplateColumns = `repeat(${C}, var(--cell))`;
@@ -340,6 +419,13 @@ import { url } from '../lib/gems';
     }
     function plant(safe: number) {
       const keep = new Set([safe, ...near(safe)]); let k = 0;
+      if (daily) {
+        // Same board for everyone today. Nests near the first click move to the next free spot.
+        const r = seeded(hash('survey|' + today()));
+        while (k < M) { const i = Math.floor(r() * R * C); if (nests[i]) continue; nests[i] = true; k++; }
+        for (const i of keep) if (nests[i]) { nests[i] = false; let j = i; while (nests[j] || keep.has(j)) j = (j + 1) % (R * C); nests[j] = true; }
+        started = true; t0 = Date.now(); timer = window.setInterval(() => status(), 1000); return;
+      }
       while (k < M) { const i = Math.floor(Math.random() * R * C); if (nests[i] || keep.has(i)) continue; nests[i] = true; k++; }
       started = true; t0 = Date.now(); timer = window.setInterval(() => status(), 1000);
     }
@@ -356,8 +442,17 @@ import { url } from '../lib/gems';
     function lose() { over = true; clearInterval(timer); nests.forEach((n, j) => { if (n) { open[j] = true; paint(j); } }); status('A nest broke open. The crew pulled back. Try a new survey.'); }
     function win() {
       over = true; clearInterval(timer); const s = Math.round((Date.now() - t0) / 1000);
-      const key = 'survey-' + sizeSel.value; const best = store.get<number>(key, 0);
+      const key = 'survey-' + (daily ? 'daily-' + today() : sizeSel.value); const best = store.get<number>(key, 0);
       if (!best || s < best) store.set(key, s);
+      unlock('sv-win'); if (sizeSel.value === '16,24,75') unlock('sv-big'); if (sizeSel.value === '14,14,32' && s < 90) unlock('sv-fast');
+      if (daily) {
+        unlock('sv-daily');
+        status(`Daily Survey cleared in ${s}s.`);
+        const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Copy result for Discord';
+        btn.addEventListener('click', () => copy(`⟡ Daily Survey · ${today()}\nCleared the canyon wall in ${s}s.`, btn));
+        statusEl.after(btn); setTimeout(() => btn.remove(), 60000);
+        return;
+      }
       status(`Site cleared in ${s}s. Best ${Math.min(s, best || s)}s. The injectors can go in.`);
     }
     gridEl.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('.sv') as HTMLElement | null; if (!b || over) return; const i = Number(b.dataset.i);
@@ -391,7 +486,8 @@ import { url } from '../lib/gems';
     function slide(line: number[]) {
       const a = line.filter(Boolean), out: number[] = [];
       for (let i = 0; i < a.length; i++) {
-        if (a[i] === a[i + 1] && a[i] < LADDER.length) { const v = a[i] + 1; out.push(v); score += 2 ** v; i++; }
+        if (a[i] === a[i + 1] && a[i] < LADDER.length) { const v = a[i] + 1; out.push(v); score += 2 ** v; i++;
+          if (v >= 7) unlock('fu-agate'); if (v >= 8) unlock('fu-sapphire'); if (v >= 10) unlock('fu-cz'); if (v >= 11) unlock('fu-diamond'); }
         else out.push(a[i]);
       }
       while (out.length < 4) out.push(0);
@@ -457,7 +553,7 @@ import { url } from '../lib/gems';
       moves++;
       const a = cards[first];
       if (a.slug === c.slug) { a.done = c.done = true; first = -1; draw();
-        if (cards.every((x) => x.done)) { const b0 = store.get<number>('match-best', 0); if (!b0 || moves < b0) store.set('match-best', moves); showBest(); }
+        if (cards.every((x) => x.done)) { const b0 = store.get<number>('match-best', 0); if (!b0 || moves < b0) store.set('match-best', moves); showBest(); unlock('mt-win'); if (moves <= 12) unlock('mt-12'); }
         return; }
       lock = true; draw();
       setTimeout(() => { a.up = false; c.up = false; first = -1; lock = false; draw(); }, 800);
@@ -465,6 +561,26 @@ import { url } from '../lib/gems';
     $('mt-new').addEventListener('click', start);
     start();
   }
+
+  // ================= THE REST =================
+  const data = JSON.parse(document.getElementById('gx-data')!.textContent || '{}');
+  const visible = (name: string) => () => !panes.find((p) => p.dataset.pane === name)!.hidden;
+  initTarot();
+  initQuiz(data.quizGems ?? []);
+  initDance(visible('dance'));
+  initBubble(visible('bubble'));
+  initStocks(data.stockRows ?? [], data.updated ?? '');
+  initRogue();
+  function renderAch() {
+    const got = unlocked();
+    $('ach-count').textContent = `${Object.keys(got).length}/${ACHIEVEMENTS.length}`;
+    let lastGame = '';
+    $('ach-list').innerHTML = ACHIEVEMENTS.map((a) => { const head = a.game !== lastGame ? `<h3>${a.game}</h3>` : ''; lastGame = a.game;
+      return `${head}<div class="ach ${got[a.id] ? 'got' : ''}"><span>${got[a.id] ? '✦' : '◇'}</span><b>${a.name}</b><i>${a.text}${got[a.id] ? ` · ${got[a.id]}` : ''}</i></div>`; }).join('');
+  }
+  onAch(renderAch); renderAch();
+  // Canvases size themselves when their tab opens.
+  tabs.forEach((t) => t.addEventListener('click', () => window.dispatchEvent(new Event('resize'))));
 
   showTab(location.hash.slice(1) || 'sim');
 </script>
@@ -559,7 +675,76 @@ import { url } from '../lib/gems';
   .mt .face i { font-style: normal; font-size: 0.75rem; color: #ffe7a3; }
   .mt.done { border-color: #f2cd6a; box-shadow: 0 0 12px rgba(242,205,106,0.3); cursor: default; }
 
+  /* Shared canvases */
+  .gx-canvas { display: block; width: min(100%, 720px); height: 420px; border-radius: 14px; border: 1px solid rgba(180,160,255,0.3); touch-action: manipulation; }
+  .gx-canvas.tall { width: min(100%, 460px); height: 560px; }
+  .gx .row input { font: inherit; color: inherit; background: rgba(20,16,40,0.85); border: 1px solid rgba(180,160,255,0.35); border-radius: 10px; padding: 0.5rem 0.8rem; min-width: 14rem; }
+  .gx-tabs button span { font-size: 0.75rem; opacity: 0.7; }
+
+  /* Quiz */
+  .qz-box { max-width: 36rem; }
+  .qz-art { width: 9rem; height: 9rem; object-fit: contain; display: block; margin: 0.5rem 0; filter: drop-shadow(0 0 18px rgba(182,156,255,0.4)); }
+  .qz-role { margin: 0.5rem 0; padding: 0.8rem 1rem; border-left: 3px solid #b69cff; background: rgba(255,255,255,0.04); border-radius: 0 10px 10px 0; font-style: italic; }
+  .qz-q { font-weight: 600; }
+  .qz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .qz-opts button { font: inherit; color: inherit; background: rgba(20,16,40,0.85); border: 1px solid rgba(180,160,255,0.35); border-radius: 10px; padding: 0.7rem; cursor: pointer; }
+  .qz-opts button.right { border-color: #7fe0c8; background: rgba(127,224,200,0.2); }
+  .qz-opts button.wrong { border-color: #ff5f7a; background: rgba(255,95,122,0.2); }
+
+  /* Tarot */
+  .tr-wrap { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: flex-start; margin-top: 0.8rem; }
+  .tr-card { width: 11rem; aspect-ratio: 2 / 3; border-radius: 14px; border: 2px solid #f2cd6a; background: linear-gradient(160deg, #3a2060, #120e24); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; box-shadow: 0 0 30px rgba(242,205,106,0.25); }
+  .tr-card.rev .glyph { transform: rotate(180deg); }
+  .tr-card .glyph { font-size: 3.4rem; color: #ffe7a3; }
+  .tr-card b { font-size: 1.1rem; } .tr-card i { font-style: normal; font-size: 0.8rem; opacity: 0.7; }
+  .tr-read { flex: 1; min-width: 15rem; max-width: 32rem; }
+  .tr-read .tr-for { opacity: 0.7; font-size: 0.85rem; margin: 0; }
+  .tr-read p { font-size: 1.05rem; }
+  .tr-read button { font: inherit; color: inherit; background: rgba(20,16,40,0.85); border: 1px solid rgba(180,160,255,0.35); border-radius: 10px; padding: 0.45rem 0.8rem; cursor: pointer; }
+
+  /* Stocks */
+  .st-wallet { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.8rem; }
+  .st-wallet div { border: 1px solid rgba(180,160,255,0.22); border-radius: 12px; padding: 0.5rem 0.9rem; background: rgba(14,12,30,0.65); display: flex; flex-direction: column; }
+  .st-wallet span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.65; }
+  .st-wallet b { font-size: 1.15rem; }
+  .gx .up { color: #7fe0c8; } .gx .down { color: #ff8a8a; } .gx .dim { opacity: 0.5; }
+  .st-group { font-size: 0.9rem; margin: 1rem 0 0.4rem; opacity: 0.8; }
+  .st-row { display: grid; grid-template-columns: minmax(9rem, 1.4fr) minmax(4rem, 1fr) minmax(7rem, 1fr) auto; gap: 0.8rem; align-items: center; padding: 0.5rem 0.8rem; border-radius: 10px; background: rgba(255,255,255,0.04); border-left: 3px solid var(--c); margin-bottom: 0.35rem; }
+  .st-name { display: flex; flex-direction: column; } .st-name span { font-size: 0.85rem; }
+  .st-spark svg { width: 100%; height: 30px; display: block; }
+  .st-own { font-size: 0.85rem; }
+  .st-btns { display: flex; gap: 0.3rem; }
+  .st-btns button { font: inherit; font-size: 0.85rem; color: inherit; background: rgba(20,16,40,0.85); border: 1px solid rgba(180,160,255,0.35); border-radius: 8px; padding: 0.3rem 0.7rem; cursor: pointer; }
+  .st-btns button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  /* Rogue Run */
+  .rr-stats { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; margin-bottom: 0.8rem; }
+  .rr-stats div { display: flex; flex-direction: column; gap: 0.2rem; }
+  .rr-stats span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.65; }
+  .rr-bar { display: flex; gap: 3px; } .rr-bar i { width: 0.75rem; height: 0.75rem; border-radius: 3px; background: rgba(255,255,255,0.08); }
+  .rr-bar.warm i.on { background: #ffb36b; } .rr-bar.trust i.on { background: #7fe0c8; } .rr-bar.heat i.on { background: #ff5f7a; }
+  .rr-box { max-width: 46rem; }
+  .rr-where { margin: 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: #7fe0c8; }
+  .rr-text { font-size: 1.05rem; }
+  .rr-places, .rr-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.5rem; }
+  .rr-places button, .rr-choices button, .rr-end button { font: inherit; color: inherit; text-align: left; background: rgba(20,16,40,0.85); border: 1px solid rgba(180,160,255,0.35); border-radius: 10px; padding: 0.6rem 0.8rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.2rem; }
+  .rr-places span { font-size: 0.8rem; opacity: 0.7; }
+  .rr-end h3 { margin: 0 0 0.4rem; } .rr-end.win h3 { color: #7fe0c8; } .rr-end.lose h3, .rr-end.cold h3 { color: #ff8a8a; } .rr-end.storm h3 { color: #c79bff; }
+  .rr-log { margin-top: 0.8rem; max-width: 46rem; }
+
+  /* Achievements */
+  .ach-list h3 { font-size: 0.9rem; margin: 1rem 0 0.4rem; opacity: 0.8; }
+  .ach { display: grid; grid-template-columns: 1.5rem 12rem 1fr; gap: 0.6rem; align-items: center; padding: 0.45rem 0.7rem; border-radius: 10px; background: rgba(255,255,255,0.03); margin-bottom: 0.3rem; opacity: 0.55; }
+  .ach.got { opacity: 1; background: rgba(242,205,106,0.08); }
+  .ach span { color: #f2cd6a; } .ach i { font-style: normal; font-size: 0.85rem; opacity: 0.8; }
+  .gx-toast { position: fixed; right: 1rem; bottom: 1rem; z-index: 50; display: flex; flex-direction: column; padding: 0.7rem 1rem; border-radius: 12px; border: 1px solid #f2cd6a; background: rgba(20,14,36,0.96); transform: translateY(150%); transition: transform 0.3s; max-width: 18rem; }
+  .gx-toast.on { transform: none; }
+  .gx-toast span { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: #f2cd6a; }
+  .gx-toast i { font-style: normal; font-size: 0.85rem; opacity: 0.8; }
+
   @media (max-width: 800px) {
+    .st-row { grid-template-columns: 1fr auto; } .st-spark, .st-own { grid-column: 1 / -1; }
+    .ach { grid-template-columns: 1.5rem 1fr; } .ach i { grid-column: 2; }
     .sim-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .sim-grid { grid-template-columns: 1fr; }
   }
