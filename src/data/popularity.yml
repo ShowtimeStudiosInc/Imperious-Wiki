@@ -104,7 +104,7 @@ ruling:
       servants: 3.1
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 67
+    score: 66
     previous: 71
     votes: 29973
     groups:
@@ -133,7 +133,7 @@ regents:
       servants: -1.4
   - slug: tethys
     score: 60
-    previous: 56
+    previous: 57
     votes: 2076
     groups:
       workers: 2.1
@@ -393,10 +393,15 @@ log:
     who: bi-colored-kandy
     change: -1
     kind: small
+    text: Kandy's labs ran out of coffee for a whole day. District 3 is calling it the worst day of the year.
+  - date: '2026-12-11'
+    who: bi-colored-kandy
+    change: -1
+    kind: small
     text: Warp pads in Kandy's territory ran hours behind all day. Most gems blamed the court, fair or not.
   - date: '2026-12-11'
     who: florentino
-    change: +1
+    change: 1
     kind: small
     text: Word got out that Florentino has been taking in gems found alone in the colonies. Most gems like it. A few say it breaks the rules.
   - date: '2026-12-11'
