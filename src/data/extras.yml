@@ -1089,6 +1089,9 @@ abilityTypes:
     Psychometry: utility
     Recall: utility
     Aurora Flash: debuff
+    "Aurora Flash / Northern Flare": debuff
+    "Aurora Flash / Shimmer": defensive
+    "Aurora Flash / Full Aurora": debuff
   lapis:
     "Hydrokinesis / Water Lash": offensive
     Hydrokinesis: offensive

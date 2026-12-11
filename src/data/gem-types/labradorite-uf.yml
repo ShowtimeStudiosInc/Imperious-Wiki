@@ -49,12 +49,37 @@ abilities:
   - section: Latent Ability
     name: Aurora Flash
     tags:
+      - Minor
       - Elements
     cost: null
     text: >-
       Labradorite may learn to let out the light stored in her gemstone as a burst of changing color, like the northern
-      lights. Its moves and SP costs are set when it's unlocked.
-    moves: []
+      lights. The colors only show from certain angles, so the same flash can dazzle one gem and miss the one beside
+      them. She gains 1 Light at the start of each of her turns, up to 3. In total darkness, she only gains it every
+      other turn. Light is lost when the battle ends.
+    moves:
+      - name: Northern Flare
+        tags:
+          - 2 SP
+        cost: 2
+        category: debuff
+        text: Spends 1 Light. One enemy who is Near resists with SPD or is Blinded until the end of their next turn.
+      - name: Shimmer
+        tags:
+          - 2 SP
+        cost: 2
+        category: defensive
+        text: >-
+          Spends 1 Light. Her colors flicker as she moves. The first attack against her before her next turn has
+          disadvantage.
+      - name: Full Aurora
+        tags:
+          - 3 SP
+        cost: 3
+        category: debuff
+        text: >-
+          Spends 3 Light. Every enemy who is Near resists with INT or is Blinded until the end of their next turn. For 2
+          rounds, total darkness counts as dim for the Star Gauge.
     category: debuff
 role: >-
   Labradorites are the United Frontier's registrars. When a gem emerges, gets adopted, founds a colony, or is laid to
@@ -71,4 +96,4 @@ description: null
 image: null
 gemstone: /images/gemstones/labradorite-uf.svg
 credit: null
-updated: '2026-12-01'
+updated: '2026-12-11'
