@@ -116,4 +116,5 @@ quick:
   - { name: Status Effects, href: /rules/status-effects/, icon: bolt }
   - { name: The Roster, href: /roster/, icon: roster }
   - { name: Galaxy Map, href: /galaxy-map/, icon: galaxy }
+  - { name: Break Room, href: /games/, icon: games }
   - { name: Astrid, href: 'https://project-astrid-production.up.railway.app/', icon: astrid }

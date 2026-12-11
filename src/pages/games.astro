@@ -1,0 +1,566 @@
+---
+/**
+ * The Break Room: Gempire-themed games to play in the browser. Four tabs:
+ * Kindergarten Simulator (an idle game, saved in the browser), Kindergarten Survey (minesweeper),
+ * Fusion Ladder (2048 with gems) and Facet Match (memory). Links: /games/#survey opens a tab.
+ */
+import Site from '../layouts/Site.astro';
+import { url } from '../lib/gems';
+---
+<Site title="Break Room" description="Gempire games: run a Kindergarten, survey for corrupted nests, fuse gems up the ranks, and match facets.">
+  <main class="gx">
+    <a class="back" href={url('/')}>‹ Home</a>
+    <header class="gx-head">
+      <p class="kicker">Off the Clock</p>
+      <h1>Break Room</h1>
+      <p class="sub">Every gem needs a break, even on Homeworld. Pick a game. Your progress and best scores are saved in this browser.</p>
+      <nav class="gx-tabs" role="tablist">
+        <button type="button" role="tab" data-tab="sim" aria-selected="true">Kindergarten Simulator</button>
+        <button type="button" role="tab" data-tab="survey">Kindergarten Survey</button>
+        <button type="button" role="tab" data-tab="fusion">Fusion Ladder</button>
+        <button type="button" role="tab" data-tab="match">Facet Match</button>
+      </nav>
+    </header>
+
+    <!-- SIMULATOR -->
+    <section class="gx-pane" data-pane="sim">
+      <div class="sim-top">
+        <div class="stat"><span>Essence</span><b id="s-ess">0</b><i id="s-rate">0 / sec</i></div>
+        <div class="stat"><span>Planet</span><b id="s-planet">…</b><i id="s-planet-sub"></i></div>
+        <div class="stat"><span>Soil left</span><div class="soilbar"><div id="s-soil"></div></div><i id="s-soil-txt"></i></div>
+        <div class="stat"><span>Court Favor</span><b id="s-favor">0</b><i id="s-favor-sub">+0% to all Essence</i></div>
+      </div>
+      <div class="sim-grid">
+        <div class="card">
+          <h2>Injectors</h2>
+          <div id="s-injectors" class="injectors"></div>
+          <p class="hint" id="s-next"></p>
+        </div>
+        <div class="card">
+          <h2>Requisitions</h2>
+          <div id="s-shop" class="shop"></div>
+        </div>
+        <div class="card wide">
+          <h2>Workforce</h2>
+          <div id="s-roster" class="roster"></div>
+        </div>
+        <div class="card wide">
+          <h2>Overseer's Log</h2>
+          <ol id="s-log" class="log"></ol>
+        </div>
+      </div>
+      <p class="hint">Gems come out of the cliffs and get to work, making Essence for the empire. Every gem drains the soil a little. When the planet is spent, move on to a new one from the Galaxy Map and earn Court Favor for the work you did. <button type="button" class="link" id="s-reset">Start over</button></p>
+    </section>
+
+    <!-- SURVEY -->
+    <section class="gx-pane" data-pane="survey" hidden>
+      <div class="row">
+        <select id="sv-size" aria-label="Survey size">
+          <option value="9,9,10">Small dig site</option>
+          <option value="14,14,32" selected>Canyon wall</option>
+          <option value="16,24,75">Whole planet</option>
+        </select>
+        <button type="button" id="sv-new">New survey</button>
+        <button type="button" id="sv-mode">Marking: off</button>
+        <span class="pill" id="sv-status"></span>
+      </div>
+      <p class="hint">A Kindergarten is going in here, but corrupted gems have nested in the rock. Open every safe spot. Numbers show how many nests touch that spot. Right-click, or turn Marking on, to mark a nest.</p>
+      <div class="sv-wrap"><div id="sv-grid" class="sv-grid"></div></div>
+    </section>
+
+    <!-- FUSION -->
+    <section class="gx-pane" data-pane="fusion" hidden>
+      <div class="row">
+        <button type="button" id="fu-new">New game</button>
+        <span class="pill">Score <b id="fu-score">0</b></span>
+        <span class="pill">Best <b id="fu-best">0</b></span>
+      </div>
+      <p class="hint">Slide with the arrow keys or swipe. Two of the same gem fuse into the next one up the ranks, from Pebbles all the way to a Diamond.</p>
+      <div class="fu-board" id="fu-board"></div>
+      <ol class="fu-ladder" id="fu-ladder"></ol>
+    </section>
+
+    <!-- MATCH -->
+    <section class="gx-pane" data-pane="match" hidden>
+      <div class="row">
+        <button type="button" id="mt-new">New board</button>
+        <span class="pill">Moves <b id="mt-moves">0</b></span>
+        <span class="pill">Best <b id="mt-best">–</b></span>
+      </div>
+      <p class="hint">Find the matching gemstones. Each pair you find shows the Gem-Type's name.</p>
+      <div class="mt-board" id="mt-board"></div>
+    </section>
+  </main>
+</Site>
+
+<script>
+  import { buildSystems, planetsOf } from '../lib/galaxy';
+
+  const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+  const gemImg = (slug: string) => `${BASE}/images/gemstones/${slug}.svg`;
+  const store = {
+    get<T>(k: string, d: T): T { try { const v = localStorage.getItem('gx-' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+    set(k: string, v: unknown) { try { localStorage.setItem('gx-' + k, JSON.stringify(v)); } catch {} },
+  };
+  const fmt = (n: number) => n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e4 ? (n / 1e3).toFixed(1) + 'K' : n >= 100 ? Math.floor(n).toLocaleString('en-US') : (Math.floor(n * 10) / 10).toString();
+  const $ = (id: string) => document.getElementById(id)!;
+
+  // ---------- Tabs ----------
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.gx-tabs [data-tab]')];
+  const panes = [...document.querySelectorAll<HTMLElement>('.gx-pane')];
+  function showTab(name: string) {
+    if (!panes.some((p) => p.dataset.pane === name)) name = 'sim';
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
+    panes.forEach((p) => (p.hidden = p.dataset.pane !== name));
+    history.replaceState(null, '', '#' + name);
+  }
+  tabs.forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab!)));
+
+  // ================= KINDERGARTEN SIMULATOR =================
+  type GemDef = { slug: string; name: string; tier: number; rate: number; weight: number; soldier?: boolean };
+  const GEMS: GemDef[] = [
+    { slug: 'pebbles', name: 'Pebbles', tier: 0, rate: 0.3, weight: 5 },
+    { slug: 'ruby', name: 'Ruby', tier: 0, rate: 1, weight: 4, soldier: true },
+    { slug: 'quartz', name: 'Quartz', tier: 0, rate: 1.5, weight: 3, soldier: true },
+    { slug: 'lapis', name: 'Lapis Lazuli', tier: 1, rate: 3, weight: 3 },
+    { slug: 'peridot-era-2a', name: 'Peridot', tier: 1, rate: 3.5, weight: 3 },
+    { slug: 'nephrite', name: 'Nephrite', tier: 1, rate: 4, weight: 2 },
+    { slug: 'topaz', name: 'Topaz', tier: 2, rate: 6, weight: 3, soldier: true },
+    { slug: 'amethyst', name: 'Amethyst', tier: 2, rate: 6, weight: 3, soldier: true },
+    { slug: 'jasper', name: 'Jasper', tier: 2, rate: 8, weight: 2, soldier: true },
+    { slug: 'agate', name: 'Agate', tier: 3, rate: 12, weight: 3 },
+    { slug: 'zircon', name: 'Zircon', tier: 3, rate: 14, weight: 2 },
+    { slug: 'emerald', name: 'Emerald', tier: 3, rate: 20, weight: 1 },
+    { slug: 'sapphire', name: 'Sapphire', tier: 4, rate: 35, weight: 1 },
+  ];
+  const TIERS = [
+    { name: 'Foot soldiers and Pebbles', cost: 0 },
+    { name: 'Terraformers and techs', cost: 60 },
+    { name: 'Guards and soldiers', cost: 600 },
+    { name: 'Officers and lawyers', cost: 5000 },
+    { name: 'Sapphires', cost: 40000 },
+  ];
+  type Count = { n: number; perfect: number; defective: number; off: number };
+  type Sim = {
+    essence: number; planetEssence: number; injectors: number; speed: number; tier: number; soil: number; soilMax: number;
+    agate: boolean; lapisRefills: number; favor: number; planetsDone: number; planet: { name: string; code: string; where: string };
+    roster: Record<string, Count>; progress: number[]; nextEvent: number; log: string[]; saved: number;
+  };
+  const freshPlanet = () => ({ name: 'Starter Rock', code: '0K1A-10B', where: 'A practice planet near Homeworld' });
+  const newSim = (favor = 0, planetsDone = 0, planet = freshPlanet()): Sim => ({
+    essence: 10, planetEssence: 0, injectors: 1, speed: 0, tier: 0, soil: 100, soilMax: 100, agate: false, lapisRefills: 0,
+    favor, planetsDone, planet, roster: {}, progress: [0], nextEvent: 60, log: [], saved: Date.now(),
+  });
+  let sim: Sim = store.get<Sim>('sim', newSim());
+
+  const mult = () => (1 + sim.favor * 0.05) * (sim.agate ? 1.25 : 1);
+  const gemRate = (g: GemDef, c: Count) => g.rate * ((c.n - c.perfect - c.defective) + c.perfect * 2 + c.defective * 0.5);
+  const rate = () => GEMS.reduce((s, g) => s + (sim.roster[g.slug] ? gemRate(g, sim.roster[g.slug]) : 0), 0) * mult();
+  const emergeTime = () => 12 / (1 + sim.speed * 0.3);
+  const costInjector = () => Math.round(15 * Math.pow(1.65, sim.injectors - 1));
+  const costSpeed = () => Math.round(40 * Math.pow(1.9, sim.speed));
+  const costLapis = () => Math.round(250 * Math.pow(2, sim.lapisRefills));
+  const soldiers = () => GEMS.filter((g) => g.soldier).reduce((s, g) => s + (sim.roster[g.slug]?.n ?? 0), 0);
+  const totalGems = () => Object.values(sim.roster).reduce((s, c) => s + c.n, 0);
+
+  function log(msg: string) { sim.log.unshift(msg); sim.log = sim.log.slice(0, 9); }
+
+  function emerge() {
+    const pool = GEMS.filter((g) => g.tier <= sim.tier);
+    const total = pool.reduce((s, g) => s + g.weight * (g.tier === sim.tier && sim.tier > 0 ? 1.5 : 1), 0);
+    let x = Math.random() * total, gem = pool[0];
+    for (const g of pool) { x -= g.weight * (g.tier === sim.tier && sim.tier > 0 ? 1.5 : 1); if (x <= 0) { gem = g; break; } }
+    const c = (sim.roster[gem.slug] ??= { n: 0, perfect: 0, defective: 0, off: 0 });
+    c.n++;
+    const q = Math.random();
+    let note = '';
+    if (q < 0.04) { c.perfect++; note = ' A Perfect Cut!'; }
+    else if (q < 0.11) { c.defective++; note = ' Defective, but still willing to work.'; }
+    else if (q < 0.21) { c.off++; note = ' Off-color, which is fine.'; }
+    if (note || gem.tier >= 3 || c.n === 1) log(`A ${gem.name} came out of the wall.${note}`);
+    sim.soil = Math.max(0, sim.soil - (1.2 + gem.tier * 0.6));
+    if (sim.soil === 0) log(`${sim.planet.name}'s soil is used up. Time to move to a new planet.`);
+  }
+
+  const EVENTS: Array<() => void> = [
+    () => {
+      if (soldiers() >= 6) { const b = rate() * 30; sim.essence += b; log(`A corrupted nest broke open in the lower canyon. Your soldiers cleared it and found ${fmt(b)} Essence in the rubble.`); }
+      else {
+        const lost = GEMS.filter((g) => g.tier === 0).map((g) => sim.roster[g.slug]).filter(Boolean) as Count[];
+        let gone = 0; for (const c of lost) { const k = Math.ceil(c.n * 0.15); c.n -= k; c.perfect = Math.min(c.perfect, c.n); c.defective = Math.min(c.defective, c.n - c.perfect); c.off = Math.min(c.off, c.n); gone += k; }
+        log(`A corrupted nest broke open and you had too few soldiers to stop it. ${gone} gems were poofed and bubbled off. Get 6 Rubies, Quartzes or better on hand.`);
+      }
+    },
+    () => { const p = GEMS.reduce((s, g) => s + (sim.roster[g.slug]?.perfect ?? 0), 0);
+      if (p >= 2) { const b = rate() * 60; sim.essence += b; log(`A Diamond inspection came through. Your Perfect Cuts impressed them. +${fmt(b)} Essence.`); }
+      else log('A Diamond inspection came through. Nothing stood out, and they left without a word.'); },
+    () => { sim.soil = Math.min(sim.soilMax, sim.soil + 10); log('A Lapis squad passing through moistened the canyon walls. +10 soil.'); },
+    () => { sim.soil = Math.max(0, sim.soil - 8); log('A Quarry Worm tunneled under the site before the Crocoites could steer it off. -8 soil.'); },
+    () => log('A flock of Crow-Finches nested on the injector tower and screamed at the overseer all day.'),
+    () => { const b = Math.min(sim.essence * 0.1, rate() * 40); sim.essence -= b; log(`A Glass Moth swarm smothered the work lights. Work slowed for a while. -${fmt(b)} Essence.`); },
+    () => { sim.progress = sim.progress.map((p) => p + emergeTime() * 0.5); log('A Peridot tuned up the injectors overnight. Every injector jumped ahead.'); },
+  ];
+
+  function tick(dt: number) {
+    sim.essence += rate() * dt; sim.planetEssence += rate() * dt;
+    while (sim.progress.length < sim.injectors) sim.progress.push(0);
+    if (sim.soil > 0) {
+      for (let i = 0; i < sim.progress.length; i++) {
+        sim.progress[i] += dt;
+        if (sim.progress[i] >= emergeTime()) { sim.progress[i] = 0; if (sim.soil > 0) emerge(); }
+      }
+    }
+    sim.nextEvent -= dt;
+    if (sim.nextEvent <= 0 && totalGems() > 3) { EVENTS[Math.floor(Math.random() * EVENTS.length)](); sim.nextEvent = 50 + Math.random() * 50; }
+  }
+
+  type Shop = { id: string; label: string; sub: string; cost: number; ok: boolean; buy: () => void; done?: boolean };
+  function shopItems(): Shop[] {
+    const items: Shop[] = [
+      { id: 'inj', label: 'Build an injector', sub: `You have ${sim.injectors}. Each one grows a gem every ${emergeTime().toFixed(1)}s.`, cost: costInjector(), ok: true, buy: () => { sim.injectors++; sim.progress.push(0); log(`Injector #${sim.injectors} was planted in the cliff.`); } },
+      { id: 'spd', label: 'Better injectors', sub: `Gems grow faster. Level ${sim.speed}.`, cost: costSpeed(), ok: true, buy: () => { sim.speed++; log('The injectors were upgraded. Gems grow faster now.'); } },
+      { id: 'lap', label: 'Call a Lapis squad', sub: 'Waters the canyon. +40 soil.', cost: costLapis(), ok: sim.soil < sim.soilMax, buy: () => { sim.soil = Math.min(sim.soilMax, sim.soil + 40); sim.lapisRefills++; log('A Lapis squad brought the soil back to life. +40 soil.'); } },
+      { id: 'aga', label: 'Assign an Agate', sub: 'Keeps everyone working. +25% Essence.', cost: 900, ok: !sim.agate, done: sim.agate, buy: () => { sim.agate = true; log('An Agate took charge of the site. Nobody slacks off now.'); } },
+    ];
+    const t = TIERS[sim.tier + 1];
+    if (t) items.push({ id: 'tier', label: `Unlock: ${t.name}`, sub: 'New Gem-Types start coming out of the walls.', cost: t.cost, ok: true, buy: () => { sim.tier++; log(`Court approval came in. ${t.name} can now be grown here.`); } });
+    return items;
+  }
+
+  let kinderPlanets: Array<{ name: string; code: string; where: string }> | null = null;
+  function pickPlanet() {
+    if (!kinderPlanets) {
+      kinderPlanets = [];
+      const systems = buildSystems().filter((s) => s.claimed && !s.pin);
+      for (let i = 0; i < 400 && kinderPlanets.length < 60; i++) {
+        const s = systems[Math.floor(Math.random() * systems.length)];
+        for (const p of planetsOf(s)) if (p.use === 'Kindergarten') kinderPlanets.push({ name: s.name, code: p.designation, where: `Sector ${s.sector}` });
+      }
+    }
+    return kinderPlanets[Math.floor(Math.random() * kinderPlanets.length)] ?? freshPlanet();
+  }
+
+  function moveOn() {
+    const earned = Math.max(1, Math.floor(Math.sqrt(sim.planetEssence) / 8));
+    const next = pickPlanet();
+    const favor = sim.favor + earned, done = sim.planetsDone + 1;
+    const old = sim.planet.name;
+    sim = newSim(favor, done, next);
+    sim.essence = 10 + favor * 5;
+    log(`You left ${old} behind and earned ${earned} Court Favor. Your new site is ${next.name} ${next.code}, in ${next.where}. It's on the Galaxy Map.`);
+    renderSim(true);
+  }
+
+  const shopEl = $('s-shop'), rosterEl = $('s-roster'), injEl = $('s-injectors');
+  function renderSim(full = false) {
+    $('s-ess').textContent = fmt(sim.essence);
+    $('s-rate').textContent = `${fmt(rate())} / sec`;
+    $('s-planet').textContent = sim.planet.name;
+    $('s-planet-sub').textContent = `${sim.planet.code} · ${sim.planet.where}`;
+    ($('s-soil') as HTMLElement).style.width = `${(sim.soil / sim.soilMax) * 100}%`;
+    $('s-soil-txt').textContent = sim.soil > 0 ? `${Math.ceil(sim.soil)} of ${sim.soilMax}` : 'Spent';
+    $('s-favor').textContent = String(sim.favor);
+    $('s-favor-sub').textContent = `+${sim.favor * 5}% to all Essence · ${sim.planetsDone} planets spent`;
+    // Injectors
+    const shown = Math.min(sim.injectors, 24);
+    if (injEl.children.length !== shown) injEl.innerHTML = Array.from({ length: shown }, () => '<div class="inj"><div></div></div>').join('');
+    [...injEl.children].forEach((el, i) => ((el.firstElementChild as HTMLElement).style.height = `${sim.soil > 0 ? Math.min(100, (sim.progress[i] / emergeTime()) * 100) : 0}%`));
+    $('s-next').textContent = sim.soil > 0 ? `${sim.injectors} injector${sim.injectors === 1 ? '' : 's'}${sim.injectors > 24 ? ' (24 shown)' : ''} · ${totalGems()} gems working` : '';
+    // Shop
+    const items = shopItems();
+    const sig = items.map((i) => i.id + i.cost + i.ok + (i.done ? 1 : 0)).join('|') + sim.soil;
+    if (full || shopEl.dataset.sig !== sig) {
+      shopEl.dataset.sig = sig;
+      shopEl.innerHTML = items.map((i) => `<button type="button" data-id="${i.id}" ${i.done ? 'disabled' : ''}><b>${i.label}</b><span>${i.sub}</span><em>${i.done ? 'Done' : fmt(i.cost) + ' Essence'}</em></button>`).join('')
+        + (sim.soil === 0 ? '<button type="button" data-id="move" class="move"><b>Move to a new planet</b><span>Earn Court Favor for this planet and start fresh somewhere new.</span><em>Free</em></button>' : '');
+    }
+    shopEl.querySelectorAll<HTMLButtonElement>('button[data-id]').forEach((b) => {
+      const it = items.find((i) => i.id === b.dataset.id);
+      if (it) b.classList.toggle('cant', it.cost > sim.essence || !it.ok);
+    });
+    // Roster
+    if (full || rosterEl.dataset.n !== String(totalGems())) {
+      rosterEl.dataset.n = String(totalGems());
+      const rows = GEMS.filter((g) => sim.roster[g.slug]?.n);
+      rosterEl.innerHTML = rows.length ? rows.map((g) => { const c = sim.roster[g.slug];
+        return `<div class="gem"><img src="${gemImg(g.slug)}" alt="" loading="lazy" /><b>${g.name}</b><span>×${c.n}</span><i>${c.perfect ? `${c.perfect} perfect · ` : ''}${c.defective ? `${c.defective} defective · ` : ''}${c.off ? `${c.off} off-color · ` : ''}${fmt(gemRate(g, c) * mult())}/s</i></div>`; }).join('')
+        : '<p class="hint">No gems yet. Your first injector is working on one.</p>';
+    }
+    $('s-log').innerHTML = sim.log.map((l) => `<li>${l}</li>`).join('');
+  }
+
+  shopEl.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button[data-id]') as HTMLButtonElement | null; if (!b) return;
+    if (b.dataset.id === 'move') return moveOn();
+    const it = shopItems().find((i) => i.id === b.dataset.id);
+    if (!it || it.done || !it.ok || it.cost > sim.essence) return;
+    sim.essence -= it.cost; it.buy(); renderSim(true); store.set('sim', sim);
+  });
+  $('s-reset').addEventListener('click', () => { if (confirm('Start your Kindergarten over from nothing? Court Favor is lost too.')) { sim = newSim(); log('A fresh start on a practice planet near Homeworld.'); renderSim(true); store.set('sim', sim); } });
+
+  // Offline progress, up to an hour, Essence only.
+  { const away = Math.min(3600, (Date.now() - (sim.saved || Date.now())) / 1000);
+    if (away > 60 && totalGems()) { const got = rate() * away; sim.essence += got; sim.planetEssence += got; log(`While you were away, your gems made ${fmt(got)} Essence.`); } }
+  if (!sim.log.length) log('Your first Kindergarten site is ready. One injector, one cliff, and a lot of soil.');
+  renderSim(true);
+  let last = performance.now();
+  setInterval(() => { const now = performance.now(); tick(Math.min(5, (now - last) / 1000)); last = now; renderSim(); }, 250);
+  setInterval(() => { sim.saved = Date.now(); store.set('sim', sim); }, 5000);
+  window.addEventListener('beforeunload', () => { sim.saved = Date.now(); store.set('sim', sim); });
+
+  // ================= KINDERGARTEN SURVEY =================
+  {
+    const gridEl = $('sv-grid'), statusEl = $('sv-status'), sizeSel = $('sv-size') as HTMLSelectElement, modeBtn = $('sv-mode');
+    let R = 14, C = 14, M = 32, nests: boolean[] = [], open: boolean[] = [], marks: boolean[] = [];
+    let started = false, over = false, marking = false, t0 = 0, timer = 0;
+    const near = (i: number) => { const r = Math.floor(i / C), c = i % C, out: number[] = [];
+      for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { if (!a && !b) continue; const rr = r + a, cc = c + b; if (rr >= 0 && rr < R && cc >= 0 && cc < C) out.push(rr * C + cc); }
+      return out; };
+    const count = (i: number) => near(i).filter((j) => nests[j]).length;
+    function setup() {
+      [R, C, M] = sizeSel.value.split(',').map(Number);
+      nests = Array(R * C).fill(false); open = Array(R * C).fill(false); marks = Array(R * C).fill(false);
+      started = false; over = false; clearInterval(timer);
+      gridEl.style.gridTemplateColumns = `repeat(${C}, var(--cell))`;
+      gridEl.innerHTML = Array.from({ length: R * C }, (_, i) => `<button type="button" class="sv" data-i="${i}" aria-label="Rock"></button>`).join('');
+      status();
+    }
+    function status(msg?: string) {
+      if (msg) { statusEl.textContent = msg; return; }
+      const s = started && !over ? Math.round((Date.now() - t0) / 1000) : 0;
+      statusEl.textContent = `${M - marks.filter(Boolean).length} nests left · ${s}s`;
+    }
+    const cell = (i: number) => gridEl.children[i] as HTMLButtonElement;
+    function paint(i: number) {
+      const el = cell(i); el.className = 'sv'; el.textContent = '';
+      if (open[i]) {
+        if (nests[i]) { el.classList.add('nest'); el.textContent = '✷'; return; }
+        const n = count(i); el.classList.add('open'); if (n) { el.textContent = String(n); el.classList.add('n' + n); }
+      } else if (marks[i]) { el.classList.add('mark'); el.textContent = '⚑'; }
+    }
+    function plant(safe: number) {
+      const keep = new Set([safe, ...near(safe)]); let k = 0;
+      while (k < M) { const i = Math.floor(Math.random() * R * C); if (nests[i] || keep.has(i)) continue; nests[i] = true; k++; }
+      started = true; t0 = Date.now(); timer = window.setInterval(() => status(), 1000);
+    }
+    function reveal(i: number) {
+      if (over || marks[i] || open[i]) return;
+      if (!started) plant(i);
+      const stack = [i];
+      while (stack.length) { const j = stack.pop()!; if (open[j] || marks[j]) continue; open[j] = true; paint(j);
+        if (nests[j]) return lose(); if (!count(j)) for (const k of near(j)) if (!open[k]) stack.push(k); }
+      if (open.filter(Boolean).length === R * C - M) win();
+      status();
+    }
+    function chord(i: number) { const a = near(i); if (a.filter((j) => marks[j]).length !== count(i)) return; for (const j of a) if (!open[j] && !marks[j]) reveal(j); }
+    function lose() { over = true; clearInterval(timer); nests.forEach((n, j) => { if (n) { open[j] = true; paint(j); } }); status('A nest broke open. The crew pulled back. Try a new survey.'); }
+    function win() {
+      over = true; clearInterval(timer); const s = Math.round((Date.now() - t0) / 1000);
+      const key = 'survey-' + sizeSel.value; const best = store.get<number>(key, 0);
+      if (!best || s < best) store.set(key, s);
+      status(`Site cleared in ${s}s. Best ${Math.min(s, best || s)}s. The injectors can go in.`);
+    }
+    gridEl.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('.sv') as HTMLElement | null; if (!b || over) return; const i = Number(b.dataset.i);
+      if (open[i]) return chord(i); if (marking) { marks[i] = !marks[i]; paint(i); status(); } else reveal(i); });
+    gridEl.addEventListener('contextmenu', (e) => { const b = (e.target as HTMLElement).closest('.sv') as HTMLElement | null; if (!b) return; e.preventDefault();
+      const i = Number(b.dataset.i); if (open[i] || over) return; marks[i] = !marks[i]; paint(i); status(); });
+    modeBtn.addEventListener('click', () => { marking = !marking; modeBtn.textContent = `Marking: ${marking ? 'on' : 'off'}`; modeBtn.classList.toggle('on', marking); });
+    $('sv-new').addEventListener('click', setup); sizeSel.addEventListener('change', setup);
+    setup();
+  }
+
+  // ================= FUSION LADDER =================
+  {
+    const LADDER = [
+      { slug: 'pebbles', name: 'Pebbles' }, { slug: 'ruby', name: 'Ruby' }, { slug: 'quartz', name: 'Quartz' }, { slug: 'lapis', name: 'Lapis' },
+      { slug: 'peridot-era-2a', name: 'Peridot' }, { slug: 'topaz', name: 'Topaz' }, { slug: 'agate', name: 'Agate' }, { slug: 'sapphire', name: 'Sapphire' },
+      { slug: 'emerald', name: 'Emerald' }, { slug: 'cubic-zirconia', name: 'Cubic Zirconia' }, { slug: '', name: 'Diamond' },
+    ];
+    const boardEl = $('fu-board');
+    let grid: number[] = [], score = 0, best = store.get<number>('fusion-best', 0), done = false;
+    $('fu-ladder').innerHTML = LADDER.map((l) => `<li>${l.slug ? `<img src="${gemImg(l.slug)}" alt="" />` : '<span class="dia">◆</span>'}<span>${l.name}</span></li>`).join('');
+    function add() { const empty = grid.map((v, i) => (v ? -1 : i)).filter((i) => i >= 0); if (!empty.length) return;
+      grid[empty[Math.floor(Math.random() * empty.length)]] = Math.random() < 0.9 ? 1 : 2; }
+    function draw() {
+      boardEl.innerHTML = grid.map((v) => { if (!v) return '<div class="fu"></div>'; const l = LADDER[Math.min(v, LADDER.length) - 1];
+        return `<div class="fu t${v}">${l.slug ? `<img src="${gemImg(l.slug)}" alt="" />` : '<span class="dia">◆</span>'}<span>${l.name}</span></div>`; }).join('')
+        + (done ? `<div class="fu-over"><b>${grid.includes(LADDER.length) ? 'A Diamond! You did it.' : 'No more moves.'}</b><button type="button" id="fu-again">Play again</button></div>` : '');
+      $('fu-score').textContent = String(score); $('fu-best').textContent = String(best);
+      document.getElementById('fu-again')?.addEventListener('click', start);
+    }
+    function slide(line: number[]) {
+      const a = line.filter(Boolean), out: number[] = [];
+      for (let i = 0; i < a.length; i++) {
+        if (a[i] === a[i + 1] && a[i] < LADDER.length) { const v = a[i] + 1; out.push(v); score += 2 ** v; i++; }
+        else out.push(a[i]);
+      }
+      while (out.length < 4) out.push(0);
+      return out;
+    }
+    function move(dir: 'l' | 'r' | 'u' | 'd') {
+      if (done) return;
+      const before = grid.join();
+      for (let k = 0; k < 4; k++) {
+        const idx = [0, 1, 2, 3].map((j) => (dir === 'l' || dir === 'r') ? k * 4 + j : j * 4 + k);
+        if (dir === 'r' || dir === 'd') idx.reverse();
+        const res = slide(idx.map((i) => grid[i]));
+        idx.forEach((i, j) => (grid[i] = res[j]));
+      }
+      if (grid.join() === before) return;
+      add();
+      if (score > best) { best = score; store.set('fusion-best', best); }
+      if (grid.includes(LADDER.length) || !canMove()) done = true;
+      draw();
+    }
+    function canMove() { if (grid.includes(0)) return true;
+      for (let i = 0; i < 16; i++) { if (i % 4 < 3 && grid[i] === grid[i + 1]) return true; if (i < 12 && grid[i] === grid[i + 4]) return true; } return false; }
+    function start() { grid = Array(16).fill(0); score = 0; done = false; add(); add(); draw(); }
+    window.addEventListener('keydown', (e) => {
+      if (panes.find((p) => p.dataset.pane === 'fusion')!.hidden) return;
+      const d = ({ ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd' } as Record<string, 'l' | 'r' | 'u' | 'd'>)[e.key];
+      if (d) { e.preventDefault(); move(d); }
+    });
+    let sx = 0, sy = 0;
+    boardEl.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; });
+    boardEl.addEventListener('pointerup', (e) => { const dx = e.clientX - sx, dy = e.clientY - sy; if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+      move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'r' : 'l') : (dy > 0 ? 'd' : 'u')); });
+    $('fu-new').addEventListener('click', start);
+    start();
+  }
+
+  // ================= FACET MATCH =================
+  {
+    const POOL: Array<[string, string]> = [
+      ['ruby', 'Ruby'], ['sapphire', 'Sapphire'], ['emerald', 'Emerald'], ['lapis', 'Lapis Lazuli'], ['peridot-era-2a', 'Peridot'], ['topaz', 'Topaz'],
+      ['agate', 'Agate'], ['amethyst', 'Amethyst'], ['jasper', 'Jasper'], ['rose-quartz', 'Rose Quartz'], ['spinel', 'Spinel'], ['opal', 'Opal'],
+      ['malachite', 'Malachite'], ['zircon', 'Zircon'], ['nephrite', 'Nephrite'], ['labradorite', 'Labradorite'], ['bismuth', 'Bismuth'], ['aquamarine', 'Aquamarine'],
+      ['hessonite-era-1', 'Hessonite'], ['pearl', 'Pearl'], ['garnet-sapphire-variant', 'Garnet'], ['quartz', 'Quartz'], ['pebbles', 'Pebbles'], ['cubic-zirconia', 'Cubic Zirconia'],
+    ];
+    const boardEl = $('mt-board');
+    let cards: Array<{ slug: string; name: string; up: boolean; done: boolean }> = [], first = -1, lock = false, moves = 0;
+    const bestEl = $('mt-best'); const showBest = () => { const b = store.get<number>('match-best', 0); bestEl.textContent = b ? String(b) : '–'; };
+    function start() {
+      const pick = [...POOL].sort(() => Math.random() - 0.5).slice(0, 8);
+      cards = [...pick, ...pick].map(([slug, name]) => ({ slug, name, up: false, done: false })).sort(() => Math.random() - 0.5);
+      first = -1; lock = false; moves = 0; draw(); showBest();
+    }
+    function draw() {
+      boardEl.innerHTML = cards.map((c, i) => `<button type="button" class="mt ${c.up || c.done ? 'up' : ''} ${c.done ? 'done' : ''}" data-i="${i}">
+        <span class="back">⟡</span><span class="face"><img src="${gemImg(c.slug)}" alt="" /><i>${c.done ? c.name : ''}</i></span></button>`).join('');
+      $('mt-moves').textContent = String(moves);
+    }
+    boardEl.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('.mt') as HTMLElement | null; if (!b || lock) return;
+      const i = Number(b.dataset.i), c = cards[i]; if (c.up || c.done) return;
+      c.up = true;
+      if (first < 0) { first = i; draw(); return; }
+      moves++;
+      const a = cards[first];
+      if (a.slug === c.slug) { a.done = c.done = true; first = -1; draw();
+        if (cards.every((x) => x.done)) { const b0 = store.get<number>('match-best', 0); if (!b0 || moves < b0) store.set('match-best', moves); showBest(); }
+        return; }
+      lock = true; draw();
+      setTimeout(() => { a.up = false; c.up = false; first = -1; lock = false; draw(); }, 800);
+    });
+    $('mt-new').addEventListener('click', start);
+    start();
+  }
+
+  showTab(location.hash.slice(1) || 'sim');
+</script>
+
+<style is:global>
+  .gx { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .gx .back { font-size: 0.85rem; opacity: 0.8; }
+  .gx-head { margin: 0.8rem 0 1.2rem; }
+  .gx-head .kicker { margin: 0; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.75rem; color: #f2cd6a; }
+  .gx-head h1 { margin: 0.2rem 0 0.4rem; }
+  .gx-head .sub { opacity: 0.85; margin: 0 0 1rem; max-width: 52rem; }
+  .gx-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .gx-tabs button, .gx .row button, .gx .row select, .gx-pane .shop button, .fu-over button {
+    font: inherit; color: inherit; background: rgba(20,16,40,0.85); border: 1px solid rgba(180,160,255,0.35); border-radius: 10px; padding: 0.5rem 0.9rem; cursor: pointer; }
+  .gx-tabs button[aria-selected='true'] { background: linear-gradient(135deg, rgba(242,205,106,0.25), rgba(182,156,255,0.25)); border-color: #f2cd6a; color: #ffe7a3; }
+  .gx .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.6rem; }
+  .gx .row button.on { border-color: #7fe0c8; color: #b9fbe9; }
+  .gx .pill { padding: 0.45rem 0.8rem; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(180,160,255,0.2); font-size: 0.9rem; }
+  .gx .hint { font-size: 0.88rem; opacity: 0.75; margin: 0.4rem 0 0.8rem; }
+  .gx .link { background: none; border: 0; color: #c9b8ff; text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
+  .gx .card { border: 1px solid rgba(180,160,255,0.22); border-radius: 14px; padding: 0.9rem 1rem; background: rgba(14,12,30,0.65); }
+  .gx .card h2 { font-size: 1rem; margin: 0 0 0.6rem; letter-spacing: 0.04em; }
+
+  /* Simulator */
+  .sim-top { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.7rem; margin-bottom: 0.8rem; }
+  .sim-top .stat { border: 1px solid rgba(180,160,255,0.22); border-radius: 14px; padding: 0.7rem 0.9rem; background: rgba(14,12,30,0.65); display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+  .sim-top span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.65; }
+  .sim-top b { font-size: 1.4rem; color: #ffe7a3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sim-top i { font-style: normal; font-size: 0.8rem; opacity: 0.7; }
+  .sim-top .soilbar { height: 0.8rem; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; margin: 0.45rem 0 0.2rem; }
+  .sim-top .soilbar div { height: 100%; background: linear-gradient(90deg, #b07a4a, #7fe0c8); transition: width 0.3s; }
+  .sim-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0.8rem; }
+  .sim-grid .wide { grid-column: 1 / -1; }
+  .injectors { display: grid; grid-template-columns: repeat(auto-fill, 2rem); gap: 0.4rem; min-height: 4.2rem; align-items: end; }
+  .inj { width: 2rem; height: 4rem; border-radius: 6px 6px 2px 2px; background: rgba(255,255,255,0.06); border: 1px solid rgba(127,224,200,0.35); display: flex; align-items: flex-end; overflow: hidden; }
+  .inj div { width: 100%; background: linear-gradient(0deg, #7fe0c8, #b69cff); }
+  .shop { display: flex; flex-direction: column; gap: 0.45rem; }
+  .gx-pane .shop button { display: grid; grid-template-columns: 1fr auto; text-align: left; gap: 0.1rem 0.8rem; padding: 0.55rem 0.8rem; }
+  .shop button b { grid-column: 1; }
+  .shop button span { grid-column: 1; font-size: 0.8rem; opacity: 0.7; }
+  .shop button em { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; color: #ffe7a3; font-size: 0.88rem; }
+  .shop button.cant { opacity: 0.45; cursor: not-allowed; }
+  .shop button:disabled { opacity: 0.4; }
+  .shop button.move { border-color: #f2cd6a; background: rgba(242,205,106,0.12); }
+  .roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.5rem; }
+  .roster .gem { display: grid; grid-template-columns: 2.2rem 1fr auto; grid-template-rows: auto auto; gap: 0 0.5rem; align-items: center; padding: 0.4rem 0.55rem; border-radius: 10px; background: rgba(255,255,255,0.04); }
+  .roster img { grid-row: 1 / span 2; width: 2.2rem; height: 2.2rem; object-fit: contain; }
+  .roster b { font-size: 0.92rem; }
+  .roster span { color: #ffe7a3; font-weight: 600; }
+  .roster i { grid-column: 2 / span 2; font-style: normal; font-size: 0.75rem; opacity: 0.65; }
+  .log { margin: 0; padding-left: 1.1rem; font-size: 0.88rem; display: flex; flex-direction: column; gap: 0.25rem; }
+  .log li:first-child { color: #ffe7a3; }
+
+  /* Survey */
+  .sv-wrap { overflow: auto; padding-bottom: 0.5rem; }
+  .sv-grid { --cell: 2.1rem; display: grid; gap: 2px; width: max-content; padding: 6px; border-radius: 12px; background: linear-gradient(160deg, #3a2a20, #1d1530); border: 1px solid rgba(242,205,106,0.25); user-select: none; }
+  .sv { width: var(--cell); height: var(--cell); border-radius: 5px; border: 0; padding: 0; font: 700 0.95rem/1 inherit; cursor: pointer;
+    background: linear-gradient(145deg, #8a6a4e, #5c4330); box-shadow: inset 0 -2px 0 rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.15); color: #fff; }
+  .sv:hover { filter: brightness(1.12); }
+  .sv.open { background: #2a2140; box-shadow: none; cursor: default; }
+  .sv.mark { color: #f2cd6a; }
+  .sv.nest { background: radial-gradient(circle, #ff5f7a, #5a1030); color: #fff; }
+  .sv.n1 { color: #8ab4ff; } .sv.n2 { color: #7fe0c8; } .sv.n3 { color: #ff8a8a; } .sv.n4 { color: #c79bff; }
+  .sv.n5 { color: #ffb36b; } .sv.n6 { color: #7ff0ff; } .sv.n7, .sv.n8 { color: #fff; }
+  @media (max-width: 640px) { .sv-grid { --cell: 1.7rem; } }
+
+  /* Fusion */
+  .fu-board { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: 0.5rem; width: min(26rem, 100%); aspect-ratio: 1; padding: 0.5rem; border-radius: 16px;
+    background: rgba(14,12,30,0.75); border: 1px solid rgba(180,160,255,0.3); touch-action: none; user-select: none; }
+  .fu { border-radius: 10px; background: rgba(255,255,255,0.05); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem; min-width: 0; }
+  .fu img { width: 55%; height: 55%; object-fit: contain; }
+  .fu span { font-size: 0.68rem; opacity: 0.85; text-align: center; line-height: 1.1; }
+  .fu.t1 { background: rgba(160,150,140,0.18); } .fu.t2 { background: rgba(255,95,122,0.18); } .fu.t3 { background: rgba(240,240,255,0.14); }
+  .fu.t4 { background: rgba(90,140,255,0.2); } .fu.t5 { background: rgba(150,230,90,0.18); } .fu.t6 { background: rgba(255,210,90,0.2); }
+  .fu.t7 { background: rgba(120,90,200,0.25); } .fu.t8 { background: rgba(60,110,255,0.28); } .fu.t9 { background: rgba(40,200,120,0.28); }
+  .fu.t10 { background: rgba(200,160,255,0.3); } .fu.t11 { background: linear-gradient(135deg, rgba(255,255,255,0.4), rgba(242,205,106,0.4)); }
+  .fu .dia, .fu-ladder .dia { font-size: 1.8rem; color: #fff; text-shadow: 0 0 12px #f2cd6a; }
+  .fu-over { position: absolute; inset: 0; border-radius: 16px; background: rgba(6,5,13,0.8); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; }
+  .fu-ladder { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .fu-ladder li { display: flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; opacity: 0.8; padding: 0.2rem 0.5rem 0.2rem 0.3rem; border-radius: 99px; background: rgba(255,255,255,0.04); }
+  .fu-ladder li + li::before { content: '›'; margin-right: 0.3rem; opacity: 0.5; }
+  .fu-ladder img { width: 1.2rem; height: 1.2rem; }
+  .fu-ladder .dia { font-size: 1rem; }
+
+  /* Match */
+  .mt-board { display: grid; grid-template-columns: repeat(4, minmax(0, 7rem)); gap: 0.6rem; }
+  .mt { position: relative; aspect-ratio: 3 / 4; border-radius: 12px; border: 1px solid rgba(180,160,255,0.35); background: linear-gradient(160deg, #2a1f4a, #120e24); cursor: pointer; padding: 0; color: inherit; overflow: hidden; }
+  .mt .back { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #b69cff; }
+  .mt .face { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; background: rgba(30,24,60,0.95); }
+  .mt.up .back { display: none; } .mt.up .face { display: flex; }
+  .mt .face img { width: 60%; height: 50%; object-fit: contain; }
+  .mt .face i { font-style: normal; font-size: 0.75rem; color: #ffe7a3; }
+  .mt.done { border-color: #f2cd6a; box-shadow: 0 0 12px rgba(242,205,106,0.3); cursor: default; }
+
+  @media (max-width: 800px) {
+    .sim-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sim-grid { grid-template-columns: 1fr; }
+  }
+</style>

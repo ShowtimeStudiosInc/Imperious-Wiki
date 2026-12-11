@@ -120,3 +120,13 @@ Fog Rays are enormous flat creatures that glide through the upper clouds of gas 
 Quarry Worms are huge worms that tunnel through bare rock and eat whatever minerals they find. The front of a Quarry Worm is a ring of crystal teeth that grinds stone into dust. They follow ore veins, which is why they keep turning up in the same places the empire wants to dig.
 
 **Interactions:** A Quarry Worm can collapse a whole mine in one pass, and nothing small enough to fit in a tunnel can stop one. When the floor of a mine starts shaking, [Tungstens](../../../gem-types/tungsten/) clear the tunnels first and ask questions later. Moving a Quarry Worm takes a [Crocoite](../../../gem-types/crocoite/), several [Era 0-1 Steels](../../../gem-types/steel-era-0-1/), and a lot of patience.
+
+## Leviathan
+
+| Habitat | Size | Threat Class |
+|---|---|---|
+| Open space, between star systems | Colossal | Leviathan |
+
+Leviathans are space whales, the largest living things anyone has ever reported. They swim through the empty space between star systems in slow pods, far from any planet, and their hides are plated with dark crystal that barely catches the light. They feed on clouds of gas and dust, and they call to each other across huge distances. Ships with sensitive enough equipment sometimes pick up the calls as a low rumble in the speakers.
+
+**Interactions:** Leviathans don't hunt gems, but they don't steer around ships either. A Leviathan that feels crowded, or one with a calf nearby, will ram whatever is in its way. Cole von Falken, a United Frontier pilot, says one did exactly that to his ship out in deep space and sent him crashing into the Wilds. Pilots who spot a pod change course early and give it plenty of room.
