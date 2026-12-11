@@ -65,7 +65,7 @@ deity:
       servants: 2.4
   - slug: theta-gold
     score: 53
-    previous: 53
+    previous: 54
     votes: 45690
     groups:
       workers: 3.4
@@ -141,7 +141,7 @@ regents:
       aristocrats: -2.9
       servants: -4.5
   - slug: reina
-    score: 60
+    score: 61
     previous: 61
     votes: 11090
     groups:
@@ -390,8 +390,13 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2026-12-11'
+    who: reina
+    change: +1
+    kind: small
+    text: Reina threw her drink at a broken machine to fix it. It worked. Nobody knows how.
+  - date: '2026-12-11'
     who: bi-colored-kandy
-    change: +0
+    change: 0
     kind: arc
     text: The complaint against Kandy's court went to the Kyanites for a hearing.
   - date: '2026-12-10'

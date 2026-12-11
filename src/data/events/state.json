@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "reina-drink",
    "misquoted-numbers",
    "epsilon-long-line",
    "kandy-warp-broke",
@@ -20,8 +21,7 @@
    "missed-storm",
    "law-hard",
    "quit-loudly",
-   "nightshade-eyes-creepy",
-   "maroon-drills"
+   "nightshade-eyes-creepy"
   ],
   "big": [
    "regent-parade",
@@ -34,28 +34,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796363817935,
-   "scores": {
-    "alpha-black": 48,
-    "epsilon-blue": 73,
-    "theta-gold": 53,
-    "saturn-light": 77,
-    "nightshade-violet": 56,
-    "maroon-red": 59,
-    "bi-colored-kandy": 71,
-    "antton": 59,
-    "florentino": 70,
-    "tethys": 56,
-    "reina": 61,
-    "magda": 66,
-    "law": 60,
-    "ordr": 60,
-    "cece": 55,
-    "cotton": 53,
-    "dante": 43
-   }
-  },
   {
    "t": 1796371024058,
    "scores": {
@@ -1749,22 +1727,34 @@
     "cotton": 50,
     "dante": 46
    }
+  },
+  {
+   "t": 1796979507318,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 63,
+    "theta-gold": 53,
+    "saturn-light": 77,
+    "nightshade-violet": 57,
+    "maroon-red": 63,
+    "bi-colored-kandy": 69,
+    "antton": 59,
+    "florentino": 72,
+    "tethys": 60,
+    "reina": 61,
+    "magda": 71,
+    "law": 69,
+    "ordr": 62,
+    "cece": 55,
+    "cotton": 50,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1796816139938,
  "lastBig": 1796557407652,
  "nextMediumGap": 281544419,
- "post": {
-  "run": "48732474318",
-  "embeds": [
-   {
-    "title": "Gempire News",
-    "url": "https://showtimestudiosinc.github.io/Imperious-Wiki/approval-rating/",
-    "color": 16732067,
-    "description": "The complaint against Kandy's court went to the Kyanites for a hearing.\n\n**Kandy** +0\nUnrest: **39/100** (Uneasy)"
-   }
-  ]
- },
+ "post": null,
  "appliedNews": [
   "regent-summit-and-reconnection",
   "tv:crystal-hour/2026-11-24-it-was-half-a-joke",
@@ -1788,7 +1778,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1796972309462,
+ "lastRun": 1796979507318,
  "unrestLevel": "Uneasy",
  "reforms": {
   "saturn-light": {
@@ -1904,7 +1894,7 @@
    "hallway-argument": 1796407226261,
    "reina-sweetie": 1796463873331,
    "best-dressed": 1796517471563,
-   "reina-drink": 1796668006165,
+   "reina-drink": 1796979507318,
    "petition-rumor": 1796769609223
   },
   "magda": {
