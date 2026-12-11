@@ -38,7 +38,7 @@
 >
 > Maud's records of the experiment are detailed. She noted the names and weights of both prisoners, the temperature of the furnace, and how long each of them stayed conscious after going in. The Copper was conscious for most of an hour.
 >
-> After the war, other foundries took up the work. Steel was made from two Irons and a material the records never name. Stellite required a Cobalt, a Chromium, and a Tungsten, and the records state that all three had to be alive when they went into the furnace for the pour to take. Each foundry kept a ledger of the Metals it used. Some entries are marked as volunteers. Most are not marked at all, and the ledgers don't say where those Metals came from.
+> After the war, other foundries took up the work. Steel was made from two Irons and a material the records never name. Stellite required a Cobalt, a Chromium, and a Tungsten, and the records state that all three had to be alive when they went into the furnace for the pour to take. Each foundry kept a record book of the Metals it used. Some entries are marked as volunteers. Most are not marked at all, and the record books don't say where those Metals came from.
 
 **~150,000 BU · ENGINES**
 > An Iron named Odile, working in one of the southern towns, found a way to make the heat of a furnace drive a wheel. The archives describe several earlier attempts that failed, two of them badly, but hers worked and was copied.

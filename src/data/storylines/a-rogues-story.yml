@@ -226,7 +226,7 @@ tools:
   - name: Quest Board
     status: live
     text: Jobs posted at the guild hall, with locked teasers for what's coming.
-  - name: Settlement Ledger
+  - name: Settlement Stores
     status: planned
     text: What the chief has in her Hammerspace, and what the settlement is short on.
   - name: Trust Board

@@ -5,7 +5,7 @@
 export type StarClass = 'O' | 'B' | 'A' | 'F' | 'G' | 'K' | 'M' | 'L' | 'T' | 'Y' | 'C' | 'S' | 'W' | 'D' | 'E' | 'P' | 'Q' | 'X' | 'R';
 
 export interface Galaxy { id: string; name: string; code: string; x: number; y: number; r: number; arms: number; twist: number; count: number; tilt: number; half?: boolean; blurb: string; color: string }
-export interface System { id: number; g: number; x: number; y: number; name: string; star: StarClass; planets: number; sector: string; claimed: boolean; pin?: string }
+export interface System { id: number; g: number; x: number; y: number; name: string; star: StarClass; planets: number; sector: string; claimed: boolean; swallowed?: boolean; pin?: string }
 export interface Planet {
   name: string; designation: string; title: string; type: number; star: StarClass; order: number; size: number; moons: number;
   status: 'Colony' | 'Outpost' | 'Surveyed' | 'Abandoned' | 'Capital' | 'Protected';
@@ -52,6 +52,8 @@ export const GALAXIES: Galaxy[] = [
 ];
 
 export const HOMEWORLD = { x: 2000, y: 9000 };
+/** Light years around each galaxy's central black hole where no system survives. */
+export const BLACK_HOLE_REACH = 1400;
 
 // Small, fast, seedable random numbers.
 export function rng(seed: number) {
@@ -133,7 +135,9 @@ export function buildSystems(): System[] {
       seen.add(name);
       const star = pickWeighted(r, Object.entries(STAR_CLASSES).map(([k, v]) => [k as StarClass, v.weight]));
       const planets = 1 + Math.floor(Math.pow(r(), 0.9) * 9);
-      out.push({ id: out.length, g: gi, x: Math.round(wx), y: Math.round(wy), name, star, planets, sector: sectorOf(wx, wy), claimed });
+      // Anything this close to the central black hole was swallowed long ago. It stays in the list so ids and names don't move.
+      const swallowed = Math.hypot(wx - g.x, wy - g.y) < BLACK_HOLE_REACH;
+      out.push({ id: out.length, g: gi, x: Math.round(wx), y: Math.round(wy), name, star, planets, sector: sectorOf(wx, wy), claimed: claimed && !swallowed, ...(swallowed ? { swallowed } : {}) });
     }
   });
   addPins(out, seen);

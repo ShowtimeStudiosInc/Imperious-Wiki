@@ -17,13 +17,13 @@ Most Reefs share the same layout, whatever their size.
 - **The Schoolrooms:** Where Pearls are trained. A small Reef may have one. The largest have dozens, each for a different skill.
 - **The Showroom:** Where Pearls are presented to visiting Gems. This is the Reef's public face, and a Nacre puts everything she has into it.
 - **The Quarters:** Where Pearls who live at the Reef rest between lessons. That includes the newly made, the not-yet-chosen, and those who have come home.
-- **The Ledger Room:** Where every Pearl's record is kept: when she was made, what she was trained in, who chose her, and where she is now.
+- **The Record Room:** Where every Pearl's record is kept: when she was made, what she was trained in, who chose her, and where she is now.
 
 ## Who Runs a Reef
 
 - **The Nacre:** Owner, maker, and to most of her Pearls, something close to a mother. Her name is the Reef's name, and her reputation is its reputation.
 - **Senior Pearls:** Experienced Pearls who teach the younger ones. Many were placed once, lost their superior, and came home to teach.
-- **The Ledger Pearl:** Keeps the records, the waiting list, and the appointment book. In a busy Reef, she decides who gets to see the Nacre, which makes her more powerful than she looks.
+- **The Record Pearl:** Keeps the records, the waiting list, and the appointment book. In a busy Reef, she decides who gets to see the Nacre, which makes her more powerful than she looks.
 - **Reef Hands:** Pearls who were never chosen and stayed on. They keep the Reef running, greet visitors, and know more about its business than anyone admits.
 
 ## Reef Names
@@ -95,7 +95,7 @@ This part covers how Reef roleplay works in practice: which roles you can take, 
 ### Roles
 
 - **Nacre:** Runs a Reef. Requires staff approval, and each Nacre player may run one Reef.
-- **Reef Pearl:** A Pearl who lives at a Reef and hasn't been placed yet. Can take on a Reef job: teacher, Ledger Pearl, or Reef Hand.
+- **Reef Pearl:** A Pearl who lives at a Reef and hasn't been placed yet. Can take on a Reef job: teacher, Record Pearl, or Reef Hand.
 - **Placed Pearl:** A Pearl who serves a Gem. Keeps her Reef's mark and can still visit home.
 - **Client:** Any Gem with the right to choose a Pearl.
 
