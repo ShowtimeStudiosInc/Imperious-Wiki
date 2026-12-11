@@ -2,6 +2,9 @@
  "flags": {},
  "recent": {
   "small": [
+   "warp-delay",
+   "florentino-strays",
+   "statue-vandal",
    "reina-drink",
    "misquoted-numbers",
    "epsilon-long-line",
@@ -18,10 +21,7 @@
    "law-fair",
    "epsilon-strict-sentence",
    "worst-dressed",
-   "missed-storm",
-   "law-hard",
-   "quit-loudly",
-   "nightshade-eyes-creepy"
+   "missed-storm"
   ],
   "big": [
    "regent-parade",
@@ -34,72 +34,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796371024058,
-   "scores": {
-    "alpha-black": 48,
-    "epsilon-blue": 73,
-    "theta-gold": 54,
-    "saturn-light": 77,
-    "nightshade-violet": 56,
-    "maroon-red": 59,
-    "bi-colored-kandy": 71,
-    "antton": 59,
-    "florentino": 70,
-    "tethys": 56,
-    "reina": 61,
-    "magda": 66,
-    "law": 60,
-    "ordr": 60,
-    "cece": 55,
-    "cotton": 53,
-    "dante": 43
-   }
-  },
-  {
-   "t": 1796378404609,
-   "scores": {
-    "alpha-black": 48,
-    "epsilon-blue": 73,
-    "theta-gold": 54,
-    "saturn-light": 77,
-    "nightshade-violet": 56,
-    "maroon-red": 59,
-    "bi-colored-kandy": 71,
-    "antton": 59,
-    "florentino": 70,
-    "tethys": 56,
-    "reina": 61,
-    "magda": 66,
-    "law": 60,
-    "ordr": 60,
-    "cece": 54,
-    "cotton": 53,
-    "dante": 43
-   }
-  },
-  {
-   "t": 1796385609931,
-   "scores": {
-    "alpha-black": 48,
-    "epsilon-blue": 73,
-    "theta-gold": 54,
-    "saturn-light": 77,
-    "nightshade-violet": 56,
-    "maroon-red": 59,
-    "bi-colored-kandy": 71,
-    "antton": 59,
-    "florentino": 70,
-    "tethys": 56,
-    "reina": 59,
-    "magda": 66,
-    "law": 60,
-    "ordr": 60,
-    "cece": 54,
-    "cotton": 53,
-    "dante": 43
-   }
-  },
   {
    "t": 1796392810618,
    "scores": {
@@ -1749,6 +1683,72 @@
     "cotton": 50,
     "dante": 46
    }
+  },
+  {
+   "t": 1796987860964,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 63,
+    "theta-gold": 53,
+    "saturn-light": 77,
+    "nightshade-violet": 57,
+    "maroon-red": 63,
+    "bi-colored-kandy": 68,
+    "antton": 59,
+    "florentino": 72,
+    "tethys": 60,
+    "reina": 61,
+    "magda": 71,
+    "law": 69,
+    "ordr": 62,
+    "cece": 55,
+    "cotton": 50,
+    "dante": 46
+   }
+  },
+  {
+   "t": 1796995060964,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 63,
+    "theta-gold": 53,
+    "saturn-light": 77,
+    "nightshade-violet": 57,
+    "maroon-red": 63,
+    "bi-colored-kandy": 68,
+    "antton": 59,
+    "florentino": 73,
+    "tethys": 60,
+    "reina": 61,
+    "magda": 71,
+    "law": 69,
+    "ordr": 62,
+    "cece": 55,
+    "cotton": 50,
+    "dante": 46
+   }
+  },
+  {
+   "t": 1797002260964,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 63,
+    "theta-gold": 53,
+    "saturn-light": 77,
+    "nightshade-violet": 57,
+    "maroon-red": 63,
+    "bi-colored-kandy": 67,
+    "antton": 59,
+    "florentino": 73,
+    "tethys": 60,
+    "reina": 61,
+    "magda": 71,
+    "law": 69,
+    "ordr": 62,
+    "cece": 55,
+    "cotton": 50,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1796816139938,
@@ -1778,7 +1778,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1796979507318,
+ "lastRun": 1797002260964,
  "unrestLevel": "Uneasy",
  "reforms": {
   "saturn-light": {
@@ -1950,7 +1950,9 @@
    "ignored-question": 1796689624560,
    "kandy-carvings": 1796930156060,
    "kandy-warp-broke": 1796950687790,
-   "misquoted-numbers": 1796965110385
+   "misquoted-numbers": 1796965110385,
+   "statue-vandal": 1796987860964,
+   "warp-delay": 1797002260964
   },
   "ordr": {
    "kind-word-shift": 1796197863010,
@@ -1973,7 +1975,8 @@
    "florentino-race": 1796539087924,
    "off-color-reported": 1796579014437,
    "florentino-crash": 1796611128109,
-   "parody-song": 1796894121633
+   "parody-song": 1796894121633,
+   "florentino-strays": 1796995060964
   }
  },
  "arcs": [
