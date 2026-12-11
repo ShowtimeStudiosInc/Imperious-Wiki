@@ -94,7 +94,7 @@ ruling:
   - slug: maroon-red
     name: Maroon Red Diamond
     score: 63
-    previous: 58
+    previous: 59
     votes: 32822
     groups:
       workers: 1.1
@@ -103,18 +103,18 @@ ruling:
       servants: 3.1
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 72
+    score: 70
     previous: 71
     votes: 29973
     groups:
-      workers: 2.8
-      soldiers: -0.2
-      aristocrats: -3.2
-      servants: -1.2
+      workers: 1.5
+      soldiers: 0.5
+      aristocrats: -2.5
+      servants: -0.5
 regents:
   - slug: antton
     score: 59
-    previous: 61
+    previous: 59
     votes: 11495
     groups:
       workers: 2.6
@@ -389,8 +389,13 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2026-12-10'
+    who: bi-colored-kandy
+    change: -2
+    kind: small
+    text: A new warp pad built by Kandy's crews broke down on its first day. It's fixed now, but people remember.
+  - date: '2026-12-10'
     who: tethys
-    change: +1
+    change: 1
     kind: small
     text: A Holovision report explained that Tethys organizes the court cases that reach the Kyanites. A lot of gems had no idea.
   - date: '2026-12-10'
@@ -1418,58 +1423,3 @@ log:
     change: -1
     kind: small
     text: Gems say the wait to file a complaint in Epsilon's courts is now weeks long.
-  - date: '2026-11-27'
-    who: antton
-    change: -2
-    kind: small
-    text: Someone painted Antton's symbol on a wall in the Service Trade quarter with a crack drawn through it.
-  - date: '2026-11-27'
-    who: alpha-black
-    change: -1
-    kind: small
-    text: Younger gems keep asking why Alpha Black never shows herself anymore. Some of the answers going around aren't kind.
-  - date: '2026-11-27'
-    who: magda
-    change: -1
-    kind: small
-    text: Magda told a group of new recruits exactly what she thought of their form. Some of them are still recovering.
-  - date: '2026-11-27'
-    who: tethys
-    change: 2
-    kind: small
-    text: Someone dug up a promise Tethys made a long time ago. Turns out it was kept, quietly, years back.
-  - date: '2026-11-27'
-    who: reina
-    change: -2
-    kind: small
-    text: Reina turned down a petition from a group of Service Trade gems in front of everyone.
-  - date: '2026-11-27'
-    who: reina
-    change: -1
-    kind: small
-    text: A short Holovision interview with Reina was cut off early. Nobody has explained why, which only made gems talk more.
-  - date: '2026-11-27'
-    who: epsilon-blue
-    change: 2
-    kind: small
-    text: A crowd cheered when Epsilon passed through a warp hub. Epsilon looked surprised.
-  - date: '2026-11-27'
-    who: magda
-    change: 1
-    kind: small
-    text: A squad back from training under Magda beat every other squad at a Militia sports day. Others are asking to be put under her.
-  - date: '2026-11-27'
-    who: tethys
-    change: -1
-    kind: small
-    text: Gems who met Tethys say they couldn't tell what Tethys was thinking, and it left them uneasy.
-  - date: '2026-11-27'
-    who: law
-    change: -2
-    kind: small
-    text: Gems who have dealt with Law say he is hard to please and harder to argue with. Not everyone means it as a compliment.
-  - date: '2026-11-27'
-    who: bi-colored-kandy
-    change: 1
-    kind: small
-    text: Kandy's labs ran out of coffee for a whole day. District 3 is calling it the worst day of the year.
