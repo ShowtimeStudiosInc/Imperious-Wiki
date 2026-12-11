@@ -81,7 +81,7 @@ ruling:
       workers: -1.6
       soldiers: -2.5
       aristocrats: 0.5
-      servants: 5.5
+      servants: 5.4
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 57
@@ -105,7 +105,7 @@ ruling:
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 66
-    previous: 71
+    previous: 72
     votes: 29973
     groups:
       workers: 1.3
@@ -389,6 +389,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-11'
+    who: alpha-black
+    change: +0
+    kind: small
+    text: Someone claims to have seen Alpha Black in District 0 late at night. Half the gems who hear it don't believe it.
   - date: '2026-12-11'
     who: saturn-light
     change: -1
