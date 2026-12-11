@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-11'
-unrest: 40
+unrest: 42
 issue:
   text: The Outer Colonies Are Dark
   date: '2026-12-06'
@@ -81,10 +81,10 @@ ruling:
       workers: -1.6
       soldiers: -2.5
       aristocrats: 0.5
-      servants: 5.4
+      servants: 5.3
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 57
+    score: 55
     previous: 56
     votes: 29407
     groups:
@@ -160,7 +160,7 @@ regents:
       servants: -3.1
   - slug: law
     score: 69
-    previous: 60
+    previous: 62
     votes: 6347
     groups:
       workers: 4.9
@@ -169,7 +169,7 @@ regents:
       servants: -4.9
   - slug: ordr
     score: 62
-    previous: 60
+    previous: 59
     votes: 5061
     groups:
       workers: 2.8
@@ -390,8 +390,13 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2026-12-11'
+    who: nightshade-violet
+    change: -2
+    kind: small
+    text: A gem says she found a listening device in her quarters. People are pointing at Nightshade's watchers.
+  - date: '2026-12-11'
     who: alpha-black
-    change: +0
+    change: 0
     kind: small
     text: Someone claims to have seen Alpha Black in District 0 late at night. Half the gems who hear it don't believe it.
   - date: '2026-12-11'
