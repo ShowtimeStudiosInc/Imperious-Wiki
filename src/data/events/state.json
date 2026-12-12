@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "holo-interview-bad",
    "rule-clarified",
    "ordr-strict-time",
    "law-hard",
@@ -20,8 +21,7 @@
    "statue-vandal",
    "reina-drink",
    "misquoted-numbers",
-   "epsilon-long-line",
-   "kandy-warp-broke"
+   "epsilon-long-line"
   ],
   "big": [
    "regent-parade",
@@ -35,28 +35,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796500662750,
-   "scores": {
-    "alpha-black": 48,
-    "epsilon-blue": 72,
-    "theta-gold": 53,
-    "saturn-light": 76,
-    "nightshade-violet": 59,
-    "maroon-red": 59,
-    "bi-colored-kandy": 73,
-    "antton": 59,
-    "florentino": 70,
-    "tethys": 57,
-    "reina": 57,
-    "magda": 65,
-    "law": 61,
-    "ordr": 59,
-    "cece": 54,
-    "cotton": 53,
-    "dante": 44
-   }
-  },
   {
    "t": 1796510273303,
    "scores": {
@@ -1772,22 +1750,34 @@
     "cotton": 51,
     "dante": 46
    }
+  },
+  {
+   "t": 1797119040599,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 63,
+    "theta-gold": 57,
+    "saturn-light": 76,
+    "nightshade-violet": 58,
+    "maroon-red": 62,
+    "bi-colored-kandy": 69,
+    "antton": 60,
+    "florentino": 73,
+    "tethys": 60,
+    "reina": 61,
+    "magda": 72,
+    "law": 68,
+    "ordr": 61,
+    "cece": 56,
+    "cotton": 51,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1797104634533,
  "lastBig": 1796557407652,
  "nextMediumGap": 284352707,
- "post": {
-  "run": "49030038438",
-  "embeds": [
-   {
-    "title": "Gempire News",
-    "url": "https://showtimestudiosinc.github.io/Imperious-Wiki/approval-rating/",
-    "color": 16732067,
-    "description": "The Kyanites ruled the complaint against Kandy's court was fair, and the court agreed to change the hours. Gems liked how it was handled.\n\n**Kandy** +3 · Cece +1, Cotton +1\nUnrest: **40/100** (Uneasy)"
-   }
-  ]
- },
+ "post": null,
  "appliedNews": [
   "regent-summit-and-reconnection",
   "tv:crystal-hour/2026-11-24-it-was-half-a-joke",
@@ -1811,7 +1801,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797111847915,
+ "lastRun": 1797119040599,
  "unrestLevel": "Uneasy",
  "reforms": {
   "saturn-light": {
@@ -2001,7 +1991,8 @@
    "empty-open-day": 1796660800402,
    "pearl-praise": 1796703160906,
    "quit-loudly": 1796830551233,
-   "ordr-strict-time": 1797090218366
+   "ordr-strict-time": 1797090218366,
+   "holo-interview-bad": 1797119040599
   },
   "cece": {
    "worst-dressed": 1796226957466,

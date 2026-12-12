@@ -70,7 +70,7 @@ deity:
 ruling:
   - slug: saturn-light
     score: 76
-    previous: 76
+    previous: 75
     votes: 37982
     groups:
       workers: -1.6
@@ -150,7 +150,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.7
-      soldiers: 6.3
+      soldiers: 6.2
       aristocrats: 2.1
       servants: -2.9
   - slug: law
@@ -163,7 +163,7 @@ regents:
       aristocrats: -1
       servants: -4.9
   - slug: ordr
-    score: 62
+    score: 61
     previous: 59
     votes: 5061
     groups:
@@ -385,18 +385,23 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2026-12-12'
+    who: ordr
+    change: -1
+    kind: small
+    text: A short Holovision interview with Ordr was cut off early. Nobody has explained why, which only made gems talk more.
+  - date: '2026-12-12'
     who: bi-colored-kandy
-    change: +3
+    change: 3
     kind: arc
     text: The Kyanites ruled the complaint against Kandy's court was fair, and the court agreed to change the hours. Gems liked how it was handled.
   - date: '2026-12-12'
     who: cece
-    change: +1
+    change: 1
     kind: ripple
     text: Kandy's news reached Cece's side of the court too.
   - date: '2026-12-12'
     who: cotton
-    change: +1
+    change: 1
     kind: ripple
     text: Kandy's news reached Cotton's side of the court too.
   - date: '2026-12-12'
