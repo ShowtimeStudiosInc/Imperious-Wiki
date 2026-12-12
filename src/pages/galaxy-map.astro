@@ -19,7 +19,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
     <header class="gm-head">
       <p class="kicker">The World</p>
       <h1>Galaxy Map</h1>
-      <p class="sub">The Gempire holds two galaxies and half of a third. Every star on this map is a system in its territory. Drag to move, scroll or pinch to zoom, and tap a star to see its planets.</p>
+      <p class="sub">The Gempire holds two galaxies and half of a third. Every star on this map is a system in its territory. Drag to move, scroll or pinch to zoom, and tap a star to see its planets. Zoom all the way out, or press ◎, to see where the Gempire sits on the filament.</p>
       <p class="sub small" id="gm-count">Charting systems…</p>
     </header>
 
@@ -43,6 +43,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
             <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
             <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
             <button type="button" data-zoom="reset" aria-label="Show everything">⤢</button>
+            <button type="button" id="gm-filament" aria-label="Zoom out to the filament" title="Zoom out to the filament">◎</button>
           </div>
         </div>
         <div class="gm-jump" id="gm-jump"></div>
@@ -96,6 +97,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
 <script>
   import { GALAXIES, HOMEWORLD, STAR_CLASSES, GALAXY_TYPES, SIZES, SECTOR_SIZE, buildSystems, planetsOf, planetSheet, sectorOf, pinLabel, type System, type Planet } from '../lib/galaxy';
   import { drawBlackHole, drawSystem, type PlanetHit } from '../lib/systemView';
+  import { drawFilament, type FilamentHit } from '../lib/filament';
 
   const systems = buildSystems();
   const births = JSON.parse(document.getElementById('gm-births')!.textContent || '[]') as Array<{ character: string; gem: string; system: string; planet: string }>;
@@ -166,6 +168,11 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
   const draw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); };
 
   function paint() {
+    if (filament) {
+      fhits = drawFilament(ctx, W, H, performance.now() / 1000, fhover);
+      raf = requestAnimationFrame(paint);
+      return;
+    }
     if (inside) {
       const t = (performance.now() - inside.t0) / 1000;
       inside.hits = drawSystem(ctx, W, H, inside.sys, inside.planets, t, inside.sel, inside.hov);
@@ -323,6 +330,19 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
   }
 
   const farOff = systems.find((x) => x.pin === 'sagittarius-dwarf') ?? null;
+  let filament = false, fhits: FilamentHit[] = [], fhover: string | null = null;
+  const filamentBtn = document.getElementById('gm-filament')!;
+  function setFilament(on: boolean) {
+    if (filament === on) return;
+    filament = on; cancelAnimationFrame(raf); hover.hidden = true; fhover = null;
+    for (const el of [document.getElementById('gm-jump')!, document.getElementById('gm-mini')!, document.getElementById('gm-filter')!]) el.hidden = on;
+    document.getElementById('gm-filter-note')!.hidden = on || !filterSet;
+    filamentBtn.classList.toggle('on', on);
+    if (!on) fit();
+    draw();
+  }
+  filamentBtn.addEventListener('click', () => setFilament(!filament));
+  const filamentAt = (x: number, y: number) => fhits.find((h) => Math.hypot(h.x - x, h.y - y) < h.r) ?? null;
   let farArrow: { x: number; y: number } | null = null;
   const pods = [
     { x: -6000, y: 30000, r: 5000, speed: 0.02, phase: 0, n: 3 }, { x: 22000, y: -30000, r: 6000, speed: 0.015, phase: 2, n: 2 },
@@ -504,6 +524,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
 
   function zoomAt(sx: number, sy: number, f: number) {
     const [wx, wy] = toWorld(sx, sy);
+    if (f < 1 && cam.s <= 0.0016) { setFilament(true); return; }
     cam.s = Math.min(0.5, Math.max(0.0015, cam.s * f));
     cam.x = wx - (sx - W / 2) / cam.s; cam.y = wy - (sy - H / 2) / cam.s;
     draw();
@@ -512,7 +533,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
   // Pointer input: drag to pan, pinch to zoom, tap to open.
   const pts = new Map<number, { x: number; y: number }>();
   let moved = 0, pinch = 0;
-  canvas.addEventListener('pointerdown', (e) => { if (inside) return; canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.offsetX, y: e.offsetY }); moved = 0; });
+  canvas.addEventListener('pointerdown', (e) => { if (inside || filament) return; canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.offsetX, y: e.offsetY }); moved = 0; });
   canvas.addEventListener('pointermove', (e) => {
     if (inside) {
       const i = planetAt(e.offsetX, e.offsetY);
@@ -520,6 +541,10 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
       canvas.style.cursor = i === null ? 'default' : 'pointer';
       if (i !== null) { const p = inside.planets[i]; hover.hidden = false; hover.textContent = `${p.title} · ${p.use}`; hover.style.left = e.offsetX + 14 + 'px'; hover.style.top = e.offsetY + 14 + 'px'; }
       else hover.hidden = true;
+      return;
+    }
+    if (filament) {
+      const h = filamentAt(e.offsetX, e.offsetY); fhover = h?.id ?? null; canvas.style.cursor = h ? 'pointer' : 'default';
       return;
     }
     const p = pts.get(e.pointerId);
@@ -549,9 +574,16 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
   });
   const end = (e: PointerEvent) => {
     if (inside) { if (e.type === 'pointerup') pickPlanet(planetAt(e.offsetX, e.offsetY)); return; }
+    if (filament) {
+      if (e.type !== 'pointerup') return;
+      const h = filamentAt(e.offsetX, e.offsetY);
+      if (h?.id === 'gempire') setFilament(false);
+      else if (h?.id === 'station' && farOff) open(farOff);
+      return;
+    }
     const had = pts.delete(e.pointerId);
     if (had && pts.size === 0 && moved < 6 && !pinch) {
-      if (farOff && farArrow && Math.hypot(e.offsetX - farArrow.x, e.offsetY - farArrow.y) < 22) { open(farOff); return; }
+      if (farOff && farArrow && Math.hypot(e.offsetX - farArrow.x, e.offsetY - farArrow.y) < 22) { open(farOff); setFilament(true); return; }
       const s = nearest(e.offsetX, e.offsetY); if (s) open(s);
     }
     if (pts.size === 0) pinch = 0;
@@ -559,10 +591,12 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
   canvas.addEventListener('pointerup', end);
   canvas.addEventListener('pointercancel', end);
   canvas.addEventListener('pointerleave', () => { if (inside) { inside.hov = null; hover.hidden = true; return; } hovered = null; hover.hidden = true; draw(); });
-  canvas.addEventListener('wheel', (e) => { if (inside) return; e.preventDefault(); zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+  canvas.addEventListener('wheel', (e) => { if (inside) return; e.preventDefault(); if (filament) { if (e.deltaY < 0) setFilament(false); return; } zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
 
   document.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.zoom === 'reset' && filament) { setFilament(false); return; }
     if (b.dataset.zoom === 'reset') { const old = { ...cam }; fit(); const t = { ...cam }; Object.assign(cam, old); flyTo(t.x, t.y, t.s); return; }
+    if (filament) { if (b.dataset.zoom !== 'out') setFilament(false); return; }
     zoomAt(W / 2, H / 2, b.dataset.zoom === 'in' ? 1.6 : 1 / 1.6);
   }));
 
@@ -672,7 +706,8 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
   .gm-panel .enter[hidden] { display: none; }
   .gm-panel .planet { cursor: pointer; }
   .gm-panel .planet.on { background: rgba(255,255,255,0.07); box-shadow: 0 0 0 1px rgba(255,255,255,0.5); }
-  .gm-tools[hidden], .gm-jump[hidden], .gm-mini[hidden] { display: none; }
+  .gm-tools[hidden], .gm-jump[hidden], .gm-mini[hidden], .gm-filter[hidden] { display: none; }
+  .gm-btns button.on { border-color: #f2cd6a; color: #ffe7a3; }
   .gm-filter { background: rgba(12,10,26,0.9); color: inherit; border: 1px solid rgba(180,160,255,0.35); border-radius: 8px; padding: 0 0.5rem; height: 2.2rem; max-width: 12rem; }
   .gm-mini { position: absolute; right: 0.7rem; bottom: 0.7rem; width: 150px; height: 132px; border-radius: 10px; border: 1px solid rgba(180,160,255,0.35); cursor: pointer; }
   .gm-filter-note { position: absolute; right: 0.7rem; bottom: 9.2rem; margin: 0; padding: 0.2rem 0.6rem; border-radius: 99px; background: rgba(12,10,26,0.9); font-size: 0.78rem; border: 1px solid rgba(180,160,255,0.3); }
