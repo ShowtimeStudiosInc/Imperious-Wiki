@@ -376,7 +376,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
     return best;
   }
 
-  const galaxyName = (s: System) => (s.g < 0 ? 'Between the galaxies' : GALAXIES[s.g].name);
+  const galaxyName = (s: System) => (s.pin === 'sagittarius-dwarf' ? 'Past the edge of Gempire territory' : s.g < 0 ? 'Between the galaxies' : GALAXIES[s.g].name);
 
   function open(s: System, fly = false) {
     selected = s;
