@@ -295,6 +295,24 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
       ctx.textAlign = 'left';
     }
 
+    // Sagittarius Dwarf Station is far off the map. An arrow on the edge points the way.
+    if (farOff) {
+      const [fx, fy] = toScreen(farOff.x, farOff.y);
+      const cx = W / 2, cy = H / 2, ang = Math.atan2(fy - cy, fx - cx);
+      const m = 34, ex = cx + Math.cos(ang) * (W / 2 - m), ey = cy + Math.sin(ang) * (H / 2 - m);
+      const k = Math.min((W / 2 - m) / Math.abs(Math.cos(ang) || 1e-6), (H / 2 - m) / Math.abs(Math.sin(ang) || 1e-6));
+      const ax = cx + Math.cos(ang) * k, ay = cy + Math.sin(ang) * k;
+      farArrow = { x: ax, y: ay };
+      ctx.save(); ctx.translate(ax, ay); ctx.rotate(ang);
+      ctx.fillStyle = '#f2cd6a'; ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(-6, -8); ctx.lineTo(-6, 8); ctx.closePath(); ctx.fill();
+      ctx.restore();
+      ctx.font = '600 11px system-ui, sans-serif'; ctx.fillStyle = '#ffe7a3'; ctx.textAlign = ax > cx ? 'right' : 'left';
+      ctx.fillText('Sagittarius Dwarf Station', ax + (ax > cx ? -16 : 16), ay + (ay > cy ? -10 : 18));
+      ctx.font = '10px system-ui, sans-serif'; ctx.fillStyle = 'rgba(255,231,163,0.7)';
+      ctx.fillText('several superclusters away', ax + (ax > cx ? -16 : 16), ay + (ay > cy ? 2 : 30));
+      ctx.textAlign = 'left';
+      void ex; void ey;
+    }
     drawMini();
     for (const s of [hovered, selected]) {
       if (!s) continue;
@@ -304,6 +322,8 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
     }
   }
 
+  const farOff = systems.find((x) => x.pin === 'sagittarius-dwarf') ?? null;
+  let farArrow: { x: number; y: number } | null = null;
   const pods = [
     { x: -6000, y: 30000, r: 5000, speed: 0.02, phase: 0, n: 3 }, { x: 22000, y: -30000, r: 6000, speed: 0.015, phase: 2, n: 2 },
     { x: -30000, y: 60000, r: 4000, speed: 0.025, phase: 4, n: 4 }, { x: 40000, y: 40000, r: 7000, speed: 0.012, phase: 1, n: 2 },
@@ -376,7 +396,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
     return best;
   }
 
-  const galaxyName = (s: System) => (s.pin === 'sagittarius-dwarf' ? 'Past the edge of Gempire territory' : s.g < 0 ? 'Between the galaxies' : GALAXIES[s.g].name);
+  const galaxyName = (s: System) => (s.pin === 'sagittarius-dwarf' ? 'Several superclusters away' : s.g < 0 ? 'Between the galaxies' : GALAXIES[s.g].name);
 
   function open(s: System, fly = false) {
     selected = s;
@@ -429,7 +449,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
       pickPlanet(Number(li.dataset.planet), false);
     }));
     if (inside && inside.sys !== s) leave();
-    if (fly) flyTo(s.x, s.y, Math.max(cam.s, 0.08));
+    if (fly && s !== farOff) flyTo(s.x, s.y, Math.max(cam.s, 0.08));
     draw();
   }
 
@@ -530,7 +550,10 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
   const end = (e: PointerEvent) => {
     if (inside) { if (e.type === 'pointerup') pickPlanet(planetAt(e.offsetX, e.offsetY)); return; }
     const had = pts.delete(e.pointerId);
-    if (had && pts.size === 0 && moved < 6 && !pinch) { const s = nearest(e.offsetX, e.offsetY); if (s) open(s); }
+    if (had && pts.size === 0 && moved < 6 && !pinch) {
+      if (farOff && farArrow && Math.hypot(e.offsetX - farArrow.x, e.offsetY - farArrow.y) < 22) { open(farOff); return; }
+      const s = nearest(e.offsetX, e.offsetY); if (s) open(s);
+    }
     if (pts.size === 0) pinch = 0;
   };
   canvas.addEventListener('pointerup', end);
