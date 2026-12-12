@@ -265,9 +265,15 @@ function drawRing(ctx: CanvasRenderingContext2D, x: number, y: number, r: number
   ctx.save();
   ctx.translate(x, y); ctx.rotate(tilt);
   ctx.beginPath();
-  if (half === 'back') ctx.rect(-r * 3, -r * 3, r * 6, r * 3); else ctx.rect(-r * 3, 0, r * 6, r * 3);
-  ctx.clip();
-  const bands: Array<[number, number, string]> = [[1.3, 0.08, rgba(look.light, 0.55)], [1.5, 0.2, rgba('#4a4570', 0.6)], [1.62, 0.14, rgba('#f2f2ff', 0.9)], [1.82, 0.1, rgba(look.light, 0.75)], [2.02, 0.16, rgba('#4a4570', 0.45)]];
+  // The back pass draws the whole ring; the front pass repaints only the near half over the planet. That leaves no seam where the halves meet.
+  if (half === 'front') { ctx.beginPath(); ctx.rect(-r * 3, 0, r * 6, r * 3); ctx.clip(); }
+  // Clean, separate bands with clear gaps between them, so the ring never reads as a smudge across the planet.
+  const bands: Array<[number, number, string]> = [
+    [1.32, 0.06, mix(tint(look.light, 0.2), '#20183a', 0.3)],
+    [1.52, 0.22, '#ece8f6'],
+    [1.75, 0.14, look.light],
+    [1.95, 0.08, mix(tint(look.base, 0.3), '#20183a', 0.15)],
+  ];
   for (const [rad, w, c] of bands) { ctx.strokeStyle = c; ctx.lineWidth = Math.max(1.5, r * w); ctx.beginPath(); ctx.ellipse(0, 0, r * rad, r * rad * 0.27, 0, 0, TAU); ctx.stroke(); }
   ctx.restore();
 }
