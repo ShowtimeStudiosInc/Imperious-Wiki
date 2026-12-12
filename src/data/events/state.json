@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "poll-race",
    "reassigned-story",
    "saturn-healer",
    "sculpture-contest",
@@ -20,8 +21,7 @@
    "tethys-report",
    "kandy-carvings",
    "antton-contract",
-   "help-after-storm",
-   "crowd-fight-poorly"
+   "help-after-storm"
   ],
   "big": [
    "regent-parade",
@@ -1749,6 +1749,28 @@
     "cotton": 50,
     "dante": 46
    }
+  },
+  {
+   "t": 1797067113066,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 63,
+    "theta-gold": 53,
+    "saturn-light": 76,
+    "nightshade-violet": 57,
+    "maroon-red": 62,
+    "bi-colored-kandy": 66,
+    "antton": 60,
+    "florentino": 73,
+    "tethys": 60,
+    "reina": 61,
+    "magda": 72,
+    "law": 69,
+    "ordr": 62,
+    "cece": 55,
+    "cotton": 50,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1796816139938,
@@ -1778,7 +1800,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797059920846,
+ "lastRun": 1797067113066,
  "unrestLevel": "Uneasy",
  "reforms": {
   "saturn-light": {
@@ -1878,7 +1900,8 @@
    "help-after-storm": 1796479046726,
    "nightshade-eyes-creepy": 1796823345064,
    "song": 1796717572605,
-   "nightshade-bug": 1797031079787
+   "nightshade-bug": 1797031079787,
+   "poll-race": 1797067113066
   },
   "antton": {
    "crowd-fight-handled": 1796130110886,

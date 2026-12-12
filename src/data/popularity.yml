@@ -84,7 +84,7 @@ ruling:
       servants: 5
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 55
+    score: 57
     previous: 58
     votes: 29407
     groups:
@@ -94,7 +94,7 @@ ruling:
       servants: 1.9
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 63
+    score: 62
     previous: 59
     votes: 32822
     groups:
@@ -121,7 +121,7 @@ regents:
       workers: 2.1
       soldiers: 1.1
       aristocrats: 0.1
-      servants: -5
+      servants: -4.9
   - slug: florentino
     score: 73
     previous: 70
@@ -155,7 +155,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.7
-      soldiers: 7
+      soldiers: 6.9
       aristocrats: 2.1
       servants: -2.9
   - slug: law
@@ -390,8 +390,18 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2026-12-12'
+    who: nightshade-violet
+    change: +2
+    kind: small
+    text: Nightshade passed Maroon in one district's poll this week. Their courts are both pretending not to care.
+  - date: '2026-12-12'
+    who: maroon-red
+    change: -1
+    kind: small
+    text: 'Also part of this: Nightshade passed Maroon in one district''s poll this week. Their courts are both pretending not to care.'
+  - date: '2026-12-12'
     who: antton
-    change: +1
+    change: 1
     kind: small
     text: A Rose Quartz told a crowd that Antton's court once helped her get a better assignment. The story spread fast.
   - date: '2026-12-12'
