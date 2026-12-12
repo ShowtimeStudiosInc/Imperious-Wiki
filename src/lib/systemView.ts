@@ -191,12 +191,15 @@ function paintSurface(c: CanvasRenderingContext2D, R: number, type: number, look
  * Paints a lit body: soft glow, a dark disc, the surface moved toward the light so the night side is a clean
  * crescent, and lighter circles on the day side.
  */
-function litBody(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, type: number, look: Look, seed: number, light: number, rim = false) {
-  if (r < 0.8) return;
-  // Glow.
+function bodyGlow(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, type: number, look: Look) {
   const g = ctx.createRadialGradient(x, y, r * 0.85, x, y, r * 1.55);
   g.addColorStop(0, rgba(look.glow, type === 10 ? 0.15 : 0.42)); g.addColorStop(1, rgba(look.glow, 0));
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 1.55, 0, TAU); ctx.fill();
+}
+function litBody(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, type: number, look: Look, seed: number, light: number, rim = false, glow = true) {
+  if (r < 0.8) return;
+  if (glow) bodyGlow(ctx, x, y, r, type, look);
+  // Glow is drawn above when asked for; ringed planets draw it first, behind their ring.
   // Night disc.
   ctx.fillStyle = NIGHT; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
   // Surface, moved toward the light.
@@ -214,7 +217,12 @@ function litBody(ctx: CanvasRenderingContext2D, x: number, y: number, r: number,
   ctx.fillStyle = 'rgba(255,255,255,0.08)';
   ctx.beginPath(); ctx.arc(x + Math.cos(light) * r * 0.5, y + Math.sin(light) * r * 0.5, r * 0.46, 0, TAU); ctx.fill();
   ctx.restore();
-  if (rim) { ctx.strokeStyle = rgba(look.light, 0.8); ctx.lineWidth = Math.max(1, r * 0.035); ctx.beginPath(); ctx.arc(sx, sy, r * 0.985, light - 1.6, light + 1.6); ctx.stroke(); }
+  if (rim) {
+    // A thin bright edge on the lit side, kept inside the planet's outline.
+    ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.clip();
+    ctx.strokeStyle = rgba(look.light, 0.8); ctx.lineWidth = Math.max(1, r * 0.035); ctx.beginPath(); ctx.arc(x, y, r * 0.975, light - 1.5, light + 1.5); ctx.stroke();
+    ctx.restore();
+  }
 }
 
 /** Paints one planet at (x, y), lit from the direction of (lx, ly). */
@@ -223,7 +231,7 @@ export function drawPlanet(ctx: CanvasRenderingContext2D, p: Planet, seed: numbe
   if (p.station) { drawStation(ctx, x, y, r, t, p.station === 'Reef', light); return; }
   const look = LOOKS[p.type];
   const rand = rng(seed);
-  if (p.type === 8) drawRing(ctx, x, y, r, look, rand, 'back');
+  if (p.type === 8) { bodyGlow(ctx, x, y, r, p.type, look); drawRing(ctx, x, y, r, look, rand, 'back'); }
   if (p.type === 9) {
     // Two bodies circling each other, the nearer one drawn last.
     const a = t * 0.6 + rand() * TAU, d = r * 0.9, r2 = r * 0.62;
@@ -231,7 +239,7 @@ export function drawPlanet(ctx: CanvasRenderingContext2D, p: Planet, seed: numbe
     const B = { x: x - Math.cos(a) * d * 0.55, y: y - Math.sin(a) * d * 0.35, r: r2 * 0.85, lk: { ...look, base: look.accent, light: '#ffd1e4', glow: look.accent }, s: seed + 1 };
     for (const b of [A, B].sort((m, n) => m.y - n.y)) litBody(ctx, b.x, b.y, b.r, 3, b.lk, b.s, Math.atan2(ly - b.y, lx - b.x));
   } else {
-    litBody(ctx, x, y, r, p.type, look, seed, light, [1, 2, 8, 11].includes(p.type));
+    litBody(ctx, x, y, r, p.type, look, seed, light, [1, 2, 8, 11].includes(p.type), p.type !== 8);
   }
   if (p.type === 8) drawRing(ctx, x, y, r, look, rand, 'front');
 }
@@ -259,7 +267,7 @@ function drawRing(ctx: CanvasRenderingContext2D, x: number, y: number, r: number
   ctx.beginPath();
   if (half === 'back') ctx.rect(-r * 3, -r * 3, r * 6, r * 3); else ctx.rect(-r * 3, 0, r * 6, r * 3);
   ctx.clip();
-  const bands: Array<[number, number, string]> = [[1.3, 0.08, rgba(look.light, 0.55)], [1.5, 0.2, rgba('#2a2a40', 0.85)], [1.62, 0.14, rgba('#f2f2ff', 0.9)], [1.82, 0.1, rgba(look.light, 0.75)], [2.02, 0.16, rgba('#2a2a40', 0.6)]];
+  const bands: Array<[number, number, string]> = [[1.3, 0.08, rgba(look.light, 0.55)], [1.5, 0.2, rgba('#4a4570', 0.6)], [1.62, 0.14, rgba('#f2f2ff', 0.9)], [1.82, 0.1, rgba(look.light, 0.75)], [2.02, 0.16, rgba('#4a4570', 0.45)]];
   for (const [rad, w, c] of bands) { ctx.strokeStyle = c; ctx.lineWidth = Math.max(1.5, r * w); ctx.beginPath(); ctx.ellipse(0, 0, r * rad, r * rad * 0.27, 0, 0, TAU); ctx.stroke(); }
   ctx.restore();
 }
