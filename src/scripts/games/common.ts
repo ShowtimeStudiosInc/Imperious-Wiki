@@ -11,7 +11,15 @@ export const store = {
 
 export const $ = (id: string) => document.getElementById(id)!;
 export const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
-export const fmt = (n: number) => n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e4 ? (n / 1e3).toFixed(1) + 'K' : n >= 100 ? Math.floor(n).toLocaleString('en-US') : (Math.floor(n * 10) / 10).toString();
+const SUFFIX = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc'];
+export const fmt = (n: number): string => {
+  if (!isFinite(n)) return '∞';
+  if (n < 0) return '-' + fmt(-n);
+  if (n < 100) return (Math.floor(n * 10) / 10).toString();
+  if (n < 1e4) return Math.floor(n).toLocaleString('en-US');
+  const k = Math.floor(Math.log10(n) / 3);
+  return k < SUFFIX.length ? (n / Math.pow(1000, k)).toFixed(2) + SUFFIX[k] : n.toExponential(2).replace('+', '');
+};
 
 /** Seeded random numbers, so a daily board or card is the same for everyone. */
 export function rng(seed: number) {
@@ -36,6 +44,14 @@ export const ACHIEVEMENTS: Ach[] = [
   { id: 'sim-planet', game: 'Kindergarten Simulator', name: 'Moving On', text: 'Spend your first planet.' },
   { id: 'sim-planet5', game: 'Kindergarten Simulator', name: 'Colonizer', text: 'Spend 5 planets.' },
   { id: 'sim-million', game: 'Kindergarten Simulator', name: 'Essence Baron', text: 'Hold 1,000,000 Essence at once.' },
+  { id: 'sim-billion', game: 'Kindergarten Simulator', name: 'Essence Magnate', text: 'Hold 1 billion Essence at once.' },
+  { id: 'sim-pearl', game: 'Kindergarten Simulator', name: 'Special Delivery', text: 'Catch a Wandering Pearl.' },
+  { id: 'sim-research', game: 'Kindergarten Simulator', name: 'Well Read', text: 'Finish 15 research projects on one planet.' },
+  { id: 'sim-100inj', game: 'Kindergarten Simulator', name: 'Pincushion', text: 'Have 100 injectors in one cliff.' },
+  { id: 'sim-drill', game: 'Kindergarten Simulator', name: 'Sore Arms', text: 'Drill the cliff 500 times.' },
+  { id: 'sim-high', game: 'Kindergarten Simulator', name: 'High Command', text: 'Grow a Hessonite or a Rutile.' },
+  { id: 'sim-planet25', game: 'Kindergarten Simulator', name: 'Empire Builder', text: 'Spend 25 planets in one run.' },
+  { id: 'sim-seal', game: 'Kindergarten Simulator', name: 'Sealed and Delivered', text: 'Earn a Diamond Seal.' },
   { id: 'sv-win', game: 'Kindergarten Survey', name: 'Site Cleared', text: 'Clear any survey.' },
   { id: 'sv-big', game: 'Kindergarten Survey', name: 'Whole Planet', text: 'Clear a Whole Planet survey.' },
   { id: 'sv-fast', game: 'Kindergarten Survey', name: 'Speed Surveyor', text: 'Clear a Canyon Wall in under 90 seconds.' },
