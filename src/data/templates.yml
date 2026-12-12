@@ -39,47 +39,53 @@ character: |
   - _`Appearance (Image/Description):`_
 
 human: |
-  ## Personal Information
+  ## *Main Information*
   - _`Name (First and Last):`_
-  - _`Nicknames:`_
+    - _`Aliases/Nicknames:`_
+  - _`Gender:`_
   - _`Pronouns:`_
   - _`Age:`_
-  - _`Birthday:`_
   - _`Grade or Job:`_
   - _`School or Workplace:`_
   - _`Hometown:`_
   - _`Family:`_
-  ## Behavior
+  ## *Behavior*
   - _`Personality:`_
-  - _`Likes:`_
-  - _`Dislikes:`_
-  - _`Attraction towards:`_
-  - _`Relationships:`_
-  - _`Fear:`_
+    - _`Likes & Dislikes:`_
+    - _`Fears:`_
+    - _`Traumas:`_
+  - _`Psychological/Neurological Oddities:`_
+  - _`Sexuality:`_
   - _`Alignment:`_
-  ## Capabilities
+  ## *Capabilities*
   - _`Main SKILL:`_
+    - _`Main SKILL Description:`_
   - _`Sub SKILLs:`_
+    - _`Sub SKILL Descriptions:`_
   - _`Knack (ACT Bonus):`_
-  - _`Weakness:`_
+  - _`Weaknesses:`_
   - _`Belongings:`_
-  ## Stats
+  ## *Stats*
   - _`HP:`_
   - _`ATK:`_
-    - _`Weapon 1 (Optional):`_
-    - _`Weapon 2 (Optional):`_
+    - _`Weapon 1:`_
+    - _`Weapon 2:`_
   - _`DEF:`_
-    - _`Armor (Optional):`_
-    - _`Accessories 1 (Optional):`_
-    - _`Accessories 2 (Optional):`_
+    - _`Armor:`_
+    - _`Accessory 1:`_
+    - _`Accessory 2:`_
   - _`SPD:`_
   - _`INT:`_
   - _`MAG:`_ 0
   - _`LVL:`_ 1
     - _`EXP:`_ 0
-  ## Appearance
+  ## *Extras*
+  -# this section is completely optional by the way, you can delete it if you dont want to add trivia to your character
+  ## *Appearance*
   - _`Height:`_
-  - _`Appearance (Image/Description):`_
+  - _`Weight:`_
+  - _`Physical Oddities:`_
+  - _`Appearance (Image):`_
 
 gemType: |
   # GEM NAME [TAGS]
