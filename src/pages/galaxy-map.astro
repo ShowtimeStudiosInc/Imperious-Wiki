@@ -94,7 +94,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
 </Site>
 
 <script>
-  import { GALAXIES, HOMEWORLD, STAR_CLASSES, GALAXY_TYPES, SIZES, SECTOR_SIZE, buildSystems, planetsOf, planetSheet, sectorOf, type System, type Planet } from '../lib/galaxy';
+  import { GALAXIES, HOMEWORLD, STAR_CLASSES, GALAXY_TYPES, SIZES, SECTOR_SIZE, buildSystems, planetsOf, planetSheet, sectorOf, pinLabel, type System, type Planet } from '../lib/galaxy';
   import { drawBlackHole, drawSystem, type PlanetHit } from '../lib/systemView';
 
   const systems = buildSystems();
@@ -245,7 +245,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
       ctx.beginPath(); ctx.arc(sx, sy, 7, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = '#f2cd6a'; ctx.beginPath(); ctx.arc(sx, sy, 2.5, 0, Math.PI * 2); ctx.fill();
       ctx.font = '600 12px system-ui, sans-serif'; ctx.fillStyle = '#ffe7a3';
-      ctx.fillText(s.pin === 'blue7' ? `${s.name} (Sector Blue-7)` : s.name, sx + 10, sy + 4);
+      ctx.fillText(pinLabel(s), sx + 10, sy + 4);
     }
 
     // Names of nearby systems when close in.
@@ -396,9 +396,9 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
           <h3><span class="ord">${p.order}</span><b>${esc(p.title)}</b></h3>
           <p class="tag">${esc(p.status)} · ${esc(p.use)}</p>
           <dl>
-            <dt>Galactic Class</dt><dd>Type ${p.type} · ${esc(GALAXY_TYPES[p.type])}</dd>
+            ${p.station ? `<dt>Kind</dt><dd>${esc(p.station)}</dd>` : `<dt>Galactic Class</dt><dd>Type ${p.type} · ${esc(GALAXY_TYPES[p.type])}</dd>
             <dt>Size</dt><dd>${p.size} · ${SIZES[p.size]}</dd>
-            <dt>Moons</dt><dd>${p.moons}</dd>
+            <dt>Moons</dt><dd>${p.moons}</dd>`}
             ${p.population ? `<dt>Population</dt><dd>${esc(p.population)}</dd>` : ''}
             ${p.feature ? `<dt>Notable</dt><dd>${esc(p.feature)}</dd>` : ''}
           </dl>
@@ -434,7 +434,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
   }
 
   const insideBar = document.getElementById('gm-inside')!;
-  const tools = [document.querySelector('.gm-tools') as HTMLElement, document.getElementById('gm-jump')!];
+  const tools = [document.querySelector('.gm-tools') as HTMLElement, document.getElementById('gm-jump')!, document.getElementById('gm-mini')!];
   function enter(s: System, planets: Planet[], sel: number | null = null) {
     inside = { sys: s, planets, sel, hov: null, hits: [], t0: performance.now() - 20000 };
     insideBar.hidden = false; tools.forEach((t) => (t.hidden = true)); hover.hidden = true;
@@ -649,7 +649,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
   .gm-panel .enter[hidden] { display: none; }
   .gm-panel .planet { cursor: pointer; }
   .gm-panel .planet.on { background: rgba(255,255,255,0.07); box-shadow: 0 0 0 1px rgba(255,255,255,0.5); }
-  .gm-tools[hidden], .gm-jump[hidden] { display: none; }
+  .gm-tools[hidden], .gm-jump[hidden], .gm-mini[hidden] { display: none; }
   .gm-filter { background: rgba(12,10,26,0.9); color: inherit; border: 1px solid rgba(180,160,255,0.35); border-radius: 8px; padding: 0 0.5rem; height: 2.2rem; max-width: 12rem; }
   .gm-mini { position: absolute; right: 0.7rem; bottom: 0.7rem; width: 150px; height: 132px; border-radius: 10px; border: 1px solid rgba(180,160,255,0.35); cursor: pointer; }
   .gm-filter-note { position: absolute; right: 0.7rem; bottom: 9.2rem; margin: 0; padding: 0.2rem 0.6rem; border-radius: 99px; background: rgba(12,10,26,0.9); font-size: 0.78rem; border: 1px solid rgba(180,160,255,0.3); }

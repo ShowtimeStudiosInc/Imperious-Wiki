@@ -35,6 +35,7 @@ export function drawPlanet(ctx: CanvasRenderingContext2D, p: Planet, seed: numbe
   const rand = rng(seed);
   const light = Math.atan2(ly - y, lx - x);
 
+  if (p.station) { drawStation(ctx, x, y, r, t, p.station === 'Reef'); return; }
   if (p.type === 8) drawRing(ctx, x, y, r, look, rand, 'back');
 
   if (p.type === 9) {
@@ -135,6 +136,19 @@ function body(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, lo
     ctx.lineWidth = Math.max(1, r * 0.08);
     ctx.beginPath(); ctx.arc(x, y, r * 1.03, 0, TAU); ctx.stroke();
   }
+}
+
+function drawStation(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, t: number, reef: boolean) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(t * 0.15);
+  const c = reef ? '#f6d8ef' : '#c9d2e8';
+  ctx.strokeStyle = c; ctx.lineWidth = Math.max(2, r * 0.25);
+  ctx.beginPath(); ctx.arc(0, 0, r * 1.3, 0, TAU); ctx.stroke();
+  ctx.lineWidth = Math.max(1, r * 0.12);
+  for (let i = 0; i < 4; i++) { const a = (i / 4) * TAU; ctx.beginPath(); ctx.moveTo(Math.cos(a) * r * 0.5, Math.sin(a) * r * 0.5); ctx.lineTo(Math.cos(a) * r * 1.3, Math.sin(a) * r * 1.3); ctx.stroke(); }
+  ctx.fillStyle = reef ? '#ffb8e0' : '#e8eefc'; ctx.beginPath(); ctx.arc(0, 0, r * 0.5, 0, TAU); ctx.fill();
+  ctx.fillStyle = reef ? '#7fe0c8' : '#8ab4ff';
+  for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU; ctx.fillRect(Math.cos(a) * r * 1.3 - 1.5, Math.sin(a) * r * 1.3 - 1.5, 3, 3); }
+  ctx.restore();
 }
 
 function drawRing(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, look: Look, rand: () => number, half: 'back' | 'front') {
@@ -263,7 +277,7 @@ export function drawSystem(ctx: CanvasRenderingContext2D, W: number, H: number, 
     }
     ctx.font = '600 12px system-ui, sans-serif'; ctx.textAlign = 'center';
     ctx.fillStyle = l.i === selected ? '#ffffff' : 'rgba(225,220,255,0.8)';
-    ctx.fillText(l.p.name === sys.name ? l.p.designation : `${l.p.name}`, l.x, l.y + l.r * (l.p.type === 8 ? 1.4 : 1) + 16);
+    ctx.fillText(l.p.station ? l.p.name : l.p.name === sys.name ? l.p.designation : `${l.p.name}`, l.x, l.y + l.r * (l.p.type === 8 ? 1.4 : 1) + 16);
     ctx.textAlign = 'left';
   } }));
   if (!rogue) items.push({ y: cy, draw: () => drawStar(ctx, sys, cx, cy, sr, t) });

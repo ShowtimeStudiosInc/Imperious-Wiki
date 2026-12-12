@@ -9,7 +9,7 @@ export interface System { id: number; g: number; x: number; y: number; name: str
 export interface Planet {
   name: string; designation: string; title: string; type: number; star: StarClass; order: number; size: number; moons: number;
   status: 'Colony' | 'Outpost' | 'Surveyed' | 'Abandoned' | 'Capital' | 'Protected';
-  use: string; about: string; feature?: string; population?: string;
+  use: string; about: string; feature?: string; population?: string; station?: string;
 }
 
 export const GALAXY_TYPES: string[] = [
@@ -156,7 +156,38 @@ function addPins(out: System[], seen: Set<string>) {
   add({ g: 1, x: 58000, y: -18000, name: 'Solstice', star: 'G', planets: 6, claimed: true, sector: '315', pin: 'solstice' });
   add({ g: 0, x: -45000, y: 14000, name: 'Halcyon Reach', star: 'G', planets: 5, claimed: true, pin: 'halcyon' });
   add({ g: 2, x: 8000, y: 60000, name: 'Violet Crown', star: 'K', planets: 4, claimed: true, pin: 'violet-crown' });
+  for (const n of NAMED) add({ g: n.g, x: n.x, y: n.y, name: n.system, star: n.star, planets: n.planets, claimed: true, pin: n.id });
 }
+
+/** Named places from the server's location channels, beyond the special ones above. */
+type Named = { id: string; system: string; g: number; x: number; y: number; star: StarClass; planets: number; index: number; planet: Partial<Planet> & { code?: string } };
+const NAMED: Named[] = [
+  { id: 'ursa-major', system: 'Ursa Major', g: -1, x: 6500, y: 4500, star: 'M', planets: 2, index: 0,
+    planet: { name: 'Ursa Major Station', code: 'Station', station: 'Space station', type: 3, size: 2, moons: 0, status: 'Capital', use: 'Court station',
+      about: 'A large station in the gap near Homeworld, built around its Central Court Room, where court business is heard away from the city.', feature: 'The Central Court Room', population: 'Thousands of gems' } },
+  { id: 'sagittarius-dwarf', system: 'Sagittarius Dwarf', g: 0, x: -70000, y: 30000, star: 'K', planets: 3, index: 1,
+    planet: { name: 'Sagittarius Dwarf Station', code: 'Station', station: 'Space station', type: 3, size: 1, moons: 0, status: 'Colony', use: 'News station',
+      about: "Home base of the Era 0 Hematites who anchor the empire's news. The station is packed with broadcast rooms, and its Gem Cubbies give each gem a small space of their own.", feature: 'The Gem Cubbies', population: 'A few hundred gems' } },
+  { id: 'canis-major', system: 'Canis Major', g: 2, x: -6000, y: 64000, star: 'F', planets: 3, index: 2,
+    planet: { name: 'Canis Major Station', code: 'Station', station: 'Space station', type: 3, size: 2, moons: 0, status: 'Colony', use: 'Station',
+      about: 'A station on the near edge of Pallas, run from its Station Core Room.', feature: 'The Station Core Room', population: 'Thousands of gems' } },
+  { id: 'whirlpool', system: 'Whirlpool', g: 1, x: 76000, y: -36000, star: 'A', planets: 4, index: 1,
+    planet: { name: 'Whirlpool Station', code: 'Station', station: 'Space station', type: 3, size: 1, moons: 0, status: 'Colony', use: 'Research station',
+      about: 'A research station in Canopus Reach. Most of its work happens in the Central Lab.', feature: 'The Central Lab', population: 'A few hundred gems' } },
+  { id: 'alpha-reef', system: 'Alpha', g: -1, x: -3500, y: 14500, star: 'G', planets: 2, index: 0,
+    planet: { name: 'Alpha Reef', code: 'Reef', station: 'Reef', type: 5, size: 1, moons: 0, status: 'Colony', use: 'Reef',
+      about: "One of the oldest Reefs, near Homeworld, where Pearls are made, raised and taught. New Pearls are grown in the Cultivation Pools.", feature: 'The Cultivation Pools', population: 'Hundreds of Pearls and their Nacre' } },
+  { id: 'primera', system: 'Primera', g: 0, x: -82000, y: 2000, star: 'W', planets: 5, index: 2,
+    planet: { name: 'Primera', code: '7W3T-012Z', type: 7, size: 0, moons: 12, status: 'Colony', use: 'Colony', about: 'A small forest world circling a Wolf-Rayet star, with twelve moons.' } },
+  { id: '4546b', system: '4546B', g: 1, x: 50000, y: -4000, star: 'Y', planets: 4, index: 1,
+    planet: { name: '4546B', code: '0Y2H-2Z', type: 0, size: 2, moons: 0, status: 'Colony', use: 'Colony', about: 'A large world around a dim sub-brown dwarf.' } },
+  { id: 'sarnus', system: 'Sarnus', g: 2, x: 16000, y: 56000, star: 'B', planets: 5, index: 3,
+    planet: { name: 'Sarnus', code: '4812B2Q-2J', type: 4, size: 2, moons: 0, status: 'Colony', use: 'Colony', about: 'An exotic world in the claimed half of Pallas.' } },
+  { id: 'rung', system: 'Rừng', g: 0, x: -58000, y: 26000, star: 'G', planets: 6, index: 3,
+    planet: { name: 'Rừng', code: '7G4L-24S', type: 7, size: 2, moons: 4, status: 'Colony', use: 'Colony', about: 'A large forest planet. Its name means forest.' } },
+  { id: 'gamma-laporis', system: 'Gamma Laporis', g: 1, x: 82000, y: -12000, star: 'G', planets: 6, index: 4,
+    planet: { name: 'Gamma Laporis', code: '455G-12XM', type: 4, size: 1, moons: 2, status: 'Colony', use: 'Colony', about: 'An exotic world in Canopus Reach.' } },
+];
 
 const TYPE_BY_ORBIT = (order: number, count: number): Array<[number, number]> => {
   const inner = order / count <= 0.4;
@@ -257,7 +288,7 @@ function applyPinnedPlanets(sys: System, list: Planet[]) {
     const next = { ...old, ...rest };
     next.designation = code ?? `${next.type}${sys.star}${next.order}${old.designation.charAt(old.designation.indexOf('-') - 1)}-${next.size}${next.moons}${old.designation.slice(-1)}`;
     next.name = p.name ?? sys.name;
-    next.title = `${next.name} ${next.designation}`;
+    next.title = next.station ? next.name : `${next.name} ${next.designation}`;
     list[i] = next;
   };
   if (sys.pin === 'homeworld') {
@@ -266,10 +297,12 @@ function applyPinnedPlanets(sys: System, list: Planet[]) {
       feature: 'No star. The only daylight is the sky the city makes.', population: 'The largest population in the empire' });
   }
   if (sys.pin === 'heliodor') {
-    set(2, { name: 'Heliodor', type: 0, size: 2, moons: 1, status: 'Colony', use: 'Kindergarten',
-      about: 'Home of the Albian Kindergarten in the southern hemisphere. The ground here is charged, and gems who come out of it sometimes emerge able to generate Radiation and use it to power up their moves.',
-      feature: 'Charged ground that can change a gem as it forms', population: 'Hundreds of thousands of gems' });
+    set(2, { name: 'Heliodor', code: '0G3K-17H', type: 0, size: 1, moons: 7, status: 'Capital', use: 'Central Spire and Kindergarten',
+      about: 'Home of the Central Spire, one of the most important buildings in the empire, and of the Albian Kindergarten in the southern hemisphere. The ground here is charged, and gems who come out of it sometimes emerge able to generate Radiation and use it to power up their moves.',
+      feature: 'The Central Spire', population: 'Millions of gems' });
   }
+  const named = NAMED.find((n) => n.id === sys.pin);
+  if (named) set(named.index, named.planet);
   if (sys.pin === 'blue7') {
     set(1, { type: 0, size: 1, moons: 2, status: 'Protected', use: 'Home of a native people',
       about: 'The people here carved stone better than anyone, and kept a blue gemstone in their oldest temple. It was taken from them without real consent. The Gempire still pays them every year, as the first entry in Imperial law orders.',
@@ -277,17 +310,17 @@ function applyPinnedPlanets(sys: System, list: Planet[]) {
   }
   if (sys.pin === 'solstice') {
     set(3, { name: 'Solstice', code: '0G4G-22C', type: 0, size: 2, moons: 2, status: 'Capital', use: "Seat of Theta Gold's court",
-      about: "The heart of Theta Gold's operation in Canopus Reach. The Central Spire holds Theta's throne room, labs, housing and offices, and newly emerged gems are organized there before being sent to their first colony. The whole planet around it is Solstice Kindergarten, a planet-wide desert Kindergarten dug in Era 1A.",
-      feature: 'The Central Spire', population: 'Millions of gems' });
+      about: "A desert planet made almost entirely of canyons, and the heart of Theta Gold's operation in Canopus Reach. Theta turned the whole planet into Solstice Kindergarten in Era 1A, divided it into numbered sectors, and powered it with heat drawn up from deep underground. At its center is his seat, with labs, housing, offices and a throne room, where newly emerged gems are organized before being sent to their first colony.",
+      feature: "Theta Gold's seat at the center of the planet", population: 'Millions of gems' });
   }
   if (sys.pin === 'halcyon') {
     set(3, { name: 'Halcyon Reach', code: '7G4K-12V', type: 7, size: 1, moons: 2, status: 'Colony', use: 'Court Saturn colony',
-      about: 'A forest colony run by Saturn Light\'s court.', population: 'Tens of thousands of gems' });
+      about: 'A forest colony run by Saturn Light\'s court, best known for its Terraced Botanical Gardens.', feature: 'The Terraced Botanical Gardens', population: 'Tens of thousands of gems' });
   }
   if (sys.pin === 'violet-crown') {
     set(2, { name: 'Violet Crown', code: '8K3V-14B', type: 8, size: 1, moons: 4, status: 'Colony', use: 'Court Nightshade colony',
       about: "A ringed colony run by Nightshade Violet's court. The Obsidian Spire is the colony's admin citadel and Nightshade's local office, and Panopticon Relay Station Beta watches over everything from its own spire. Gems live in the Velvet Quartiles, get their supplies from Requisition Depot 4-C, and spend their time off in the Botanical Dome and along the Promenade.",
-      feature: 'The Obsidian Spire', population: 'Tens of thousands of gems' });
+      feature: 'The Obsidian Spire, and a view of the rings from space', population: 'Tens of thousands of gems' });
   }
 }
 
@@ -295,7 +328,7 @@ function applyPinnedPlanets(sys: System, list: Planet[]) {
 export function planetSheet(p: Planet, sys: System, galaxyName: string): string {
   return [
     `# **${p.title}**`,
-    `**Galactic Class:** Type ${p.type} (${GALAXY_TYPES[p.type]})`,
+    p.station ? `**Kind:** ${p.station}` : `**Galactic Class:** Type ${p.type} (${GALAXY_TYPES[p.type]})`,
     `**Home Star's Class:** Class ${p.star} (${STAR_CLASSES[p.star].name})`,
     `**Place in the System:** ${p.order} of ${sys.planets}`,
     `**Planet Size:** ${p.size} (${SIZES[p.size]})`,
@@ -306,4 +339,10 @@ export function planetSheet(p: Planet, sys: System, galaxyName: string): string 
     p.feature ? `**Notable:** ${p.feature}` : '',
     p.about,
   ].filter(Boolean).join('\n');
+}
+
+/** The name a lore marker shows on the map. */
+export function pinLabel(sys: System): string {
+  if (sys.pin === 'blue7') return `${sys.name} (Sector Blue-7)`;
+  return NAMED.find((n) => n.id === sys.pin)?.planet.name ?? sys.name;
 }
