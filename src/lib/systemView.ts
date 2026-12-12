@@ -2,7 +2,7 @@
 // Planets are painted by their Galactic Class, so a gas giant has bands, an ocean world has clouds,
 // a lava world has glowing cracks, and so on. Every look comes from a fixed seed.
 
-import { rng, STAR_CLASSES, type Planet, type System } from './galaxy';
+import { rng, starColorOf, type Planet, type System } from './galaxy';
 
 export interface PlanetHit { i: number; x: number; y: number; r: number }
 
@@ -173,7 +173,7 @@ export function starRadius(sys: System, unit: number): number {
 
 /** Paints a star. Black holes, pulsars and the rest each get their own look. */
 export function drawStar(ctx: CanvasRenderingContext2D, sys: System, x: number, y: number, r: number, t: number) {
-  const color = STAR_CLASSES[sys.star].color;
+  const color = starColorOf(sys);
   if (sys.star === 'E') { drawBlackHole(ctx, x, y, r, t); return; }
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   const glow = ctx.createRadialGradient(x, y, r * 0.5, x, y, r * 4);

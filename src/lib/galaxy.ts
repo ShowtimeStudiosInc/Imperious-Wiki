@@ -5,7 +5,7 @@
 export type StarClass = 'O' | 'B' | 'A' | 'F' | 'G' | 'K' | 'M' | 'L' | 'T' | 'Y' | 'C' | 'S' | 'W' | 'D' | 'E' | 'P' | 'Q' | 'X' | 'R';
 
 export interface Galaxy { id: string; name: string; code: string; x: number; y: number; r: number; arms: number; twist: number; count: number; tilt: number; half?: boolean; blurb: string; color: string }
-export interface System { id: number; g: number; x: number; y: number; name: string; star: StarClass; planets: number; sector: string; claimed: boolean; swallowed?: boolean; pin?: string }
+export interface System { id: number; g: number; x: number; y: number; name: string; star: StarClass; planets: number; sector: string; claimed: boolean; swallowed?: boolean; pin?: string; starColor?: string; starName?: string }
 export interface Planet {
   name: string; designation: string; title: string; type: number; star: StarClass; order: number; size: number; moons: number;
   status: 'Colony' | 'Outpost' | 'Surveyed' | 'Abandoned' | 'Capital' | 'Protected';
@@ -155,7 +155,7 @@ function addPins(out: System[], seen: Set<string>) {
   add({ g: 0, x: BLUE7.cx * SECTOR_SIZE + 4500, y: BLUE7.cy * SECTOR_SIZE + 4200, name: 'Lazuli', star: 'K', planets: 5, claimed: true, sector: 'Blue-7', pin: 'blue7' });
   add({ g: 1, x: 58000, y: -18000, name: 'Solstice', star: 'G', planets: 6, claimed: true, sector: '315', pin: 'solstice' });
   add({ g: 0, x: -45000, y: 14000, name: 'Halcyon Reach', star: 'G', planets: 5, claimed: true, pin: 'halcyon' });
-  add({ g: 2, x: 8000, y: 60000, name: 'Violet Crown', star: 'K', planets: 4, claimed: true, pin: 'violet-crown' });
+  add({ g: 2, x: 8000, y: 60000, name: 'Violet Crown', star: 'K', planets: 4, claimed: true, pin: 'violet-crown', starColor: '#b77bff', starName: 'Violet star, the only one known' });
   for (const n of NAMED) add({ g: n.g, x: n.x, y: n.y, name: n.system, star: n.star, planets: n.planets, claimed: true, pin: n.id });
 }
 
@@ -319,7 +319,7 @@ function applyPinnedPlanets(sys: System, list: Planet[]) {
   }
   if (sys.pin === 'violet-crown') {
     set(2, { name: 'Violet Crown', code: '8K3V-14B', type: 8, size: 1, moons: 4, status: 'Colony', use: 'Court Nightshade colony',
-      about: "A ringed colony run by Nightshade Violet's court. The Obsidian Spire is the colony's admin citadel and Nightshade's local office, and Panopticon Relay Station Beta watches over everything from its own spire. Gems live in the Velvet Quartiles, get their supplies from Requisition Depot 4-C, and spend their time off in the Botanical Dome and along the Promenade.",
+      about: "A ringed colony run by Nightshade Violet's court, circling the only violet star the empire has ever found. The whole sky there glows purple. The Obsidian Spire is the colony's admin citadel and Nightshade's local office, and Panopticon Relay Station Beta watches over everything from its own spire. Gems live in the Velvet Quartiles, get their supplies from Requisition Depot 4-C, and spend their time off in the Botanical Dome and along the Promenade.",
       feature: 'The Obsidian Spire, and a view of the rings from space', population: 'Tens of thousands of gems' });
   }
 }
@@ -329,7 +329,7 @@ export function planetSheet(p: Planet, sys: System, galaxyName: string): string 
   return [
     `# **${p.title}**`,
     p.station ? `**Kind:** ${p.station}` : `**Galactic Class:** Type ${p.type} (${GALAXY_TYPES[p.type]})`,
-    `**Home Star's Class:** Class ${p.star} (${STAR_CLASSES[p.star].name})`,
+    `**Home Star's Class:** Class ${p.star} (${starNameOf(sys)})`,
     `**Place in the System:** ${p.order} of ${sys.planets}`,
     `**Planet Size:** ${p.size} (${SIZES[p.size]})`,
     `**Moons:** ${p.moons}`,
@@ -346,3 +346,7 @@ export function pinLabel(sys: System): string {
   if (sys.pin === 'blue7') return `${sys.name} (Sector Blue-7)`;
   return NAMED.find((n) => n.id === sys.pin)?.planet.name ?? sys.name;
 }
+
+/** A system's star color and name, allowing for one-of-a-kind stars like Violet Crown's. */
+export const starColorOf = (sys: System) => sys.starColor ?? STAR_CLASSES[sys.star].color;
+export const starNameOf = (sys: System) => sys.starName ?? STAR_CLASSES[sys.star].name;

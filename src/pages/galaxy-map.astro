@@ -95,7 +95,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
 </Site>
 
 <script>
-  import { GALAXIES, HOMEWORLD, STAR_CLASSES, GALAXY_TYPES, SIZES, SECTOR_SIZE, buildSystems, planetsOf, planetSheet, sectorOf, pinLabel, type System, type Planet } from '../lib/galaxy';
+  import { GALAXIES, HOMEWORLD, STAR_CLASSES, GALAXY_TYPES, SIZES, SECTOR_SIZE, buildSystems, planetsOf, planetSheet, sectorOf, pinLabel, starColorOf, starNameOf, type System, type Planet } from '../lib/galaxy';
   import { drawBlackHole, drawSystem, type PlanetHit } from '../lib/systemView';
   import { drawFilament, type FilamentHit } from '../lib/filament';
 
@@ -210,9 +210,9 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
       if (sx < -10 || sy < -10 || sx > W + 10 || sy > H + 10) continue;
       if (s.swallowed) continue;
       if (filterSet && !filterSet.has(s.id)) { if (s.claimed) { ctx.fillStyle = 'rgba(140,130,180,0.18)'; ctx.fillRect(sx, sy, 1, 1); } continue; }
-      if (filterSet) { ctx.fillStyle = STAR_CLASSES[s.star].color; ctx.beginPath(); ctx.arc(sx, sy, Math.max(2.2, r * 1.3), 0, Math.PI * 2); ctx.fill(); continue; }
+      if (filterSet) { ctx.fillStyle = starColorOf(s); ctx.beginPath(); ctx.arc(sx, sy, Math.max(2.2, r * 1.3), 0, Math.PI * 2); ctx.fill(); continue; }
       if (!s.claimed) { ctx.fillStyle = 'rgba(140,140,160,0.25)'; ctx.fillRect(sx, sy, 1, 1); continue; }
-      ctx.fillStyle = STAR_CLASSES[s.star].color;
+      ctx.fillStyle = starColorOf(s);
       if (zoomed) { ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill(); }
       else ctx.fillRect(sx - r / 2, sy - r / 2, r, r);
     }
@@ -422,7 +422,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
     selected = s;
     history.replaceState(null, '', `#sys-${s.id}`);
     const planets = planetsOf(s);
-    const st = STAR_CLASSES[s.star];
+    const st = { color: starColorOf(s), name: starNameOf(s) };
     const colonies = planets.filter((p) => p.status === 'Colony' || p.status === 'Capital').length;
     panel.innerHTML = `
       <p class="kicker">${esc(galaxyName(s))} · Sector ${esc(s.sector)}</p>
