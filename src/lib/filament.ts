@@ -56,22 +56,28 @@ function buildDots() {
 }
 
 export type FilamentHit = { id: 'gempire' | 'station'; x: number; y: number; r: number };
+/** How the filament is panned and zoomed: z is the zoom (1 = the whole filament), px and py move it in pixels. */
+export interface FView { z: number; px: number; py: number }
+export const FILAMENT_MAX_ZOOM = 14;
 
 /** Paints the whole view and returns the two places you can tap. */
-export function drawFilament(ctx: CanvasRenderingContext2D, W: number, H: number, t: number, hover: string | null): FilamentHit[] {
+export function drawFilament(ctx: CanvasRenderingContext2D, W: number, H: number, t: number, hover: string | null, v: FView = { z: 1, px: 0, py: 0 }): FilamentHit[] {
   dots ??= buildDots();
   ctx.fillStyle = '#030208'; ctx.fillRect(0, 0, W, H);
   const pad = 30, S = Math.min(W - pad * 2, (H - pad * 2) * 1.07), ox = (W - S) / 2, oy = (H - S / 1.07) / 2;
-  const X = (x: number) => ox + x * S, Y = (y: number) => oy + y * S / 1.07;
-  for (const d of dots) { ctx.fillStyle = `rgba(225,225,255,${d.a})`; ctx.fillRect(X(d.x), Y(d.y), 1.3, 1.3); }
+  const X = (x: number) => (ox + x * S - W / 2) * v.z + W / 2 + v.px, Y = (y: number) => (oy + y * S / 1.07 - H / 2) * v.z + H / 2 + v.py;
+  const ds = 1.3 * Math.sqrt(v.z);
+  for (const d of dots) { const dx = X(d.x), dy = Y(d.y); if (dx < -2 || dy < -2 || dx > W + 2 || dy > H + 2) continue; ctx.fillStyle = `rgba(225,225,255,${d.a})`; ctx.fillRect(dx, dy, ds, ds); }
   ctx.textAlign = 'center';
   for (const v of VOIDS) { ctx.font = '11px system-ui, sans-serif'; ctx.fillStyle = 'rgba(255,110,130,0.55)'; ctx.fillText(v.name, X(v.x), Y(v.y)); }
-  for (const n of NODES) { ctx.font = '600 11px system-ui, sans-serif'; ctx.fillStyle = 'rgba(127,224,232,0.85)'; ctx.fillText(n.name, X(n.x), Y(n.y) + n.size * S * 0.9 + 12); }
+  for (const n of NODES) { ctx.font = `600 ${Math.min(16, 11 + Math.log2(v.z))}px system-ui, sans-serif`; ctx.fillStyle = 'rgba(127,224,232,0.85)'; ctx.fillText(n.name, X(n.x), Y(n.y) + n.size * S * 0.9 * v.z + 12); }
 
-  // Scale bar.
-  ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; const bar = S * 0.11;
-  ctx.beginPath(); ctx.moveTo(X(0.03), Y(0.97)); ctx.lineTo(X(0.03) + bar, Y(0.97)); ctx.stroke();
-  ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.font = '11px system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.fillText('100 million light years', X(0.03), Y(0.97) - 6);
+  // Scale bar, fixed to the screen. Its label changes as you zoom.
+  const bar = S * 0.11, mly = 100 / v.z;
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(24, H - 22); ctx.lineTo(24 + bar, H - 22); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.font = '11px system-ui, sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText(`${mly >= 10 ? Math.round(mly) : mly.toFixed(1)} million light years`, 24, H - 28);
 
   const hits: FilamentHit[] = [];
   // The Gempire.

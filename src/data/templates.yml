@@ -38,6 +38,49 @@ character: |
   - _`Natural Height:`_
   - _`Appearance (Image/Description):`_
 
+human: |
+  ## Personal Information
+  - _`Name (First and Last):`_
+  - _`Nicknames:`_
+  - _`Pronouns:`_
+  - _`Age:`_
+  - _`Birthday:`_
+  - _`Grade or Job:`_
+  - _`School or Workplace:`_
+  - _`Hometown:`_
+  - _`Family:`_
+  ## Behavior
+  - _`Personality:`_
+  - _`Likes:`_
+  - _`Dislikes:`_
+  - _`Attraction towards:`_
+  - _`Relationships:`_
+  - _`Fear:`_
+  - _`Alignment:`_
+  ## Capabilities
+  - _`Main SKILL:`_
+  - _`Sub SKILLs:`_
+  - _`Knack (ACT Bonus):`_
+  - _`Weakness:`_
+  - _`Belongings:`_
+  ## Stats
+  - _`HP:`_
+  - _`ATK:`_
+    - _`Weapon 1 (Optional):`_
+    - _`Weapon 2 (Optional):`_
+  - _`DEF:`_
+    - _`Armor (Optional):`_
+    - _`Accessories 1 (Optional):`_
+    - _`Accessories 2 (Optional):`_
+  - _`SPD:`_
+  - _`INT:`_
+  - _`MAG:`_ 0
+  - _`LVL:`_ 1
+    - _`EXP:`_ 0
+  ## Appearance
+  - _`Height:`_
+  - _`Appearance (Image/Description):`_
+
 gemType: |
   # GEM NAME [TAGS]
   _``Rank:``_

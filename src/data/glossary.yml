@@ -135,7 +135,7 @@ terms:
     def: The United Frontier's government. The whole Frontier votes for it, and whether it runs things or just argues about them depends on who you ask.
     href: /lore/factions/united-frontier/
   - term: Side-B
-    match: [Side-B]
+    match: [Era 0 Side-B, Side-B Gems, Side-B gems, Side-B Gem]
     def: Omega White Diamond's Gems from Era 0. They were made as puppets worked by one hand, and only got thoughts of their own after the war.
     href: /lore/nuggets/#nugget-18
   - term: Sennaites

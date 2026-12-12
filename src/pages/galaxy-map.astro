@@ -55,7 +55,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
           <button type="button" class="gm-panel-x" id="gm-panel-x" aria-label="Hide the panel">×</button>
         <div class="gm-empty" id="gm-empty">
           <h2>Pick a star</h2>
-          <p class="gm-help">Drag to move, scroll or pinch to zoom, and tap a star to see its planets. Zoom all the way out, or press ◎, to see the filament the galaxies sit on. The Gempire holds two galaxies and half of a third. The Milky Way, far off, is charted too: press the arrow at the edge of the map, or Milky Way below.</p>
+          <p class="gm-help">Drag to move, scroll or pinch to zoom, and tap a star to see its planets. Zoom all the way out, or press ◎, to see the filament the galaxies sit on. You can drag and zoom the filament too, and zooming all the way in on the Gempire or the Milky Way takes you there. The Gempire holds two galaxies and half of a third. The Milky Way, far off, is charted too: press the arrow at the edge of the map, or Milky Way below.</p>
           <p>Tap any star to open its system, then press View this system to see the star, its planets and their moons up close. Gold markers are places from the lore. Each galaxy has a black hole at its center.</p>
           <h3>Map key</h3>
           <ul class="keys">
@@ -94,7 +94,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
 <script>
   import { GALAXIES, HOMEWORLD, MILKY_WAY, STAR_CLASSES, GALAXY_TYPES, SIZES, SECTOR_SIZE, buildSystems, planetsOf, planetSheet, sectorOf, pinLabel, starColorOf, starNameOf, type System, type Planet } from '../lib/galaxy';
   import { drawBlackHole, drawLeviathan, drawSystem, tint, type PlanetHit } from '../lib/systemView';
-  import { drawFilament, type FilamentHit } from '../lib/filament';
+  import { drawFilament, FILAMENT_MAX_ZOOM, GEMPIRE_SPOT, STATION_SPOT, type FilamentHit, type FView } from '../lib/filament';
 
   const systems = buildSystems();
   const births = JSON.parse(document.getElementById('gm-births')!.textContent || '[]') as Array<{ character: string; gem: string; system: string; planet: string }>;
@@ -185,7 +185,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
   function paint() {
     if (filament && !inside) {
       ctx.fillStyle = '#030208'; ctx.fillRect(0, 0, W, H);
-      fhits = drawFilament(ctx, VW(), H, performance.now() / 1000, fhover);
+      fhits = drawFilament(ctx, VW(), H, performance.now() / 1000, fhover, fview);
       raf = requestAnimationFrame(paint);
       return;
     }
@@ -356,10 +356,26 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
 
   const farOff = systems.find((x) => x.pin === 'sagittarius-dwarf') ?? null;
   let filament = false, fhits: FilamentHit[] = [], fhover: string | null = null;
+  // The filament can be dragged and zoomed too.
+  const fview: FView = { z: 1, px: 0, py: 0 };
+  function zoomFilament(sx: number, sy: number, f: number) {
+    const z = Math.min(FILAMENT_MAX_ZOOM, Math.max(1, fview.z * f));
+    // Zooming in all the way on the Gempire or the Milky Way takes you there.
+    if (f > 1 && fview.z >= FILAMENT_MAX_ZOOM) {
+      const near = fhits.reduce((b, h) => (Math.hypot(h.x - sx, h.y - sy) < (b ? Math.hypot(b.x - sx, b.y - sy) : 1e9) ? h : b), null as FilamentHit | null);
+      if (near && Math.hypot(near.x - sx, near.y - sy) < 220) { if (near.id === 'gempire') setFilament(false); else goMilkyWay(); return; }
+    }
+    const cx = VW() / 2, cy = H / 2;
+    const bx = (sx - cx - fview.px) / fview.z, by = (sy - cy - fview.py) / fview.z;
+    fview.z = z; fview.px = sx - cx - bx * z; fview.py = sy - cy - by * z;
+    if (z === 1) { fview.px = 0; fview.py = 0; }
+  }
+  void GEMPIRE_SPOT; void STATION_SPOT;
   const filamentBtn = document.getElementById('gm-filament')!;
   function setFilament(on: boolean) {
     if (filament === on) return;
     filament = on; cancelAnimationFrame(raf); hover.hidden = true; fhover = null;
+    if (on) { fview.z = 1; fview.px = 0; fview.py = 0; }
     for (const el of [document.getElementById('gm-jump')!, document.getElementById('gm-mini')!, document.getElementById('gm-filter')!]) el.hidden = on;
     document.getElementById('gm-filter-note')!.hidden = on || !filterSet;
     filamentBtn.classList.toggle('on', on);
@@ -557,7 +573,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
   // Pointer input: drag to pan, pinch to zoom, tap to open.
   const pts = new Map<number, { x: number; y: number }>();
   let moved = 0, pinch = 0;
-  canvas.addEventListener('pointerdown', (e) => { if (inside || filament) return; canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.offsetX, y: e.offsetY }); moved = 0; });
+  canvas.addEventListener('pointerdown', (e) => { if (inside) return; canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.offsetX, y: e.offsetY }); moved = 0; });
   canvas.addEventListener('pointermove', (e) => {
     if (inside) {
       const i = planetAt(e.offsetX, e.offsetY);
@@ -568,7 +584,22 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
       return;
     }
     if (filament) {
-      const h = filamentAt(e.offsetX, e.offsetY); fhover = h?.id ?? null; canvas.style.cursor = h ? 'pointer' : 'default';
+      const fp = pts.get(e.pointerId);
+      if (fp) {
+        if (pts.size === 2) {
+          const [a, b] = [...pts.values()], before = Math.hypot(a.x - b.x, a.y - b.y);
+          pts.set(e.pointerId, { x: e.offsetX, y: e.offsetY });
+          const [c, d] = [...pts.values()], after = Math.hypot(c.x - d.x, c.y - d.y);
+          if (before > 0) zoomFilament((c.x + d.x) / 2, (c.y + d.y) / 2, after / before);
+          pinch = 1; return;
+        }
+        fview.px += e.offsetX - fp.x; fview.py += e.offsetY - fp.y;
+        moved += Math.abs(e.offsetX - fp.x) + Math.abs(e.offsetY - fp.y);
+        pts.set(e.pointerId, { x: e.offsetX, y: e.offsetY });
+        canvas.style.cursor = 'grabbing';
+        return;
+      }
+      const h = filamentAt(e.offsetX, e.offsetY); fhover = h?.id ?? null; canvas.style.cursor = h ? 'pointer' : 'grab';
       return;
     }
     const p = pts.get(e.pointerId);
@@ -599,7 +630,10 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
   const end = (e: PointerEvent) => {
     if (inside) { if (e.type === 'pointerup') pickPlanet(planetAt(e.offsetX, e.offsetY)); return; }
     if (filament) {
-      if (e.type !== 'pointerup') return;
+      const had = pts.delete(e.pointerId);
+      const tap = had && pts.size === 0 && moved < 6 && !pinch;
+      if (pts.size === 0) pinch = 0;
+      if (e.type !== 'pointerup' || !tap) return;
       const h = filamentAt(e.offsetX, e.offsetY);
       if (h?.id === 'gempire') setFilament(false);
       else if (h?.id === 'station') { setFilament(false); goMilkyWay(); }
@@ -615,12 +649,12 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
   canvas.addEventListener('pointerup', end);
   canvas.addEventListener('pointercancel', end);
   canvas.addEventListener('pointerleave', () => { if (inside) { inside.hov = null; hover.hidden = true; return; } hovered = null; hover.hidden = true; draw(); });
-  canvas.addEventListener('wheel', (e) => { if (inside) return; e.preventDefault(); if (filament) { if (e.deltaY < 0) setFilament(false); return; } zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+  canvas.addEventListener('wheel', (e) => { if (inside) return; e.preventDefault(); if (filament) { zoomFilament(e.offsetX, e.offsetY, Math.exp(-e.deltaY * 0.0015)); return; } zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
 
   document.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.zoom === 'reset' && filament) { setFilament(false); return; }
     if (b.dataset.zoom === 'reset') { const old = { ...cam }; fit(region()); const t = { ...cam }; Object.assign(cam, old); flyTo(t.x, t.y, t.s); return; }
-    if (filament) { if (b.dataset.zoom !== 'out') setFilament(false); return; }
+    if (filament) { zoomFilament(VW() / 2, H / 2, b.dataset.zoom === 'in' ? 1.6 : 1 / 1.6); return; }
     zoomAt(VW() / 2, H / 2, b.dataset.zoom === 'in' ? 1.6 : 1 / 1.6);
   }));
 
