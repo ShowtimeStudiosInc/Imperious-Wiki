@@ -114,14 +114,14 @@ ruling:
       servants: -0.7
 regents:
   - slug: antton
-    score: 59
+    score: 60
     previous: 59
     votes: 11495
     groups:
-      workers: 2.6
-      soldiers: -0.4
-      aristocrats: 0.6
-      servants: -4.5
+      workers: 2.1
+      soldiers: 1.1
+      aristocrats: 0.1
+      servants: -5
   - slug: florentino
     score: 73
     previous: 70
@@ -155,12 +155,12 @@ regents:
     votes: 9543
     groups:
       workers: -4.7
-      soldiers: 7.1
+      soldiers: 7
       aristocrats: 2.1
       servants: -2.9
   - slug: law
     score: 69
-    previous: 62
+    previous: 61
     votes: 6347
     groups:
       workers: 4.9
@@ -390,8 +390,13 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2026-12-12'
-    who: saturn-light
+    who: antton
     change: +1
+    kind: small
+    text: A Rose Quartz told a crowd that Antton's court once helped her get a better assignment. The story spread fast.
+  - date: '2026-12-12'
+    who: saturn-light
+    change: 1
     kind: small
     text: Saturn stopped at an accident near a warp hub and patched up three gems himself before medics arrived.
   - date: '2026-12-11'
