@@ -85,7 +85,7 @@ ruling:
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 58
-    previous: 58
+    previous: 59
     votes: 29407
     groups:
       workers: -3.1
@@ -155,7 +155,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.7
-      soldiers: 6.7
+      soldiers: 6.6
       aristocrats: 2.1
       servants: -2.9
   - slug: law
@@ -168,7 +168,7 @@ regents:
       aristocrats: -1
       servants: -4.9
   - slug: ordr
-    score: 62
+    score: 61
     previous: 59
     votes: 5061
     groups:
@@ -389,6 +389,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-12'
+    who: ordr
+    change: -1
+    kind: small
+    text: A gem was sent home from a meeting with Ordr's office for arriving two minutes late. She's telling everyone.
   - date: '2026-12-12'
     who: law
     change: -1
