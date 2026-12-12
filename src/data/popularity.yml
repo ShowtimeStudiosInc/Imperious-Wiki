@@ -74,18 +74,18 @@ deity:
       servants: -4.6
 ruling:
   - slug: saturn-light
-    score: 76
+    score: 75
     previous: 76
     votes: 37982
     groups:
       workers: -1.6
       soldiers: -2.5
       aristocrats: 0.5
-      servants: 5.3
+      servants: 5.2
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 55
-    previous: 56
+    previous: 58
     votes: 29407
     groups:
       workers: -3.1
@@ -389,6 +389,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-11'
+    who: saturn-light
+    change: -1
+    kind: small
+    text: Gems near District 4 are complaining that the music from Saturn's venues never seems to stop.
   - date: '2026-12-11'
     who: nightshade-violet
     change: -2
@@ -1424,58 +1429,3 @@ log:
     change: 1
     kind: small
     text: A gem tried to lie in Epsilon's courtroom and was caught in seconds. The story is being retold with a lot of enjoyment.
-  - date: '2026-11-28'
-    who: antton
-    change: -1
-    kind: small
-    text: A prank on Antton's show went too far, and the contestant left in tears. Some viewers stopped watching.
-  - date: '2026-11-28'
-    who: antton
-    change: -1
-    kind: small
-    text: A Titanium asked Antton a question in public and was walked past without an answer. The moment was caught on a recording.
-  - date: '2026-11-28'
-    who: saturn-light
-    change: -1
-    kind: small
-    text: Gems are passing around a quote from Saturn that Saturn never actually said. It makes them sound cold, and it's spreading anyway.
-  - date: '2026-11-28'
-    who: saturn-light
-    change: -2
-    kind: small
-    text: Gems in Saturn's court were caught keeping supplies that were meant for a nearby colony.
-  - date: '2026-11-28'
-    who: epsilon-blue
-    change: -1
-    kind: small
-    text: A new rule from Epsilon's court has gems confused. Three different offices gave three different answers about it.
-  - date: '2026-11-28'
-    who: nightshade-violet
-    change: -1
-    kind: small
-    text: Word is going around that Nightshade's court reported an off-color gem who had asked them for help.
-  - date: '2026-11-28'
-    who: ordr
-    change: -1
-    kind: small
-    text: A rumor says Ordr hasn't answered a single petition this month. Nobody knows where it started.
-  - date: '2026-11-28'
-    who: saturn-light
-    change: 1
-    kind: small
-    text: An Opal won a sculpture contest with a piece shaped like Saturn. It's on display near the warp hub.
-  - date: '2026-11-28'
-    who: ordr
-    change: -1
-    kind: small
-    text: A Pezzottaite says she sent Ordr a gift months ago and never heard anything back.
-  - date: '2026-11-28'
-    who: bi-colored-kandy
-    change: -1
-    kind: small
-    text: A new warp pad built by Kandy's crews broke down on its first day. It's fixed now, but people remember.
-  - date: '2026-11-28'
-    who: epsilon-blue
-    change: -1
-    kind: small
-    text: Gems say the wait to file a complaint in Epsilon's courts is now weeks long.
