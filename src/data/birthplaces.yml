@@ -1,0 +1,7 @@
+# Where member characters were born on the Galaxy Map.
+# system is the system's name as the map shows it, planet is the planet's designation.
+# Add a line whenever a character's sheet is approved with a map birthplace.
+- character: Kora
+  gem: Orca Agate
+  system: CR-4597
+  planet: 4B3R-00Y

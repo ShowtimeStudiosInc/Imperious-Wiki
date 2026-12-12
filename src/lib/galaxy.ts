@@ -153,7 +153,9 @@ function addPins(out: System[], seen: Set<string>) {
   add({ g: -1, x: HOMEWORLD.x, y: HOMEWORLD.y, name: 'Homeworld', star: 'R', planets: 1, claimed: true, pin: 'homeworld' });
   add({ g: 0, x: -52000, y: -2000, name: 'Heliodor', star: 'G', planets: 6, claimed: true, pin: 'heliodor' });
   add({ g: 0, x: BLUE7.cx * SECTOR_SIZE + 4500, y: BLUE7.cy * SECTOR_SIZE + 4200, name: 'Lazuli', star: 'K', planets: 5, claimed: true, sector: 'Blue-7', pin: 'blue7' });
-  add({ g: 1, x: 58000, y: -18000, name: 'Canopus', star: 'F', planets: 4, claimed: true, pin: 'canopus' });
+  add({ g: 1, x: 58000, y: -18000, name: 'Solstice', star: 'G', planets: 6, claimed: true, sector: '315', pin: 'solstice' });
+  add({ g: 0, x: -45000, y: 14000, name: 'Halcyon Reach', star: 'G', planets: 5, claimed: true, pin: 'halcyon' });
+  add({ g: 2, x: 8000, y: 60000, name: 'Violet Crown', star: 'K', planets: 4, claimed: true, pin: 'violet-crown' });
 }
 
 const TYPE_BY_ORBIT = (order: number, count: number): Array<[number, number]> => {
@@ -249,10 +251,11 @@ export function planetsOf(sys: System): Planet[] {
 }
 
 function applyPinnedPlanets(sys: System, list: Planet[]) {
-  const set = (i: number, p: Partial<Planet>) => {
+  const set = (i: number, p: Partial<Planet> & { code?: string }) => {
     const old = list[i];
-    const next = { ...old, ...p };
-    next.designation = `${next.type}${sys.star}${next.order}${old.designation.charAt(old.designation.indexOf('-') - 1)}-${next.size}${next.moons}${old.designation.slice(-1)}`;
+    const { code, ...rest } = p;
+    const next = { ...old, ...rest };
+    next.designation = code ?? `${next.type}${sys.star}${next.order}${old.designation.charAt(old.designation.indexOf('-') - 1)}-${next.size}${next.moons}${old.designation.slice(-1)}`;
     next.name = p.name ?? sys.name;
     next.title = `${next.name} ${next.designation}`;
     list[i] = next;
@@ -263,19 +266,28 @@ function applyPinnedPlanets(sys: System, list: Planet[]) {
       feature: 'No star. The only daylight is the sky the city makes.', population: 'The largest population in the empire' });
   }
   if (sys.pin === 'heliodor') {
-    set(2, { name: 'Heliodor', type: 0, size: 2, moons: 1, status: 'Capital', use: 'Seat of Government',
-      about: 'Home of the Central Spire, where the three new Diamonds were crowned and the age of Courts ended. The Albian Kindergarten is in the southern hemisphere.',
-      feature: 'The Central Spire', population: 'Millions of gems' });
+    set(2, { name: 'Heliodor', type: 0, size: 2, moons: 1, status: 'Colony', use: 'Kindergarten',
+      about: 'Home of the Albian Kindergarten in the southern hemisphere. The ground here is charged, and gems who come out of it sometimes emerge able to generate Radiation and use it to power up their moves.',
+      feature: 'Charged ground that can change a gem as it forms', population: 'Hundreds of thousands of gems' });
   }
   if (sys.pin === 'blue7') {
     set(1, { type: 0, size: 1, moons: 2, status: 'Protected', use: 'Home of a native people',
       about: 'The people here carved stone better than anyone, and kept a blue gemstone in their oldest temple. It was taken from them without real consent. The Gempire still pays them every year, as the first entry in Imperial law orders.',
       feature: 'The oldest temple, now empty at its center', population: undefined });
   }
-  if (sys.pin === 'canopus') {
-    set(1, { type: 6, size: 1, moons: 0, status: 'Colony', use: 'Kindergarten',
-      about: 'A desert planet made almost entirely of canyons, reached first by folding space. Theta turned the whole planet into a Kindergarten and divided it into numbered sectors.',
-      feature: 'Canyons from pole to pole', population: 'Tens of thousands of gems' });
+  if (sys.pin === 'solstice') {
+    set(3, { name: 'Solstice', code: '0G4G-22C', type: 0, size: 2, moons: 2, status: 'Capital', use: "Seat of Theta Gold's court",
+      about: "The heart of Theta Gold's operation in Canopus Reach. The Central Spire holds Theta's throne room, labs, housing and offices, and newly emerged gems are organized there before being sent to their first colony. The whole planet around it is Solstice Kindergarten, a planet-wide desert Kindergarten dug in Era 1A.",
+      feature: 'The Central Spire', population: 'Millions of gems' });
+  }
+  if (sys.pin === 'halcyon') {
+    set(3, { name: 'Halcyon Reach', code: '7G4K-12V', type: 7, size: 1, moons: 2, status: 'Colony', use: 'Court Saturn colony',
+      about: 'A forest colony run by Saturn Light\'s court.', population: 'Tens of thousands of gems' });
+  }
+  if (sys.pin === 'violet-crown') {
+    set(2, { name: 'Violet Crown', code: '8K3V-14B', type: 8, size: 1, moons: 4, status: 'Colony', use: 'Court Nightshade colony',
+      about: "A ringed colony run by Nightshade Violet's court. The Obsidian Spire is the colony's admin citadel and Nightshade's local office, and Panopticon Relay Station Beta watches over everything from its own spire. Gems live in the Velvet Quartiles, get their supplies from Requisition Depot 4-C, and spend their time off in the Botanical Dome and along the Promenade.",
+      feature: 'The Obsidian Spire', population: 'Tens of thousands of gems' });
   }
 }
 
