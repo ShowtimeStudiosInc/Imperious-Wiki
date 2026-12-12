@@ -10,6 +10,7 @@
 // Saved in the browser under gx-sim2. An old gx-sim save is carried over once.
 
 import { gemImg, store, unlock } from './common';
+import { createWall } from './kinderWall';
 import { buildSystems, planetsOf } from '../../lib/galaxy';
 
 const $ = (id: string) => document.getElementById(id)!;
@@ -230,7 +231,8 @@ export function initKinder() {
   function earn(x: number) { sim.essence += x; sim.planetEssence += x; sim.stats.essence += x; }
 
   // ---------- Growing ----------
-  function emerge() {
+  let wall: ReturnType<typeof createWall> | null = null;
+  function emerge(slot = -1) {
     const pool = GEMS.filter((g) => g.tier <= sim.tier);
     const w = (g: GemDef) => g.weight * (g.tier === sim.tier && sim.tier > 0 ? (has('seed') ? 3 : 1.5) : 1);
     const total = pool.reduce((s, g) => s + w(g), 0);
@@ -244,6 +246,7 @@ export function initKinder() {
     if (q < perfectChance()) { c.perfect++; sim.stats.perfect++; note = ' A Perfect Cut!'; }
     else if (q < perfectChance() + defectChance()) { c.defective++; note = ' Defective, but still willing to work.'; }
     else if (q < perfectChance() + defectChance() + 0.1) { c.off++; }
+    wall?.reveal(slot, gem.slug, gem.name, note.includes('Perfect'), note.includes('Defective'));
     if (note || c.n === 1) log(`A ${gem.name} came out of the wall.${note}`);
     if (MILESTONES.filter((m) => c.n >= m).length > before) log(`${c.n} ${gem.name}s on site. Their output went up.`);
     unlock('sim-first'); if (note.includes('Perfect')) unlock('sim-perfect'); if (gem.slug === 'sapphire') unlock('sim-sapphire');
@@ -260,7 +263,7 @@ export function initKinder() {
       sim.progress[i] += dt;
       let guard = 0;
       while (sim.progress[i] >= et && sim.soil > 0 && guard++ < 50) {
-        sim.progress[i] -= et; emerge(); if (Math.random() < twinChance() && sim.soil > 0) emerge();
+        sim.progress[i] -= et; emerge(i); if (Math.random() < twinChance() && sim.soil > 0) emerge(-1);
       }
     }
   }
@@ -333,7 +336,7 @@ export function initKinder() {
   function drill(auto = false) {
     earn(drillValue());
     if (has('drill2') && sim.soil > 0) growAll(1);
-    if (!auto) { sim.stats.drills++; if (sim.stats.drills >= 500) unlock('sim-drill'); }
+    if (!auto) { wall?.puff(); sim.stats.drills++; if (sim.stats.drills >= 500) unlock('sim-drill'); }
   }
   function buyInjectors(n: number, quiet = false) {
     if (n <= 0) return;
@@ -401,7 +404,7 @@ export function initKinder() {
   const viewBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-kview]')];
   const viewPanes = [...document.querySelectorAll<HTMLElement>('[data-kpane]')];
 
-  const cliffEl = $('k-cliff'), invEl = $('k-inv'), resEl = $('k-research'), rosterEl = $('k-roster');
+  const invEl = $('k-inv'), resEl = $('k-research'), rosterEl = $('k-roster');
   const courtEl = $('k-court'), sealEl = $('k-seal'), recEl = $('k-records'), logEl = $('k-log'), buffEl = $('k-buffs');
 
   function siteButtons() {
@@ -487,12 +490,7 @@ export function initKinder() {
     $('k-favor').textContent = fmt(sim.favor);
     $('k-favor-sub').textContent = `+${fmt(sim.favor * 5)}% Essence${sim.seals ? ` · ${sim.seals} Seal${sim.seals === 1 ? '' : 's'}` : ''}`;
     $('k-drill-sub').textContent = `+${fmt(drillValue())} Essence${has('drill2') ? ' and 1s of growth' : ''}`;
-    // Injector bars.
-    const shown = Math.min(sim.injectors, 40);
-    if (cliffEl.children.length !== shown) cliffEl.innerHTML = Array.from({ length: shown }, () => '<div class="inj"><div></div></div>').join('');
-    const et = emergeTime();
-    [...cliffEl.children].forEach((el, i) => ((el.firstElementChild as HTMLElement).style.height = `${sim.soil > 0 ? Math.min(100, ((sim.progress[i] ?? 0) / et) * 100) : 0}%`));
-    $('k-inj-note').textContent = `${sim.injectors} injector${sim.injectors === 1 ? '' : 's'}${sim.injectors > 40 ? ' (40 shown)' : ''} · ${totalGems()} gems working`;
+    $('k-inj-note').textContent = `${sim.injectors} injector${sim.injectors === 1 ? '' : 's'}${sim.injectors > 10 ? ' (10 shown on the wall)' : ''} · ${totalGems()} gems working`;
     buffEl.innerHTML = sim.buffs.filter((b) => b.until > now()).map((b) => `<span class="k-buff ${b.kind}">${b.kind === 'frenzy' ? 'Court orders' : 'New parts'} x${b.mult} · ${time((b.until - now()) / 1000)}</span>`).join('');
     // Rebuild the button lists only when something they show has changed.
     const s2 = [view, branch, buyN, armed, sim.injectors, sim.tier, sim.ups.length, Math.floor(Math.log10(sim.essence + 1) * 20), favorFree(), sim.favor, JSON.stringify(sim.perks), sim.soil <= 0, sim.soil >= sm, totalGems(), sim.seals, sim.planetEssence >= 5000].join('|');
@@ -546,6 +544,11 @@ export function initKinder() {
       if (sim.soil > 0) growAll(Math.min(away, 600));
       log(`While you were away for ${time(away)}, your gems made ${fmt(got)} Essence.`);
     } }
+  const TIER_COLORS = ['#7fe0c8', '#6fb8ff', '#b69cff', '#7fffb0', '#ff8fc7', '#ffd36b'];
+  wall = createWall($('k-wall') as HTMLCanvasElement, () => ({
+    injectors: sim.injectors, progress: sim.progress, emergeTime: emergeTime(),
+    soil: sim.soil, soilMax: soilMax(), tierColor: TIER_COLORS[sim.tier] ?? '#7fe0c8',
+  }), Math.min(30, totalGems()));
   if (!sim.log.length) log('Your first Kindergarten site is ready. One injector, one cliff, and a lot of soil. Tap Drill to get started.');
   render(true);
   let last = performance.now();

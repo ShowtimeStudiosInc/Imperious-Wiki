@@ -37,8 +37,18 @@ export function initBubble(isVisible: () => boolean = () => true) {
   }
   function draw() {
     const d = devicePixelRatio; canvas.width = W() * d; canvas.height = H() * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-    const g = ctx.createLinearGradient(0, 0, 0, H()); g.addColorStop(0, '#120e24'); g.addColorStop(1, '#1d1530'); ctx.fillStyle = g; ctx.fillRect(0, 0, W(), H());
-    for (let i = 0; i < 40; i++) { ctx.fillStyle = 'rgba(200,190,255,0.12)'; ctx.fillRect((i * 97) % W(), (i * 53) % H(), 2, 2); }
+    // The Cosmic Mausoleum: a dark hall with pink stone pillars and arches, and old bubbles drifting far back.
+    const g = ctx.createLinearGradient(0, 0, 0, H()); g.addColorStop(0, '#0a1a24'); g.addColorStop(1, '#1d1030'); ctx.fillStyle = g; ctx.fillRect(0, 0, W(), H());
+    const tt = performance.now() / 1000;
+    for (let i = 0; i < 18; i++) { const bx = (i * 131) % W(), by = (H() - ((i * 71 + tt * (6 + i % 4) * 4) % (H() + 40))) ; ctx.strokeStyle = 'rgba(190,230,255,0.10)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(bx, by, 6 + (i % 5) * 3, 0, Math.PI * 2); ctx.stroke(); }
+    const cols = Math.max(3, Math.round(W() / 180));
+    for (let i = 0; i <= cols; i++) {
+      const x = (i / cols) * W();
+      ctx.fillStyle = 'rgba(190,120,160,0.10)'; ctx.fillRect(x - 9, 30, 18, H() - 30);
+      ctx.fillStyle = 'rgba(190,120,160,0.16)'; ctx.fillRect(x - 13, H() - 16, 26, 16); ctx.fillRect(x - 13, 24, 26, 10);
+      if (i < cols) { ctx.strokeStyle = 'rgba(190,120,160,0.14)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(x + W() / cols / 2, 34, Math.max(1, W() / cols / 2 - 9), Math.PI, 0); ctx.stroke(); }
+    }
+    ctx.fillStyle = 'rgba(255,170,210,0.06)'; ctx.fillRect(0, H() - 16, W(), 16);
     for (const b of bubbles) {
       const k = b.life / b.max;
       ctx.fillStyle = `hsla(${b.hue},70%,70%,0.18)`; ctx.beginPath(); ctx.arc(b.x, b.y, 26, 0, Math.PI * 2); ctx.fill();

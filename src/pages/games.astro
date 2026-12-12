@@ -118,10 +118,10 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
       </nav>
 
       <div data-kpane="site" class="sim-grid">
-        <div class="card k-cliffcard">
+        <div class="card wide k-cliffcard">
           <h2>The Cliff</h2>
           <div class="k-stage">
-            <div id="k-cliff" class="injectors"></div>
+            <canvas id="k-wall" class="k-wall" aria-label="The canyon wall, with injectors at work"></canvas>
             <button type="button" id="k-pearl" class="k-pearl" hidden aria-label="A Wandering Pearl. Tap her for a gift."><img src={url('/images/gemstones/pearl.svg')} alt="" /><span>Tap me!</span></button>
           </div>
           <p class="hint" id="k-inj-note"></p>
@@ -133,7 +133,7 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
           <div class="k-buyn">Buy <button type="button" data-kbuy="1" class="on">x1</button><button type="button" data-kbuy="10">x10</button><button type="button" data-kbuy="0">Max</button></div>
           <div id="k-inv" class="shop"></div>
         </div>
-        <div class="card wide">
+        <div class="card">
           <h2>Workforce</h2>
           <div id="k-roster" class="roster"></div>
           <p class="hint">The bar under each gem fills toward its next milestone (10, 25, 50, 100, 200, 400). Every milestone boosts that Gem-Type's output.</p>
@@ -239,6 +239,7 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
     <!-- APPROVAL STOCKS -->
     <section class="gx-pane" data-pane="stocks" hidden>
       <p class="hint">Buy and sell play-money shares in the Diamonds and Grand Regents. A share costs their current Approval Rating, which moves on its own every couple of hours with the world events. Buy low, sell high. <button type="button" class="link" id="st-reset">Start over</button></p>
+      <div class="st-ticker" aria-hidden="true"><span>{[0, 1].map(() => stockRows.map((r) => <em class={r.change > 0 ? 'up' : r.change < 0 ? 'down' : ''}>{r.name.toUpperCase()} {r.score} {r.change > 0 ? `▲${r.change}` : r.change < 0 ? `▼${-r.change}` : '–'}</em>))}</span></div>
       <div id="st-wallet" class="st-wallet"></div>
       <div id="st-list" class="st-list"></div>
     </section>
@@ -289,6 +290,14 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
     try { last = localStorage.getItem('gx-last-game'); } catch {}
     document.querySelectorAll<HTMLElement>('.gx-last').forEach((el) => (el.hidden = el.dataset.last !== last));
   }
+  // Each app gets a banner with its icon, name and line, copied from the home menu.
+  document.querySelectorAll<HTMLElement>('.gx-pane:not(.gx-home)').forEach((p) => {
+    const app = document.querySelector<HTMLElement>(`.gx-app[data-tab="${p.dataset.pane}"]`);
+    if (!app || p.querySelector('.gx-banner')) return;
+    const b = document.createElement('div'); b.className = 'gx-banner'; b.style.cssText = app.getAttribute('style') ?? '';
+    b.innerHTML = `${app.querySelector('.gx-icon')!.outerHTML}<div><b>${appName(p.dataset.pane!)}</b><i>${app.querySelector('.gx-tag')!.textContent}</i></div>`;
+    p.prepend(b);
+  });
   function showTab(name: string) {
     if (!panes.some((p) => p.dataset.pane === name)) name = 'home';
     panes.forEach((p) => (p.hidden = p.dataset.pane !== name));
@@ -714,6 +723,124 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
   .gx-toast.on { transform: none; }
   .gx-toast span { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: #f2cd6a; }
   .gx-toast i { font-style: normal; font-size: 0.85rem; opacity: 0.8; }
+
+
+  /* ================= Visual overhaul: every app has its own room ================= */
+  .gx-now { display: none; }
+  .gx-pane:not(.gx-home) { position: relative; isolation: isolate; padding: 1.1rem clamp(0.8rem, 2.5vw, 1.6rem) 1.5rem; border-radius: 24px; background: var(--bg); color: var(--ink, inherit);
+    border: 1px solid var(--frame, rgba(255,255,255,0.12)); box-shadow: 0 24px 60px rgba(0,0,0,0.4); overflow: hidden; font-family: var(--body, inherit); }
+  .gx-pane::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--decor, none); }
+  .gx-banner { display: flex; align-items: center; gap: 0.85rem; margin: 0 0 1rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--panel-bd, rgba(255,255,255,0.15)); }
+  .gx-banner .gx-icon { width: 58px; height: 58px; border-radius: 16px; flex: none; }
+  .gx-banner .gx-icon svg { width: 44px; height: 44px; }
+  .gx-banner b { display: block; font-family: var(--display, inherit); font-size: 1.45rem; line-height: 1.1; color: var(--title, #fff); }
+  .gx-banner i { font-style: normal; font-size: 0.88rem; opacity: 0.8; }
+  .gx-pane:not(.gx-home) :is(.row button, .row select, .row input, .shop button, .k-views button, .k-branches button, .k-buyn button, .qz-opts button, .tr-read button, .st-btns button, .rr-places button, .rr-choices button, .rr-end button, .fu-over button, .k-patrons button) {
+    background: var(--btn, rgba(20,16,40,0.85)); border-color: var(--btn-bd, rgba(180,160,255,0.35)); color: var(--btn-ink, inherit); }
+  .gx-pane:not(.gx-home) :is(.card, .pill, .sim-top .stat, .st-wallet div, .st-row, .ach, .roster .gem, .k-stats div) { background: var(--panel, rgba(14,12,30,0.65)); border-color: var(--panel-bd, rgba(180,160,255,0.22)); }
+  .gx-pane:not(.gx-home) .hint { color: var(--ink, inherit); }
+
+  /* Home: the break room wall */
+  .gx-home { position: relative; padding: 1.4rem; border-radius: 24px; border: 1px solid rgba(242,205,106,0.2);
+    padding-bottom: 3.4rem; background: linear-gradient(0deg, rgba(40,24,20,0.8) 0 2.2rem, rgba(242,205,106,0.35) 2.2rem calc(2.2rem + 3px), transparent calc(2.2rem + 3px)), radial-gradient(ellipse at 50% 0%, rgba(255,210,150,0.18), transparent 60%), rgba(58,36,70,0.55); }
+  .gx-home .gx-app { background: rgba(20,14,30,0.78); }
+
+  /* Kindergarten Simulator: a canyon dig site */
+  [data-pane="sim"] { --bg: linear-gradient(180deg, #3d1b26 0%, #2a121c 45%, #1c0c14 100%); --frame: rgba(232,140,100,0.35);
+    --panel: rgba(44,20,24,0.85); --panel-bd: rgba(232,140,100,0.3); --btn: rgba(66,28,30,0.92); --btn-bd: rgba(232,150,110,0.5); --title: #ffd2a8;
+    --decor: repeating-linear-gradient(172deg, transparent 0 46px, rgba(255,160,110,0.04) 46px 60px); }
+  [data-pane="sim"] .sim-top b, [data-pane="sim"] .k-favor b, [data-pane="sim"] .k-stats dd { color: #ffd2a8; }
+  .k-stage { padding: 0; overflow: hidden; border: 2px solid #1e0a10; box-shadow: inset 0 0 0 2px rgba(255,190,140,0.15); background: #3a1820; }
+  .k-wall { display: block; width: 100%; height: 320px; }
+  @media (max-width: 640px) { .k-wall { height: 260px; } }
+
+  /* Kindergarten Survey: a surveyor's map */
+  [data-pane="survey"] { --bg: #ead9b2; --ink: #3a2a18; --title: #3a2a18; --frame: #b89a6a; --panel: rgba(255,248,230,0.75); --panel-bd: #b89a6a;
+    --btn: #f7ecd2; --btn-bd: #a8865a; --btn-ink: #3a2a18; --display: 'Libre Baskerville', Georgia, serif;
+    --decor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220'%3E%3Cg fill='none' stroke='%23a8865a' stroke-opacity='.35' stroke-width='1.2'%3E%3Cpath d='M-20 40 Q60 0 130 40 T280 40'/%3E%3Cpath d='M-20 70 Q60 30 130 70 T280 70'/%3E%3Cpath d='M-20 130 Q70 170 140 130 T280 130'/%3E%3Cpath d='M-20 160 Q70 200 140 160 T280 160'/%3E%3Cellipse cx='200' cy='105' rx='28' ry='14'/%3E%3Cellipse cx='200' cy='105' rx='14' ry='7'/%3E%3C/g%3E%3C/svg%3E"); }
+  [data-pane="survey"] .sv-grid { background: #6a4a30; border: 4px solid #4a3020; box-shadow: 0 8px 0 #3a2418; }
+  [data-pane="survey"] .sv { background: linear-gradient(150deg, #a9907a, #7a6250); box-shadow: inset 0 -3px 0 rgba(0,0,0,0.3), inset 0 2px 0 rgba(255,255,255,0.25); color: #fff; }
+  [data-pane="survey"] .sv.open { background: #d9c49a; box-shadow: inset 0 2px 3px rgba(80,50,20,0.35); }
+  [data-pane="survey"] .sv.mark { color: #b8302a; background: linear-gradient(150deg, #c9a06a, #9a7448); }
+  [data-pane="survey"] .sv.nest { background: radial-gradient(circle, #d07bff 10%, #5a1a7a 70%); }
+  [data-pane="survey"] .sv.n1 { color: #1d4fb8; } [data-pane="survey"] .sv.n2 { color: #1d7f52; } [data-pane="survey"] .sv.n3 { color: #b8302a; }
+  [data-pane="survey"] .sv.n4 { color: #6a2fb0; } [data-pane="survey"] .sv.n5 { color: #a8601a; } [data-pane="survey"] .sv.n6 { color: #0f7f8f; }
+  [data-pane="survey"] .sv.n7, [data-pane="survey"] .sv.n8 { color: #3a2a18; }
+  [data-pane="survey"] .hint { background: #fff8e6; border: 1px solid #c9ab7a; border-radius: 4px; padding: 0.6rem 0.8rem; transform: rotate(-0.4deg); box-shadow: 2px 3px 0 rgba(0,0,0,0.12); opacity: 1; }
+
+  /* Fusion Ladder: the ballroom */
+  [data-pane="fusion"] { --bg: radial-gradient(ellipse at 50% 0%, #5a1d48 0%, #2a0c26 55%, #160614 100%); --frame: #c9a24a; --panel: rgba(40,10,36,0.8); --panel-bd: rgba(242,205,106,0.4);
+    --btn: rgba(70,20,56,0.9); --btn-bd: #c9a24a; --title: #ffe7a3; --display: 'Libre Baskerville', Georgia, serif;
+    --decor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 2 L58 30 L30 58 L2 30Z' fill='none' stroke='%23f2cd6a' stroke-opacity='.09'/%3E%3Ccircle cx='30' cy='30' r='2.5' fill='%23f2cd6a' fill-opacity='.14'/%3E%3C/svg%3E"); }
+  [data-pane="fusion"] .fu-board { background: linear-gradient(160deg, #3a1030, #1e0818); border: 3px double #c9a24a; box-shadow: 0 0 0 6px rgba(201,162,74,0.15), 0 20px 40px rgba(0,0,0,0.5); margin: 0 auto; }
+  [data-pane="fusion"] .fu { box-shadow: inset 0 -4px 0 rgba(0,0,0,0.25), inset 0 0 0 1px rgba(242,205,106,0.15); }
+  [data-pane="fusion"] .fu-ladder { justify-content: center; }
+
+  /* Facet Match: the Archive vault */
+  [data-pane="match"] { --bg: #061228; --frame: rgba(100,220,255,0.4); --panel: rgba(8,30,60,0.8); --panel-bd: rgba(100,220,255,0.35); --btn: rgba(8,36,70,0.9); --btn-bd: rgba(100,220,255,0.55); --title: #b9f0ff;
+    --decor: linear-gradient(rgba(100,220,255,0.07) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgba(100,220,255,0.07) 1px, transparent 1px) 0 0 / 28px 28px; }
+  [data-pane="match"] .mt { border-color: rgba(100,220,255,0.5); background: linear-gradient(160deg, #0d2c55, #061430); box-shadow: 0 0 14px rgba(100,220,255,0.12); }
+  [data-pane="match"] .mt .back { color: #6fe0ff; text-shadow: 0 0 12px #6fe0ff; }
+  [data-pane="match"] .mt .face { background: rgba(10,40,80,0.95); }
+  [data-pane="match"] .mt.done { border-color: #7fffb0; box-shadow: 0 0 16px rgba(127,255,176,0.35); }
+
+  /* Fusion Dance: the stage */
+  [data-pane="dance"] { --bg: linear-gradient(90deg, #5a0f1e 0 7%, #1a0a20 7% 93%, #5a0f1e 93%); --frame: #c9a24a; --panel: rgba(40,10,30,0.8); --panel-bd: rgba(242,205,106,0.4);
+    --btn: rgba(80,16,34,0.92); --btn-bd: #c9a24a; --title: #ffe7a3; --display: 'Libre Baskerville', Georgia, serif;
+    --decor: repeating-linear-gradient(90deg, rgba(0,0,0,0.25) 0 6px, transparent 6px 18px) left / 7% 100% no-repeat, repeating-linear-gradient(90deg, rgba(0,0,0,0.25) 0 6px, transparent 6px 18px) right / 7% 100% no-repeat; }
+  [data-pane="dance"] .gx-canvas { margin: 0 auto; border: 3px solid #c9a24a; box-shadow: 0 0 40px rgba(255,200,120,0.18); }
+  [data-pane="dance"] > :not(canvas):not(.gx-banner) { padding: 0 6%; }
+  [data-pane="dance"] .gx-banner { padding-left: 6%; padding-right: 6%; }
+
+  /* Bubble Keeper: the Cosmic Mausoleum */
+  [data-pane="bubble"] { --bg: linear-gradient(180deg, #0a1a24, #1d1030); --frame: rgba(255,170,210,0.35); --panel: rgba(20,30,45,0.8); --panel-bd: rgba(255,170,210,0.35); --btn: rgba(40,24,50,0.9); --btn-bd: rgba(255,170,210,0.5); --title: #ffd1e8;
+    --decor: radial-gradient(circle at 12% 30%, rgba(190,230,255,0.12) 0 18px, transparent 19px), radial-gradient(circle at 88% 22%, rgba(255,190,230,0.1) 0 26px, transparent 27px), radial-gradient(circle at 80% 85%, rgba(190,230,255,0.08) 0 14px, transparent 15px), radial-gradient(circle at 20% 90%, rgba(255,190,230,0.08) 0 22px, transparent 23px); }
+  [data-pane="bubble"] .gx-canvas { border-color: rgba(255,170,210,0.45); }
+
+  /* Name That Gem: the identification lab */
+  [data-pane="quiz"] { --bg: #eef4fb; --ink: #1d2340; --title: #1d2340; --frame: #9fb8d8; --panel: #ffffff; --panel-bd: #9fb8d8; --btn: #ffffff; --btn-bd: #8fa8cc; --btn-ink: #1d2340;
+    --decor: linear-gradient(rgba(60,120,200,0.09) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(90deg, rgba(60,120,200,0.09) 1px, transparent 1px) 0 0 / 22px 22px; }
+  [data-pane="quiz"] .qz-box { background: #fff; border: 1px solid #9fb8d8; border-radius: 16px; padding: 1rem 1.2rem; box-shadow: 0 8px 0 #c9dcf0; }
+  [data-pane="quiz"] .qz-art { margin: 0.5rem auto; background: radial-gradient(circle, #e4eefa 50%, transparent 72%); filter: drop-shadow(0 6px 10px rgba(30,60,120,0.25)); }
+  [data-pane="quiz"] .qz-role { background: #f4f8fd; border-left-color: #3b6fc4; }
+  [data-pane="quiz"] .qz-opts button.right { background: #c9f2e4; border-color: #1d7f52; }
+  [data-pane="quiz"] .qz-opts button.wrong { background: #ffd6dc; border-color: #b8302a; }
+  [data-pane="quiz"] .pill b { color: #3b6fc4; }
+
+  /* Court Tarot: Carolina's stall */
+  [data-pane="tarot"] { --bg: repeating-linear-gradient(90deg, #2a1450 0 44px, #36196a 44px 88px); --frame: #c9a24a; --panel: rgba(30,14,50,0.82); --panel-bd: rgba(242,205,106,0.45);
+    --btn: rgba(50,22,80,0.92); --btn-bd: #c9a24a; --title: #ffe7a3; --display: 'Libre Baskerville', Georgia, serif;
+    --decor: radial-gradient(ellipse at 50% -10%, rgba(255,200,120,0.32), transparent 55%), radial-gradient(circle at 15% 70%, rgba(255,231,163,0.5) 0 1.5px, transparent 2px) 0 0 / 90px 90px, radial-gradient(circle at 60% 30%, rgba(255,231,163,0.4) 0 1px, transparent 1.5px) 0 0 / 70px 70px; }
+  [data-pane="tarot"] .tr-card { background: linear-gradient(160deg, #4a2480, #1a0e34); box-shadow: 0 0 40px rgba(242,205,106,0.3), inset 0 0 0 6px rgba(242,205,106,0.12); }
+  [data-pane="tarot"] .tr-read { background: rgba(30,14,50,0.7); border: 1px solid rgba(242,205,106,0.35); border-radius: 14px; padding: 0.8rem 1rem; }
+
+  /* Approval Stocks: the trading terminal */
+  [data-pane="stocks"] { --bg: #040a06; --ink: #b6ffc9; --title: #7fffb0; --frame: rgba(80,255,140,0.35); --panel: rgba(0,30,12,0.78); --panel-bd: rgba(80,255,140,0.28);
+    --btn: rgba(0,40,16,0.9); --btn-bd: #3fae6a; --btn-ink: #b6ffc9; --body: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --display: ui-monospace, SFMono-Regular, Menlo, monospace;
+    --decor: repeating-linear-gradient(0deg, rgba(0,255,120,0.035) 0 1px, transparent 1px 3px); }
+  [data-pane="stocks"] .st-ticker { overflow: hidden; white-space: nowrap; border-top: 1px solid rgba(80,255,140,0.3); border-bottom: 1px solid rgba(80,255,140,0.3); margin: 0 0 0.9rem; padding: 0.35rem 0; font-size: 0.85rem; }
+  [data-pane="stocks"] .st-ticker span { display: inline-block; animation: st-run 70s linear infinite; }
+  [data-pane="stocks"] .st-ticker em { font-style: normal; margin-right: 1.6rem; }
+  @keyframes st-run { to { transform: translateX(-50%); } }
+  [data-pane="stocks"] .st-group { color: #7fffb0; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; }
+  [data-pane="stocks"] .up { color: #7fffb0; } [data-pane="stocks"] .down { color: #ff7a7a; }
+
+  /* Rogue Run: a snowy night in the Wilds */
+  [data-pane="rogue"] { --bg: linear-gradient(180deg, #0b1630 0%, #18284a 65%, #2a3a5a 100%); --frame: rgba(255,180,110,0.35); --panel: rgba(10,20,40,0.84); --panel-bd: rgba(255,180,110,0.35);
+    --btn: rgba(16,30,56,0.92); --btn-bd: rgba(255,180,110,0.5); --title: #ffd8b0;
+    --decor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='90'%3E%3Cpath d='M10 90 L32 28 L54 90Z M60 90 L90 6 L120 90Z M115 90 L140 44 L165 90Z' fill='%23070d1c'/%3E%3C/svg%3E") bottom left / 180px 90px repeat-x; }
+  [data-pane="rogue"]::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.6;
+    background: radial-gradient(circle, #fff 0 1.2px, transparent 1.6px) 0 0 / 60px 60px, radial-gradient(circle, #fff 0 0.8px, transparent 1.2px) 20px 30px / 40px 40px; animation: rr-snow 14s linear infinite; }
+  @keyframes rr-snow { to { background-position: 30px 600px, 0 460px; } }
+  [data-pane="rogue"] { padding-bottom: 6rem; }
+  [data-pane="rogue"] .rr-box { box-shadow: 0 0 40px rgba(255,150,70,0.12); }
+  [data-pane="rogue"] .rr-where { color: #ffb36b; }
+
+  /* Achievements: the trophy hall */
+  [data-pane="ach"] { --bg: repeating-linear-gradient(90deg, #3a2414 0 64px, #432a19 64px 128px); --frame: #c9a24a; --panel: rgba(30,18,10,0.85); --panel-bd: rgba(242,205,106,0.3); --title: #ffe7a3; --display: 'Libre Baskerville', Georgia, serif;
+    --decor: radial-gradient(ellipse at 50% 0%, rgba(255,210,140,0.2), transparent 50%); }
+  [data-pane="ach"] .ach.got { background: linear-gradient(90deg, rgba(242,205,106,0.22), rgba(30,18,10,0.85)); box-shadow: inset 3px 0 0 #f2cd6a; }
+  [data-pane="ach"] .ach-list h3 { color: #ffe7a3; font-family: 'Libre Baskerville', Georgia, serif; }
 
   @media (max-width: 800px) {
     .st-row { grid-template-columns: 1fr auto; } .st-spark, .st-own { grid-column: 1 / -1; }

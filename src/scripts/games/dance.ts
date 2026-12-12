@@ -63,9 +63,21 @@ export function initDance(isVisible: () => boolean) {
   function draw(now: number) {
     const W = canvas.width = canvas.clientWidth * devicePixelRatio, H = canvas.height = canvas.clientHeight * devicePixelRatio;
     const d = devicePixelRatio, lw = W / 4, hitY = H - 70 * d;
-    ctx.fillStyle = '#0b0918'; ctx.fillRect(0, 0, W, H);
+    // The ballroom: plum walls, two swaying spotlights, and a parquet floor near the circles.
+    const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#2a0f3a'); bg.addColorStop(0.6, '#170a26'); bg.addColorStop(1, '#3a1d12');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    for (let k = 0; k < 2; k++) {
+      const sx = W * (0.3 + k * 0.4) + Math.sin(now * 0.8 + k * 2) * W * 0.15;
+      ctx.fillStyle = 'rgba(255,230,180,0.07)'; ctx.beginPath(); ctx.moveTo(sx - 10 * d, 0); ctx.lineTo(sx + 10 * d, 0); ctx.lineTo(sx + W * 0.22, H); ctx.lineTo(sx - W * 0.22, H); ctx.closePath(); ctx.fill();
+    }
+    const floorY = H * 0.72;
+    ctx.fillStyle = 'rgba(160,90,40,0.28)'; ctx.fillRect(0, floorY, W, H - floorY);
+    ctx.strokeStyle = 'rgba(255,200,140,0.12)'; ctx.lineWidth = 1 * d;
+    for (let i = 0; i <= 10; i++) { ctx.beginPath(); ctx.moveTo(W / 2 + (i - 5) * W * 0.05, floorY); ctx.lineTo(W / 2 + (i - 5) * W * 0.22, H); ctx.stroke(); }
+    for (let i = 1; i < 5; i++) { const y = floorY + (H - floorY) * (i / 5) ** 1.4; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(242,205,106,0.5)'; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.arc((i + 0.5) * W / 9, 10 * d, 3 * d, 0, Math.PI * 2); ctx.fill(); }
     for (let l = 0; l < 4; l++) {
-      ctx.fillStyle = l % 2 ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.05)'; ctx.fillRect(l * lw, 0, lw, H);
+      ctx.fillStyle = l % 2 ? 'rgba(255,255,255,0.025)' : 'rgba(255,255,255,0.05)'; ctx.fillRect(l * lw + 4 * d, 0, lw - 8 * d, H);
       ctx.strokeStyle = COLORS[l]; ctx.lineWidth = 3 * d; ctx.beginPath(); ctx.arc(l * lw + lw / 2, hitY, 22 * d, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.font = `${12 * d}px system-ui`; ctx.textAlign = 'center'; ctx.fillText(KEYS[l].toUpperCase(), l * lw + lw / 2, H - 20 * d);
     }
