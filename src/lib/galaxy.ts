@@ -4,11 +4,17 @@
 
 export type StarClass = 'O' | 'B' | 'A' | 'F' | 'G' | 'K' | 'M' | 'L' | 'T' | 'Y' | 'C' | 'S' | 'W' | 'D' | 'E' | 'P' | 'Q' | 'X' | 'R';
 
-export interface Galaxy { id: string; name: string; code: string; x: number; y: number; r: number; arms: number; twist: number; count: number; tilt: number; half?: boolean; blurb: string; color: string }
-export interface System { id: number; g: number; x: number; y: number; name: string; star: StarClass; planets: number; sector: string; claimed: boolean; swallowed?: boolean; pin?: string; starColor?: string; starName?: string }
+export interface Galaxy {
+  id: string; name: string; code: string; x: number; y: number; r: number; arms: number; twist: number; count: number; tilt: number; half?: boolean; blurb: string; color: string;
+  /** Outside Gempire territory, but charted on the map anyway. */
+  foreign?: boolean; foreignAbout?: string;
+  /** No central black hole (small dwarf galaxies). */
+  noHole?: boolean;
+}
+export interface System { id: number; g: number; x: number; y: number; name: string; star: StarClass; planets: number; sector: string; claimed: boolean; foreign?: boolean; swallowed?: boolean; pin?: string; starColor?: string; starName?: string }
 export interface Planet {
   name: string; designation: string; title: string; type: number; star: StarClass; order: number; size: number; moons: number;
-  status: 'Colony' | 'Outpost' | 'Surveyed' | 'Abandoned' | 'Capital' | 'Protected';
+  status: 'Colony' | 'Outpost' | 'Surveyed' | 'Abandoned' | 'Capital' | 'Protected' | 'Uncharted';
   use: string; about: string; feature?: string; population?: string; station?: string;
 }
 
@@ -41,6 +47,9 @@ export const STAR_CLASSES: Record<StarClass, { name: string; color: string; weig
 
 export const SIZES = ['Small', 'Medium', 'Large'];
 
+/** Center of the Milky Way, far from the Gempire on the same map. */
+export const MILKY_WAY = { x: -3930000, y: 2991000 };
+
 // World units are light years. Homeworld drifts in the gap between the three.
 export const GALAXIES: Galaxy[] = [
   { id: 'albia', name: 'Albia', code: 'AB', x: -64000, y: 6000, r: 46000, arms: 4, twist: 3.4, count: 7000, tilt: 0.4, color: '#b69cff',
@@ -49,6 +58,13 @@ export const GALAXIES: Galaxy[] = [
     blurb: 'Named by the first survey teams. Theta ran its colonies and its first desert Kindergarten.' },
   { id: 'pallas', name: 'Pallas', code: 'PL', x: 4000, y: 78000, r: 38000, arms: 2, twist: 4.4, count: 5200, tilt: 4.0, half: true, color: '#7fe0c8',
     blurb: 'The Gempire holds the half that faces Homeworld. The far half has not been claimed.' },
+  // Far away, several superclusters off. Added to the end so the Gempire's system ids never move.
+  { id: 'milky-way', name: 'Milky Way', code: 'MW', x: MILKY_WAY.x, y: MILKY_WAY.y, r: 52000, arms: 4, twist: 4.6, count: 9000, tilt: 1.2, color: '#9fc4ff', foreign: true,
+    foreignAbout: 'Never charted by the Gempire. No gem has been here.',
+    blurb: 'A barred spiral galaxy several superclusters from the Gempire. Earth is here, about 26,000 light years from the center. The Gempire has never found it.' },
+  { id: 'sagittarius-dwarf', name: 'Sagittarius Dwarf Galaxy', code: 'SD', x: MILKY_WAY.x - 70000, y: MILKY_WAY.y + 9000, r: 9000, arms: 0, twist: 0, count: 700, tilt: 0.6, color: '#ffd59b', foreign: true, noHole: true,
+    foreignAbout: 'Outside Gempire territory. Seen from Sagittarius Dwarf Station, but never settled.',
+    blurb: 'A small galaxy circling the Milky Way. The Era 0 Hematites keep their news station here, the farthest post the empire has.' },
 ];
 
 export const HOMEWORLD = { x: 2000, y: 9000 };
@@ -83,6 +99,7 @@ const MID = ['a', 'e', 'i', 'o', 'ri', 'la', 'ne', 'sa', 'to', 'va', 'ra', 'lo',
 const END = ['n', 'ra', 'th', 's', 've', 'dor', 'lis', 'mar', 'ne', 'sa', 'tis', 'vel', 'ion', 'ar', 'ek', 'os', 'ia', 'um', 'et', 'ine', 'ax', 'ole', 'is', 'en'];
 
 function systemName(r: () => number, g: Galaxy): string {
+  if (g.foreign) return `${g.code}-${String(10000 + Math.floor(r() * 90000))}`;
   if (r() < 0.22) return `${g.code}-${String(1000 + Math.floor(r() * 9000))}`;
   const name = pick(r, START) + pick(r, MID) + pick(r, END);
   return name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
@@ -105,11 +122,17 @@ const BLUE7 = { cx: -9, cy: -2 };
 export function buildSystems(): System[] {
   const out: System[] = [];
   const seen = new Set<string>();
-  GALAXIES.forEach((g, gi) => {
+  // The Gempire's own galaxies first, then its lore pins, then the far galaxies, so the ids of
+  // systems that existed before the Milky Way was added never change.
+  const make = (g: Galaxy, gi: number) => {
     const r = rng(9001 + gi * 7919);
     for (let i = 0; i < g.count; i++) {
       let x: number, y: number;
-      if (r() < 0.16) {
+      if (!g.arms) {
+        // A small round dwarf galaxy: stars thick in the middle, thinning out.
+        const d = Math.pow(r(), 1.3) * g.r, a = r() * Math.PI * 2;
+        x = Math.cos(a) * d; y = Math.sin(a) * d * 0.7;
+      } else if (r() < 0.16) {
         // The core: a dense round bulge.
         const d = Math.pow(r(), 1.6) * g.r * 0.24, a = r() * Math.PI * 2;
         x = Math.cos(a) * d; y = Math.sin(a) * d * 0.85;
@@ -123,7 +146,7 @@ export function buildSystems(): System[] {
       }
       const c = Math.cos(g.tilt), s = Math.sin(g.tilt);
       const wx = g.x + x * c - y * s, wy = g.y + x * s + y * c;
-      let claimed = true;
+      let claimed = !g.foreign;
       if (g.half) {
         // Claimed if it sits on the side facing Homeworld.
         const hx = HOMEWORLD.x - g.x, hy = HOMEWORLD.y - g.y;
@@ -136,11 +159,15 @@ export function buildSystems(): System[] {
       const star = pickWeighted(r, Object.entries(STAR_CLASSES).map(([k, v]) => [k as StarClass, v.weight]));
       const planets = 1 + Math.floor(Math.pow(r(), 0.9) * 9);
       // Anything this close to the central black hole was swallowed long ago. It stays in the list so ids and names don't move.
-      const swallowed = Math.hypot(wx - g.x, wy - g.y) < BLACK_HOLE_REACH;
-      out.push({ id: out.length, g: gi, x: Math.round(wx), y: Math.round(wy), name, star, planets, sector: sectorOf(wx, wy), claimed: claimed && !swallowed, ...(swallowed ? { swallowed } : {}) });
+      const swallowed = !g.noHole && Math.hypot(wx - g.x, wy - g.y) < BLACK_HOLE_REACH;
+      out.push({ id: out.length, g: gi, x: Math.round(wx), y: Math.round(wy), name, star, planets, sector: sectorOf(wx, wy), claimed: claimed && !swallowed,
+        ...(g.foreign && !swallowed ? { foreign: true } : {}), ...(swallowed ? { swallowed } : {}) });
     }
-  });
+  };
+  GALAXIES.forEach((g, gi) => { if (!g.foreign) make(g, gi); });
   addPins(out, seen);
+  GALAXIES.forEach((g, gi) => { if (g.foreign) make(g, gi); });
+  addFarPins(out, seen);
   return out;
 }
 
@@ -156,7 +183,12 @@ function addPins(out: System[], seen: Set<string>) {
   add({ g: 1, x: 58000, y: -18000, name: 'Solstice', star: 'G', planets: 6, claimed: true, sector: '315', pin: 'solstice' });
   add({ g: 0, x: -45000, y: 14000, name: 'Halcyon Reach', star: 'G', planets: 5, claimed: true, pin: 'halcyon' });
   add({ g: 2, x: 8000, y: 60000, name: 'Violet Crown', star: 'K', planets: 4, claimed: true, pin: 'violet-crown', starColor: '#b77bff', starName: 'Violet star, the only one known' });
-  for (const n of NAMED) add({ g: n.g, x: n.x, y: n.y, name: n.system, star: n.star, planets: n.planets, claimed: true, pin: n.id });
+  for (const n of NAMED) add({ g: n.g, x: n.x, y: n.y, name: n.system, star: n.star, planets: n.planets, claimed: !GALAXIES[n.g]?.foreign, ...(GALAXIES[n.g]?.foreign ? { foreign: true } : {}), pin: n.id });
+}
+function addFarPins(out: System[], seen: Set<string>) {
+  const add = (s: Omit<System, 'id' | 'sector'>) => { seen.add(s.name); out.push({ ...s, id: out.length, sector: sectorOf(s.x, s.y) }); };
+  // The Sun, about 26,000 light years out from the Milky Way's center, on the Orion Arm.
+  add({ g: GALAXIES.findIndex((g) => g.id === 'milky-way'), x: MILKY_WAY.x + 21000, y: MILKY_WAY.y + 15000, name: 'Sol', star: 'G', planets: 8, claimed: false, foreign: true, pin: 'sol', starName: 'Yellow dwarf (the Sun)' });
 }
 
 /** Named places from the server's location channels, beyond the special ones above. */
@@ -165,9 +197,9 @@ const NAMED: Named[] = [
   { id: 'ursa-major', system: 'Albia', g: 0, x: -50000, y: 22000, star: 'M', planets: 2, index: 0,
     planet: { name: 'Albia Station', code: 'Station', station: 'Space station', type: 3, size: 2, moons: 0, status: 'Capital', use: 'Court station',
       about: "Albia's main station, built around its Central Court Room, where court business for the galaxy is heard.", feature: 'The Central Court Room', population: 'Thousands of gems' } },
-  { id: 'sagittarius-dwarf', system: 'Sagittarius Dwarf', g: -1, x: -4000000, y: 3000000, star: 'K', planets: 3, index: 1,
+  { id: 'sagittarius-dwarf', system: 'Sagittarius Dwarf', g: 4, x: -4000000, y: 3000000, star: 'K', planets: 3, index: 1,
     planet: { name: 'Sagittarius Dwarf Station', code: 'Station', station: 'Space station', type: 3, size: 1, moons: 0, status: 'Colony', use: 'News station',
-      about: "Home base of the Era 0 Hematites who anchor the empire's news, several superclusters away from the rest of the Gempire, farther out than any other post the empire keeps. The station is packed with broadcast rooms, and its Gem Cubbies give each gem a small space of their own.", feature: 'The Gem Cubbies', population: 'A few hundred gems' } },
+      about: "Home base of the Era 0 Hematites who anchor the empire's news, in a small galaxy circling the Milky Way, several superclusters away from the rest of the Gempire. It's farther out than any other post the empire keeps. The station is packed with broadcast rooms, and its Gem Cubbies give each gem a small space of their own.", feature: 'The Gem Cubbies', population: 'A few hundred gems' } },
   { id: 'canis-major', system: 'Pallas', g: 2, x: -6000, y: 64000, star: 'F', planets: 3, index: 2,
     planet: { name: 'Pallas Station', code: 'Station', station: 'Space station', type: 3, size: 2, moons: 0, status: 'Colony', use: 'Station',
       about: "Pallas's main station, run from its Station Core Room.", feature: 'The Station Core Room', population: 'Thousands of gems' } },
@@ -273,7 +305,12 @@ export function planetsOf(sys: System): Planet[] {
     } else if (sys.claimed && roll < 0.56 && [0, 4, 6, 7].includes(type)) {
       status = 'Abandoned'; use = 'Spent Kindergarten'; about = 'Its soil was used up making Gems. Nothing grows here now, and the holes in the cliffs are empty.';
     }
-    if (!sys.claimed) { status = 'Surveyed'; use = 'Unclaimed'; about = 'Outside Gempire territory. Only seen from a distance.'; population = undefined; }
+    if (!sys.claimed) {
+      const g = GALAXIES[sys.g];
+      if (g?.foreign) { status = 'Uncharted'; use = 'Outside the Gempire'; about = g.foreignAbout ?? 'Outside Gempire territory.'; }
+      else { status = 'Surveyed'; use = 'Unclaimed'; about = 'Outside Gempire territory. Only seen from a distance.'; }
+      population = undefined;
+    }
     const feature = r() < 0.3 ? pick(r, FEATURES) : undefined;
     list.push({ name: sys.name, designation, title: `${sys.name} ${designation}`, type, star: sys.star, order, size, moons, status, use, about, feature, population });
   }
@@ -288,7 +325,8 @@ function applyPinnedPlanets(sys: System, list: Planet[]) {
     const next = { ...old, ...rest };
     next.designation = code ?? `${next.type}${sys.star}${next.order}${old.designation.charAt(old.designation.indexOf('-') - 1)}-${next.size}${next.moons}${old.designation.slice(-1)}`;
     next.name = p.name ?? sys.name;
-    next.title = next.station ? next.name : `${next.name} ${next.designation}`;
+    if (code === '') next.designation = '';
+    next.title = next.station || !next.designation ? next.name : `${next.name} ${next.designation}`;
     list[i] = next;
   };
   if (sys.pin === 'homeworld') {
@@ -300,6 +338,21 @@ function applyPinnedPlanets(sys: System, list: Planet[]) {
     set(2, { name: 'Heliodor', code: '0G3K-17H', type: 0, size: 1, moons: 7, status: 'Capital', use: 'Central Spire and Kindergarten',
       about: 'Home of the Central Spire, one of the most important buildings in the empire, and of the Albian Kindergarten in the southern hemisphere. The ground here is charged, and gems who come out of it sometimes emerge able to generate Radiation and use it to power up their moves.',
       feature: 'The Central Spire', population: 'Millions of gems' });
+  }
+  if (sys.pin === 'sol') {
+    const sol: Array<Partial<Planet>> = [
+      { name: 'Mercury', type: 0, size: 0, moons: 0, about: 'A small, scorched rock closest to the Sun.' },
+      { name: 'Venus', type: 6, size: 1, moons: 0, about: 'Wrapped in thick clouds, and hotter than anywhere else in the system.' },
+      { name: 'Earth', type: 5, size: 1, moons: 1, use: 'Home of humans', population: 'About 5.8 billion humans',
+        about: 'Home of humans, and the only world in the system with life on it. It is the 1990s there. The Gempire has never found it, and the people here have never heard of gems.',
+        feature: 'Main Story Side-B takes place here' },
+      { name: 'Mars', type: 6, size: 0, moons: 2, about: 'A cold red desert. The humans have sent a few small robots to look around.' },
+      { name: 'Jupiter', type: 1, size: 2, moons: 95, about: 'The biggest planet in the system, with a storm bigger than Earth.' },
+      { name: 'Saturn', type: 8, size: 2, moons: 146, about: 'A gas giant circled by wide rings of ice.' },
+      { name: 'Uranus', type: 2, size: 2, moons: 28, about: 'An ice giant that spins on its side.' },
+      { name: 'Neptune', type: 2, size: 2, moons: 16, about: 'The farthest planet from the Sun, with the fastest winds in the system.' },
+    ];
+    sol.forEach((p, i) => set(i, { status: 'Uncharted', use: 'Outside the Gempire', population: undefined, feature: undefined, ...p, code: '' }));
   }
   const named = NAMED.find((n) => n.id === sys.pin);
   if (named) set(named.index, named.planet);

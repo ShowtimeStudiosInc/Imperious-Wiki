@@ -13,18 +13,9 @@ const births = (load(fs.readFileSync('src/data/birthplaces.yml', 'utf8')) ?? [])
 const STAR_KEYS = ['O', 'B', 'A', 'F', 'G', 'K', 'M', 'D', 'C', 'W', 'P', 'E'] as Array<keyof typeof STAR_CLASSES>;
 const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Water Works', 'Shipyard', 'Garrison', 'Research Station', 'Trade Port', 'Resort Colony', 'Wildlife Reserve', 'Spent Kindergarten'];
 ---
-<Site title="Galaxy Map" description="Explore every star system the Gempire holds, across two and a half galaxies, down to each planet and colony." current="lore">
-  <main class="gm" data-pagefind-body>
-    <a class="back" href={url('/lore/#world')}>‹ The Archive · The World</a>
-    <header class="gm-head">
-      <p class="kicker">The World</p>
-      <h1>Galaxy Map</h1>
-      <p class="sub">The Gempire holds two galaxies and half of a third. Every star on this map is a system in its territory. Drag to move, scroll or pinch to zoom, and tap a star to see its planets. Zoom all the way out, or press ◎, to see where the Gempire sits on the filament.</p>
-      <p class="sub small" id="gm-count">Charting systems…</p>
-    </header>
-
-    <div class="gm-shell">
-      <div class="gm-stage" id="gm-stage">
+<Site title="Galaxy Map" description="Explore every star system the Gempire holds, across two and a half galaxies, down to each planet and colony, plus the far-off Milky Way." current="lore">
+  <main class="gm" id="gm" data-pagefind-body>
+    <div class="gm-stage" id="gm-stage">
         <canvas id="gm-canvas" aria-label="Map of Gempire territory"></canvas>
         <div class="gm-tools">
           <div class="gm-find">
@@ -54,11 +45,17 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
           <button type="button" id="gm-back">‹ Back to the galaxy</button>
           <p id="gm-inside-name"></p>
         </div>
-      </div>
-
-      <aside class="gm-panel" id="gm-panel">
+        <div class="gm-title">
+          <a class="back" href={url('/lore/#world')}>‹ The Archive</a>
+          <h1>Galaxy Map</h1>
+          <p id="gm-count">Charting systems…</p>
+        </div>
+        <button type="button" class="gm-panel-open" id="gm-panel-open" aria-label="Show the panel" hidden>◧ Panel</button>
+        <aside class="gm-panel holo" id="gm-panel" aria-label="System details">
+          <button type="button" class="gm-panel-x" id="gm-panel-x" aria-label="Hide the panel">×</button>
         <div class="gm-empty" id="gm-empty">
           <h2>Pick a star</h2>
+          <p class="gm-help">Drag to move, scroll or pinch to zoom, and tap a star to see its planets. Zoom all the way out, or press ◎, to see the filament the galaxies sit on. The Gempire holds two galaxies and half of a third. The Milky Way, far off, is charted too: press the arrow at the edge of the map, or Milky Way below.</p>
           <p>Tap any star to open its system, then press View this system to see the star, its planets and their moons up close. Gold markers are places from the lore. Each galaxy has a black hole at its center.</p>
           <h3>Map key</h3>
           <ul class="keys">
@@ -71,7 +68,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
           <h3>Star colors</h3>
           <ul class="stars">{STAR_KEYS.map((k) => <li><span class="dot" style={`background:${STAR_CLASSES[k].color}`}></span><b>{k}</b> {STAR_CLASSES[k].name}</li>)}</ul>
           <h3>Planet status</h3>
-          <ul class="statuses"><li><i class="st-capital"></i>Capital</li><li><i class="st-colony"></i>Colony</li><li><i class="st-outpost"></i>Outpost</li><li><i class="st-protected"></i>Protected</li><li><i class="st-abandoned"></i>Spent</li><li><i class="st-surveyed"></i>Surveyed</li></ul>
+          <ul class="statuses"><li><i class="st-capital"></i>Capital</li><li><i class="st-colony"></i>Colony</li><li><i class="st-outpost"></i>Outpost</li><li><i class="st-protected"></i>Protected</li><li><i class="st-abandoned"></i>Spent</li><li><i class="st-surveyed"></i>Surveyed</li><li><i class="st-uncharted"></i>Uncharted</li></ul>
           <h3>How a designation reads</h3>
           <p class="code">7G3Q-12M</p>
           <ul class="legend">
@@ -95,7 +92,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
 </Site>
 
 <script>
-  import { GALAXIES, HOMEWORLD, STAR_CLASSES, GALAXY_TYPES, SIZES, SECTOR_SIZE, buildSystems, planetsOf, planetSheet, sectorOf, pinLabel, starColorOf, starNameOf, type System, type Planet } from '../lib/galaxy';
+  import { GALAXIES, HOMEWORLD, MILKY_WAY, STAR_CLASSES, GALAXY_TYPES, SIZES, SECTOR_SIZE, buildSystems, planetsOf, planetSheet, sectorOf, pinLabel, starColorOf, starNameOf, type System, type Planet } from '../lib/galaxy';
   import { drawBlackHole, drawLeviathan, drawSystem, tint, type PlanetHit } from '../lib/systemView';
   import { drawFilament, type FilamentHit } from '../lib/filament';
 
@@ -116,6 +113,11 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
     for (const s of systems) { if (!s.claimed) continue; const ps = planetsOf(s); useIndex.set(s.id, ps.map((p) => p.use)); for (const p of ps) desigIndex.set(p.designation.toLowerCase(), s.id); }
   }
   const claimed = systems.filter((s) => s.claimed);
+  /** Everything you can tap: the Gempire's systems, plus the far galaxies charted out of character. */
+  const explorable = systems.filter((s) => s.claimed || s.foreign);
+  const sol = systems.find((s) => s.pin === 'sol') ?? null;
+  const tbFit = () => { const bar = document.querySelector<HTMLElement>('.topbar'); document.documentElement.style.setProperty('--tb', `${bar ? bar.offsetHeight : 0}px`); };
+  tbFit(); addEventListener('resize', tbFit);
   const planetTotal = claimed.reduce((n, s) => n + s.planets, 0);
   document.getElementById('gm-count')!.textContent =
     `${claimed.length.toLocaleString('en-US')} systems and ${planetTotal.toLocaleString('en-US')} planets charted. Every one of them stays where it is between visits.`;
@@ -139,18 +141,31 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
   // A coarse grid of systems for fast picking.
   const CELL = 2000;
   const grid = new Map<string, System[]>();
-  for (const s of claimed) {
+  for (const s of explorable) {
     const k = `${Math.floor(s.x / CELL)},${Math.floor(s.y / CELL)}`;
     (grid.get(k) ?? grid.set(k, []).get(k)!).push(s);
   }
 
-  const toScreen = (x: number, y: number) => [(x - cam.x) * cam.s + W / 2, (y - cam.y) * cam.s + H / 2];
-  const toWorld = (sx: number, sy: number) => [(sx - W / 2) / cam.s + cam.x, (sy - H / 2) / cam.s + cam.y];
+  /** The width of the map you can actually see: the holographic panel covers the right side on wide screens. */
+  const VW = () => {
+    const el = document.getElementById('gm-panel'), off = document.getElementById('gm')?.classList.contains('panel-off');
+    return !el || off || innerWidth <= 700 ? W : Math.max(200, W - el.offsetWidth - 28);
+  };
+  const toScreen = (x: number, y: number) => [(x - cam.x) * cam.s + VW() / 2, (y - cam.y) * cam.s + H / 2];
+  const toWorld = (sx: number, sy: number) => [(sx - VW() / 2) / cam.s + cam.x, (sy - H / 2) / cam.s + cam.y];
 
-  function fit() {
-    const xs = [-118000, 110000], ys = [-76000, 124000];
+  // The map has two regions far apart: the Gempire, and the Milky Way with the Sagittarius Dwarf Galaxy.
+  const REGIONS = {
+    gem: { x0: -118000, x1: 110000, y0: -76000, y1: 124000 },
+    mw: { x0: MILKY_WAY.x - 100000, x1: MILKY_WAY.x + 62000, y0: MILKY_WAY.y - 62000, y1: MILKY_WAY.y + 62000 },
+  };
+  const regionOf = (x: number, y: number): 'gem' | 'mw' => (Math.hypot(x - MILKY_WAY.x, y - MILKY_WAY.y) < 1500000 ? 'mw' : 'gem');
+  const region = () => regionOf(cam.x, cam.y);
+  function fit(which: 'gem' | 'mw' = region()) {
+    const b = REGIONS[which];
+    const xs = [b.x0, b.x1], ys = [b.y0, b.y1];
     cam.x = (xs[0] + xs[1]) / 2; cam.y = (ys[0] + ys[1]) / 2;
-    cam.s = Math.min(W / (xs[1] - xs[0]), H / (ys[1] - ys[0]));
+    cam.s = Math.min(VW() / (xs[1] - xs[0]), H / (ys[1] - ys[0]));
   }
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -169,13 +184,15 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
 
   function paint() {
     if (filament && !inside) {
-      fhits = drawFilament(ctx, W, H, performance.now() / 1000, fhover);
+      ctx.fillStyle = '#030208'; ctx.fillRect(0, 0, W, H);
+      fhits = drawFilament(ctx, VW(), H, performance.now() / 1000, fhover);
       raf = requestAnimationFrame(paint);
       return;
     }
     if (inside) {
       const t = (performance.now() - inside.t0) / 1000;
-      inside.hits = drawSystem(ctx, W, H, inside.sys, inside.planets, t, inside.sel, inside.hov);
+      ctx.fillStyle = '#060a30'; ctx.fillRect(0, 0, W, H);
+      inside.hits = drawSystem(ctx, VW(), H, inside.sys, inside.planets, t, inside.sel, inside.hov);
       raf = requestAnimationFrame(paint);
       return;
     }
@@ -212,7 +229,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
       if (s.swallowed) continue;
       if (filterSet && !filterSet.has(s.id)) { if (s.claimed) { ctx.fillStyle = 'rgba(140,130,180,0.18)'; ctx.fillRect(sx, sy, 1, 1); } continue; }
       if (filterSet) { ctx.fillStyle = starColorOf(s); ctx.beginPath(); ctx.arc(sx, sy, Math.max(2.2, r * 1.3), 0, Math.PI * 2); ctx.fill(); continue; }
-      if (!s.claimed) { ctx.fillStyle = 'rgba(140,140,160,0.25)'; ctx.fillRect(sx, sy, 1, 1); continue; }
+      if (!s.claimed && !s.foreign) { ctx.fillStyle = 'rgba(140,140,160,0.25)'; ctx.fillRect(sx, sy, 1, 1); continue; }
       const sc = starColorOf(s);
       ctx.fillStyle = sc;
       if (zoomed) {
@@ -225,6 +242,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
 
     // A black hole sits at the center of each galaxy.
     for (const g of GALAXIES) {
+      if (g.noHole) continue;
       const [sx, sy] = toScreen(g.x, g.y);
       const br = Math.max(2.5, Math.min(60, 380 * cam.s));
       drawBlackHole(ctx, sx, sy, br, 0);
@@ -304,28 +322,28 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
       for (const g of GALAXIES) {
         const [sx, sy] = toScreen(g.x, g.y - g.r * 1.08);
         ctx.font = '700 15px system-ui, sans-serif'; ctx.fillStyle = g.color; ctx.fillText(g.name, sx, sy);
-        if (g.half) { ctx.font = '11px system-ui, sans-serif'; ctx.fillStyle = 'rgba(220,220,240,0.6)'; ctx.fillText('Near half claimed', sx, sy + 15); }
+        if (g.half || g.foreign) { ctx.font = '11px system-ui, sans-serif'; ctx.fillStyle = 'rgba(220,220,240,0.6)'; ctx.fillText(g.half ? 'Near half claimed' : 'Outside the Gempire', sx, sy + 15); }
       }
       ctx.textAlign = 'left';
     }
 
-    // Sagittarius Dwarf Station is far off the map. An arrow on the edge points the way.
-    if (farOff) {
-      const [fx, fy] = toScreen(farOff.x, farOff.y);
-      const cx = W / 2, cy = H / 2, ang = Math.atan2(fy - cy, fx - cx);
-      const m = 34, ex = cx + Math.cos(ang) * (W / 2 - m), ey = cy + Math.sin(ang) * (H / 2 - m);
-      const k = Math.min((W / 2 - m) / Math.abs(Math.cos(ang) || 1e-6), (H / 2 - m) / Math.abs(Math.sin(ang) || 1e-6));
+    // The other region is far off the map. An arrow on the edge points the way.
+    {
+      const there = region() === 'gem' ? { x: MILKY_WAY.x, y: MILKY_WAY.y, name: 'The Milky Way', sub: 'and Sagittarius Dwarf Station, several superclusters away' }
+        : { x: HOMEWORLD.x, y: HOMEWORLD.y, name: 'The Gempire', sub: 'several superclusters away' };
+      const [fx, fy] = toScreen(there.x, there.y);
+      const cx = VW() / 2, cy = H / 2, ang = Math.atan2(fy - cy, fx - cx), m = 34;
+      const k = Math.min((VW() / 2 - m) / Math.abs(Math.cos(ang) || 1e-6), (H / 2 - m) / Math.abs(Math.sin(ang) || 1e-6));
       const ax = cx + Math.cos(ang) * k, ay = cy + Math.sin(ang) * k;
       farArrow = { x: ax, y: ay };
       ctx.save(); ctx.translate(ax, ay); ctx.rotate(ang);
       ctx.fillStyle = '#f2cd6a'; ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(-6, -8); ctx.lineTo(-6, 8); ctx.closePath(); ctx.fill();
       ctx.restore();
       ctx.font = '600 11px system-ui, sans-serif'; ctx.fillStyle = '#ffe7a3'; ctx.textAlign = ax > cx ? 'right' : 'left';
-      ctx.fillText('Sagittarius Dwarf Station', ax + (ax > cx ? -16 : 16), ay + (ay > cy ? -10 : 18));
+      ctx.fillText(there.name, ax + (ax > cx ? -16 : 16), ay + (ay > cy ? -10 : 18));
       ctx.font = '10px system-ui, sans-serif'; ctx.fillStyle = 'rgba(255,231,163,0.7)';
-      ctx.fillText('several superclusters away', ax + (ax > cx ? -16 : 16), ay + (ay > cy ? 2 : 30));
+      ctx.fillText(there.sub, ax + (ax > cx ? -16 : 16), ay + (ay > cy ? 2 : 30));
       ctx.textAlign = 'left';
-      void ex; void ey;
     }
     drawMini();
     for (const s of [hovered, selected]) {
@@ -345,7 +363,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
     for (const el of [document.getElementById('gm-jump')!, document.getElementById('gm-mini')!, document.getElementById('gm-filter')!]) el.hidden = on;
     document.getElementById('gm-filter-note')!.hidden = on || !filterSet;
     filamentBtn.classList.toggle('on', on);
-    if (!on) fit();
+    if (!on) fit(region());
     draw();
   }
   filamentBtn.addEventListener('click', () => setFilament(!filament));
@@ -383,15 +401,17 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
 
   // Minimap in the corner: every galaxy, with a box for what's on screen. Tap it to jump.
   const mini = document.getElementById('gm-mini') as HTMLCanvasElement, mctx = mini.getContext('2d')!;
-  const MB = { x0: -118000, x1: 110000, y0: -76000, y1: 124000 };
+  let MB = REGIONS.gem;
   function drawMini() {
     const mw = mini.clientWidth, mh = mini.clientHeight; if (!mw) return;
+    MB = REGIONS[region()];
     mini.width = mw * dpr; mini.height = mh * dpr; mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const k = Math.min(mw / (MB.x1 - MB.x0), mh / (MB.y1 - MB.y0));
     const mx = (x: number) => (x - MB.x0) * k, my = (y: number) => (y - MB.y0) * k;
     mctx.fillStyle = 'rgba(6,5,13,0.85)'; mctx.fillRect(0, 0, mw, mh);
     for (const g of GALAXIES) { mctx.fillStyle = g.color + '55'; mctx.beginPath(); mctx.arc(mx(g.x), my(g.y), g.r * k * 0.9, 0, Math.PI * 2); mctx.fill(); }
-    mctx.fillStyle = '#f2cd6a'; mctx.fillRect(mx(HOMEWORLD.x) - 1.5, my(HOMEWORLD.y) - 1.5, 3, 3);
+    mctx.fillStyle = '#f2cd6a';
+    for (const p of region() === 'gem' ? [HOMEWORLD] : [sol, farOff].filter(Boolean) as System[]) mctx.fillRect(mx(p.x) - 1.5, my(p.y) - 1.5, 3, 3);
     const [a, b] = toWorld(0, 0), [c, d] = toWorld(W, H);
     mctx.strokeStyle = '#fff'; mctx.lineWidth = 1; mctx.strokeRect(mx(a), my(b), Math.max(2, (c - a) * k), Math.max(2, (d - b) * k));
   }
@@ -416,7 +436,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
     return best;
   }
 
-  const galaxyName = (s: System) => (s.pin === 'sagittarius-dwarf' ? 'Several superclusters away' : s.g < 0 ? 'Between the galaxies' : GALAXIES[s.g].name);
+  const galaxyName = (s: System) => (s.g < 0 ? 'Between the galaxies' : GALAXIES[s.g].name);
 
   function open(s: System, fly = false) {
     selected = s;
@@ -469,7 +489,8 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
       pickPlanet(Number(li.dataset.planet), false);
     }));
     if (inside && inside.sys !== s) leave();
-    if (fly && s !== farOff) flyTo(s.x, s.y, Math.max(cam.s, 0.08));
+    if (fly) flyTo(s.x, s.y, Math.max(cam.s, 0.08));
+    showPanel(true); panelEl.classList.remove('flash'); void panelEl.offsetWidth; panelEl.classList.add('flash');
     draw();
   }
 
@@ -488,13 +509,11 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
   function leave() {
     if (!inside) return;
     const s = inside.sys;
-    const backToFilament = s === farOff;
     inside = null; cancelAnimationFrame(raf);
     insideBar.hidden = true; tools.forEach((t) => (t.hidden = false)); hover.hidden = true;
     const btn = document.getElementById('gm-enter'); if (btn) btn.hidden = false;
     panel.querySelectorAll('.planet.on').forEach((el) => el.classList.remove('on'));
     history.replaceState(null, '', `#sys-${s.id}`);
-    if (backToFilament) setFilament(true);
     draw();
   }
   function pickPlanet(i: number | null, scroll = true) {
@@ -514,6 +533,8 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && inside) leave(); });
 
   function flyTo(x: number, y: number, s: number) {
+    // Across superclusters there's nothing to see on the way, so jump straight there.
+    if (regionOf(x, y) !== region()) { cam.x = x; cam.y = y; cam.s = s; paint(); return; }
     const from = { ...cam }, t0 = performance.now(), dur = 700;
     const step = (t: number) => {
       const k = Math.min(1, (t - t0) / dur), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
@@ -529,7 +550,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
     const [wx, wy] = toWorld(sx, sy);
     if (f < 1 && cam.s <= 0.0016) { setFilament(true); return; }
     cam.s = Math.min(0.5, Math.max(0.0015, cam.s * f));
-    cam.x = wx - (sx - W / 2) / cam.s; cam.y = wy - (sy - H / 2) / cam.s;
+    cam.x = wx - (sx - VW() / 2) / cam.s; cam.y = wy - (sy - H / 2) / cam.s;
     draw();
   }
 
@@ -581,12 +602,12 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
       if (e.type !== 'pointerup') return;
       const h = filamentAt(e.offsetX, e.offsetY);
       if (h?.id === 'gempire') setFilament(false);
-      else if (h?.id === 'station' && farOff) open(farOff);
+      else if (h?.id === 'station') { setFilament(false); goMilkyWay(); }
       return;
     }
     const had = pts.delete(e.pointerId);
     if (had && pts.size === 0 && moved < 6 && !pinch) {
-      if (farOff && farArrow && Math.hypot(e.offsetX - farArrow.x, e.offsetY - farArrow.y) < 22) { open(farOff); setFilament(true); return; }
+      if (farArrow && Math.hypot(e.offsetX - farArrow.x, e.offsetY - farArrow.y) < 26) { if (region() === 'gem') goMilkyWay(); else { fit('gem'); draw(); } return; }
       const s = nearest(e.offsetX, e.offsetY); if (s) open(s);
     }
     if (pts.size === 0) pinch = 0;
@@ -598,21 +619,23 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
 
   document.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.zoom === 'reset' && filament) { setFilament(false); return; }
-    if (b.dataset.zoom === 'reset') { const old = { ...cam }; fit(); const t = { ...cam }; Object.assign(cam, old); flyTo(t.x, t.y, t.s); return; }
+    if (b.dataset.zoom === 'reset') { const old = { ...cam }; fit(region()); const t = { ...cam }; Object.assign(cam, old); flyTo(t.x, t.y, t.s); return; }
     if (filament) { if (b.dataset.zoom !== 'out') setFilament(false); return; }
-    zoomAt(W / 2, H / 2, b.dataset.zoom === 'in' ? 1.6 : 1 / 1.6);
+    zoomAt(VW() / 2, H / 2, b.dataset.zoom === 'in' ? 1.6 : 1 / 1.6);
   }));
 
   // Jump buttons for each galaxy and for Homeworld.
   const jump = document.getElementById('gm-jump')!;
-  const jumps = [...GALAXIES.map((g) => ({ label: g.name, x: g.x, y: g.y, s: Math.min(W, H) / (g.r * 2.3), color: g.color, blurb: g.blurb })),
-    { label: 'Homeworld', x: HOMEWORLD.x, y: HOMEWORLD.y, s: 0.06, color: '#f2cd6a', blurb: 'The rogue planet at the heart of the empire.' }];
+  const jumps = [...GALAXIES.map((g) => ({ label: g.name, x: g.x, y: g.y, s: Math.min(VW(), H) / (g.r * 2.3), color: g.color, blurb: g.blurb })),
+    { label: 'Homeworld', x: HOMEWORLD.x, y: HOMEWORLD.y, s: 0.06, color: '#f2cd6a', blurb: 'The rogue planet at the heart of the empire.' },
+    ...(sol ? [{ label: 'Earth', x: sol.x, y: sol.y, s: 0.06, color: '#7fc4ff', blurb: 'The Sun and its planets, in the Milky Way.' }] : [])];
   for (const j of jumps) {
     const b = document.createElement('button');
     b.type = 'button'; b.textContent = j.label; b.title = j.blurb; b.style.setProperty('--c', j.color);
     b.addEventListener('click', () => {
       if (j.label === 'Homeworld') { const s = systems.find((x) => x.pin === 'homeworld'); if (s) open(s); }
-      flyTo(j.x, j.y, j.label === 'Homeworld' ? j.s : Math.min(W, H) / ((GALAXIES.find((g) => g.name === j.label)!.r) * 2.3));
+      if (j.label === 'Earth' && sol) { open(sol, true); return; }
+      flyTo(j.x, j.y, j.label === 'Homeworld' ? j.s : Math.min(VW(), H) / ((GALAXIES.find((g) => g.name === j.label)!.r) * 2.3));
     });
     jump.append(b);
   }
@@ -624,8 +647,8 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
     const q = search.value.trim().toLowerCase();
     if (q.length < 2) { results.hidden = true; return; }
     const head = q.split(/\s+/)[0];
-    let hits = claimed.filter((s) => s.name.toLowerCase().startsWith(q) || s.name.toLowerCase() === head).slice(0, 8);
-    if (hits.length < 8) for (const s of claimed) { if (hits.length >= 8) break; if (!hits.includes(s) && s.name.toLowerCase().includes(q)) hits.push(s); }
+    let hits = explorable.filter((s) => s.name.toLowerCase().startsWith(q) || s.name.toLowerCase() === head).slice(0, 8);
+    if (hits.length < 8) for (const s of explorable) { if (hits.length >= 8) break; if (!hits.includes(s) && s.name.toLowerCase().includes(q)) hits.push(s); }
     // A planet designation, like 4B3R-00Y, anywhere in the text.
     const dm = q.match(/\b(\d{1,2}[a-z]\d[a-z]-\d{2}[a-z])\b/);
     if (dm) { buildIndex(); const id = desigIndex!.get(dm[1]); if (id != null) hits = [systems[id], ...hits.filter((x) => x.id !== id)].slice(0, 8); }
@@ -638,10 +661,24 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
   });
   search.addEventListener('keydown', (e) => { if (e.key === 'Enter') (results.querySelector('button') as HTMLButtonElement | null)?.click(); });
 
+  function goMilkyWay() { if (filament) setFilament(false); fit('mw'); draw(); }
+
+  // The holographic panel can be put away to see more of the map.
+  const panelEl = document.getElementById('gm-panel')!, gmEl = document.getElementById('gm')!, panelOpen = document.getElementById('gm-panel-open')!;
+  function showPanel(on: boolean) {
+    if (gmEl.classList.contains('panel-off') === !on) return;
+    const [wx, wy] = toWorld(VW() / 2, H / 2);
+    gmEl.classList.toggle('panel-off', !on); panelOpen.hidden = on;
+    cam.x = wx; cam.y = wy; draw();
+  }
+  document.getElementById('gm-panel-x')!.addEventListener('click', () => showPanel(false));
+  panelOpen.addEventListener('click', () => showPanel(true));
+  if (matchMedia('(max-width: 700px)').matches) showPanel(false);
+
   window.addEventListener('resize', resize);
-  resize(); fit(); draw();
+  resize(); fit('gem'); draw();
   const m = location.hash.match(/^#sys-(\d+)(\/view)?$/);
-  if (m && systems[Number(m[1])]?.claimed) {
+  if (m && (systems[Number(m[1])]?.claimed || systems[Number(m[1])]?.foreign)) {
     const s = systems[Number(m[1])];
     open(s, true);
     if (m[2]) setTimeout(() => enter(s, planetsOf(s)), 750);
@@ -649,15 +686,46 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
 </script>
 
 <style is:global>
-  .gm { max-width: 1400px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
-  .gm .back { font-size: 0.85rem; opacity: 0.8; }
-  .gm-head { margin: 0.8rem 0 1rem; }
-  .gm-head .kicker { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.75rem; color: #7fe0c8; margin: 0; }
-  .gm-head h1 { margin: 0.2rem 0 0.4rem; }
-  .gm-head .sub { max-width: 60rem; margin: 0.2rem 0; opacity: 0.9; }
-  .gm-head .small { font-size: 0.85rem; opacity: 0.7; }
-  .gm-shell { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 1rem; }
-  .gm-stage { position: relative; height: min(78vh, 820px); min-height: 460px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(180,160,255,0.25); background: #06050d; touch-action: none; }
+  /* The map fills the page under the top bar. */
+  body:has(.gm) footer.site { display: none; }
+  .gm { --pw: 370px; position: relative; height: calc(100dvh - var(--tb, 56px)); min-height: 480px; }
+  .gm-stage { position: absolute; inset: 0; overflow: hidden; background: #06050d; touch-action: none; }
+  .gm-title { position: absolute; left: 0.9rem; top: 3.6rem; pointer-events: none; text-shadow: 0 1px 6px #000; }
+  .gm-title > * { pointer-events: auto; }
+  .gm-title .back { font-size: 0.8rem; opacity: 0.8; }
+  .gm-title h1 { margin: 0.1rem 0 0; font-size: 1.5rem; }
+  .gm-title p { margin: 0.1rem 0 0; font-size: 0.78rem; opacity: 0.7; max-width: 24rem; }
+  .gm .gm-tools { right: calc(var(--pw) + 1.8rem); }
+  .gm.panel-off .gm-tools { right: 0.7rem; }
+  .gm .gm-mini { right: auto; left: 0.7rem; bottom: 3.4rem; }
+  .gm .gm-filter-note { right: auto; left: 0.7rem; bottom: 12rem; }
+  .gm-panel-open { position: absolute; right: 0.9rem; top: 0.7rem; padding: 0.45rem 0.8rem; border-radius: 8px; cursor: pointer; color: #bff3ff; background: rgba(20,60,90,0.6); border: 1px solid rgba(120,220,255,0.5); box-shadow: 0 0 14px rgba(80,200,255,0.25); }
+  .gm-panel-open[hidden] { display: none; }
+
+  /* The info panel is a hologram floating over the map. */
+  .gm .gm-panel { position: absolute; top: 0.8rem; right: 0.9rem; bottom: 0.9rem; width: var(--pw); max-height: none; z-index: 4; color: #dff6ff;
+    border: 1px solid rgba(120,220,255,0.5); border-radius: 4px;
+    background: linear-gradient(160deg, rgba(50,170,230,0.16), rgba(110,80,240,0.10) 60%, rgba(50,170,230,0.12)), repeating-linear-gradient(0deg, rgba(140,230,255,0.06) 0 1px, transparent 1px 3px), rgba(6,18,34,0.55);
+    backdrop-filter: blur(7px) saturate(1.3); -webkit-backdrop-filter: blur(7px) saturate(1.3);
+    box-shadow: 0 0 34px rgba(80,200,255,0.2), inset 0 0 40px rgba(80,200,255,0.08);
+    clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+    transition: transform 0.25s, opacity 0.25s; }
+  .gm.panel-off .gm-panel { transform: translateX(calc(100% + 2rem)); opacity: 0; pointer-events: none; }
+  .gm-panel.flash { animation: holo-in 0.45s ease-out; }
+  @keyframes holo-in { 0% { opacity: 0.2; filter: brightness(2) hue-rotate(-20deg); } 30% { opacity: 1; } 45% { opacity: 0.55; } 60% { opacity: 1; filter: none; } }
+  .gm-panel::before { content: ''; position: sticky; top: -1rem; display: block; height: 2px; margin: -1rem -1rem 1rem; background: linear-gradient(90deg, transparent, #8ff0ff, transparent); box-shadow: 0 0 10px #8ff0ff; animation: holo-scan 5s linear infinite; }
+  @keyframes holo-scan { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+  .gm-panel-x { position: absolute; top: 0.4rem; right: 0.5rem; z-index: 2; width: 1.8rem; height: 1.8rem; border-radius: 6px; border: 1px solid rgba(120,220,255,0.45); background: rgba(10,40,60,0.6); color: #bff3ff; cursor: pointer; font-size: 1rem; line-height: 1; }
+  .gm .gm-panel h2, .gm .gm-panel h3 { color: #c9f6ff; text-shadow: 0 0 10px rgba(120,220,255,0.55); }
+  .gm .gm-panel .kicker { color: #8ff0ff; opacity: 0.85; }
+  .gm .gm-panel .gm-help { font-size: 0.85rem; opacity: 0.85; }
+  .gm .gm-panel .planet { border-color: rgba(120,220,255,0.28); background: rgba(10,40,70,0.35); }
+  .gm .gm-panel .planet .tag { color: #9fe8ff; }
+  .gm .gm-panel .legend b, .gm .gm-panel .types b, .gm .gm-panel .stars b { color: #8ff0ff; }
+  .gm .gm-panel .code { color: #ffe7a3; text-shadow: 0 0 10px rgba(242,205,106,0.5); }
+  .gm .gm-panel .copy, .gm .gm-actions button { border-color: rgba(120,220,255,0.45); }
+  .gm .gm-panel .planet.st-uncharted { border-left-color: #7fc4ff; }
+  .gm-panel .statuses .st-uncharted { background: #7fc4ff; }
   .gm-stage canvas { display: block; cursor: grab; }
   .gm-stage canvas:active { cursor: grabbing; }
   .gm-tools { position: absolute; top: 0.7rem; left: 0.7rem; right: 0.7rem; display: flex; gap: 0.5rem; justify-content: space-between; pointer-events: none; }
@@ -675,7 +743,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
   .gm-jump { position: absolute; bottom: 0.7rem; left: 0.7rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
   .gm-jump button { padding: 0.35rem 0.7rem; font-size: 0.82rem; border-color: var(--c); color: var(--c); }
   .gm-hover { position: absolute; pointer-events: none; background: rgba(12,10,26,0.92); border: 1px solid rgba(180,160,255,0.3); padding: 0.25rem 0.5rem; border-radius: 6px; font-size: 0.8rem; white-space: nowrap; }
-  .gm-panel { border: 1px solid rgba(180,160,255,0.25); border-radius: 14px; padding: 1rem; background: rgba(14,12,30,0.6); max-height: min(78vh, 820px); overflow: auto; }
+  .gm-panel { border: 1px solid rgba(180,160,255,0.25); border-radius: 14px; padding: 1rem; background: rgba(14,12,30,0.6); overflow: auto; }
   .gm-panel h2 { margin: 0.1rem 0 0.4rem; font-size: 1.3rem; }
   .gm-panel h3 { font-size: 0.95rem; margin: 1rem 0 0.3rem; }
   .gm-panel .kicker { margin: 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.7; }
@@ -730,9 +798,12 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
   .gm-panel .pin.star { background: none; } .gm-panel .pin.star::before { content: '★'; color: #ffe7a3; font-size: 0.8rem; position: relative; top: -0.15rem; }
   .gm-panel .pin.bh { background: #000; box-shadow: 0 0 0 2px #ffb36b; } .gm-panel .pin.whale { background: rgba(120,170,255,0.75); border-radius: 50% 30% 30% 50%; }
   @media (max-width: 640px) { .gm-mini { width: 110px; height: 96px; } .gm-filter-note { bottom: 7rem; } .gm-filter { max-width: 8rem; } }
-  @media (max-width: 900px) {
-    .gm-shell { grid-template-columns: 1fr; }
-    .gm-stage { height: 62vh; }
-    .gm-panel { max-height: none; }
+  @media (max-width: 700px) {
+    .gm { --pw: calc(100% - 1.8rem); }
+    .gm .gm-panel { top: auto; height: 55%; }
+    .gm .gm-tools { right: 0.7rem; }
+    .gm.panel-off .gm-panel { transform: translateY(110%); }
+    .gm-title { top: 3.3rem; } .gm-title p { display: none; }
+    .gm-panel-open { top: auto; bottom: 0.7rem; right: 0.7rem; }
   }
 </style>

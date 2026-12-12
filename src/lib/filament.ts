@@ -1,6 +1,6 @@
 // The Filament view: the Galaxy Map zoomed all the way out, to the superclusters around the Gempire.
 // The layout loosely follows the real map of nearby superclusters. The Gempire sits on the outer edge
-// of the filament, and Sagittarius Dwarf Station sits in the Sagittarius Dwarf Galaxy, in Virgo.
+// of the filament. The Milky Way sits in Virgo, with Sagittarius Dwarf Station in the small galaxy circling it.
 
 import { rng } from './galaxy';
 
@@ -31,7 +31,7 @@ const VOIDS = [
 
 /** Where the Gempire sits: the outer edge of the filament, past the Hercules Superclusters. */
 export const GEMPIRE_SPOT = { x: 0.95, y: 0.08 };
-/** Where Sagittarius Dwarf Station sits: a small galaxy inside the Virgo Supercluster. */
+/** Where the Milky Way sits, with Sagittarius Dwarf Station beside it, inside the Virgo Supercluster. */
 export const STATION_SPOT = { x: 0.515, y: 0.485 };
 
 let dots: Array<{ x: number; y: number; a: number }> | null = null;
@@ -88,9 +88,10 @@ export function drawFilament(ctx: CanvasRenderingContext2D, W: number, H: number
   const sx = X(STATION_SPOT.x), sy = Y(STATION_SPOT.y);
   ctx.strokeStyle = hover === 'station' ? '#fff' : '#f2cd6a'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(sx, sy, 8, 0, Math.PI * 2); ctx.stroke();
   ctx.fillStyle = '#f2cd6a'; ctx.beginPath(); ctx.arc(sx, sy, 2.5, 0, Math.PI * 2); ctx.fill();
-  ctx.textAlign = 'right'; ctx.font = '600 12px system-ui, sans-serif'; ctx.fillStyle = '#ffe7a3'; ctx.fillText('Sagittarius Dwarf Station', sx - 12, sy - 14);
-  ctx.font = '11px system-ui, sans-serif'; ctx.fillStyle = 'rgba(255,231,163,0.75)'; ctx.fillText('In the Sagittarius Dwarf Galaxy', sx - 12, sy - 1);
-  hits.push({ id: 'station', x: sx, y: sy, r: 20 });
+  ctx.strokeStyle = 'rgba(159,196,255,0.7)'; ctx.beginPath(); ctx.ellipse(sx, sy, 16, 6, -0.4, 0, Math.PI * 2); ctx.stroke();
+  ctx.textAlign = 'right'; ctx.font = '700 13px system-ui, sans-serif'; ctx.fillStyle = '#cfe2ff'; ctx.fillText('The Milky Way', sx - 20, sy - 14);
+  ctx.font = '11px system-ui, sans-serif'; ctx.fillStyle = 'rgba(207,226,255,0.8)'; ctx.fillText('Earth, and Sagittarius Dwarf Station. Tap to go there.', sx - 20, sy - 1);
+  hits.push({ id: 'station', x: sx, y: sy, r: 24 });
 
   // A faint line showing how far apart they are.
   ctx.setLineDash([4, 6]); ctx.strokeStyle = 'rgba(242,205,106,0.3)'; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(sx, sy); ctx.stroke(); ctx.setLineDash([]);

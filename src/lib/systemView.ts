@@ -514,7 +514,8 @@ const MOON_LOOKS: Look[] = [
 function drawMoons(ctx: CanvasRenderingContext2D, p: Planet, seed: number, x: number, y: number, r: number, t: number, half: 'back' | 'front', light: number) {
   if (!p.moons) return;
   const rand = rng(seed);
-  for (let m = 0; m < p.moons; m++) {
+  // Giants can have dozens of moons. Only the biggest few are drawn.
+  for (let m = 0; m < Math.min(p.moons, 6); m++) {
     const dist = r * (1.7 + m * 0.45 + rand() * 0.2) * (p.type === 8 ? 1.5 : 1);
     const speed = 0.9 / (1 + m * 0.5);
     const a = rand() * TAU + t * speed;
