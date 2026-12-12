@@ -29,33 +29,12 @@
    "solar-flares"
   ],
   "medium": [
+   "supply-surplus",
    "regent-sibling-feud",
    "theta-off-color"
   ]
  },
  "history": [
-  {
-   "t": 1796486261387,
-   "scores": {
-    "alpha-black": 48,
-    "epsilon-blue": 72,
-    "theta-gold": 53,
-    "saturn-light": 76,
-    "nightshade-violet": 59,
-    "maroon-red": 59,
-    "bi-colored-kandy": 73,
-    "antton": 59,
-    "florentino": 70,
-    "tethys": 57,
-    "reina": 57,
-    "magda": 65,
-    "law": 61,
-    "ordr": 59,
-    "cece": 54,
-    "cotton": 53,
-    "dante": 44
-   }
-  },
   {
    "t": 1796493456525,
    "scores": {
@@ -1771,12 +1750,44 @@
     "cotton": 50,
     "dante": 46
    }
+  },
+  {
+   "t": 1797104634533,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 63,
+    "theta-gold": 57,
+    "saturn-light": 76,
+    "nightshade-violet": 58,
+    "maroon-red": 62,
+    "bi-colored-kandy": 66,
+    "antton": 60,
+    "florentino": 73,
+    "tethys": 60,
+    "reina": 61,
+    "magda": 72,
+    "law": 68,
+    "ordr": 62,
+    "cece": 55,
+    "cotton": 50,
+    "dante": 46
+   }
   }
  ],
- "lastMedium": 1796816139938,
+ "lastMedium": 1797104634533,
  "lastBig": 1796557407652,
- "nextMediumGap": 281544419,
- "post": null,
+ "nextMediumGap": 284352707,
+ "post": {
+  "run": "49017874777",
+  "embeds": [
+   {
+    "title": "Gempire News",
+    "url": "https://showtimestudiosinc.github.io/Imperious-Wiki/approval-rating/",
+    "color": 16732067,
+    "description": "Theta's territory had a surplus this season, and the extra was sent to colonies that came up short.\n\n**Theta** +3 · Ordr +1\nUnrest: **42/100** (Uneasy)"
+   }
+  ]
+ },
  "appliedNews": [
   "regent-summit-and-reconnection",
   "tv:crystal-hour/2026-11-24-it-was-half-a-joke",
@@ -1800,7 +1811,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797097432680,
+ "lastRun": 1797104634533,
  "unrestLevel": "Uneasy",
  "reforms": {
   "saturn-light": {
@@ -1943,7 +1954,8 @@
    "statue-vandal": 1796439432590,
    "missed-storm": 1796844973466,
    "help-after-storm": 1796915744257,
-   "rule-clarified": 1797097432680
+   "rule-clarified": 1797097432680,
+   "supply-surplus": 1797104634533
   },
   "maroon-red": {
    "maroon-drills": 1796808939938,
