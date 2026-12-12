@@ -65,7 +65,7 @@ deity:
       servants: 2.4
   - slug: theta-gold
     score: 53
-    previous: 54
+    previous: 53
     votes: 45690
     groups:
       workers: 3.4
@@ -81,7 +81,7 @@ ruling:
       workers: -1.6
       soldiers: -2.5
       aristocrats: 0.5
-      servants: 5.2
+      servants: 5.1
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 55
@@ -150,14 +150,14 @@ regents:
       aristocrats: -2.7
       servants: -3.7
   - slug: magda
-    score: 71
+    score: 72
     previous: 66
     votes: 9543
     groups:
-      workers: -4.9
-      soldiers: 5
-      aristocrats: 1.9
-      servants: -3.1
+      workers: -4.7
+      soldiers: 7.2
+      aristocrats: 2.1
+      servants: -2.9
   - slug: law
     score: 69
     previous: 62
@@ -389,6 +389,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-11'
+    who: magda
+    change: +1
+    kind: small
+    text: A Smoky Quartz won a sculpture contest with a piece shaped like Magda. It's on display near the warp hub.
   - date: '2026-12-11'
     who: saturn-light
     change: -1
