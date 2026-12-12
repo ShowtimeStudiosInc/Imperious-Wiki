@@ -64,7 +64,7 @@ deity:
       aristocrats: -2.6
       servants: 2.4
   - slug: theta-gold
-    score: 53
+    score: 54
     previous: 53
     votes: 45690
     groups:
@@ -151,11 +151,11 @@ regents:
       servants: -3.7
   - slug: magda
     score: 72
-    previous: 66
+    previous: 65
     votes: 9543
     groups:
       workers: -4.7
-      soldiers: 6.6
+      soldiers: 6.5
       aristocrats: 2.1
       servants: -2.9
   - slug: law
@@ -389,6 +389,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-12'
+    who: theta-gold
+    change: +1
+    kind: small
+    text: Theta's court cleared up a confusing rule with one plain announcement. Gems appreciated not having to guess.
   - date: '2026-12-12'
     who: ordr
     change: -1
