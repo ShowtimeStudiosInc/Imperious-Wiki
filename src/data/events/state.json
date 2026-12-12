@@ -36,28 +36,6 @@
  },
  "history": [
   {
-   "t": 1796493456525,
-   "scores": {
-    "alpha-black": 48,
-    "epsilon-blue": 72,
-    "theta-gold": 53,
-    "saturn-light": 76,
-    "nightshade-violet": 59,
-    "maroon-red": 59,
-    "bi-colored-kandy": 74,
-    "antton": 59,
-    "florentino": 70,
-    "tethys": 57,
-    "reina": 57,
-    "magda": 65,
-    "law": 61,
-    "ordr": 59,
-    "cece": 54,
-    "cotton": 53,
-    "dante": 44
-   }
-  },
-  {
    "t": 1796500662750,
    "scores": {
     "alpha-black": 48,
@@ -1772,19 +1750,41 @@
     "cotton": 50,
     "dante": 46
    }
+  },
+  {
+   "t": 1797111847915,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 63,
+    "theta-gold": 57,
+    "saturn-light": 76,
+    "nightshade-violet": 58,
+    "maroon-red": 62,
+    "bi-colored-kandy": 69,
+    "antton": 60,
+    "florentino": 73,
+    "tethys": 60,
+    "reina": 61,
+    "magda": 72,
+    "law": 68,
+    "ordr": 62,
+    "cece": 56,
+    "cotton": 51,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1797104634533,
  "lastBig": 1796557407652,
  "nextMediumGap": 284352707,
  "post": {
-  "run": "49017874777",
+  "run": "49030038438",
   "embeds": [
    {
     "title": "Gempire News",
     "url": "https://showtimestudiosinc.github.io/Imperious-Wiki/approval-rating/",
     "color": 16732067,
-    "description": "Theta's territory had a surplus this season, and the extra was sent to colonies that came up short.\n\n**Theta** +3 · Ordr +1\nUnrest: **42/100** (Uneasy)"
+    "description": "The Kyanites ruled the complaint against Kandy's court was fair, and the court agreed to change the hours. Gems liked how it was handled.\n\n**Kandy** +3 · Cece +1, Cotton +1\nUnrest: **40/100** (Uneasy)"
    }
   ]
  },
@@ -1811,7 +1811,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797104634533,
+ "lastRun": 1797111847915,
  "unrestLevel": "Uneasy",
  "reforms": {
   "saturn-light": {
@@ -2022,18 +2022,7 @@
    "florentino-strays": 1796995060964
   }
  },
- "arcs": [
-  {
-   "id": "work-hearing",
-   "slug": "bi-colored-kandy",
-   "step": 2,
-   "next": 1797109320121,
-   "story": [
-    "A group of gems filed a formal complaint against Kandy's court over their work hours.",
-    "The complaint against Kandy's court went to the Kyanites for a hearing."
-   ]
-  }
- ],
+ "arcs": [],
  "recentArcs": [
   "work-hearing"
  ]
