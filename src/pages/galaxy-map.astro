@@ -168,7 +168,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
   const draw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); };
 
   function paint() {
-    if (filament) {
+    if (filament && !inside) {
       fhits = drawFilament(ctx, W, H, performance.now() / 1000, fhover);
       raf = requestAnimationFrame(paint);
       return;
@@ -476,6 +476,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
   const insideBar = document.getElementById('gm-inside')!;
   const tools = [document.querySelector('.gm-tools') as HTMLElement, document.getElementById('gm-jump')!, document.getElementById('gm-mini')!];
   function enter(s: System, planets: Planet[], sel: number | null = null) {
+    if (filament) setFilament(false);
     inside = { sys: s, planets, sel, hov: null, hits: [], t0: performance.now() - 20000 };
     insideBar.hidden = false; tools.forEach((t) => (t.hidden = true)); hover.hidden = true;
     document.getElementById('gm-inside-name')!.textContent = `${s.name} System · Class ${s.star} · ${galaxyName(s)}`;
@@ -487,11 +488,13 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
   function leave() {
     if (!inside) return;
     const s = inside.sys;
+    const backToFilament = s === farOff;
     inside = null; cancelAnimationFrame(raf);
     insideBar.hidden = true; tools.forEach((t) => (t.hidden = false)); hover.hidden = true;
     const btn = document.getElementById('gm-enter'); if (btn) btn.hidden = false;
     panel.querySelectorAll('.planet.on').forEach((el) => el.classList.remove('on'));
     history.replaceState(null, '', `#sys-${s.id}`);
+    if (backToFilament) setFilament(true);
     draw();
   }
   function pickPlanet(i: number | null, scroll = true) {
