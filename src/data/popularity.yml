@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-11'
+updated: '2026-12-12'
 unrest: 42
 issue:
   text: The Outer Colonies Are Dark
@@ -56,7 +56,7 @@ deity:
       servants: 1.3
   - slug: epsilon-blue
     score: 63
-    previous: 73
+    previous: 72
     votes: 51912
     groups:
       workers: -1.6
@@ -74,14 +74,14 @@ deity:
       servants: -4.6
 ruling:
   - slug: saturn-light
-    score: 75
+    score: 76
     previous: 76
     votes: 37982
     groups:
       workers: -1.6
       soldiers: -2.5
       aristocrats: 0.5
-      servants: 5.1
+      servants: 5
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 55
@@ -155,7 +155,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.7
-      soldiers: 7.2
+      soldiers: 7.1
       aristocrats: 2.1
       servants: -2.9
   - slug: law
@@ -389,9 +389,14 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-12'
+    who: saturn-light
+    change: +1
+    kind: small
+    text: Saturn stopped at an accident near a warp hub and patched up three gems himself before medics arrived.
   - date: '2026-12-11'
     who: magda
-    change: +1
+    change: 1
     kind: small
     text: A Smoky Quartz won a sculpture contest with a piece shaped like Magda. It's on display near the warp hub.
   - date: '2026-12-11'
