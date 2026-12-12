@@ -84,7 +84,7 @@ ruling:
       servants: 5
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 57
+    score: 58
     previous: 58
     votes: 29407
     groups:
@@ -142,7 +142,7 @@ regents:
       servants: -4.5
   - slug: reina
     score: 61
-    previous: 58
+    previous: 57
     votes: 11090
     groups:
       workers: 1.3
@@ -155,7 +155,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.7
-      soldiers: 6.9
+      soldiers: 6.8
       aristocrats: 2.1
       servants: -2.9
   - slug: law
@@ -391,7 +391,12 @@ earlier_news:
 log:
   - date: '2026-12-12'
     who: nightshade-violet
-    change: +2
+    change: +1
+    kind: small
+    text: Gems in a colony square polished a statue of Nightshade on their own time, just because.
+  - date: '2026-12-12'
+    who: nightshade-violet
+    change: 2
     kind: small
     text: Nightshade passed Maroon in one district's poll this week. Their courts are both pretending not to care.
   - date: '2026-12-12'
