@@ -162,17 +162,17 @@ function addPins(out: System[], seen: Set<string>) {
 /** Named places from the server's location channels, beyond the special ones above. */
 type Named = { id: string; system: string; g: number; x: number; y: number; star: StarClass; planets: number; index: number; planet: Partial<Planet> & { code?: string } };
 const NAMED: Named[] = [
-  { id: 'ursa-major', system: 'Ursa Major', g: 0, x: -50000, y: 22000, star: 'M', planets: 2, index: 0,
-    planet: { name: 'Ursa Major Station', code: 'Station', station: 'Space station', type: 3, size: 2, moons: 0, status: 'Capital', use: 'Court station',
+  { id: 'ursa-major', system: 'Albia', g: 0, x: -50000, y: 22000, star: 'M', planets: 2, index: 0,
+    planet: { name: 'Albia Station', code: 'Station', station: 'Space station', type: 3, size: 2, moons: 0, status: 'Capital', use: 'Court station',
       about: "Albia's main station, built around its Central Court Room, where court business for the galaxy is heard.", feature: 'The Central Court Room', population: 'Thousands of gems' } },
   { id: 'sagittarius-dwarf', system: 'Sagittarius Dwarf', g: -1, x: -112000, y: 108000, star: 'K', planets: 3, index: 1,
     planet: { name: 'Sagittarius Dwarf Station', code: 'Station', station: 'Space station', type: 3, size: 1, moons: 0, status: 'Colony', use: 'News station',
       about: "Home base of the Era 0 Hematites who anchor the empire's news, far out past the edge of Gempire territory. The station is packed with broadcast rooms, and its Gem Cubbies give each gem a small space of their own.", feature: 'The Gem Cubbies', population: 'A few hundred gems' } },
-  { id: 'canis-major', system: 'Canis Major', g: 2, x: -6000, y: 64000, star: 'F', planets: 3, index: 2,
-    planet: { name: 'Canis Major Station', code: 'Station', station: 'Space station', type: 3, size: 2, moons: 0, status: 'Colony', use: 'Station',
+  { id: 'canis-major', system: 'Pallas', g: 2, x: -6000, y: 64000, star: 'F', planets: 3, index: 2,
+    planet: { name: 'Pallas Station', code: 'Station', station: 'Space station', type: 3, size: 2, moons: 0, status: 'Colony', use: 'Station',
       about: "Pallas's main station, run from its Station Core Room.", feature: 'The Station Core Room', population: 'Thousands of gems' } },
-  { id: 'whirlpool', system: 'Whirlpool', g: 1, x: 76000, y: -36000, star: 'A', planets: 4, index: 1,
-    planet: { name: 'Whirlpool Station', code: 'Station', station: 'Space station', type: 3, size: 1, moons: 0, status: 'Colony', use: 'Research station',
+  { id: 'whirlpool', system: 'Canopus Reach', g: 1, x: 76000, y: -36000, star: 'A', planets: 4, index: 1,
+    planet: { name: 'Canopus Reach Station', code: 'Station', station: 'Space station', type: 3, size: 1, moons: 0, status: 'Colony', use: 'Research station',
       about: "Canopus Reach's main station. Most of its work happens in the Central Lab.", feature: 'The Central Lab', population: 'A few hundred gems' } },
   { id: 'alpha-reef', system: 'Alpha', g: -1, x: -3500, y: 14500, star: 'G', planets: 2, index: 0,
     planet: { name: 'Alpha Reef', code: 'Reef', station: 'Reef', type: 5, size: 1, moons: 0, status: 'Colony', use: 'Reef',
