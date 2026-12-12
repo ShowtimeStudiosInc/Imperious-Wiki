@@ -1,6 +1,6 @@
 ---
 title: Species
-description: Gems and Metals, the two sister species of the galaxy cluster, and the Eras of Gems.
+description: Gems, Metals and Humans, and the Eras of Gems.
 sidebar:
   order: 1
 ---
@@ -56,3 +56,21 @@ Since Era 2A, the Gempire has made its own Metals in kindergartens, by injecting
 - **Alloy Metals:** Bronze, Brass. Specialized technical work.
 
 Most Metals serve as the empire's workforce, and their society values work done together over personal standing.
+
+## Humans
+
+*Made of flesh, blood and willpower. Your body and your time are your gift. Use them how you will, and be ready.*
+
+Humans are the most common intelligent species on Earth. They grew up far from other intelligent life, and as far as most of them know, they're alone.
+
+Unlike Gems and Metals, humans are born, not made. They grow up, grow old, and need to eat, sleep and breathe. A human body can't poof or reform. When it's hurt, it heals slowly, and some injuries never fully heal. When a human dies, they're gone.
+
+Humans aren't given a purpose before they're born. Their families raise them and name them, and each one decides for themselves what they'll do with their life. Everything a human can do, they learned.
+
+### The Other World
+
+The human brain never fully stops. In the deepest part of sleep, a human can leave their body and walk close to the Veil, but only if they fall asleep very close to an entrance to the other world.
+
+### Fear
+
+Humans understand danger faster and more completely than almost any other species. That keeps them alive, but it also makes them much easier to scare.
