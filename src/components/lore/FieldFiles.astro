@@ -1,0 +1,154 @@
+---
+/**
+ * Wildlife and Ships, shown as Agency case files. Each entry is one file with an ID, the
+ * entry's facts in the header, a survey sketch on the right, and its notes underneath.
+ * A drawer of folder tabs at the top jumps to each file, and a filter narrows the list.
+ * Data: src/data/wildlife.yml and src/data/ships.yml.
+ */
+import { load } from 'js-yaml';
+import fs from 'node:fs';
+import { FIELD_ICONS } from '../../lib/fieldIcons';
+interface Field { label: string; value: string }
+interface Entry { name: string; icon: string; fields: Field[]; paras: string[]; interactions?: string }
+interface Props { kind: 'wildlife' | 'ships' }
+const { kind } = Astro.props;
+const { intro, entries } = load(fs.readFileSync(`src/data/${kind}.yml`, 'utf8')) as { intro: string[]; entries: Entry[] };
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const META = kind === 'wildlife'
+  ? { prefix: 'WL', division: 'HUNTER Division', subject: 'Wildlife Survey', notes: 'Handling Notes', sketch: 'Field sketch', key: 'Threat Class' }
+  : { prefix: 'VS', division: 'INTEL Division', subject: 'Vessel Survey', notes: 'Crew Notes', sketch: 'Hull sketch', key: 'Purpose' };
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// Tiny markdown: links and bold. Relative links already point from this page's URL.
+const md = (s: string) => esc(s)
+  .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+  .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, t, h) => `<a href="${h.startsWith('/') ? base + h.slice(1) : h}">${t}</a>`);
+const plain = (s: string) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+const pad = (n: number) => String(n).padStart(2, '0');
+// The value used by the filter: Threat Class for wildlife, the first court named for ships.
+const tag = (e: Entry) => {
+  const f = e.fields.find((x) => x.label === META.key || x.label === 'Affiliation');
+  if (kind === 'wildlife') return plain(f?.value ?? '').split(/[ (]/)[0];
+  const aff = plain(e.fields.find((x) => x.label === 'Affiliation')?.value ?? '');
+  return /United Frontier/.test(aff) ? 'United Frontier' : (aff.match(/Court \w+/)?.[0] ?? 'Any court');
+};
+const tags = [...new Set(entries.map(tag))];
+---
+<section class={`ff not-content ff-${kind}`} data-ff>
+  {intro.map((p) => <p class="ff-intro" set:html={md(p)} />)}
+
+  <div class="ff-tools">
+    <label>Show <select data-ff-filter>
+      <option value="">All files ({entries.length})</option>
+      {tags.map((t) => <option value={t}>{t}</option>)}
+    </select></label>
+    <input type="search" placeholder={kind === 'wildlife' ? 'Search animals…' : 'Search ships…'} data-ff-search aria-label="Search files" />
+  </div>
+
+  <ul class="ff-drawer">
+    {entries.map((e, i) => (
+      <li data-ff-tag={tag(e)} data-ff-name={e.name.toLowerCase()}>
+        <a href={`#${slug(e.name)}`}><span class="id">{META.prefix}-{pad(i + 1)}</span>{e.name}</a>
+      </li>
+    ))}
+  </ul>
+
+  {entries.map((e, i) => (
+    <article class="ff-file" id={slug(e.name)} data-ff-tag={tag(e)} data-ff-name={e.name.toLowerCase()} data-ff-text={(e.paras.join(' ') + ' ' + e.fields.map((f) => f.value).join(' ')).toLowerCase()}>
+      <header class="ff-top no-gloss">
+        <div class="ff-brand">
+          <img src={`${base}images/agency/logo-white.png`} alt="" width="64" height="41" loading="lazy" />
+          <div class="ff-word"><span class="big">The Agency</span><span class="small">{META.division}</span></div>
+        </div>
+        <span class="ff-fileno no-gloss">File {META.prefix}-{pad(i + 1)}</span>
+      </header>
+      <h2 class="ff-name">{e.name}</h2>
+      <dl class="ff-ids">
+        {e.fields.map((f) => <div><dt>{f.label}:</dt><dd set:html={md(f.value)} /></div>)}
+      </dl>
+      <div class="ff-main">
+        <div class="ff-body">
+          <h3>Summary</h3>
+          {e.paras.map((p) => <p set:html={md(p)} />)}
+          {e.interactions && <><h3>{META.notes}</h3><p set:html={md(e.interactions)} /></>}
+        </div>
+        <figure class="ff-photo">
+          <div class="frame"><svg viewBox="0 0 120 80" aria-hidden="true" set:html={FIELD_ICONS[e.icon] ?? FIELD_ICONS.generic} /></div>
+          <figcaption>[ {META.sketch}: {e.name} ]</figcaption>
+        </figure>
+      </div>
+      <p class="ff-conf">{META.subject} · For personnel with designated access only</p>
+    </article>
+  ))}
+  <p class="ff-empty" hidden>No files match.</p>
+</section>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-ff]')) {
+    const sel = root.querySelector<HTMLSelectElement>('[data-ff-filter]')!;
+    const q = root.querySelector<HTMLInputElement>('[data-ff-search]')!;
+    const files = [...root.querySelectorAll<HTMLElement>('.ff-file')];
+    const tabs = [...root.querySelectorAll<HTMLElement>('.ff-drawer li')];
+    const empty = root.querySelector<HTMLElement>('.ff-empty')!;
+    const apply = () => {
+      const t = sel.value, s = q.value.trim().toLowerCase();
+      let shown = 0;
+      files.forEach((f, i) => {
+        const ok = (!t || f.dataset.ffTag === t) && (!s || f.dataset.ffName!.includes(s) || f.dataset.ffText!.includes(s));
+        f.hidden = !ok; tabs[i].hidden = !ok; if (ok) shown++;
+      });
+      empty.hidden = shown > 0;
+    };
+    sel.addEventListener('change', apply);
+    q.addEventListener('input', apply);
+  }
+</script>
+
+<style is:global>
+  .ff { margin-top: 1rem; }
+  .ff-intro { margin: 0 0 0.9rem; }
+  .ff-tools { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 1.2rem 0 0.8rem; font-size: 0.9rem; }
+  .ff-tools select, .ff-tools input { font: inherit; color: inherit; background: rgba(20,16,32,0.9); border: 1px solid rgba(232,196,106,0.4); border-radius: 8px; padding: 0.35rem 0.6rem; }
+  .ff-tools input { flex: 1; min-width: 12rem; }
+  .ff-drawer { list-style: none; margin: 0 0 1.6rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .ff-drawer li[hidden] { display: none; }
+  .ff-drawer a { display: inline-flex; gap: 0.45rem; align-items: baseline; padding: 0.3rem 0.7rem 0.3rem 0.55rem; border-radius: 8px 8px 2px 2px; text-decoration: none; color: #f3ead6;
+    background: linear-gradient(170deg, rgba(58,44,24,0.9), rgba(30,22,26,0.95)); border: 1px solid rgba(232,196,106,0.35); font-size: 0.85rem; }
+  .ff-drawer a:hover { border-color: #e8c46a; }
+  .ff-drawer .id { font: 600 0.68rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: #e8c46a; letter-spacing: 0.06em; }
+  .ff-file { position: relative; margin: 0 0 1.8rem; padding: 1.2rem clamp(0.9rem, 3vw, 1.8rem) 0.9rem; border-radius: 6px; border: 1px solid rgba(232,196,106,0.3);
+    background: linear-gradient(175deg, #241c16, #100b14); box-shadow: 0 14px 34px rgba(0,0,0,0.4), inset 0 0 0 5px rgba(0,0,0,0.18);
+    font-family: 'Courier Prime', 'Courier New', ui-monospace, SFMono-Regular, Menlo, monospace; color: #ece4f2; scroll-margin-top: 5rem; }
+  .ff-file[hidden] { display: none; }
+  .ff-file::before { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0 1px, transparent 1px 28px); }
+  .ff-top { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; flex-wrap: wrap; padding-bottom: 0.6rem; border-bottom: 3px solid #e8c46a; }
+  .ff-brand { display: flex; align-items: center; gap: 0.7rem; }
+  .ff-brand img { width: 54px; height: auto; opacity: 0.9; }
+  .ff-word { display: flex; flex-direction: column; line-height: 1; }
+  .ff-word .big { font-family: 'Libre Baskerville', Georgia, serif; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #fff; border-top: 2px double #e8c46a; border-bottom: 2px double #e8c46a; padding: 0.1rem 0; }
+  .ff-word .small { margin-top: 0.3rem; font-size: 0.66rem; letter-spacing: 0.28em; text-transform: uppercase; color: #e8c46a; }
+  .ff-fileno { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: #bfae86; border: 1.5px solid #bfae86; border-radius: 3px; padding: 0.2rem 0.45rem; transform: rotate(-2deg); }
+  .ff .ff-name { margin: 0.9rem 0 0.4rem; font-family: 'Libre Baskerville', Georgia, serif; font-size: 1.6rem; color: #fff; border: 0; }
+  .ff-ids { margin: 0 0 1rem; display: grid; gap: 0.2rem; font-size: 0.9rem; }
+  .ff-ids div { display: flex; gap: 0.5rem; align-items: baseline; }
+  .ff-ids dt { flex: none; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; }
+  .ff-ids dd { margin: 0; color: #f3ead6; }
+  .ff-file a { color: #f0cf8a; }
+  .ff-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 36%); gap: 1.3rem; align-items: start; }
+  .ff .ff-body h3 { margin: 0.9rem 0 0.35rem; font-family: inherit; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #e8c46a; }
+  .ff .ff-body h3:first-child { margin-top: 0; }
+  .ff .ff-body p { margin: 0 0 0.8rem; line-height: 1.6; font-size: 0.92rem; color: #ece4f2; }
+  .ff-photo { margin: 0; }
+  .ff-photo .frame { aspect-ratio: 3 / 2; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(232,196,106,0.35);
+    background: #3a3444 repeating-linear-gradient(0deg, transparent 0 15px, rgba(255,255,255,0.05) 15px 16px), #3a3444;
+    background-image: repeating-linear-gradient(0deg, transparent 0 15px, rgba(255,255,255,0.05) 15px 16px), repeating-linear-gradient(90deg, transparent 0 15px, rgba(255,255,255,0.05) 15px 16px);
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.45); }
+  .ff-photo svg { width: 92%; height: auto; }
+  .ff-photo figcaption { margin-top: 0.45rem; text-align: center; font-size: 0.78rem; color: #cfc4a8; }
+  .ff-conf { margin: 0.6rem 0 0; padding-top: 0.5rem; border-top: 1px solid rgba(232,196,106,0.25); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: #6f6788; text-align: center; }
+  .ff-empty { font-style: italic; opacity: 0.7; }
+  @media (max-width: 700px) {
+    .ff-main { grid-template-columns: 1fr; }
+    .ff-photo { order: -1; max-width: 320px; margin: 0 auto; }
+  }
+</style>

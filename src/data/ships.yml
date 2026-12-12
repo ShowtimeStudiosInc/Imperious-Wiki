@@ -1,0 +1,115 @@
+intro:
+- The empire's ships, who flies them, and what they're for. Any gem in any court can use these, but each one is most often found with the court or Gem-Type listed. The one exception is the Infiltrator Major, a United Frontier ship that the Gempire only ever sees at the Sagittarius Dwarf Station.
+entries:
+- name: Roaming Eye
+  icon: eye
+  fields:
+  - label: Affiliation
+    value: Any court, most often Court Maroon
+  - label: Crew
+    value: '[Rubies](../../../gem-types/ruby/)'
+  - label: Purpose
+    value: Transport
+  paras:
+  - The Roaming Eye is a small transport ship, usually crewed by a squad of Rubies. It moves troops, prisoners, and loyal gems across the empire. It isn't fast or well armed, but it's cheap to build and easy to fly, which is why there are so many of them. Most Rubies learn to pilot one before they learn anything else technical.
+- name: Warden Ship
+  icon: warden
+  fields:
+  - label: Affiliation
+    value: Any court, most often run by Emeralds
+  - label: Crew
+    value: An [Emerald](../../../gem-types/emerald/) in command, [Nephrites](../../../gem-types/nephrite/) at the controls, sometimes a [Fluorite](../../../gem-types/fluorite/)
+  - label: Purpose
+    value: Transport and light combat
+  paras:
+  - The Warden Ship is a transport with basic weapons, built for an Emerald to command. It's the ship an Emerald takes out on scouting runs with a small crew, and the one she leads from when a fleet forms up. The Nephrites fly it, and when there's fighting ahead, a Fluorite is often on board to plan it.
+- name: Bounty Skiff
+  icon: skiff
+  fields:
+  - label: Affiliation
+    value: Any court, most often Court Epsilon
+  - label: Crew
+    value: An [Aquamarine](../../../gem-types/aquamarine/), with [Topazes](../../../gem-types/topaz/) on board
+  - label: Purpose
+    value: Transport and capture
+  paras:
+  - The Bounty Skiff is a fast, light ship built for Aquamarines on the hunt. It carries the Aquamarine, a few Topazes, and room for whatever she's been sent to bring back, whether that's an item or a gem. When she isn't on a job, it's usually docked at Pallas Station.
+- name: Infiltrator Major
+  icon: infiltrator
+  fields:
+  - label: Era
+    value: Era 0
+  - label: Affiliation
+    value: '[United Frontier](../../factions/united-frontier/), open to any citizen'
+  - label: Where it's seen in the Gempire
+    value: Only the Sagittarius Dwarf Station
+  - label: Look
+    value: Black and white
+  paras:
+  - To the United Frontier, the Infiltrator Major is nothing special. It's a basic model that any UF Gem can use, and citizens get around in them about the way people get around in cars. To the Gempire it's another story. Its tech is well beyond anything the courts fly, it isn't in any Gempire ship registry, and the only place it's ever seen on this side is the docking bay of the Sagittarius Dwarf Station, where several are kept. Gems who arrive at the station for the first time usually don't recognize it. The station is also home to the [Era 0 Hematites](../../../gem-types/hematite-era-0/) who run the empire's news.
+- name: Seed Ship
+  icon: seed
+  fields:
+  - label: Affiliation
+    value: Any court, most often Court Theta
+  - label: Crew
+    value: '[Peridots](../../../gem-types/peridot-era-2a/)'
+  - label: Purpose
+    value: Kindergarten setup
+  paras:
+  - The Seed Ship carries injectors to a new Kindergarten planet. Its hold is packed with them, along with the drills and tools needed to set them up. A small Peridot crew flies it down, plants the injectors along the cliffs, and leaves. Most Seed Ships never stay longer than a few days in one place.
+- name: Ore Hauler
+  icon: hauler
+  fields:
+  - label: Affiliation
+    value: Any court, most often Court Kandy
+  - label: Crew
+    value: '[Tungstens](../../../gem-types/tungsten/) and [Bismuths](../../../gem-types/bismuth/)'
+  - label: Purpose
+    value: Cargo
+  paras:
+  - The Ore Hauler is a big, slow cargo ship that moves metal and stone from mining colonies to the shipyards. It's mostly hold, with a small cabin at the front for the crew. Haulers run the same routes over and over, and most of their crews know every stop by heart.
+- name: Courier Needle
+  icon: needle
+  fields:
+  - label: Affiliation
+    value: Any court
+  - label: Crew
+    value: One [Pearl](../../../gem-types/pearl/)
+  - label: Purpose
+    value: Messages
+  paras:
+  - The Courier Needle is a tiny, fast ship with room for one gem. It carries sealed messages between relay stations when a message is too important to send through the regular lines. Pearls fly most of them, since a sealed message can ride in a Pearl's gemstone where nobody else can reach it.
+- name: Harvest Skimmer
+  icon: skimmer
+  fields:
+  - label: Affiliation
+    value: Any court
+  - label: Crew
+    value: '[Amazonites](../../../gem-types/amazonite/), with [Peridots](../../../gem-types/peridot-era-2a/)'
+  - label: Purpose
+    value: Gas harvesting
+  paras:
+  - The Harvest Skimmer flies low through the clouds of gas giants and pulls gas into its tanks for fuel. Amazonites steer it through the weather, and Peridots keep the tanks and pumps running. It's a hard job, and the crews have to keep an eye out for Fog Rays.
+- name: Lantern Barge
+  icon: barge
+  fields:
+  - label: Affiliation
+    value: Court Saturn
+  - label: Crew
+    value: '[Scapolites](../../../gem-types/scapolite/) and [Sardonyxes](../../../gem-types/sardonyx/)'
+  - label: Purpose
+    value: Parties and shows
+  paras:
+  - The Lantern Barge is a wide, open ship covered in lights, built to float slowly over District 4 at night. It's a party ship. Sardonyxes host the shows, Scapolites light the deck, and anyone with an invitation can dance under the open sky. On festival nights, a dozen of them fill the skies over Homeworld.
+- name: War Carrier
+  icon: carrier
+  fields:
+  - label: Affiliation
+    value: Court Maroon
+  - label: Crew
+    value: An [Agate](../../../gem-types/agate/) in command, [Quartzes](../../../gem-types/quartz/) and [Fire Opals](../../../gem-types/dragon-s-breath-fire-opal/) on board
+  - label: Purpose
+    value: Troop transport and assault
+  paras:
+  - The War Carrier is Court Maroon's heavy warship. It carries a full company of Quartz soldiers and drops them straight onto a battlefield, with Fire Opals sent out first to clear the way. An Agate runs it from the bridge. When a War Carrier shows up in orbit, most planets don't bother putting up a fight.

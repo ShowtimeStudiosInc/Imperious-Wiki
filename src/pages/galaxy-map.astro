@@ -96,7 +96,7 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
 
 <script>
   import { GALAXIES, HOMEWORLD, STAR_CLASSES, GALAXY_TYPES, SIZES, SECTOR_SIZE, buildSystems, planetsOf, planetSheet, sectorOf, pinLabel, starColorOf, starNameOf, type System, type Planet } from '../lib/galaxy';
-  import { drawBlackHole, drawSystem, type PlanetHit } from '../lib/systemView';
+  import { drawBlackHole, drawLeviathan, drawSystem, tint, type PlanetHit } from '../lib/systemView';
   import { drawFilament, type FilamentHit } from '../lib/filament';
 
   const systems = buildSystems();
@@ -187,9 +187,10 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
     for (const g of GALAXIES) {
       const [sx, sy] = toScreen(g.x, g.y);
       const rr = g.r * cam.s * 1.05;
-      const grad = ctx.createRadialGradient(sx, sy, 0, sx, sy, rr);
-      grad.addColorStop(0, g.color + '55'); grad.addColorStop(0.25, g.color + '22'); grad.addColorStop(1, 'transparent');
-      ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(sx, sy, rr, 0, Math.PI * 2); ctx.fill();
+      // Flat see-through rings, brighter toward the core, in the flat vector style.
+      ctx.fillStyle = g.color;
+      for (const [k, a] of [[1, 0.05], [0.72, 0.06], [0.48, 0.08], [0.28, 0.11], [0.14, 0.16]] as const) { ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(sx, sy, rr * k, 0, Math.PI * 2); ctx.fill(); }
+      ctx.globalAlpha = 1;
     }
 
     // Sector grid, once zoomed in a little.
@@ -212,8 +213,13 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
       if (filterSet && !filterSet.has(s.id)) { if (s.claimed) { ctx.fillStyle = 'rgba(140,130,180,0.18)'; ctx.fillRect(sx, sy, 1, 1); } continue; }
       if (filterSet) { ctx.fillStyle = starColorOf(s); ctx.beginPath(); ctx.arc(sx, sy, Math.max(2.2, r * 1.3), 0, Math.PI * 2); ctx.fill(); continue; }
       if (!s.claimed) { ctx.fillStyle = 'rgba(140,140,160,0.25)'; ctx.fillRect(sx, sy, 1, 1); continue; }
-      ctx.fillStyle = starColorOf(s);
-      if (zoomed) { ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill(); }
+      const sc = starColorOf(s);
+      ctx.fillStyle = sc;
+      if (zoomed) {
+        if (r > 2.4) { ctx.globalAlpha = 0.18; ctx.beginPath(); ctx.arc(sx, sy, r * 2.2, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
+        ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill();
+        if (r > 2.4) { ctx.fillStyle = tint(sc, 0.7); ctx.beginPath(); ctx.arc(sx - r * 0.2, sy - r * 0.2, r * 0.5, 0, Math.PI * 2); ctx.fill(); }
+      }
       else ctx.fillRect(sx - r / 2, sy - r / 2, r, r);
     }
 
@@ -234,8 +240,9 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
       const px = pod.x + Math.cos(t * pod.speed + pod.phase) * pod.r, py = pod.y + Math.sin(t * pod.speed + pod.phase) * pod.r * 0.6;
       const [sx, sy] = toScreen(px, py);
       if (sx < -40 || sy < -40 || sx > W + 40 || sy > H + 40) continue;
-      for (let k = 0; k < pod.n; k++) drawWhale(sx + k * 14 - pod.n * 6, sy + Math.sin(t + k) * 5 + k * 6, Math.cos(t * pod.speed + pod.phase) < 0 ? -1 : 1);
-      if (cam.s > 0.03) { ctx.font = '11px system-ui, sans-serif'; ctx.fillStyle = 'rgba(150,200,255,0.7)'; ctx.fillText('Leviathan pod', sx + 18, sy - 10); }
+      const ws = Math.max(9, Math.min(46, cam.s * 420)), dir = Math.sin(t * pod.speed + pod.phase) > 0 ? -1 : 1;
+      for (let k = 0; k < pod.n; k++) drawLeviathan(ctx, sx + (k - pod.n / 2) * ws * 1.6, sy + Math.sin(t + k) * ws * 0.25 + k * ws * 0.55, ws * (k === 0 ? 1 : 0.7), dir, t + k);
+      if (cam.s > 0.03) { ctx.font = '11px system-ui, sans-serif'; ctx.fillStyle = 'rgba(150,200,255,0.7)'; ctx.fillText('Leviathan pod', sx + ws * 1.2, sy - ws * 0.6); }
     }
     // Character birthplaces and bookmarks.
     for (const [id] of bornIn) { const b = systems[id]; const [sx, sy] = toScreen(b.x, b.y);
@@ -349,13 +356,6 @@ const USES = ['Kindergarten', 'Mining Colony', 'Farm Colony', 'Gas Harvest', 'Wa
     { x: -30000, y: 60000, r: 4000, speed: 0.025, phase: 4, n: 4 }, { x: 40000, y: 40000, r: 7000, speed: 0.012, phase: 1, n: 2 },
     { x: -100000, y: -30000, r: 5000, speed: 0.018, phase: 3, n: 3 }, { x: 100000, y: -60000, r: 4000, speed: 0.02, phase: 5, n: 2 },
   ];
-  function drawWhale(x: number, y: number, dir: number) {
-    ctx.save(); ctx.translate(x, y); ctx.scale(dir, 1);
-    ctx.fillStyle = 'rgba(120,170,255,0.75)';
-    ctx.beginPath(); ctx.ellipse(0, 0, 9, 3.5, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(-8, 0); ctx.lineTo(-14, -4); ctx.lineTo(-13, 0); ctx.lineTo(-14, 4); ctx.closePath(); ctx.fill();
-    ctx.restore();
-  }
   // Keep the pods swimming while they're on screen.
   setInterval(() => { if (!inside && cam.s > 0.012) draw(); }, 120);
 
