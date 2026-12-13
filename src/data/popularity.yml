@@ -16,52 +16,36 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-13'
-unrest: 40
+unrest: 39
 issue:
-  text: The Outer Colonies Are Dark
-  date: '2026-12-06'
-crises:
-  - id: outer-colonies-dark
-    name: The Outer Colonies Are Dark
-    text: The cosmic storm cut the outer colonies off from Homeworld. Gems there need crews, supplies and a working relay.
-    who:
-      - epsilon-blue
-      - saturn-light
-      - maroon-red
-      - bi-colored-kandy
-    answered:
-      - epsilon-blue
-      - saturn-light
-      - maroon-red
-    answers:
-      - aid
-      - reform
-    opened: '2026-11-30'
-    weeks: 1
+  text: Order in the courts
+  group: aristocrats
+  date: '2026-12-13'
+crises: []
 stories: []
 deity:
   - slug: alpha-black
-    score: 44
-    previous: 48
-    votes: 48243
+    score: 43
+    previous: 47
+    votes: 50247
     groups:
-      workers: 5
-      soldiers: -4.7
-      aristocrats: -4.7
-      servants: 1.3
+      workers: 7.2
+      soldiers: -4.5
+      aristocrats: -7.5
+      servants: 0.5
   - slug: epsilon-blue
-    score: 63
-    previous: 72
-    votes: 51912
+    score: 67
+    previous: 70
+    votes: 54509
     groups:
-      workers: -1.6
-      soldiers: 2.4
-      aristocrats: -2.6
-      servants: 2.4
+      workers: -4.3
+      soldiers: 5.7
+      aristocrats: -0.3
+      servants: 0.7
   - slug: theta-gold
-    score: 57
-    previous: 52
-    votes: 45690
+    score: 52
+    previous: 55
+    votes: 44645
     groups:
       workers: 3.4
       soldiers: -1.8
@@ -69,19 +53,19 @@ deity:
       servants: -4.6
 ruling:
   - slug: saturn-light
-    score: 75
-    previous: 75
-    votes: 37982
+    score: 85
+    previous: 80
+    votes: 37707
     groups:
-      workers: -1
-      soldiers: -3.9
-      aristocrats: 1.1
-      servants: 5.3
+      workers: -3.6
+      soldiers: -0.5
+      aristocrats: 3.5
+      servants: 3.6
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 57
+    score: 63
     previous: 58
-    votes: 29407
+    votes: 29068
     groups:
       workers: -3.1
       soldiers: -0.2
@@ -89,110 +73,110 @@ ruling:
       servants: 1.9
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 62
-    previous: 59
-    votes: 32822
+    score: 67
+    previous: 64
+    votes: 34224
     groups:
-      workers: 1.1
-      soldiers: -0.9
-      aristocrats: -3.9
-      servants: 3.1
+      workers: -1.6
+      soldiers: 2.4
+      aristocrats: -1.6
+      servants: 1.4
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 69
-    previous: 73
-    votes: 29973
+    score: 79
+    previous: 72
+    votes: 30664
     groups:
-      workers: 3.4
-      soldiers: -0.6
-      aristocrats: -3.6
-      servants: -1.6
+      workers: 6.8
+      soldiers: -1.2
+      aristocrats: -7.2
+      servants: -3.2
 regents:
   - slug: antton
-    score: 60
-    previous: 59
-    votes: 11495
+    score: 64
+    previous: 61
+    votes: 11753
     groups:
-      workers: 2.1
-      soldiers: 1.1
-      aristocrats: 0.1
-      servants: -4.9
+      workers: 4.2
+      soldiers: 1.2
+      aristocrats: -2.8
+      servants: -5.8
   - slug: florentino
-    score: 73
-    previous: 72
-    votes: 11511
+    score: 75
+    previous: 76
+    votes: 11394
     groups:
       workers: -0.4
       soldiers: -0.4
       aristocrats: 2.6
       servants: -1.4
   - slug: tethys
-    score: 60
-    previous: 57
-    votes: 2076
+    score: 63
+    previous: 62
+    votes: 1974
     groups:
       workers: 2.1
       soldiers: 3.1
       aristocrats: -2.9
       servants: -4.5
   - slug: reina
-    score: 59
-    previous: 59
-    votes: 11090
+    score: 62
+    previous: 63
+    votes: 11300
     groups:
       workers: 1.3
       soldiers: 3.3
       aristocrats: -2.7
       servants: -3.7
   - slug: magda
-    score: 72
-    previous: 65
-    votes: 9543
+    score: 71
+    previous: 71
+    votes: 9538
     groups:
       workers: -4.7
-      soldiers: 5.7
+      soldiers: 5.6
       aristocrats: 2.1
       servants: -2.9
   - slug: law
-    score: 68
-    previous: 61
-    votes: 6347
+    score: 69
+    previous: 65
+    votes: 6022
     groups:
-      workers: 4.9
-      soldiers: -2
-      aristocrats: -1
-      servants: -4.9
+      workers: 6.2
+      soldiers: -2.7
+      aristocrats: -3.7
+      servants: -3.6
   - slug: ordr
-    score: 61
-    previous: 59
-    votes: 5061
+    score: 62
+    previous: 63
+    votes: 5201
     groups:
-      workers: 2.8
-      soldiers: -0.2
-      aristocrats: -3.2
-      servants: -1.2
+      workers: 4.5
+      soldiers: -0.5
+      aristocrats: -6.5
+      servants: -0.5
   - slug: cece
-    score: 56
-    previous: 52
-    votes: 3283
+    score: 63
+    previous: 55
+    votes: 3325
     groups:
       workers: 1.8
       soldiers: 1.8
       aristocrats: -1.2
       servants: -4.2
   - slug: cotton
-    score: 51
-    previous: 53
-    votes: 2987
+    score: 56
+    previous: 52
+    votes: 2906
     groups:
-      workers: -4.2
-      soldiers: 3.8
-      aristocrats: 0.8
-      servants: 1.8
+      workers: -2.9
+      soldiers: 3.1
+      aristocrats: -1.9
+      servants: 3.1
   - slug: dante
     score: 46
-    previous: 44
-    votes: 1000
+    previous: 45
+    votes: 952
     groups:
       workers: -0.5
       soldiers: -2.5
@@ -383,7 +367,293 @@ earlier_news:
       - who: cotton
         change: -3
         text: 'Decree: Public Appearance'
+  - title: Weekly Report, December 13, 2026
+    weekly: true
+    headline: A trade deal between the Ruling Diamonds went through this week. Gems expect more supplies to reach the colonies.
+    unrest: -2
+    changes:
+      - who: saturn-light
+        change: 4
+      - who: nightshade-violet
+        change: 4
+      - who: maroon-red
+        change: 4
+      - who: bi-colored-kandy
+        change: 4
+      - who: saturn-light
+        change: 4
+        text: Reform paid off
+      - who: tethys
+        change: 0
+        text: 'Decree: Lie Low'
+      - who: cece
+        change: 4
+        text: 'Decree: Public Appearance'
+      - who: bi-colored-kandy
+        change: 1
+        text: 'Decree: Send Aid'
+      - who: nightshade-violet
+        change: 2
+        text: 'Decree: Public Appearance'
+      - who: cotton
+        change: 1
+        text: 'Decree: Reform'
+      - who: maroon-red
+        change: 2
+        text: 'Decree: Crackdown'
+      - who: saturn-light
+        change: 2
+        text: 'Decree: Crackdown'
+      - who: ordr
+        change: 3
+        text: 'Decree: Festival'
+      - who: law
+        change: 1
+        text: 'Decree: Reform'
+      - who: reina
+        change: 2
+        text: 'Decree: Public Appearance'
+      - who: antton
+        change: 1
+        text: 'Decree: Send Aid'
+      - who: alpha-black
+        change: 1
+        text: 'Decree: Send Aid'
+      - who: theta-gold
+        change: -3
+        text: 'Decree: Public Appearance'
+      - who: dante
+        change: 0
+        text: 'Decree: Lie Low'
+      - who: epsilon-blue
+        change: 4
+        text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-13'
+    who: saturn-light
+    change: +4
+    kind: big
+    text: A trade deal between the Ruling Diamonds went through this week. Gems expect more supplies to reach the colonies.
+  - date: '2026-12-13'
+    who: florentino
+    change: +1
+    kind: ripple
+    text: Saturn's news reached Florentino's side of the court too.
+  - date: '2026-12-13'
+    who: nightshade-violet
+    change: +4
+    kind: big
+    text: 'Also part of this week''s headline: A trade deal between the Ruling Diamonds went through this week. Gems expect more supplies to reach the colonies.'
+  - date: '2026-12-13'
+    who: reina
+    change: +1
+    kind: ripple
+    text: Nightshade's news reached Reina's side of the court too.
+  - date: '2026-12-13'
+    who: antton
+    change: +1
+    kind: ripple
+    text: Nightshade's news reached Antton's side of the court too.
+  - date: '2026-12-13'
+    who: maroon-red
+    change: +4
+    kind: big
+    text: 'Also part of this week''s headline: A trade deal between the Ruling Diamonds went through this week. Gems expect more supplies to reach the colonies.'
+  - date: '2026-12-13'
+    who: magda
+    change: +1
+    kind: ripple
+    text: Maroon's news reached Magda's side of the court too.
+  - date: '2026-12-13'
+    who: bi-colored-kandy
+    change: +4
+    kind: big
+    text: 'Also part of this week''s headline: A trade deal between the Ruling Diamonds went through this week. Gems expect more supplies to reach the colonies.'
+  - date: '2026-12-13'
+    who: cece
+    change: +1
+    kind: ripple
+    text: Kandy's news reached Cece's side of the court too.
+  - date: '2026-12-13'
+    who: cotton
+    change: +1
+    kind: ripple
+    text: Kandy's news reached Cotton's side of the court too.
+  - date: '2026-12-13'
+    who: saturn-light
+    change: +4
+    kind: decree
+    text: Saturn's reform from last week is starting to show results. Gems in their court have noticed the difference.
+  - date: '2026-12-13'
+    who: florentino
+    change: +1
+    kind: ripple
+    text: Saturn's news reached Florentino's side of the court too.
+  - date: '2026-12-13'
+    who: tethys
+    change: +0
+    kind: decree
+    text: 'Decree, Lie Low: Tethys kept out of the public eye this week.'
+  - date: '2026-12-13'
+    who: cece
+    change: +4
+    kind: decree
+    text: 'Decree, Public Appearance: Cece made a public appearance on Homeworld. Cece is making appearances at various court Kandy colonies to go ease their worries about storm supplies!'
+  - date: '2026-12-13'
+    who: bi-colored-kandy
+    change: +1
+    kind: ripple
+    text: Cece's news reached Kandy's side of the court too.
+  - date: '2026-12-13'
+    who: bi-colored-kandy
+    change: +1
+    kind: decree
+    text: 'Decree, Send Aid: Kandy sent supplies and crews to struggling colonies. Hope this helps with the outer colony problem'
+  - date: '2026-12-13'
+    who: nightshade-violet
+    change: +2
+    kind: decree
+    text: 'Decree, Public Appearance: Nightshade made a public appearance on Homeworld. Nightshade takes a walk in broad daylight'
+  - date: '2026-12-13'
+    who: cotton
+    change: +1
+    kind: decree
+    text: 'Decree, Reform: Cotton announced a reform in their court. Most gems are waiting to see if it does anything. Data now runs smoother on newer model holopads'
+  - date: '2026-12-13'
+    who: maroon-red
+    change: +2
+    kind: decree
+    text: 'Decree, Crackdown: Maroon ordered a crackdown in their territory.'
+  - date: '2026-12-13'
+    who: saturn-light
+    change: +2
+    kind: decree
+    text: 'Decree, Crackdown: Saturn ordered a crackdown in their territory.'
+  - date: '2026-12-13'
+    who: ordr
+    change: +3
+    kind: decree
+    text: 'Decree, Festival: Ordr threw a festival for their court. Celebrating the recent surplus in resources!'
+  - date: '2026-12-13'
+    who: law
+    change: +1
+    kind: decree
+    text: 'Decree, Reform: Law announced a reform in their court. Most gems are waiting to see if it does anything. Law introduces new laws introducing more rights for metals and non gems'
+  - date: '2026-12-13'
+    who: reina
+    change: +2
+    kind: decree
+    text: 'Decree, Public Appearance: Reina made a public appearance on Homeworld.'
+  - date: '2026-12-13'
+    who: antton
+    change: +1
+    kind: decree
+    text: 'Decree, Send Aid: Antton sent supplies and crews to struggling colonies.'
+  - date: '2026-12-13'
+    who: alpha-black
+    change: +1
+    kind: decree
+    text: 'Decree, Send Aid: Alpha sent supplies and crews to struggling colonies. Alpha Black secretly sends aid to the Outer Colonies while she goes on break.'
+  - date: '2026-12-13'
+    who: theta-gold
+    change: -3
+    kind: decree
+    text: 'Decree, Public Appearance: Theta made a public appearance on Homeworld, and it didn''t go the way their court hoped. He is visiting the colonies affected by the surplus and listening to their other requests!'
+  - date: '2026-12-13'
+    who: ordr
+    change: -1
+    kind: ripple
+    text: Theta's news reached Ordr's side of the court too.
+  - date: '2026-12-13'
+    who: dante
+    change: +0
+    kind: decree
+    text: 'Decree, Lie Low: Dante kept out of the public eye this week.'
+  - date: '2026-12-13'
+    who: epsilon-blue
+    change: +4
+    kind: decree
+    text: 'Decree, Crackdown: Epsilon ordered a crackdown in their territory. Epsilon sees a case that a band of 5 gems have been discovered fusing unpermitted. They go to trial and are judged by Epsilon herself. She finds them guilty, sentencing them to a few weeks bubbled.'
+  - date: '2026-12-13'
+    who: tethys
+    change: +1
+    kind: ripple
+    text: Epsilon's news reached Tethys's side of the court too.
+  - date: '2026-12-13'
+    who: law
+    change: +1
+    kind: ripple
+    text: Epsilon's news reached Law's side of the court too.
+  - date: '2026-12-13'
+    who: bi-colored-kandy
+    change: +4
+    kind: crisis
+    text: Kandy answered the crisis in the outer colonies. Their crews are rebuilding the relays.
+  - date: '2026-12-13'
+    who: cece
+    change: +1
+    kind: ripple
+    text: Kandy's news reached Cece's side of the court too.
+  - date: '2026-12-13'
+    who: cotton
+    change: +1
+    kind: ripple
+    text: Kandy's news reached Cotton's side of the court too.
+  - date: '2026-12-13'
+    who: epsilon-blue
+    change: +0
+    kind: crisis
+    text: 'The Outer Colonies Are Dark: Every court has answered. The outer colonies are coming back online.'
+  - date: '2026-12-13'
+    who: alpha-black
+    change: -2
+    kind: roll
+    text: Their numbers dipped a little in this week's poll.
+  - date: '2026-12-13'
+    who: theta-gold
+    change: -2
+    kind: roll
+    text: Their numbers dipped a little in this week's poll.
+  - date: '2026-12-13'
+    who: maroon-red
+    change: -1
+    kind: roll
+    text: Their numbers dipped a little in this week's poll.
+  - date: '2026-12-13'
+    who: antton
+    change: +2
+    kind: roll
+    text: Their numbers went up a little in this week's poll.
+  - date: '2026-12-13'
+    who: tethys
+    change: +2
+    kind: roll
+    text: Their numbers went up a little in this week's poll.
+  - date: '2026-12-13'
+    who: magda
+    change: -2
+    kind: roll
+    text: Their numbers dipped a little in this week's poll.
+  - date: '2026-12-13'
+    who: law
+    change: -1
+    kind: roll
+    text: Their numbers dipped a little in this week's poll.
+  - date: '2026-12-13'
+    who: ordr
+    change: -1
+    kind: roll
+    text: Their numbers dipped a little in this week's poll.
+  - date: '2026-12-13'
+    who: cece
+    change: +1
+    kind: roll
+    text: Their numbers went up a little in this week's poll.
+  - date: '2026-12-13'
+    who: cotton
+    change: +2
+    kind: roll
+    text: Their numbers went up a little in this week's poll.
   - date: '2026-12-13'
     who: nightshade-violet
     change: -1
