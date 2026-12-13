@@ -43,8 +43,7 @@ abilities:
       - Physical
     cost: null
     text: >-
-      Aquamarine can manifest pixie wings made of water from her gemstone. While flying, she counts as Far to anyone on
-      the ground.
+      Aquamarine can manifest pixie wings made of water from her gemstone. While flying, she counts as Far to anyone below her.
     moves: []
     category: mobility
   - section: Latent Ability

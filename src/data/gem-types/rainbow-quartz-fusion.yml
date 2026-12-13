@@ -32,8 +32,8 @@ abilities:
       - Physical
     cost: null
     text: >-
-      Using her weapon, Rainbow Quartz can take flight and hover above the ground. While flying, she counts as Far to
-      anyone on the ground. She can carry other gems with her, and she can choose how fast or slow she comes back down.
+      Using her weapon, Rainbow Quartz can take flight and hover in the air. While flying, she counts as Far to
+      anyone below her. She can carry other gems with her, and she can choose how fast or slow she comes back down.
     moves: []
     category: mobility
   - section: Signature Ability
@@ -95,7 +95,7 @@ abilities:
     moves: []
     category: offensive
 role: >-
-  Rainbow Quartzes are whimsical, showy fusions of a Rose Quartz and a Pearl, and they are rarely seen. The Pearl can be
+  Rainbow Quartzes are playful, showy fusions of a Rose Quartz and a Pearl, and they are rarely seen. The Pearl can be
   any Pearl, but the Rose Quartz has to be one of the Lost Light Rose Quartzes made by Omega White Diamond, which is why
   the fusion counts as a Lost Light too. They form on the spot in the middle of a fight and beat enemies with acrobatics
   rather than brute strength. After Omega White's defeat, only a few of her Rose Quartzes came into the Gempire under

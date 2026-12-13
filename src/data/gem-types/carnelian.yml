@@ -27,7 +27,7 @@ abilities:
     tags: []
     cost: null
     text: >-
-      <:Act:1568035453842751618>ACTs that dig, burrow, or take cover in sand or loose ground are especially effective
+      <:Act:1568035453842751618>ACTs that dig, burrow, or take cover in sand or loose dirt are especially effective
       for her.
     moves: []
     category: defensive
@@ -37,7 +37,7 @@ abilities:
       - Elements
     cost: null
     text: >-
-      Carnelian may learn a light touch over sand, letting her shift and shape it a bit, or shield herself from it. Its
+      Carnelian may learn a light touch over sand, letting her move and shape it a bit, or shield herself from it. Its
       moves and SP costs are set when it's unlocked.
     moves: []
     category: defensive

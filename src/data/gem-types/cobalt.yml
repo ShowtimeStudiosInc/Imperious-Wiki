@@ -28,7 +28,7 @@ abilities:
       - Elements
     cost: null
     text: >-
-      Cobalt can create a magnetic pull around herself and nearby metal, letting her steady structures, hold heavy loads
+      Cobalt can create a magnetic pull around herself and nearby metal, letting her brace structures, hold heavy loads
       in place, and move metal debris during construction or terraforming work.
     moves:
       - name: Magnetic Pull

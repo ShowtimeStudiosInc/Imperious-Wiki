@@ -34,7 +34,7 @@ abilities:
         cost: 3
         category: defensive
         text: >-
-          Only after eating plant life, she shifts her color to better match her environment. It costs more as a fusion,
+          Only after eating plant life, she changes her color to better match her environment. It costs more as a fusion,
           since Quartzes were never meant to camouflage.
     category: defensive
   - section: ACT Bonus

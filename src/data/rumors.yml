@@ -4,7 +4,7 @@
 # link: optional page that settles it.
 rumors:
   - text: Alpha Black never really left. She's just somewhere the empire can't see her.
-    heard: Whispered by an Alphist at the Festival of the First Light
+    heard: Heard from an Alphist at the Festival of the First Light
     status: unconfirmed
     tags: [Alpha Black Diamond, Religion]
   - text: Alpha Black left because she knew what the kindergartens were doing.
@@ -12,7 +12,7 @@ rumors:
     status: unconfirmed
     tags: [Alpha Black Diamond, Sennaites]
   - text: S.T.O.R.M.'s Council is just one Gem. Everyone else is a story she tells.
-    heard: A Quartz on guard duty, late in her shift
+    heard: A Quartz on guard duty, late on guard duty
     status: unconfirmed
     tags: [S.T.O.R.M.]
   - text: Nobody quits S.T.O.R.M. If you try, they come for you.

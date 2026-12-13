@@ -59,7 +59,7 @@
         "Origin": "Domain of Vitality"
       },
       "desc": [
-        "Saturn Light can restore anything to the way it was before it was hurt: mending light forms, bringing drained ground back to life, putting broken things back together, and keeping a tired Gem on her feet long past when she should have dropped. Outside of battle, he can even mend a Cracked gem, which few Gems in the empire can do. He prefers using it on others."
+        "Saturn Light can restore anything to the way it was before it was hurt: mending light forms, bringing drained land back to life, putting broken things back together, and keeping a tired Gem on her feet long past when she should have dropped. Outside of battle, he can even mend a Cracked gem, which few Gems in the empire can do. He prefers using it on others."
       ],
       "passives": [
         {
@@ -170,7 +170,7 @@
           "name": "Bass Drop",
           "tier": "Mastered",
           "cost": "7 SP",
-          "text": "Saturn slams the ground with a wave of force. Every enemy takes 4d6 + MAG Psychic damage and resists with DEF. Those who fail are Knocked Down."
+          "text": "Saturn slams down a wave of force. Every enemy takes 4d6 + MAG Psychic damage and resists with DEF. Those who fail are Knocked Down."
         }
       ],
       "weakLabel": "Weakness",

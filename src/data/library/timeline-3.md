@@ -59,7 +59,7 @@
 **SCRIPTURE · THE WELL BURIED PROPHECY**
 > Only gems who dug deep into Homeworld's libraries ever found this. It is told in eight Revelations.
 > One: the firstborn of the Universe will enter the world and break seven seals.
-> Two: at the first seal, one of the lower angels rebels. The symbol of divine majesty is cut down, Homeworld falls silent for half an hour, and the first trumpet destroys a third of the habitable worlds. War is set loose.
+> Two: at the first seal, one of the lower angels rebels. The symbol of divine majesty is cut down, Homeworld stops for half an hour, and the first trumpet destroys a third of the habitable worlds. War is set loose.
 > Three: at the second seal, the angels fall to earth, lose their wings, and lose their way home. The second trumpet brings a blinding light and fire into the seas, turning a third of them to blood. Famine is set loose.
 > Four: at the third seal, a great star falls and brings a plague that sickens mortals and drains the light from gems. Pestilence is set loose.
 > Five: at the fourth seal, a third of the stars and the moon go dark, witnesses rise, and the dead return for revenge. Death is set loose.
@@ -75,7 +75,7 @@
 **POEM · HOW SHE FEELS, BY EVELYN HART**
 > Found between books in libraries across the empire. Whoever left it never answered a single question about it.
 >
-> It begins in silence. A child wakes for the first time and finds nothing on either side, only her other half behind her, and a mysterious man walking away.
+> It begins with nothing. A child wakes for the first time and finds nothing on either side, only her other half behind her, and a mysterious man walking away.
 >
 > She is a Creator who does not know what to create. She thinks for so long she loses track of time, and when she looks up from her great creation, her other half is gone. She cries for eons and no one hears. She finds a blue planet, makes a man, and makes him a woman. The woman does not like the man and leaves, and builds an army of demons, so the Creator casts her out and makes angels to watch over what she made.
 >

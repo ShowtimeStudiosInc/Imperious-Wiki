@@ -45,8 +45,7 @@ abilities:
       - Physical
     cost: null
     text: >-
-      Amber can manifest bee wings made of sap from her gemstone. While flying, she counts as Far to anyone on the
-      ground.
+      Amber can manifest bee wings made of sap from her gemstone. While flying, she counts as Far to anyone below her.
     moves: []
     category: mobility
   - section: Latent Ability

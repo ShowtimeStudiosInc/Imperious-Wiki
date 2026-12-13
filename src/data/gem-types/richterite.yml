@@ -30,7 +30,7 @@ abilities:
     cost: 1
     category: utility
     text: >-
-      Richterite can form temporary tools and objects out of solid light. She can't make weapons, and her creations fade
+      Richterite can form temporary tools and objects out of hard light. She can't make weapons, and her creations fade
       after the task is done or the scene ends.
     moves: []
 role: Richterites are able to summon items temporarily made out of spectral light to help aid with another gem's role.

@@ -116,7 +116,7 @@ export const DIAMONDS: Diamond[] = [
     ],
     court: 'Alpha',
     personality:
-      'Alpha Black is kind, and she treats the Gems close to her like her own children. Not many get that close, though. She keeps herself hidden behind a veil of darkness and only lifts it in her own rooms, for Gems she trusts. With everyone else, she is quiet and hard to read. As head of the Agency, she expects the Gems who report to her to stay loyal and keep what they learn to themselves, so even old friends tend to be careful with what they say around her. Theta Gold and Epsilon Blue are the two she respects most and sees as her equals, and together the three of them are worshipped as the deities of Homeworld, since they founded the Gempire and made the first of its Gems.',
+      'Alpha Black is kind, and she treats the Gems close to her like her own children. Not many get that close, though. She keeps herself hidden behind a veil of darkness and only lifts it in her own rooms, for Gems she trusts. With everyone else, she says little and is hard to read. As head of the Agency, she expects the Gems who report to her to stay loyal and keep what they learn to themselves, so even old friends tend to be careful with what they say around her. Theta Gold and Epsilon Blue are the two she respects most and sees as her equals, and together the three of them are worshipped as the deities of Homeworld, since they founded the Gempire and made the first of its Gems.',
     purpose:
       "Alpha Black runs the Agency, the empire's intelligence network. Its spies, informants, and counter-intelligence teams work across every court and colony, and what they learn comes back to her. Her job is to catch threats while they are still small, and to make sure the reports that reach the top have not been changed along the way. She also keeps the other Diamonds informed and protected, so they can rule in the open while she stays out of sight. Very little of importance happens in the empire without her hearing about it.",
     powers: [
@@ -144,7 +144,7 @@ export const DIAMONDS: Diamond[] = [
         origin: "Alpha Black Diamond's Domain of Darkness and Pillar of Space",
         level: 'Mastered',
         description:
-          'Alpha Black can summon her aura as darkness anywhere on the same planet as her, and shape it however she likes: flat shadows, or solid shapes, objects, and creatures that can touch the world. Her shadows act as her eyes, ears, and mouth away from her body, and by bending the light around them she can make illusions. The veil that hangs from her ring is her darkness too. Outside of battle, The Tree is her most common sentence, sized to the offense, from a small one for a set term up to one whose roots never let go.',
+          'Alpha Black can summon her aura as darkness anywhere on the same planet as her, and shape it however she likes: flat shadows, or real shapes, objects, and creatures that can touch the world. Her shadows act as her eyes, ears, and mouth away from her body, and by bending the light around them she can make illusions. The veil that hangs from her ring is her darkness too. Outside of battle, The Tree is her most common sentence, sized to the offense, from a small one for a set term up to one whose roots never let go.',
         passives: [
           {
             name: 'Suppression Aura',
@@ -176,7 +176,7 @@ export const DIAMONDS: Diamond[] = [
             name: 'Eidolon',
             cost: 3,
             kind: 'offensive',
-            text: 'Alpha Black shapes her darkness into solid creatures that strike up to 3 enemies who are Near, each taking [2d4 + MAG] DARK damage.',
+            text: 'Alpha Black shapes her darkness into physical creatures that strike up to 3 enemies who are Near, each taking [2d4 + MAG] DARK damage.',
           },
           {
             name: 'Desmos',
@@ -301,7 +301,7 @@ export const DIAMONDS: Diamond[] = [
     subDomains: ['Awareness', 'Truth', 'Insight', 'Sight', 'Electricity', 'Magnetism', 'Radiation', 'Sound'],
     court: 'Epsilon',
     personality:
-      'On the outside, Epsilon Blue is a rigid, hardworking Diamond, bound by the very systems she herself set up for the laws and legalities of the Gempire. She is quiet yet demanding, graceful yet authoritative. She is the grand judge of Homeworld, and that comes with a certain appraisal that she displays to the courtroom on a daily basis. She is not afraid to judge those based on their actions; it is her whole purpose after all. On the inside, however, you will find a curious, almost child-like personality that directly contradicts her demeanor. It is very rare to see this side of her, but she shows it often to her Pearls and her fellow Diamond companions, though she knows when and when not to be soft to some Gem. From the moment she first took her form, Epsilon Blue has been working tirelessly to ensure that all laws and statutes in place stay in place and that the Gempire continues to flourish. Though she appears less within the public eye, Epsilon still makes an effort to let other Gems know that they are welcome to visit her.',
+      'On the outside, Epsilon Blue is a rigid, hardworking Diamond, bound by the very systems she herself set up for the laws and legalities of the Gempire. She says little yet demands a lot, graceful yet authoritative. She is the grand judge of Homeworld, and that comes with a certain appraisal that she displays to the courtroom on a daily basis. She is not afraid to judge those based on their actions; it is her whole purpose after all. On the inside, however, you will find a curious, almost child-like personality that directly contradicts her demeanor. It is very rare to see this side of her, but she shows it often to her Pearls and her fellow Diamond companions, though she knows when and when not to be soft to some Gem. From the moment she first took her form, Epsilon Blue has been working tirelessly to ensure that all laws and statutes in place stay in place and that the Gempire continues to flourish. Though she appears less within the public eye, Epsilon still makes an effort to let other Gems know that they are welcome to visit her.',
     purpose:
       'Epsilon Blue Diamond is responsible for court proceedings of Gems suspected of breaking laws, and convicting them accordingly. Though a Diamond, she enjoys sitting through the smaller court sessions to observe her Kyanites and Azurites cases. When not doing that, she is constantly reviewing case verdicts in civil courts as well, as they often get escalated to her, as she is a supreme court judge of sorts. These cases are usually opinion based, with Epsilon Blue having the final say, and about 75%-80% of all cases are just civil ones. This is why her appearances outside dwindle bit by bit. She also oversees Homeworld proper as a mayoral figure, meaning she is seen more often than Alpha Black and even Theta Gold. When she is not in either place, she is somewhere comforting a lone Gem if they decide to come to her for any of their struggles, though she rarely has time for any of her pastimes. She often visits the other Deity Diamonds, and ruling Diamonds if they are available.',
     powers: [
@@ -372,7 +372,7 @@ export const DIAMONDS: Diamond[] = [
         ],
         statChanges: 'None',
         weaknesses:
-          "Anything insulated, or wired into the ground like a Copper, takes half damage from her Electric spells, and her Charge is lost if she's [[Knocked Down]].",
+          "Anything insulated, or wired into the earth like a Copper, takes half damage from her Electric spells, and her Charge is lost if she's [[Knocked Down]].",
       },
     ],
     updated: '2026-11-18',
@@ -468,7 +468,7 @@ export const DIAMONDS: Diamond[] = [
         origin: "Theta Gold Diamond's Domain of Production",
         level: 'Mastered',
         description:
-          "Theta Gold can summon physical mannequins at any size to help with his work. Each one is a prototype of the Gem-Type it's sized after, with that type's base stats at level 1, but no mind of its own and no abilities. Unlike holograms, they're solid. The bigger the mannequin, the fewer he can make.",
+          "Theta Gold can summon physical mannequins at any size to help with his work. Each one is a prototype of the Gem-Type it's sized after, with that type's base stats at level 1, but no mind of its own and no abilities. Unlike holograms, you can touch them. The bigger the mannequin, the fewer he can make.",
         passives: [
           {
             name: 'Prototypes',
@@ -522,7 +522,7 @@ export const DIAMONDS: Diamond[] = [
     subDomains: ['Shadows', 'Lunar Bodies', 'Nightlife', 'Sleep', 'Dreams', 'Nightmares', 'Curses', 'Potions', 'Familiars', 'Divination', 'Rituals'],
     court: 'Nightshade',
     personality:
-      "Nightshade isn't very social, so not many people know what he's like at first. He's shy and has a massive case of stage fright, which isn't what the average person would imagine for the gem that's supposed to be running Homeworld. Regardless of how unfit Nightshade may seem for his own job, he does it effectively, and that's what matters. Despite this, he always seems happy when he is in public, and he's kind toward everyone in his court, especially his fellow Diamonds. Nightshade likes to take on any work he can if someone is struggling. After all, a healthy work ethic makes things go quicker. He can get upset like anyone else, but it isn't common, since he's a chronic people pleaser. Nightshade has appeared less and less in public over the years, yet his court and Diamond work always gets done early, as if he has nothing else to do. When Nightshade is alone, he works for hours on end. He does take breaks, mostly to clean or reorganize his space. The silence makes him calm and uneasy at once, and yet he doesn't know how to socialize very well. So isolating is probably better, right? His Pearls are the closest ones to him, and they handle public relations for the most part.",
+      "Nightshade isn't very social, so not many people know what he's like at first. He's shy and has a massive case of stage fright, which isn't what the average person would imagine for the gem that's supposed to be running Homeworld. Regardless of how unfit Nightshade may seem for his own job, he does it effectively, and that's what matters. Despite this, he always seems happy when he is in public, and he's kind toward everyone in his court, especially his fellow Diamonds. Nightshade likes to take on any work he can if someone is struggling. After all, a healthy work ethic makes things go quicker. He can get upset like anyone else, but it isn't common, since he's a chronic people pleaser. Nightshade has appeared less and less in public over the years, yet his court and Diamond work always gets done early, as if he has nothing else to do. When Nightshade is alone, he works for hours on end. He does take breaks, mostly to clean or reorganize his space. Being alone makes him calm and uneasy at once, and yet he doesn't know how to socialize very well. So isolating is probably better, right? His Pearls are the closest ones to him, and they handle public relations for the most part.",
     purpose:
       "Nightshade Violet Diamond is responsible for the empire as a whole and for his fellow Diamonds. He makes sure everyone stays on course, no matter how overwhelming the workload is most of the time. However, Nightshade can't complain, since he was made for this. He has eyes and ears everywhere, which helps a lot now that the whole of Homeworld is his responsibility.",
     powers: [
@@ -574,7 +574,7 @@ export const DIAMONDS: Diamond[] = [
     domains: ["Technology", "Architecture"],
     subDomains: ["Robotics", "Signals", "Data", "Invention", "Vehicles", "Construction", "Cities", "Fortifications", "Ruins"],
     court: 'Kandy',
-    personality: "Kandy is a genuinely whimsical gem, though she's serious most of the time, the kind of serious you can still joke with. A big thing with her is that she's one of the biggest tech nerds in the whole Gempire. She makes a group of Peridots look like a frat group. I mean, it is her job. Once someone tells her something is 'impossible' to make, she refuses to believe it and will do anything in her power to prove it can be done. She sees her Peridots as equals in the realm of invention, since more minds means more ideas and more progress. And when something fails... she cries. I mean, she goes back to square one and starts over, changing the design until it works.",
+    personality: "Kandy is a genuinely playful gem, though she's serious most of the time, the kind of serious you can still joke with. A big thing with her is that she's one of the biggest tech nerds in the whole Gempire. She makes a group of Peridots look like a frat group. I mean, it is her job. Once someone tells her something is 'impossible' to make, she refuses to believe it and will do anything in her power to prove it can be done. She sees her Peridots as equals when it comes to invention, since more minds means more ideas and more progress. And when something fails... she cries. I mean, she goes back to square one and starts over, changing the design until it works.",
     purpose: "She is the Diamond who focuses on technology and archaeology and on advancing both, while also making more Kindergartens for her builders and Peridots and whatever the hell else, and making sure the tech gets better, the buildings prettier, and her gems happier.",
     powers: [
       { name: 'Absolute Technokinesis', level: 'Mastered' },
@@ -634,7 +634,7 @@ export const DIAMONDS: Diamond[] = [
         origin: "Saturn Light Diamond's Domain of Vitality",
         level: 'Mastered',
         description:
-          'Saturn Light can restore anything to the way it was before it was hurt: mending light forms, reviving drained ground, putting broken things back together, and keeping a tired Gem on her feet long past when she should have dropped. Outside of battle, he can even mend a Cracked gem, which few Gems in the empire can do. He prefers using it on others.',
+          'Saturn Light can restore anything to the way it was before it was hurt: mending light forms, reviving drained land, putting broken things back together, and keeping a tired Gem on her feet long past when she should have dropped. Outside of battle, he can even mend a Cracked gem, which few Gems in the empire can do. He prefers using it on others.',
         passives: [
           {
             name: 'Rallying Aura',
@@ -678,7 +678,7 @@ export const DIAMONDS: Diamond[] = [
           { name: 'Mosh Pit', cost: 3, kind: 'offensive', text: 'Saturn throws every enemy who is Near into each other, dealing [1d6 + MAG] Psychic damage to each.' },
           { name: 'Heavy Hand', cost: 3, kind: 'debuff', text: "Saturn presses one target flat. The target resists with DEF. If they fail, they're [[Knocked Down]] for 2 turns." },
           { name: 'Impact', cost: 4, kind: 'offensive', text: "Saturn hits one target with everything he's got, dealing [3d6 + MAG] Psychic damage." },
-          { name: 'Bass Drop', cost: 7, kind: 'offensive', text: "Saturn slams the ground with a wave of force. Every enemy takes [4d6 + MAG] Psychic damage and resists with DEF. Those who fail are [[Knocked Down]]." },
+          { name: 'Bass Drop', cost: 7, kind: 'offensive', text: "Saturn slams down a wave of force. Every enemy takes [4d6 + MAG] Psychic damage and resists with DEF. Those who fail are [[Knocked Down]]." },
         ],
         statChanges: 'None',
         weaknesses:

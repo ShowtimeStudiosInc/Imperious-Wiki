@@ -78,7 +78,7 @@
           "name": "Scorched Earth",
           "tier": "Advanced",
           "cost": "5 SP",
-          "text": "Fire sweeps across the ground. Several targets take 2d6 + MAG damage and resist with SPD. Those who fail are Burned for 1 turn."
+          "text": "Fire sweeps across the field. Several targets take 2d6 + MAG damage and resist with SPD. Those who fail are Burned for 1 turn."
         },
         {
           "name": "Raze",
@@ -99,7 +99,7 @@
         "Origin": "Domain of War"
       },
       "desc": [
-        "Maroon projects smaller light copies of himself. He mostly uses them to train his militia, and outside of battle he can run a hologram at any training ground he controls, even when he isn't there."
+        "Maroon projects smaller light copies of himself. He mostly uses them to train his militia, and outside of battle he can run a hologram at any training yard he runs, even when he isn't there."
       ],
       "passives": [],
       "spells": [

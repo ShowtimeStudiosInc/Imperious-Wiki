@@ -54,7 +54,7 @@ abilities:
     cost: 1
     category: utility
     text: >-
-      From her Malachite half. She pulls poison or corrosion out of the air, the ground, or an ally, ending that effect.
+      From her Malachite half. She pulls poison or corrosion out of the air, the soil, or an ally, ending that effect.
       She can't be poisoned herself.
     moves: []
   - section: Fusion Ability
@@ -76,7 +76,7 @@ abilities:
     moves: []
 role: >-
   Velvet Malachites are fusions between a Catseye and a non-fusion Malachite. They're usually formed when a high-ranking
-  official wants a job done quickly and quietly, so most of them work as spies or assassins. Their dark green coloring
+  official wants a job done quickly and without fuss, so most of them work as spies or assassins. Their dark green coloring
   helps them blend into the dark. The Catseye half gives them the agility to get in and out of tight spaces, and the
   Malachite half lets them shape stone to open a way in and handle toxic air that would stop other gems.
 interactions: >-

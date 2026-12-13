@@ -21,7 +21,7 @@
 >
 > The place she emerged from is called Null Kindergarten now, and it was the first place a gem was ever made. These days it's mostly snow.
 >
-> I made more gems the same way, by hand, a patch of crust at a time, and each one took years. No two came out alike. One Ruby emerged taller than most Quartzes are today. Another was thin and quiet, and turned out to be better at mathematics than I was. Once, a Ruby and a Zoisite emerged from the same patch of ground as a single gem. That was the first Geode.
+> I made more gems the same way, by hand, a patch of crust at a time, and each one took years. No two came out alike. One Ruby emerged taller than most Quartzes are today. Another was thin and shy, and turned out to be better at mathematics than I was. Once, a Ruby and a Zoisite emerged from the same patch of rock as a single gem. That was the first Geode.
 **50,000,000 BU - 2,000,000 BU · ELEVEN BANNERS**
 > Gems made by hand come slowly. For the first few million years there were few enough of us that everyone knew everyone, and when a question came up, it was easy to ask them all.
 >
@@ -32,7 +32,7 @@
 > Then they built down. Over a few million years they worked their way into the planet itself, laying foundations, engines, channels, and a great deal of machinery I won't pretend to fully understand. By the end, a good part of Homeworld wasn't rock anymore. Most gems who live there today don't know that, and I've never had a reason to bring it up.
 >
 > As the machinery grew, the population moved inward toward its warmth, and the kindergartens on the ice were stripped and left behind. A few are still out there. These days only rogues and the odd scout bother going.
-> They spread outward too, on ships that folded space the way I did, though never quite as well. The first colony was Phosphophyllite's. She chose a quiet world with a sun, because she had never seen one.
+> They spread outward too, on ships that folded space the way I did, though never quite as well. The first colony was Phosphophyllite's. She chose a calm world with a sun, because she had never seen one.
 >
 > By the end of this stretch, thirty-five percent of the local cluster flew our banner. The banner itself changed eleven times, since my gems kept voting to redesign it.
 >
@@ -58,7 +58,7 @@
 **2,000,000 BU - 500,000 BU · EXACTLY ON SCHEDULE**
 > For the next million and a half years, nothing much happened. We drew a border, and so did she, in a different place, and neither of us accepted the other's.
 >
-> Along the edges, ships began to go missing a few at a time, almost always ours. Then a Sapphire outpost near the border went silent for nine years. When it started reporting again, the reports came in perfect order and exactly on schedule, and that was when I stopped believing them.
+> Along the edges, ships began to go missing a few at a time, almost always ours. Then a Sapphire outpost near the border stopped reporting for nine years. When it started reporting again, the reports came in perfect order and exactly on schedule, and that was when I stopped believing them.
 >
 > My gems voted three times on whether to prepare for war. The first two votes were no, and I didn't argue. The third was yes. Then they held a vote they had never held before, on whether to put one gem in charge until the war was over. They chose me, and I agreed. It's the only time I have ever led them.
 **500,000 BU - 0 BU/AU · SUPERVISOR (PENDING ADJUSTMENT)**
@@ -73,7 +73,7 @@
 >
 > I'm told the battle lasted seventeen seconds, though it felt longer. The Matrix went through me before I understood what it was, and an ordinary gem would have died there. But where my core should have been, there was only space, and the Matrix had nothing to cut.
 >
-> So I took it in, and then I took her in as well, all of her. Her form gave out somewhere inside me, and her gemstone came to rest in the space I'm made of. She is still there, and I keep her quiet. I needed back what she had torn out of me, and the stars had come from her, so letting her go would have meant letting them go out. My gems liked being able to see. Neither of us enjoyed it.
+> So I took it in, and then I took her in as well, all of her. Her form gave out somewhere inside me, and her gemstone came to rest in the space I'm made of. She is still there, and I keep her still. I needed back what she had torn out of me, and the stars had come from her, so letting her go would have meant letting them go out. My gems liked being able to see. Neither of us enjoyed it.
 **0 BU/AU · ONE STONE LEFT TO FIND**
 > I took her gems in as my own and gave them some of my essence, and slowly, one at a time, they started making choices. It took a long while. Some of them still stand in formation when they're nervous.
 >
@@ -83,4 +83,4 @@
 >
 > With the war over, so was my time in charge, and I went back to being an aristocrat, which suited me. We had a democracy, a good economy, and gems who knew who they were. They also had a decision to make about me and about the stone on my shelf, and they took their time making it.
 >
-> The stone sat quietly the whole time.
+> The stone didn't move the whole time.

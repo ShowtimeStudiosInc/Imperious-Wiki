@@ -40,7 +40,7 @@ abilities:
       - PASSIVE
       - Physical
     cost: null
-    text: From her Pyrope half. Ground traps and anything that targets the ground can't touch her.
+    text: From her Pyrope half. Floor traps and anything that targets the floor can't touch her.
     moves: []
     category: mobility
   - section: Signature Ability

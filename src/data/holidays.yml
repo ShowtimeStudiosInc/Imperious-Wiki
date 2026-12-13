@@ -55,7 +55,7 @@ holidays:
     look: census
     text:
       - Every Gem in the empire must be at her assigned post to be counted. Courts compare their numbers against last year's, and any Gem who can't be found is listed as missing.
-      - Rogues go quiet for the day. It's the hardest day of the year to stay hidden.
+      - Rogues lie low for the day. It's the hardest day of the year to stay hidden.
 
   - slug: facet-day
     ooc: Valentine's Day
@@ -118,7 +118,7 @@ holidays:
     look: reading
     text:
       - Every court opens the day by reading aloud the first entry in Imperial law, the judgment against the Gempire for taking Epsilon Blue's gemstone from Sector Blue-7. The same day, the Gempire's yearly payment is sent.
-      - It's a quiet holiday, and the only one where the empire admits it was wrong.
+      - It's a small, serious holiday, and the only one where the empire admits it was wrong.
 
   - slug: eleven-days
     name: Eleven Days
@@ -180,7 +180,7 @@ holidays:
     kind: major
     look: quiet
     text:
-      - For one hour, every Gem in the empire stops work and stays silent, for those who have been shattered.
+      - For one hour, every Gem in the empire stops work and says nothing, for those who have been shattered.
       - The hour isn't announced. Gems know it has started when the Gem beside them stops talking.
 
   - slug: sigil-night

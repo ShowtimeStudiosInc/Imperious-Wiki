@@ -11,7 +11,7 @@
 >
 > Neither of us said the rest out loud. It was also the answer to the other problem on Theta's desk, the essence shortage. Two Diamonds were no longer enough. We needed a third.
 **850,000 AU - 1,050,000 AU · HESTER WAS BORED**
-> About three hundred thousand years earlier, I had set up a small intelligence network to keep track of what was happening across our territory. I gave it a new job: look for anything that shouldn't exist. Large gemstones in odd places. Rock that didn't match the ground around it.
+> About three hundred thousand years earlier, I had set up a small intelligence network to keep track of what was happening across our territory. I gave it a new job: look for anything that shouldn't exist. Large gemstones in odd places. Rock that didn't match the land around it.
 >
 > Hester ran it. She had fought through the whole war, and peacetime work had never really suited her. When I explained the assignment, she said it sounded like the old days, and asked when she could start.
 >

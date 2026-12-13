@@ -53,7 +53,7 @@
 **THE FIRST SEAL · CHERUB GOLD SHATTERS**
 > At a public event at Homeworld's Central Monument, at 14:34 LC, Cherub Gold shattered where he stood, from the strain alone. The crowd panicked. Rose Gold ran for his shards, but a golden barrier rose around his remains and threw her back. What was left of him stayed there, a mass of molten gold that never cooled.
 >
-> Homeworld fell silent for half an hour. Then the first trumpet sounded across the universe. Ava's next alert reached every Diamond at once: a third of the habitable worlds and part of Homeworld's own colonies had vanished. The first seal was broken. One of the lower angels had turned against the kingdom, just as the prophecy said, and the empire had already named Madam Gold its traitor.
+> Homeworld stopped for half an hour. Then the first trumpet sounded across the universe. Ava's next alert reached every Diamond at once: a third of the habitable worlds and part of Homeworld's own colonies had vanished. The first seal was broken. One of the lower angels had turned against the kingdom, just as the prophecy said, and the empire had already named Madam Gold its traitor.
 >
 > Celeste Diamond went to the monument and cried over her friend, then ordered extra guards for the Cathedral. Club Ethereal half emptied. Gems stopped expecting balls and started wondering which Diamond would be next.
 
@@ -74,7 +74,7 @@
 > Then a hologram of Universe appeared over every part of Homeworld. Someone had defiled the Heart, she said, so every gem had lost its connection to Eden. They would fall to the world of those they had looked down on. Homeworld's surface folded into a ship, threw every gem out into space, and vanished. Portals swallowed them all and dropped them on Xenon 93B6 and on Earth, with no powers left. They could change their shape only once, and could barely speak to the humans around them.
 
 **AFTER THE FALL · DAYS ONE AND TWO**
-> Celeste woke up in the Malice Kindergarten on Xenon 93B6. Beside her was the gem who had caused all of it. Lucius looked like a silent human child and spoke only through words on a holoscreen. Celeste chose to trust him anyway. They took human forms, and she went by Estelle Itri. A warp pad took them to the Garith Kindergarten, where they found Celestial White Sapphire hiding in a hole in the wall, blind and powerless.
+> Celeste woke up in the Malice Kindergarten on Xenon 93B6. Beside her was the gem who had caused all of it. Lucius looked like a human child who never said a word, and spoke only through words on a holoscreen. Celeste chose to trust him anyway. They took human forms, and she went by Estelle Itri. A warp pad took them to the Garith Kindergarten, where they found Celestial White Sapphire hiding in a hole in the wall, blind and powerless.
 >
 > There, Lucius blew the second trumpet into his fist. The sky went white for half an hour. The next day, strange creatures appeared over every inhabited world and rained fire into the seas. A third of all sea life died, along with a third of the ships at sea and in space, and a third of the oceans turned red. The news reached every planet with a radio. The three walked toward the city of New Hurricane, followed by a human scientist named Lucy, her ten-foot robot, and a lost Mauve Pearl.
 >

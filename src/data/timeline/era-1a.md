@@ -8,7 +8,7 @@
 > In the end it went to the assembly, and the assembly voted 4,847 to 1,923 to leave.
 > They took everything they could carry, and they could carry a great deal: every building on Homeworld's surface, every ship, every machine that could be lifted. What they couldn't carry was the part they had built into the planet itself, so they left it behind, still running, and it ran on its own for a very long time.
 >
-> I found them a planet with three moons and good ground, and folded the space around it so you'd need to know exactly where to look to find it. They named it Hades 9. I'm still an aristocrat there, and I still vote when I have an opinion. I didn't go with them, though. The stone had been in my care for four thousand years, and someone had to be here when it emerged.
+> I found them a planet with three moons and good soil, and folded the space around it so you'd need to know exactly where to look to find it. They named it Hades 9. I'm still an aristocrat there, and I still vote when I have an opinion. I didn't go with them, though. The stone had been in my care for four thousand years, and someone had to be here when it emerged.
 >
 > My daughters stayed with me, and so did about forty others, all Era 0. Hester, a Ruby barely five feet tall, who had fought through the whole war. Doran, a Jasper who had run part of our intelligence work. Ilse, a Sapphire who said she wanted to see what happened next. I think most of the forty stayed out of curiosity, and some out of loyalty. I never asked which.
 **4,000 AU · THAT'S RIGHT, ISN'T IT?**
@@ -31,17 +31,17 @@
 >
 > I told him about White, and her gems, and what it had been like to fight them. I left out where White was now. I didn't think he needed that on his first day.
 >
-> He was quiet for a while. "What if I'm like her?"
+> He didn't say anything for a while. "What if I'm like her?"
 > "Then I'll deal with it," I said. "I don't think you are, though. She never once asked that question."
 >
 > He thought about that, then asked what we were supposed to do now. I said we could build something, and he asked whether we'd do it together. I said yes. He seemed relieved, and I was a little surprised to find that I was too.
 **4,000 AU - 200,000 AU · NO TWO**
 > There was very little to build with. The surface was bare rock and ice, and there were forty of us.
 >
-> Under that surface, the machinery my gems had built was still running. Theta didn't know it was there. The surface had been made to look like ordinary land, and I didn't tell him otherwise. The forty knew, and none of them brought it up either. When he asked me why the ground was warmer in some places than it had any right to be, I told him Homeworld was an unusual planet, which was true.
+> Under that surface, the machinery my gems had built was still running. Theta didn't know it was there. The surface had been made to look like ordinary land, and I didn't tell him otherwise. The forty knew, and none of them brought it up either. When he asked me why the soil was warmer in some places than it had any right to be, I told him Homeworld was an unusual planet, which was true.
 >
 > In his second week he asked me how gems had been made before.
-> "I pushed my essence into the ground and waited," I said.
+> "I pushed my essence into the rock and waited," I said.
 > He looked at me for a while. "Were they all the same?"
 > "No two."
 > He wrote something down. "We should find a better way."

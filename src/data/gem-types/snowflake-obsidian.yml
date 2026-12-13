@@ -36,7 +36,7 @@ abilities:
           - 2 SP
         cost: 2
         category: offensive
-        text: Chunks of metal-heavy rock burst out of the ground at one target for 2d4 + MAG damage.
+        text: Chunks of metal-heavy rock burst up out of the earth at one target for 2d4 + MAG damage.
     category: offensive
   - section: ACT Bonus
     name: Dig
@@ -51,7 +51,7 @@ role: >-
   carve out holes and trenches wherever the empire needs them. Most are medium to tall, with large shoulder pads.
 interactions: >-
   Snowflake Obsidians work in teams, digging and terraforming land with heavy metal deposits. They often work with
-  Bismuths and other construction gems. The Snowflake Obsidians clear the ground, and the Bismuths build on it.
+  Bismuths and other construction gems. The Snowflake Obsidians clear the site, and the Bismuths build on it.
 description: null
 image: /images/gem-types/snowflake-obsidian.webp
 gemstone: /images/gemstones/snowflake-obsidian.svg

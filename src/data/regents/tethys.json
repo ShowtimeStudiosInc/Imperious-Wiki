@@ -150,7 +150,7 @@
           "name": "Mind Scrape",
           "kind": "Offensive",
           "cost": "5 SP",
-          "text": "Tethys unleashes a psychic blast across the field, dealing 1d12 + MAG damage to all enemies! Every enemy who fails to resist with INT is disoriented, unable to tell friend from foe, and is Confused for 1 turn!"
+          "text": "Tethys sends out a psychic blast across the field, dealing 1d12 + MAG damage to all enemies! Every enemy who fails to resist with INT is disoriented, unable to tell friend from foe, and is Confused for 1 turn!"
         }
       ],
       "outside": []

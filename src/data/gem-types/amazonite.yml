@@ -57,7 +57,7 @@ abilities:
     text: >-
       With water from one half and metal from the other, Amazonite can call up and steer weather, drawing moisture into
       clouds and charging them through metal. She flies on two sets of wings, and while flying she counts as Far to
-      anyone on the ground.
+      anyone below her.
     moves:
       - name: Squall
         tags:

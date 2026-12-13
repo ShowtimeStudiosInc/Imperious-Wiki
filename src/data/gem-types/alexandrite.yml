@@ -55,7 +55,7 @@ abilities:
       - Physical
     cost: null
     text: >-
-      Alexandrite floats a little above the ground at all times. She can't be knocked down, and ground hazards don't
+      Alexandrite floats a little above the floor at all times. She can't be knocked down, and hazards on the floor don't
       touch her.
     moves: []
     category: mobility
@@ -68,8 +68,7 @@ abilities:
 role: >-
   Alexandrites are fusions between Sapphires and any Quartzes, serving the empire as elite advisors and strategists.
   Their Sapphire half lets them see the future, and their Quartz half knows combat, so together they make excellent
-  tactical advisors. Most Alexandrites are tall, and look even taller than they are, since they float some height off
-  the ground.
+  tactical advisors. Most Alexandrites are tall, and look even taller than they are, since they float some height off the floor.
 interactions: >-
   Alexandrites usually operate on their own as far as their own Gem-Type goes, but often check in with other
   Alexandrites when it comes to tactics and battle plans. They work closely with militia gems, making sure they're

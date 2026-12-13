@@ -27,7 +27,7 @@ abilities:
     tags:
       - Enchantments
     cost: null
-    text: Pyrope can force an area or a person to go silent.
+    text: Pyrope can stop an area or a person from making any sound.
     moves:
       - name: Hush
         tags:
@@ -45,7 +45,7 @@ abilities:
       - Physical
     cost: null
     text: >-
-      Pyrope can float a few feet off the ground with her dress, so ground traps and anything that targets the ground
+      Pyrope can float a few feet off the floor with her dress, so floor traps and anything that targets the floor
       can't touch her.
     moves: []
     category: mobility

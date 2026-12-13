@@ -35,7 +35,7 @@ Officially, a Reef is known by its Nacre's name. In practice, most earn a nickna
 Not all Reefs are equal, and everyone knows it.
 
 - **Crown Reefs:** The most famous Reefs in the empire. They serve the Diamonds' courts and the highest Aristocrats, keep waiting lists that run for centuries, and turn away more Gems than they see. A Pearl from a Crown Reef carries its name for life, and it opens doors.
-- **Court Reefs:** Respected Reefs that serve Authoritative Gems and well-known Militia. Solid training, good names, and a real chance of rising to Crown standing, or falling.
+- **Court Reefs:** Respected Reefs that serve Authoritative Gems and well-known Militia. Good training, good names, and a real chance of rising to Crown standing, or falling.
 - **Common Reefs:** Small Reefs that serve Gems who have just earned their first Pearl. Their Pearls are less polished and often more surprising.
 
 A Reef's standing is never fixed. It rises when its Pearls serve well and falls when they cause scandal. One famous placement can lift a Common Reef overnight. One Pearl caught helping a lawbreaker can sink a Crown Reef in a decade.
@@ -77,7 +77,7 @@ Once a year, placed Pearls are allowed a visit home, to see their Nacre and be r
 
 ## The Orphanage
 
-A Pearl whose superior is shattered or disgraced goes home to her Reef. So does a Pearl who has never been chosen. Some are presented again and find a new place. Some never do, and stay on as Reef Hands or teachers. Pearls who come home are called Returned, and a Reef's Returned are a quiet measure of how well it has placed its Pearls.
+A Pearl whose superior is shattered or disgraced goes home to her Reef. So does a Pearl who has never been chosen. Some are presented again and find a new place. Some never do, and stay on as Reef Hands or teachers. Pearls who come home are called Returned, and a Reef's Returned are an honest measure of how well it has placed its Pearls.
 
 ## Rules of the Reef
 

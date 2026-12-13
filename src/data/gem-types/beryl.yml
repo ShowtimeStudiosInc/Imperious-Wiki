@@ -45,8 +45,7 @@ abilities:
       - Physical
     cost: null
     text: >-
-      Beryl can manifest wings of hard light crystal from her gemstone. While flying, she counts as Far to anyone on the
-      ground.
+      Beryl can manifest wings of hard light crystal from her gemstone. While flying, she counts as Far to anyone below her.
     moves: []
     category: mobility
   - section: Signature Ability
@@ -57,7 +56,7 @@ abilities:
     cost: 2
     category: utility
     text: >-
-      Using her wand, Beryl traps one item or one enemy who is ready to be spared inside a solid bubble, holding them
+      Using her wand, Beryl traps one item or one enemy who is ready to be spared inside a sealed bubble, holding them
       secure until she can bring them in. This counts as the Bubble option under <:Mercy:1568035723469127771>MERCY.
     moves: []
   - section: Latent Ability

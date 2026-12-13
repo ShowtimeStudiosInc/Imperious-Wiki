@@ -42,7 +42,7 @@ abilities:
     cost: null
     text: >-
       From her Aquamarine half. Bluebird Azurite can manifest pixie wings made of water from her gemstone. While flying,
-      she counts as Far to anyone on the ground, and she can carry one ally of her size or smaller with her.
+      she counts as Far to anyone below her, and she can carry one ally of her size or smaller with her.
     moves: []
     category: mobility
   - section: Signature Ability

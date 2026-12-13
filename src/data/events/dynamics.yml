@@ -114,7 +114,7 @@ crises:
     answer_unrest: -4
     answer_text: "{short} answered the S.T.O.R.M. cells. The meetings have stopped, for now."
     ignored: [-7, -5]
-    ignored_text: "{short} never dealt with the S.T.O.R.M. cells. They've gone quiet, but nobody thinks they're gone."
+    ignored_text: "{short} never dealt with the S.T.O.R.M. cells. Nobody has heard from them lately, but nobody thinks they're gone."
     resolved_text: The S.T.O.R.M. cells have broken up.
     max_weeks: 3
 

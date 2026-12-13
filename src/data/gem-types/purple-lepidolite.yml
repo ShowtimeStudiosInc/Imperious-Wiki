@@ -48,7 +48,7 @@ abilities:
     tags:
       - Enchantments
     cost: null
-    text: From her Pyrope half. Purple Lepidolite can force an area or a person to go silent.
+    text: From her Pyrope half. Purple Lepidolite can stop an area or a person from making any sound.
     moves:
       - name: Hush
         tags:
@@ -66,8 +66,7 @@ abilities:
       - Physical
     cost: null
     text: >-
-      From her Pyrope half. She floats a little above whatever is under her, so she can walk across water, and ground
-      traps and anything that targets the ground can't touch her.
+      From her Pyrope half. She floats a little above whatever is under her, so she can walk across water, and floor traps and anything that targets the floor can't touch her.
     moves: []
     category: mobility
   - section: Fusion Ability
@@ -87,7 +86,7 @@ abilities:
       - Enchantments
     cost: null
     text: >-
-      Purple Lepidolite may learn to quiet a whole area at once, so not even footsteps can be heard. Its moves and SP
+      Purple Lepidolite may learn to mute a whole area at once, so not even footsteps can be heard. Its moves and SP
       costs are set when it's unlocked.
     moves: []
     category: debuff
@@ -103,7 +102,7 @@ abilities:
 role: >-
   Purple Lepidolites are fusions between a Lapis Lazuli and a Pyrope. They're a rare fusion, and they usually form when
   a ball is held on a colony covered in water and the event needs a louder voice than one Pyrope can manage. The Pyrope
-  half runs the event and can quiet a whole room, and the Lapis half fills the venue with water shows, like fountains,
+  half runs the event and can mute a whole room, and the Lapis half fills the venue with water shows, like fountains,
   floating walkways, and tricks hidden around corners for guests to find. She also acts as the event's announcer,
   quieting the room whenever she needs everyone's attention.
 interactions: >-

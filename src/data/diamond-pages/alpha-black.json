@@ -19,7 +19,7 @@
   },
   "personality": [
     "Alpha Black is kind, and she treats the Gems close to her like her own children. Not many get that close, though. She keeps herself hidden behind a veil of darkness and only lifts it in her own rooms, for Gems she trusts.",
-    "With everyone else, she is quiet and hard to read. As head of the Agency, she expects the Gems who report to her to stay loyal and keep what they learn to themselves, so even old friends tend to be careful with what they say around her.",
+    "With everyone else, she says little and is hard to read. As head of the Agency, she expects the Gems who report to her to stay loyal and keep what they learn to themselves, so even old friends tend to be careful with what they say around her.",
     "Theta Gold and Epsilon Blue are the two she respects most and sees as her equals."
   ],
   "purpose": [
@@ -40,7 +40,7 @@
         "Origin": "Domain of Darkness · Pillar of Space"
       },
       "desc": [
-        "Alpha Black can summon her aura as darkness anywhere on the same planet as her, and shape it however she likes: flat shadows, or solid shapes, objects, and creatures that can touch the world. Her shadows act as her eyes, ears, and mouth away from her body, and by bending the light around them she can make illusions. The veil that hangs from her ring is her darkness too. Outside of battle, The Tree is her most common sentence, sized to the offense, from a small one for a set term up to one whose roots never let go."
+        "Alpha Black can summon her aura as darkness anywhere on the same planet as her, and shape it however she likes: flat shadows, or real shapes, objects, and creatures that can touch the world. Her shadows act as her eyes, ears, and mouth away from her body, and by bending the light around them she can make illusions. The veil that hangs from her ring is her darkness too. Outside of battle, The Tree is her most common sentence, sized to the offense, from a small one for a set term up to one whose roots never let go."
       ],
       "passives": [
         {
@@ -73,7 +73,7 @@
           "name": "Eidolon",
           "tier": "Standard",
           "cost": "3 SP",
-          "text": "Alpha Black shapes her darkness into solid creatures that strike up to 3 enemies who are Near, each taking [2d4 + MAG] DARK damage."
+          "text": "Alpha Black shapes her darkness into physical creatures that strike up to 3 enemies who are Near, each taking [2d4 + MAG] DARK damage."
         },
         {
           "name": "Desmos",

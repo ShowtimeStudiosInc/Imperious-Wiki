@@ -336,7 +336,7 @@ function applyPinnedPlanets(sys: System, list: Planet[]) {
   }
   if (sys.pin === 'heliodor') {
     set(2, { name: 'Heliodor', code: '0G3K-17H', type: 0, size: 1, moons: 7, status: 'Capital', use: 'Central Spire and Kindergarten',
-      about: 'Home of the Central Spire, one of the most important buildings in the empire, and of the Albian Kindergarten in the southern hemisphere. The ground here is charged, and gems who come out of it sometimes emerge able to generate Radiation and use it to power up their moves.',
+      about: 'Home of the Central Spire, one of the most important buildings in the empire, and of the Albian Kindergarten in the southern hemisphere. The soil here is charged, and gems who come out of it sometimes emerge able to generate Radiation and use it to power up their moves.',
       feature: 'The Central Spire', population: 'Millions of gems' });
   }
   if (sys.pin === 'sol') {

@@ -53,7 +53,7 @@ The largest sect, and the one the empire supports. Court Triadists hold that the
 
 Alpha Black withdrew from Gem society long ago, and most Gems don't know where she went. Alphists believe she will come back, and that the empire's troubles come from her being gone. They keep the Festival of the First Light as the holiest day of the year and leave one seat empty at every gathering.
 
-Alphists are most common among Era 0 Gems, who are the only Gems still allowed to visit Alpha Black without an appointment. They won't say where they go. Other Alphists take that silence as proof she is still paying attention.
+Alphists are most common among Era 0 Gems, who are the only Gems still allowed to visit Alpha Black without an appointment. They won't say where they go. Other Alphists take that as proof she is still paying attention.
 
 ### Clockers
 

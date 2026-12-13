@@ -134,7 +134,7 @@
   max_unrest: 30
   change: [1, 1]
   unrest: -1
-  text: It's been a quiet stretch. Gems in {short}'s territory are mostly happy with how things are going.
+  text: It's been a calm stretch. Gems in {short}'s territory are mostly happy with how things are going.
 
 - id: lighter-load
   tier: small
@@ -577,7 +577,7 @@
   who: deity
   targets: all
   change: [-1, 2]
-  text: The Deity Diamonds stayed quiet this week. Some gems took it as a sign things are calm. Others think something is coming.
+  text: The Deity Diamonds said nothing this week. Some gems took it as a sign things are calm. Others think something is coming.
 
 - id: regent-parade
   tier: big
@@ -706,7 +706,7 @@
   tier: small
   who: any
   change: [-1, -1]
-  text: When {short} passed through a busy warp hub, nobody said a word. Gems are reading a lot into the silence.
+  text: When {short} passed through a busy warp hub, nobody said a word. Gems are reading a lot into that.
 
 - id: kindergarten-visit
   tier: small
@@ -719,7 +719,7 @@
   tier: small
   who: any
   change: [1, 2]
-  text: Word is going around that {short}'s court quietly helped an off-color gem find work instead of turning her in.
+  text: Word is going around that {short}'s court privately helped an off-color gem find work instead of turning her in.
 
 - id: off-color-reported
   tier: small
@@ -810,7 +810,7 @@
   tier: small
   who: any
   change: [1, 2]
-  text: Someone dug up a promise {short} made a long time ago. Turns out it was kept, quietly, years back.
+  text: Someone dug up a promise {short} made a long time ago. Turns out it was kept years back, and nobody made a fuss about it.
 
 - id: sculpture-contest
   tier: small
