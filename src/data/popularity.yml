@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-13'
-unrest: 36
+unrest: 35
 issue:
   text: Order in the courts
   group: aristocrats
@@ -29,9 +29,9 @@ deity:
     previous: 47
     votes: 50247
     groups:
-      workers: 6.8
+      workers: 6.7
       soldiers: -4.5
-      aristocrats: -7.1
+      aristocrats: -7
       servants: 0.5
   - slug: epsilon-blue
     score: 66
@@ -39,12 +39,12 @@ deity:
     votes: 54509
     groups:
       workers: -4.3
-      soldiers: 5.3
+      soldiers: 5.2
       aristocrats: -0.3
       servants: 0.7
   - slug: theta-gold
     score: 52
-    previous: 55
+    previous: 54
     votes: 44645
     groups:
       workers: 3.4
@@ -87,9 +87,9 @@ ruling:
     previous: 72
     votes: 30664
     groups:
-      workers: 6.4
+      workers: 6.3
       soldiers: -1.2
-      aristocrats: -6.8
+      aristocrats: -6.7
       servants: -3.2
 regents:
   - slug: antton
@@ -100,7 +100,7 @@ regents:
       workers: 4.2
       soldiers: 1.2
       aristocrats: -2.8
-      servants: -5.4
+      servants: -5.3
   - slug: florentino
     score: 76
     previous: 74
@@ -134,7 +134,7 @@ regents:
     votes: 9538
     groups:
       workers: -4.7
-      soldiers: 5.2
+      soldiers: 5.1
       aristocrats: 2.1
       servants: -2.9
   - slug: law
@@ -142,7 +142,7 @@ regents:
     previous: 65
     votes: 6022
     groups:
-      workers: 5.8
+      workers: 5.7
       soldiers: -2.7
       aristocrats: -3.7
       servants: -3.6
@@ -153,17 +153,17 @@ regents:
     groups:
       workers: 4.5
       soldiers: -0.5
-      aristocrats: -6.1
+      aristocrats: -6
       servants: -0.5
   - slug: cece
-    score: 63
+    score: 62
     previous: 55
     votes: 3325
     groups:
-      workers: 1.8
-      soldiers: 1.8
-      aristocrats: -1.2
-      servants: -4.2
+      workers: 2.2
+      soldiers: 2.2
+      aristocrats: -0.8
+      servants: -5.8
   - slug: cotton
     score: 56
     previous: 52
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-13'
+    who: cece
+    change: -1
+    kind: small
+    text: A Pearl who left Cece's court says the hours were impossible. Other Pearls are passing the story along.
   - date: '2026-12-13'
     who: bi-colored-kandy
     change: -1
