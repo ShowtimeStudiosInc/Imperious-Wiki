@@ -60,7 +60,7 @@ deity:
       servants: 2.4
   - slug: theta-gold
     score: 57
-    previous: 53
+    previous: 52
     votes: 45690
     groups:
       workers: 3.4
@@ -76,10 +76,10 @@ ruling:
       workers: -1
       soldiers: -3.9
       aristocrats: 1.1
-      servants: 5.4
+      servants: 5.3
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 58
+    score: 57
     previous: 58
     votes: 29407
     groups:
@@ -150,7 +150,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.7
-      soldiers: 5.8
+      soldiers: 5.7
       aristocrats: 2.1
       servants: -2.9
   - slug: law
@@ -384,6 +384,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-13'
+    who: nightshade-violet
+    change: -1
+    kind: small
+    text: Gems in District 1 have started covering their windows. They say they're tired of being watched.
   - date: '2026-12-13'
     who: reina
     change: -1

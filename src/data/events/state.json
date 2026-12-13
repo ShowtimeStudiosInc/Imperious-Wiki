@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "nightshade-eyes-creepy",
    "reina-sweetie",
    "reina-couch",
    "quit-loudly",
@@ -20,8 +21,7 @@
    "alpha-sighting",
    "gift-ignored",
    "kandy-coffee",
-   "warp-delay",
-   "florentino-strays"
+   "warp-delay"
   ],
   "big": [
    "regent-parade",
@@ -35,28 +35,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796539087924,
-   "scores": {
-    "alpha-black": 48,
-    "epsilon-blue": 72,
-    "theta-gold": 53,
-    "saturn-light": 75,
-    "nightshade-violet": 58,
-    "maroon-red": 59,
-    "bi-colored-kandy": 73,
-    "antton": 59,
-    "florentino": 72,
-    "tethys": 57,
-    "reina": 59,
-    "magda": 65,
-    "law": 61,
-    "ordr": 59,
-    "cece": 52,
-    "cotton": 53,
-    "dante": 44
-   }
-  },
   {
    "t": 1796549169422,
    "scores": {
@@ -1772,6 +1750,28 @@
     "cotton": 51,
     "dante": 46
    }
+  },
+  {
+   "t": 1797158158327,
+   "scores": {
+    "alpha-black": 44,
+    "epsilon-blue": 63,
+    "theta-gold": 57,
+    "saturn-light": 75,
+    "nightshade-violet": 57,
+    "maroon-red": 62,
+    "bi-colored-kandy": 69,
+    "antton": 60,
+    "florentino": 73,
+    "tethys": 60,
+    "reina": 59,
+    "magda": 72,
+    "law": 68,
+    "ordr": 61,
+    "cece": 56,
+    "cotton": 51,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1797104634533,
@@ -1801,7 +1801,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797150956867,
+ "lastRun": 1797158158327,
  "unrestLevel": "Uneasy",
  "reforms": {
   "saturn-light": {
@@ -1899,7 +1899,7 @@
    "warp-delay": 1796531888132,
    "nightshade-early-work": 1796432246960,
    "help-after-storm": 1796479046726,
-   "nightshade-eyes-creepy": 1796823345064,
+   "nightshade-eyes-creepy": 1797158158327,
    "song": 1796717572605,
    "nightshade-bug": 1797031079787,
    "poll-race": 1797067113066,
