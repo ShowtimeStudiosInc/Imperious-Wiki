@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-13'
-unrest: 37
+unrest: 36
 issue:
   text: Order in the courts
   group: aristocrats
@@ -29,17 +29,17 @@ deity:
     previous: 47
     votes: 50247
     groups:
-      workers: 7
+      workers: 6.9
       soldiers: -4.5
-      aristocrats: -7.3
+      aristocrats: -7.2
       servants: 0.5
   - slug: epsilon-blue
-    score: 67
+    score: 66
     previous: 69
     votes: 54509
     groups:
       workers: -4.3
-      soldiers: 5.5
+      soldiers: 5.4
       aristocrats: -0.3
       servants: 0.7
   - slug: theta-gold
@@ -87,9 +87,9 @@ ruling:
     previous: 72
     votes: 30664
     groups:
-      workers: 6.6
+      workers: 6.5
       soldiers: -1.2
-      aristocrats: -7
+      aristocrats: -6.9
       servants: -3.2
 regents:
   - slug: antton
@@ -100,10 +100,10 @@ regents:
       workers: 4.2
       soldiers: 1.2
       aristocrats: -2.8
-      servants: -5.6
+      servants: -5.5
   - slug: florentino
     score: 76
-    previous: 76
+    previous: 74
     votes: 11394
     groups:
       workers: -0.4
@@ -134,7 +134,7 @@ regents:
     votes: 9538
     groups:
       workers: -4.7
-      soldiers: 5.4
+      soldiers: 5.3
       aristocrats: 2.1
       servants: -2.9
   - slug: law
@@ -142,7 +142,7 @@ regents:
     previous: 65
     votes: 6022
     groups:
-      workers: 6
+      workers: 5.9
       soldiers: -2.7
       aristocrats: -3.7
       servants: -3.6
@@ -153,7 +153,7 @@ regents:
     groups:
       workers: 4.5
       soldiers: -0.5
-      aristocrats: -6.3
+      aristocrats: -6.2
       servants: -0.5
   - slug: cece
     score: 63
@@ -430,8 +430,13 @@ earlier_news:
         text: 'Decree: Crackdown'
 log:
   - date: '2026-12-13'
+    who: epsilon-blue
+    change: -1
+    kind: small
+    text: A new rule from Epsilon's court has gems confused. Three different offices gave three different answers about it.
+  - date: '2026-12-13'
     who: florentino
-    change: +1
+    change: 1
     kind: small
     text: Florentino raced a delivery crew across District 4 for fun and lost. He paid for their whole night out.
   - date: '2026-12-13'
