@@ -100,7 +100,62 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
           <span class="gx-last" data-last="ach" hidden>Last played</span>
         </button>
       </div>
+      <h2 class="gx-section">Board Games</h2>
+      <p class="gx-section-sub">Classic table games against a computer player. Pick Easy, Normal or Hard.</p>
+      <div class="gx-grid">
+        <button type="button" class="gx-app" data-tab="chess" style="--c1:#e8d6a8;--c2:#8a6a3a">
+          <span class="gx-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="4" fill="#f3e6c4"/><g fill="#8a6a3a"><rect x="8" y="8" width="12" height="12"/><rect x="32" y="8" width="12" height="12"/><rect x="20" y="20" width="12" height="12"/><rect x="44" y="20" width="12" height="12"/><rect x="8" y="32" width="12" height="12"/><rect x="32" y="32" width="12" height="12"/><rect x="20" y="44" width="12" height="12"/><rect x="44" y="44" width="12" height="12"/></g><text x="32" y="46" font-size="34" text-anchor="middle" fill="#b8860b" stroke="#2a1d08" stroke-width="1.5">♚</text></svg></span>
+          <span class="gx-name">Court Chess</span>
+          <span class="gx-tag">Chess as the Gempire against S.T.O.R.M.</span>
+          <span class="gx-last" data-last="chess" hidden>Last played</span>
+        </button>
+        <button type="button" class="gx-app" data-tab="checkers" style="--c1:#ff8a8a;--c2:#8a2a3a">
+          <span class="gx-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="4" fill="#3a1a24"/><g fill="#5a2a34"><rect x="8" y="8" width="12" height="12"/><rect x="32" y="8" width="12" height="12"/><rect x="20" y="20" width="12" height="12"/><rect x="44" y="20" width="12" height="12"/><rect x="8" y="32" width="12" height="12"/><rect x="32" y="32" width="12" height="12"/><rect x="20" y="44" width="12" height="12"/><rect x="44" y="44" width="12" height="12"/></g><circle cx="26" cy="38" r="9" fill="#ff4a6a" stroke="#fff" stroke-width="2"/><circle cx="40" cy="26" r="9" fill="#4a7aff" stroke="#fff" stroke-width="2"/></svg></span>
+          <span class="gx-name">Shard Checkers</span>
+          <span class="gx-tag">Jump the Sapphires off the board.</span>
+          <span class="gx-last" data-last="checkers" hidden>Last played</span>
+        </button>
+        <button type="button" class="gx-app" data-tab="four" style="--c1:#6fb8ff;--c2:#2a4f9a">
+          <span class="gx-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="42" rx="5" fill="#1d3f8a"/><g fill="#0b1a3a"><circle cx="14" cy="19.0" r="3.2"/><circle cx="23" cy="19.0" r="3.2"/><circle cx="32" cy="19.0" r="3.2"/><circle cx="41" cy="19.0" r="3.2"/><circle cx="50" cy="19.0" r="3.2"/><circle cx="59" cy="19.0" r="3.2"/><circle cx="14" cy="27.5" r="3.2"/><circle cx="23" cy="27.5" r="3.2"/><circle cx="32" cy="27.5" r="3.2"/><circle cx="41" cy="27.5" r="3.2"/><circle cx="50" cy="27.5" r="3.2"/><circle cx="59" cy="27.5" r="3.2"/><circle cx="14" cy="36.0" r="3.2"/><circle cx="23" cy="36.0" r="3.2"/><circle cx="32" cy="36.0" r="3.2"/><circle cx="41" cy="36.0" r="3.2"/><circle cx="50" cy="36.0" r="3.2"/><circle cx="59" cy="36.0" r="3.2"/><circle cx="14" cy="44.5" r="3.2"/><circle cx="23" cy="44.5" r="3.2"/><circle cx="32" cy="44.5" r="3.2"/><circle cx="41" cy="44.5" r="3.2"/><circle cx="50" cy="44.5" r="3.2"/><circle cx="59" cy="44.5" r="3.2"/><circle cx="14" cy="53.0" r="3.2"/><circle cx="23" cy="53.0" r="3.2"/><circle cx="32" cy="53.0" r="3.2"/><circle cx="41" cy="53.0" r="3.2"/><circle cx="50" cy="53.0" r="3.2"/><circle cx="59" cy="53.0" r="3.2"/></g><circle cx="23" cy="53" r="3.2" fill="#ff4a6a"/><circle cx="32" cy="44.5" r="3.2" fill="#ff4a6a"/><circle cx="41" cy="36" r="3.2" fill="#ff4a6a"/><circle cx="50" cy="27.5" r="3.2" fill="#ff4a6a"/><path d="M32 2 l5 5 -5 5 -5 -5z" fill="#ffe7a3"/></svg></span>
+          <span class="gx-name">Gem Drop</span>
+          <span class="gx-tag">Four in a row before the computer.</span>
+          <span class="gx-last" data-last="four" hidden>Last played</span>
+        </button>
+        <button type="button" class="gx-app" data-tab="reversi" style="--c1:#b69cff;--c2:#3a2a6a">
+          <span class="gx-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="4" fill="#1f6a4a"/><path d="M8 32 H56 M32 8 V56 M20 8 V56 M44 8 V56 M8 20 H56 M8 44 H56" stroke="#0f3a28" stroke-width="1"/><circle cx="26" cy="26" r="5" fill="#f2cd6a"/><circle cx="38" cy="38" r="5" fill="#f2cd6a"/><circle cx="38" cy="26" r="5" fill="#9a6aff"/><circle cx="26" cy="38" r="5" fill="#9a6aff"/></svg></span>
+          <span class="gx-name">Shine</span>
+          <span class="gx-tag">Trap their gems and turn them gold.</span>
+          <span class="gx-last" data-last="reversi" hidden>Last played</span>
+        </button>
+        <button type="button" class="gx-app" data-tab="mancala" style="--c1:#f2a65a;--c2:#7a3e2e">
+          <span class="gx-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="18" width="56" height="28" rx="14" fill="#8a4a2e"/><g fill="#4a2414"><ellipse cx="12" cy="32" rx="5" ry="10"/><ellipse cx="52" cy="32" rx="5" ry="10"/><circle cx="22" cy="26" r="4"/><circle cx="32" cy="26" r="4"/><circle cx="42" cy="26" r="4"/><circle cx="22" cy="38" r="4"/><circle cx="32" cy="38" r="4"/><circle cx="42" cy="38" r="4"/></g><g fill="#ff8fc7"><circle cx="21" cy="25" r="1.5"/><circle cx="23" cy="27" r="1.5"/><circle cx="32" cy="38" r="1.5"/><circle cx="51" cy="30" r="1.5"/><circle cx="53" cy="34" r="1.5"/></g></svg></span>
+          <span class="gx-name">Shard Holes</span>
+          <span class="gx-tag">Sow shards into your Kindergarten.</span>
+          <span class="gx-last" data-last="mancala" hidden>Last played</span>
+        </button>
+        <button type="button" class="gx-app" data-tab="fleet" style="--c1:#6fe0ff;--c2:#1a4a6a">
+          <span class="gx-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="4" fill="#0a1f3a"/><path d="M8 20 H56 M8 32 H56 M8 44 H56 M20 8 V56 M32 8 V56 M44 8 V56" stroke="#1d4a7a" stroke-width="1"/><path d="M14 40 h22 l6 -4 -6 -4 h-22z" fill="#8a9ab0"/><circle cx="44" cy="20" r="5" fill="none" stroke="#ff6a5a" stroke-width="2"/><path d="M44 12 V28 M36 20 H52" stroke="#ff6a5a" stroke-width="1.5"/></svg></span>
+          <span class="gx-name">Fleet Hunt</span>
+          <span class="gx-tag">Find and sink their hidden fleet.</span>
+          <span class="gx-last" data-last="fleet" hidden>Last played</span>
+        </button>
+        <button type="button" class="gx-app" data-tab="colony" style="--c1:#7fe0a0;--c2:#2a6a4a">
+          <span class="gx-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#0b0d2a" stroke-width="2"><path d="M32 6 l11 6 v13 l-11 6 -11 -6 v-13z" fill="#a98ef0"/><path d="M20 25 l11 6 v13 l-11 6 -11 -6 v-13z" fill="#5fd1b0"/><path d="M44 25 l11 6 v13 l-11 6 -11 -6 v-13z" fill="#c4704a"/></g><path d="M29 33 v-5 l4 -4 4 4 v5z" fill="#f2cd6a" stroke="#0b0d2a" stroke-width="1.5"/><circle cx="32" cy="18" r="5" fill="#fff8e6"/><text x="32" y="21" font-size="8" font-weight="800" text-anchor="middle" fill="#c4302a">8</text></svg></span>
+          <span class="gx-name">Colony Charter</span>
+          <span class="gx-tag">Claim sectors and build to 8 points.</span>
+          <span class="gx-last" data-last="colony" hidden>Last played</span>
+        </button>
+      </div>
     </section>
+
+    <!-- BOARD GAMES -->
+    <section class="gx-pane bg-table" data-pane="chess" hidden><div data-board="chess"></div></section>
+    <section class="gx-pane bg-table" data-pane="checkers" hidden><div data-board="checkers"></div></section>
+    <section class="gx-pane bg-table" data-pane="four" hidden><div data-board="four"></div></section>
+    <section class="gx-pane bg-table" data-pane="reversi" hidden><div data-board="reversi"></div></section>
+    <section class="gx-pane bg-table" data-pane="mancala" hidden><div data-board="mancala"></div></section>
+    <section class="gx-pane bg-table" data-pane="fleet" hidden><div data-board="fleet"></div></section>
+    <section class="gx-pane bg-table" data-pane="colony" hidden><div data-board="colony"></div></section>
 
     <!-- SIMULATOR -->
     <section class="gx-pane" data-pane="sim" hidden>
@@ -270,6 +325,13 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
   import { initStocks } from '../scripts/games/stocks';
   import { initRogue } from '../scripts/games/rogue';
   import { initKinder, fmtBig } from '../scripts/games/kinder';
+  import { initChess } from '../scripts/games/board/chess';
+  import { initCheckers } from '../scripts/games/board/checkers';
+  import { initFour } from '../scripts/games/board/four';
+  import { initReversi } from '../scripts/games/board/reversi';
+  import { initMancala } from '../scripts/games/board/mancala';
+  import { initFleet } from '../scripts/games/board/fleet';
+  import { initColony } from '../scripts/games/board/colony';
 
   const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
   const gemImg = (slug: string) => `${BASE}/images/gemstones/${slug}.svg`;
@@ -499,6 +561,8 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
   initBubble(visible('bubble'));
   initStocks(data.stockRows ?? [], data.updated ?? '');
   initRogue();
+  const boardInit: Record<string, (r: HTMLElement) => void> = { chess: initChess, checkers: initCheckers, four: initFour, reversi: initReversi, mancala: initMancala, fleet: initFleet, colony: initColony };
+  for (const [k, f] of Object.entries(boardInit)) { const el = document.querySelector<HTMLElement>(`[data-board="${k}"]`); if (el) f(el); }
   function renderAch() {
     const got = unlocked();
     $('ach-count').textContent = `${Object.keys(got).length}/${ACHIEVEMENTS.length}`;
@@ -841,6 +905,129 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
     --decor: radial-gradient(ellipse at 50% 0%, rgba(255,210,140,0.2), transparent 50%); }
   [data-pane="ach"] .ach.got { background: linear-gradient(90deg, rgba(242,205,106,0.22), rgba(30,18,10,0.85)); box-shadow: inset 3px 0 0 #f2cd6a; }
   [data-pane="ach"] .ach-list h3 { color: #ffe7a3; font-family: 'Libre Baskerville', Georgia, serif; }
+
+
+  /* ================= Board games: a game table ================= */
+  .gx-section { margin: 2rem 0 0.2rem; font-family: 'Libre Baskerville', Georgia, serif; font-size: 1.35rem; color: #ffe7a3; }
+  .gx-section-sub { margin: 0 0 0.9rem; font-size: 0.88rem; opacity: 0.75; }
+  .gx-pane.bg-table { --bg: radial-gradient(ellipse at 50% 30%, #2f5a3a 0%, #1d3a26 55%, #142a1c 100%); --frame: #7a4f2a; --panel: rgba(20,36,24,0.85); --panel-bd: rgba(242,205,106,0.35);
+    --btn: rgba(40,28,16,0.92); --btn-bd: #c9a24a; --title: #ffe7a3; --display: 'Libre Baskerville', Georgia, serif;
+    --decor: repeating-linear-gradient(90deg, rgba(0,0,0,0.05) 0 3px, transparent 3px 7px); border: 10px solid #5a3a1e; box-shadow: inset 0 0 0 2px #8a5a2e, 0 24px 60px rgba(0,0,0,0.45); }
+  .bg-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 0.4rem; }
+  .bg-bar select, .bg-new, .bg-btn { font: inherit; color: #ffe7a3; background: rgba(40,28,16,0.92); border: 1px solid #c9a24a; border-radius: 8px; padding: 0.35rem 0.75rem; cursor: pointer; }
+  .bg-btn:disabled { opacity: 0.4; cursor: default; }
+  .bg-btn.on { background: #c9a24a; color: #2a1d08; }
+  .bg-btn.big { font-weight: 700; padding: 0.55rem 1.1rem; }
+  .bg-score { font-size: 0.85rem; opacity: 0.8; margin-left: auto; }
+  .bg-status { min-height: 1.4em; margin: 0.2rem 0 0.8rem; font-weight: 600; color: #ffe7a3; }
+  .bg-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: 1.2rem; align-items: start; }
+  .bg-board { display: flex; justify-content: center; }
+  .bg-side { font-size: 0.9rem; }
+  .bg-side h3 { margin: 0.6rem 0 0.35rem; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: #ffe7a3; }
+  .bg-side h3:first-child { margin-top: 0; }
+  .bg-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
+  .bg-legend li { display: flex; align-items: center; gap: 0.5rem; }
+  .bg-legend i { opacity: 0.65; font-size: 0.8rem; }
+  @media (max-width: 760px) { .bg-wrap { grid-template-columns: 1fr; } }
+
+  /* Chess */
+  .ch-board { display: grid; grid-template-columns: repeat(8, 1fr); width: min(100%, 520px); aspect-ratio: 1; border: 6px solid #5a3a1e; border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.45); }
+  .ch-sq { position: relative; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; font: inherit; }
+  .ch-sq.lt { background: #efe0bd; } .ch-sq.dk { background: #a77d52; }
+  .ch-sq.sel { box-shadow: inset 0 0 0 4px #ffcf3a; }
+  .ch-sq.last { background-image: linear-gradient(rgba(255,214,80,0.35), rgba(255,214,80,0.35)); }
+  .ch-sq.check { background-image: radial-gradient(circle, rgba(255,60,60,0.75), transparent 70%); }
+  .ch-p { font-size: clamp(1.4rem, 5.6vw, 2.6rem); line-height: 1; pointer-events: none; }
+  .ch-p.w { color: #f6c945; text-shadow: 0 0 1px #2a1d08, 0 1px 0 #2a1d08, 1px 0 0 #2a1d08, -1px 0 0 #2a1d08, 0 -1px 0 #2a1d08; }
+  .ch-p.b { color: #7b4fd6; text-shadow: 0 0 1px #12082a, 0 1px 0 #12082a, 1px 0 0 #12082a, -1px 0 0 #12082a, 0 -1px 0 #12082a; }
+  .ch-sq i.dot { position: absolute; width: 26%; height: 26%; border-radius: 50%; background: rgba(40,30,10,0.35); }
+  .ch-sq i.cap { position: absolute; inset: 6%; border-radius: 50%; border: 4px solid rgba(40,30,10,0.4); }
+  .bg-legend .ch-p { font-size: 1.5rem; }
+
+  /* Checkers */
+  .ck-board { display: grid; grid-template-columns: repeat(8, 1fr); width: min(100%, 500px); aspect-ratio: 1; border: 6px solid #3a1a24; box-shadow: 0 10px 30px rgba(0,0,0,0.45); }
+  .ck-sq { position: relative; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; }
+  .ck-sq.lt { background: #e9d6c0; cursor: default; } .ck-sq.dk { background: #5a2a34; }
+  .ck-sq.sel { box-shadow: inset 0 0 0 4px #ffcf3a; } .ck-sq.last { background: #7a3a44; }
+  .ck-p { width: 76%; height: 76%; border-radius: 50%; box-shadow: inset 0 -5px 0 rgba(0,0,0,0.3), 0 3px 6px rgba(0,0,0,0.4); position: relative; }
+  .ck-p.r { background: radial-gradient(circle at 35% 30%, #ff9aa8, #e0304a 60%); }
+  .ck-p.s { background: radial-gradient(circle at 35% 30%, #9ac4ff, #2f5fd6 60%); }
+  .ck-p.king::after { content: '♛'; position: absolute; inset: 0; display: grid; place-items: center; color: #ffe7a3; font-size: 1.1rem; text-shadow: 0 1px 2px #000; }
+  .ck-sq i.dot { position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(255,231,163,0.55); }
+
+  /* Gem Drop */
+  .c4-board { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; width: min(100%, 520px); padding: 10px; background: #1d3f8a; border-radius: 14px; box-shadow: inset 0 -6px 0 #12296a, 0 10px 30px rgba(0,0,0,0.45); }
+  .c4-col { display: grid; grid-template-rows: repeat(6, 1fr); gap: 6px; background: none; border: 0; padding: 0; cursor: pointer; border-radius: 8px; }
+  .c4-col:hover { background: rgba(255,255,255,0.08); }
+  .c4-cell { aspect-ratio: 1; border-radius: 50%; background: #0b1a3a; box-shadow: inset 0 3px 4px rgba(0,0,0,0.5); display: grid; place-items: center; }
+  .c4-gem { width: 86%; height: 86%; clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); }
+  .c4-gem.r { background: linear-gradient(160deg, #ffb0bd, #e0304a 55%, #8a1a2a); }
+  .c4-gem.s { background: linear-gradient(160deg, #b8d4ff, #2f6fe0 55%, #16337a); }
+  .c4-gem.new { animation: c4-drop 0.35s ease-in; }
+  .c4-gem.won { filter: drop-shadow(0 0 6px #fff) brightness(1.3); }
+  @keyframes c4-drop { from { transform: translateY(-260%); } }
+
+  /* Shine */
+  .rv-board { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; width: min(100%, 500px); aspect-ratio: 1; padding: 6px; background: #0f3a28; border-radius: 6px; box-shadow: 0 10px 30px rgba(0,0,0,0.45); }
+  .rv-sq { border: 0; background: #1f6a4a; display: grid; place-items: center; cursor: pointer; padding: 0; }
+  .rv-gem { width: 80%; height: 80%; border-radius: 50%; box-shadow: inset 0 -4px 0 rgba(0,0,0,0.3); }
+  .rv-gem.g { background: radial-gradient(circle at 35% 30%, #fff2b8, #f2b82a 60%); }
+  .rv-gem.v { background: radial-gradient(circle at 35% 30%, #d8c4ff, #7a4fd6 60%); }
+  .rv-gem.new { outline: 3px solid #fff; outline-offset: 1px; }
+  .rv-gem.flip { animation: rv-flip 0.4s; }
+  @keyframes rv-flip { 50% { transform: scaleX(0.1); } }
+  .rv-sq b.dot { width: 22%; height: 22%; border-radius: 50%; background: rgba(255,231,163,0.45); }
+
+  /* Shard Holes */
+  .mc-board { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: stretch; width: min(100%, 640px); padding: 14px; background: linear-gradient(180deg, #8a4a2e, #6a3420); border-radius: 60px; box-shadow: inset 0 -6px 0 #4a2414, 0 10px 30px rgba(0,0,0,0.45); }
+  .mc-store { width: 70px; border-radius: 35px; background: #3a1a0e; box-shadow: inset 0 4px 8px rgba(0,0,0,0.6); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0.4rem; }
+  .mc-store span { font-size: 0.62rem; opacity: 0.75; } .mc-store b { font-size: 1.6rem; color: #ffd0e4; }
+  .mc-rows { display: grid; gap: 10px; }
+  .mc-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .mc-hole { aspect-ratio: 1; border-radius: 50%; border: 0; background: #3a1a0e; box-shadow: inset 0 4px 8px rgba(0,0,0,0.6); display: grid; place-items: center; position: relative; color: #fff; cursor: default; padding: 0; }
+  .mc-hole.mine:not(:disabled) { cursor: pointer; box-shadow: inset 0 4px 8px rgba(0,0,0,0.6), 0 0 0 2px #ffe7a3; }
+  .mc-hole.last { box-shadow: inset 0 4px 8px rgba(0,0,0,0.6), 0 0 0 2px #ff8fc7; }
+  .mc-shards { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; width: 70%; }
+  .mc-shards i { width: 6px; height: 6px; transform: rotate(45deg); background: #ff8fc7; }
+  .mc-hole b { position: absolute; bottom: -2px; right: 2px; font-size: 0.72rem; color: #ffe7a3; }
+
+  /* Fleet Hunt */
+  .fl-wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; width: 100%; }
+  .fl-wrap h4 { margin: 0 0 0.3rem; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #9fe8ff; }
+  .fl-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; padding: 4px; background: #061428; border: 1px solid #1d4a7a; border-radius: 6px; }
+  .fl-sq { aspect-ratio: 1; border: 0; padding: 0; background: #0d2a4a; border-radius: 2px; position: relative; }
+  .fl-grid.enemy .fl-sq:not(:disabled) { cursor: crosshair; } .fl-grid.enemy .fl-sq:not(:disabled):hover { background: #1d4a7a; }
+  .fl-sq.ship { background: #8a9ab0; }
+  .fl-sq.miss::after { content: ''; position: absolute; inset: 38%; border-radius: 50%; background: #5a6a80; }
+  .fl-sq.hit { background: #f2b82a; } .fl-sq.sunk { background: #d9534f; }
+  .fl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
+  .fl-list li.down { text-decoration: line-through; opacity: 0.5; } .fl-list i { opacity: 0.6; }
+  @media (max-width: 760px) { .fl-wrap { grid-template-columns: 1fr; } }
+
+  /* Colony Charter */
+  .co-wrap { width: min(100%, 620px); }
+  .co-map { width: 100%; height: auto; display: block; border-radius: 14px; }
+  .co-pick { cursor: pointer; }
+  .co-pick:hover { opacity: 1 !important; filter: brightness(1.3); }
+  .co-players { display: grid; gap: 0.35rem; }
+  .co-pl { border: 1px solid rgba(242,205,106,0.25); border-left: 5px solid var(--pc); border-radius: 8px; padding: 0.35rem 0.6rem; display: grid; }
+  .co-pl.turn { background: rgba(242,205,106,0.12); border-color: #f2cd6a; border-left-color: var(--pc); }
+  .co-pl span { font-weight: 700; color: #ffe7a3; } .co-pl i { font-size: 0.75rem; opacity: 0.7; font-style: normal; }
+  .co-hand { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.3rem; }
+  .co-hand li { text-align: center; font-size: 0.68rem; border-radius: 6px; padding: 0.3rem 0.1rem; background: color-mix(in srgb, var(--rc) 30%, #142a1c); border: 1px solid var(--rc); }
+  .co-hand b { display: block; font-size: 1.15rem; color: #fff; }
+  .co-turn { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.7rem; flex-wrap: wrap; }
+  .co-die { width: 2rem; height: 2rem; display: grid; place-items: center; background: #fff8e6; color: #2a1d08; border-radius: 6px; font-weight: 800; }
+  .co-builds { display: grid; gap: 0.35rem; }
+  .co-builds .bg-btn { display: grid; text-align: left; }
+  .co-builds .bg-btn span { font-size: 0.72rem; opacity: 0.75; }
+  .co-trade { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+  .co-trade select { font: inherit; color: #ffe7a3; background: rgba(40,28,16,0.92); border: 1px solid #c9a24a; border-radius: 6px; padding: 0.2rem; }
+  .co-log { margin: 0; padding-left: 1.1rem; font-size: 0.8rem; display: grid; gap: 0.2rem; }
+  .co-log li:first-child { color: #ffe7a3; }
+  .co-rules { margin-top: 0.7rem; font-size: 0.82rem; } .co-rules summary { cursor: pointer; color: #ffe7a3; }
+  .co-corrupt { animation: co-pulse 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes co-pulse { 50% { transform: scale(1.12); } }
 
   @media (max-width: 800px) {
     .st-row { grid-template-columns: 1fr auto; } .st-spark, .st-own { grid-column: 1 / -1; }

@@ -76,6 +76,14 @@ export const ACHIEVEMENTS: Ach[] = [
   { id: 'rr-win', game: 'Rogue Run', name: 'Signal Sent', text: 'Build the communicator and call for help.' },
   { id: 'rr-lose', game: 'Rogue Run', name: 'Taken In', text: 'Get caught by the Maroon Outpost.' },
   { id: 'rr-storm', game: 'Rogue Run', name: 'Bad Company', text: 'Join up with the S.T.O.R.M. recruiter.' },
+  { id: 'bg-first', game: 'Board Games', name: 'Good Game', text: 'Win any board game against the computer.' },
+  { id: 'bg-chess-hard', game: 'Board Games', name: 'Checkmate, S.T.O.R.M.', text: 'Beat the Hard computer at Court Chess.' },
+  { id: 'bg-checkers-hard', game: 'Board Games', name: 'Clean Sweep', text: 'Beat the Hard computer at Shard Checkers.' },
+  { id: 'bg-four-hard', game: 'Board Games', name: 'Four Rubies', text: 'Beat the Hard computer at Gem Drop.' },
+  { id: 'bg-reversi-hard', game: 'Board Games', name: 'All That Shines', text: 'Beat the Hard computer at Shine.' },
+  { id: 'bg-mancala-hard', game: 'Board Games', name: 'Full Kindergarten', text: 'Beat the Hard computer at Shard Holes.' },
+  { id: 'bg-fleet-hard', game: 'Board Games', name: 'Admiral', text: 'Beat the Hard computer at Fleet Hunt.' },
+  { id: 'bg-colony-hard', game: 'Board Games', name: 'Charter Approved', text: 'Beat the Hard Overseers at Colony Charter.' },
 ];
 let toastEl: HTMLElement | null = null;
 const listeners: Array<() => void> = [];
