@@ -84,6 +84,8 @@ export const ACHIEVEMENTS: Ach[] = [
   { id: 'bg-mancala-hard', game: 'Board Games', name: 'Full Kindergarten', text: 'Beat the Hard computer at Shard Holes.' },
   { id: 'bg-fleet-hard', game: 'Board Games', name: 'Admiral', text: 'Beat the Hard computer at Fleet Hunt.' },
   { id: 'bg-colony-hard', game: 'Board Games', name: 'Charter Approved', text: 'Beat the Hard Overseers at Colony Charter.' },
+  { id: 'bg-holdings-hard', game: 'Board Games', name: 'Hostile Takeover', text: 'Beat the Hard Overseers at Court Holdings.' },
+  { id: 'bg-facet-hard', game: 'Board Games', name: 'Empty Hands', text: 'Win a game of Last Facet against Hard opponents.' },
 ];
 let toastEl: HTMLElement | null = null;
 const listeners: Array<() => void> = [];

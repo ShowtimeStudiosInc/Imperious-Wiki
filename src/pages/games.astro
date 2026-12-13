@@ -145,6 +145,18 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
           <span class="gx-tag">Claim sectors and build to 8 points.</span>
           <span class="gx-last" data-last="colony" hidden>Last played</span>
         </button>
+        <button type="button" class="gx-app" data-tab="holdings" style="--c1:#f2cd6a;--c2:#6a4a1a">
+          <span class="gx-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="4" fill="#e9dcb8" stroke="#0b0d2a" stroke-width="2"/><rect x="17" y="17" width="30" height="30" fill="#2f5a3a"/><g><rect x="17" y="6" width="10" height="5" fill="#e0404a"/><rect x="37" y="6" width="10" height="5" fill="#f2d23a"/><rect x="53" y="17" width="5" height="10" fill="#4fbf5a"/><rect x="53" y="37" width="5" height="10" fill="#3a5fd0"/><rect x="17" y="53" width="10" height="5" fill="#9a5b3a"/><rect x="37" y="53" width="10" height="5" fill="#8fd8f0"/><rect x="6" y="37" width="5" height="10" fill="#f08fbf"/><rect x="6" y="17" width="5" height="10" fill="#f0883a"/></g><path d="M25 38 v-7 l7 -6 7 6 v7z" fill="#f2cd6a" stroke="#0b0d2a" stroke-width="1.5"/><rect x="30" y="33" width="4" height="5" fill="#0b0d2a"/></svg></span>
+          <span class="gx-name">Court Holdings</span>
+          <span class="gx-tag">Buy worlds, build, and drive the rest broke.</span>
+          <span class="gx-last" data-last="holdings" hidden>Last played</span>
+        </button>
+        <button type="button" class="gx-app" data-tab="facet" style="--c1:#ff7a8a;--c2:#3a1a4a">
+          <span class="gx-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#0b0d2a" stroke-width="2"><rect x="8" y="14" width="22" height="34" rx="4" fill="#3f7fe0" transform="rotate(-18 19 31)"/><rect x="21" y="10" width="22" height="34" rx="4" fill="#4fb85f"/><rect x="34" y="14" width="22" height="34" rx="4" fill="#e0444c" transform="rotate(18 45 31)"/></g><path d="M45 23 l6 8 -6 8 -6 -8z" fill="#fff8e6" transform="rotate(18 45 31)"/><text x="45" y="35" font-size="9" font-weight="800" text-anchor="middle" fill="#e0444c" transform="rotate(18 45 31)">+2</text></svg></span>
+          <span class="gx-name">Last Facet</span>
+          <span class="gx-tag">Match colors and empty your hand first.</span>
+          <span class="gx-last" data-last="facet" hidden>Last played</span>
+        </button>
       </div>
     </section>
 
@@ -156,6 +168,8 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
     <section class="gx-pane bg-table" data-pane="mancala" hidden><div data-board="mancala"></div></section>
     <section class="gx-pane bg-table" data-pane="fleet" hidden><div data-board="fleet"></div></section>
     <section class="gx-pane bg-table" data-pane="colony" hidden><div data-board="colony"></div></section>
+    <section class="gx-pane bg-table" data-pane="holdings" hidden><div data-board="holdings"></div></section>
+    <section class="gx-pane bg-table" data-pane="facet" hidden><div data-board="facet"></div></section>
 
     <!-- SIMULATOR -->
     <section class="gx-pane" data-pane="sim" hidden>
@@ -332,6 +346,8 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
   import { initMancala } from '../scripts/games/board/mancala';
   import { initFleet } from '../scripts/games/board/fleet';
   import { initColony } from '../scripts/games/board/colony';
+  import { initHoldings } from '../scripts/games/board/holdings';
+  import { initFacet } from '../scripts/games/board/facet';
 
   const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
   const gemImg = (slug: string) => `${BASE}/images/gemstones/${slug}.svg`;
@@ -561,7 +577,7 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
   initBubble(visible('bubble'));
   initStocks(data.stockRows ?? [], data.updated ?? '');
   initRogue();
-  const boardInit: Record<string, (r: HTMLElement) => void> = { chess: initChess, checkers: initCheckers, four: initFour, reversi: initReversi, mancala: initMancala, fleet: initFleet, colony: initColony };
+  const boardInit: Record<string, (r: HTMLElement) => void> = { chess: initChess, checkers: initCheckers, four: initFour, reversi: initReversi, mancala: initMancala, fleet: initFleet, colony: initColony, holdings: initHoldings, facet: initFacet };
   for (const [k, f] of Object.entries(boardInit)) { const el = document.querySelector<HTMLElement>(`[data-board="${k}"]`); if (el) f(el); }
   function renderAch() {
     const got = unlocked();
@@ -1028,6 +1044,72 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
   .co-rules { margin-top: 0.7rem; font-size: 0.82rem; } .co-rules summary { cursor: pointer; color: #ffe7a3; }
   .co-corrupt { animation: co-pulse 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
   @keyframes co-pulse { 50% { transform: scale(1.12); } }
+
+  /* Court Holdings */
+  .ho-board { width: min(100%, 680px); aspect-ratio: 1; display: grid; grid-template-columns: 1.45fr repeat(9, 1fr) 1.45fr; grid-template-rows: 1.45fr repeat(9, 1fr) 1.45fr; gap: 2px; background: #3a2a18; padding: 3px; border-radius: 10px; font-size: clamp(5.5px, 1.45vw, 9.5px); }
+  .ho-sq { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 1px; padding: 1px; overflow: hidden; background: #efe4c6; color: #2a1d08; border: 0; border-radius: 2px; font: inherit; line-height: 1.05; cursor: pointer; text-align: center; box-shadow: inset 0 0 0 2px var(--own, transparent); }
+  .ho-sq.owned { box-shadow: inset 0 0 0 2px var(--own); }
+  .ho-sq.sel { outline: 2px solid #fff; outline-offset: -1px; z-index: 2; }
+  .ho-sq.mort { background: #b9ad92; }
+  .ho-sq.ho-c { background: #e2d2a6; justify-content: center; }
+  .ho-sq b { font-weight: 700; word-break: break-word; }
+  .ho-sq i { font-style: normal; opacity: 0.7; }
+  .ho-strip { display: block; width: 100%; height: 22%; min-height: 4px; background: var(--gc); border-radius: 1px; flex: none; }
+  .ho-ic { font-size: 1.5em; line-height: 1; color: #7a4f2a; }
+  .ho-k-tobubble .ho-ic, .ho-k-bubble .ho-ic { color: #3a7ad0; }
+  .ho-bld { display: flex; gap: 1px; }
+  .ho-bld u { width: 0.65em; height: 0.65em; background: #3fae5a; border: 1px solid #0b0d2a; text-decoration: none; }
+  .ho-bld u.cit { width: 1.3em; background: #e0404a; }
+  .ho-toks { position: absolute; bottom: 1px; left: 0; right: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 1px; }
+  .ho-toks em { width: 1.45em; height: 1.45em; border-radius: 50%; background: var(--pc); color: #1a1208; font-style: normal; font-weight: 800; display: grid; place-items: center; border: 1px solid #0b0d2a; font-size: 1.05em; }
+  .ho-toks em.now { box-shadow: 0 0 0 2px #fff; }
+  .ho-center { grid-row: 2 / 11; grid-column: 2 / 11; background: radial-gradient(ellipse at 50% 40%, #2f5a3a, #183222); border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6em; padding: 0.8em; overflow: hidden; font-size: 1.15em; }
+  .ho-title { font-family: var(--display, inherit); font-size: 2.4em; font-weight: 800; color: #f2cd6a; letter-spacing: 0.05em; text-shadow: 0 2px 0 #0b0d2a; transform: rotate(-8deg); }
+  .ho-dice { display: flex; gap: 0.5em; } .ho-dice .co-die { width: 2.8em; height: 2.8em; font-size: 1.3em; }
+  .ho-card { background: #fff8e6; color: #2a1d08; border-radius: 6px; padding: 0.5em 0.7em; max-width: 90%; font-weight: 600; text-align: center; box-shadow: 0 3px 0 #0b0d2a; }
+  .ho-log { margin: 0; padding-left: 1.2em; color: #ffe7a3; max-width: 92%; display: grid; gap: 0.15em; }
+  .ho-log li:not(:first-child) { opacity: 0.65; }
+  .ho-actbox { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+  .ho-note { margin: 0.3rem 0 0; font-size: 0.82rem; } .ho-note.warn { color: #ff9a8a; font-weight: 600; }
+  .ho-info { border: 1px solid rgba(242,205,106,0.3); border-top: 6px solid var(--gc); border-radius: 8px; padding: 0.5rem 0.6rem; display: grid; gap: 0.25rem; }
+  .ho-info b { color: #ffe7a3; } .ho-info i { font-style: normal; font-size: 0.78rem; opacity: 0.8; } .ho-info p { margin: 0; font-size: 0.82rem; }
+  .ho-rent { width: 100%; font-size: 0.78rem; border-collapse: collapse; } .ho-rent td { padding: 0.05rem 0.2rem; border-bottom: 1px solid rgba(242,205,106,0.12); } .ho-rent td:last-child { text-align: right; }
+  .ho-acts { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.2rem; } .ho-acts .bg-btn { font-size: 0.8rem; padding: 0.25rem 0.5rem; }
+  .ho-offer { width: 5.5rem; font: inherit; color: #ffe7a3; background: rgba(40,28,16,0.92); border: 1px solid #c9a24a; border-radius: 6px; padding: 0.2rem 0.4rem; }
+  .ho-mine { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .ho-chip { font: inherit; font-size: 0.72rem; color: #ffe7a3; background: rgba(40,28,16,0.9); border: 1px solid var(--gc); border-left: 5px solid var(--gc); border-radius: 5px; padding: 0.1rem 0.4rem; cursor: pointer; } .ho-chip.mort { opacity: 0.5; }
+
+  /* Last Facet */
+  .fa-table { width: min(100%, 680px); display: grid; gap: 0.9rem; }
+  .fa-opps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .fa-opp { border: 1px solid rgba(242,205,106,0.25); border-top: 4px solid var(--pc); border-radius: 10px; padding: 0.4rem 0.5rem; display: grid; gap: 0.3rem; justify-items: start; background: rgba(10,20,14,0.4); }
+  .fa-opp.turn { border-color: #f2cd6a; border-top-color: var(--pc); background: rgba(242,205,106,0.12); }
+  .fa-name { font-weight: 700; color: #ffe7a3; } .fa-name small { font-weight: 400; opacity: 0.7; }
+  .fa-backs { display: flex; padding-left: 0.5rem; min-height: 1.9rem; }
+  .fa-back { width: 1.3rem; height: 1.9rem; margin-left: -0.6rem; border-radius: 3px; border: 1px solid #c9a24a; background: #2a1840 radial-gradient(circle, #f2cd6a 0 18%, transparent 20%); box-shadow: 1px 0 0 #0b0d2a; }
+  .fa-call { font-size: 0.75rem; font-weight: 800; color: #1a1208; background: #f2cd6a; border-radius: 999px; padding: 0.05rem 0.5rem; }
+  .fa-catch { font-size: 0.75rem; padding: 0.2rem 0.5rem; background: #b8322a; color: #fff; border-color: #ff9a8a; animation: co-pulse 1.2s ease-in-out infinite; }
+  .fa-mid { display: flex; align-items: center; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+  .fa-deck { width: 4.6rem; height: 6.6rem; border-radius: 9px; border: 2px solid #c9a24a; background: #2a1840 radial-gradient(circle, #f2cd6a 0 14%, transparent 16%); box-shadow: 3px 3px 0 #120a1e, 6px 6px 0 #0b0d2a; cursor: pointer; display: grid; align-items: end; justify-items: center; color: #ffe7a3; font: inherit; font-size: 0.72rem; padding-bottom: 0.3rem; }
+  .fa-deck.can { box-shadow: 3px 3px 0 #120a1e, 6px 6px 0 #0b0d2a, 0 0 0 3px #f2cd6a; }
+  .fa-now { display: grid; justify-items: center; gap: 0.2rem; font-weight: 700; color: #ffe7a3; }
+  .fa-swatch { width: 2.1rem; height: 2.1rem; margin: 0.35rem 0 0.4rem; transform: rotate(45deg); background: var(--cc); border: 2px solid #fff8e6; border-radius: 4px; }
+  .fa-dir { font-size: 1.4rem; line-height: 1; }
+  .fa-card { position: relative; flex: none; width: 4.6rem; height: 6.6rem; border-radius: 9px; border: 3px solid #fff8e6; background: var(--cc); color: #fff; font: inherit; font-weight: 800; cursor: default; box-shadow: 0 3px 0 #0b0d2a; padding: 0; transition: transform 0.12s; }
+  .fa-card b { position: absolute; inset: 22% 14%; display: grid; place-items: center; font-size: 1.6rem; color: var(--cc); background: #fff8e6; clip-path: polygon(50% 0, 100% 30%, 100% 70%, 50% 100%, 0 70%, 0 30%); }
+  .fa-card i { position: absolute; top: 0.2rem; left: 0.35rem; font-style: normal; font-size: 0.85rem; }
+  .fa-card i.br { top: auto; left: auto; bottom: 0.2rem; right: 0.35rem; transform: rotate(180deg); }
+  .fa-card.wild { background: #1b1830; } .fa-card.wild b { background: conic-gradient(#e0444c 0 25%, #3f7fe0 0 50%, #4fb85f 0 75%, #e8b828 0); color: #fff; text-shadow: 0 1px 2px #000; }
+  .fa-card.fa-top { transform: rotate(4deg); }
+  .fa-hand { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; padding: 0.5rem; border-radius: 12px; min-height: 7.5rem; }
+  .fa-hand.turn { background: rgba(242,205,106,0.1); }
+  .fa-hand .fa-card.can { cursor: pointer; transform: translateY(-6px); box-shadow: 0 3px 0 #0b0d2a, 0 0 0 3px #f2cd6a; }
+  .fa-hand .fa-card.can:hover { transform: translateY(-11px); }
+  .fa-hand .fa-card.dim { opacity: 0.55; }
+  .fa-ctrl { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem; min-height: 2.2rem; }
+  .fa-pick { font: inherit; font-weight: 700; color: #fff; background: var(--cc); border: 2px solid #fff8e6; border-radius: 8px; padding: 0.35rem 0.8rem; cursor: pointer; text-shadow: 0 1px 1px #000; }
+  .fa-lf { background: #f2cd6a; color: #1a1208; font-weight: 800; }
+  @media (max-width: 560px) { .fa-card, .fa-deck { width: 3.4rem; height: 4.9rem; } .fa-card b { font-size: 1.15rem; } .fa-card i { font-size: 0.7rem; } .fa-opps { gap: 0.3rem; } .fa-back { width: 1rem; height: 1.5rem; margin-left: -0.55rem; } }
 
   @media (max-width: 800px) {
     .st-row { grid-template-columns: 1fr auto; } .st-spark, .st-own { grid-column: 1 / -1; }
