@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-12'
+updated: '2026-12-13'
 unrest: 40
 issue:
   text: The Outer Colonies Are Dark
@@ -76,11 +76,11 @@ ruling:
       workers: -1
       soldiers: -3.9
       aristocrats: 1.1
-      servants: 5.6
+      servants: 5.5
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 58
-    previous: 59
+    previous: 58
     votes: 29407
     groups:
       workers: -3.1
@@ -136,7 +136,7 @@ regents:
       aristocrats: -2.9
       servants: -4.5
   - slug: reina
-    score: 61
+    score: 60
     previous: 59
     votes: 11090
     groups:
@@ -150,7 +150,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.7
-      soldiers: 6
+      soldiers: 5.9
       aristocrats: 2.1
       servants: -2.9
   - slug: law
@@ -384,6 +384,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-13'
+    who: reina
+    change: -1
+    kind: small
+    text: A petitioner says Reina heard her whole case from her Couch without looking up once. The story is getting around.
   - date: '2026-12-12'
     who: saturn-light
     change: -1
