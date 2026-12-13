@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "nightshade-rest",
    "nightshade-eyes-creepy",
    "reina-sweetie",
    "reina-couch",
@@ -20,8 +21,7 @@
    "nightshade-bug",
    "alpha-sighting",
    "gift-ignored",
-   "kandy-coffee",
-   "warp-delay"
+   "kandy-coffee"
   ],
   "big": [
    "ruling-trade-deal",
@@ -36,28 +36,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796557407652,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 70,
-    "theta-gold": 55,
-    "saturn-light": 80,
-    "nightshade-violet": 58,
-    "maroon-red": 64,
-    "bi-colored-kandy": 72,
-    "antton": 61,
-    "florentino": 76,
-    "tethys": 62,
-    "reina": 63,
-    "magda": 71,
-    "law": 65,
-    "ordr": 63,
-    "cece": 55,
-    "cotton": 52,
-    "dante": 45
-   }
-  },
   {
    "t": 1796564606344,
    "scores": {
@@ -1773,22 +1751,34 @@
     "cotton": 56,
     "dante": 46
    }
+  },
+  {
+   "t": 1797172570091,
+   "scores": {
+    "alpha-black": 43,
+    "epsilon-blue": 67,
+    "theta-gold": 52,
+    "saturn-light": 85,
+    "nightshade-violet": 64,
+    "maroon-red": 67,
+    "bi-colored-kandy": 79,
+    "antton": 64,
+    "florentino": 75,
+    "tethys": 63,
+    "reina": 62,
+    "magda": 71,
+    "law": 69,
+    "ordr": 62,
+    "cece": 63,
+    "cotton": 56,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1797165375818,
  "lastBig": 1797165375818,
  "nextMediumGap": 253603881,
- "post": {
-  "run": "49110276905",
-  "embeds": [
-   {
-    "title": "Weekly Approval Report",
-    "url": "https://showtimestudiosinc.github.io/Imperious-Wiki/approval-rating/",
-    "color": 16732067,
-    "description": "A trade deal between the Ruling Diamonds went through this week. Gems expect more supplies to reach the colonies.\n\n**Decrees**\n◈ Saturn's reform from last week is starting to show results. Gems in their court have noticed the difference. (Saturn +4)\n◈ Decree, Lie Low: Tethys kept out of the public eye this week. (Tethys +0)\n◈ Decree, Public Appearance: Cece made a public appearance on Homeworld. Cece is making appearances at various court Kandy colonies to go ease their worries about storm supplies! (Cece +4)\n◈ Decree, Send Aid: Kandy sent supplies and crews to struggling colonies. Hope this helps with the outer colony problem (Kandy +1)\n◈ Decree, Public Appearance: Nightshade made a public appearance on Homeworld. Nightshade takes a walk in broad daylight (Nightshade +2)\n◈ Decree, Reform: Cotton announced a reform in their court. Most gems are waiting to see if it does anything. Data now runs smoother on newer model holopads (Cotton +1)\n◈ Decree, Crackdown: Maroon ordered a crackdown in their territory. (Maroon +2)\n◈ Decree, Crackdown: Saturn ordered a crackdown in their territory. (Saturn +2)\n◈ Decree, Festival: Ordr threw a festival for their court. Celebrating the recent surplus in resources! (Ordr +3)\n◈ Decree, Reform: Law announced a reform in their court. Most gems are waiting to see if it does anything. Law introduces new laws introducing more rights for metals and non gems (Law +1)\n◈ Decree, Public Appearance: Reina made a public appearance on Homeworld. (Reina +2)\n◈ Decree, Send Aid: Antton sent supplies and crews to struggling colonies. (Antton +1)\n◈ Decree, Send Aid: Alpha sent supplies and crews to struggling colonies. Alpha Black secretly sends aid to the Outer Colonies while she goes on break. (Alpha +1)\n◈ Decree, Public Appearance: Theta made a public appearance on Homeworld, and it didn't go the way their court hoped. He is visiting the colonies affected by the surplus and listening to their other requests! (Theta -3)\n◈ Decree, Lie Low: Dante kept out of the public eye this week. (Dante +0)\n◈ Decree, Crackdown: Epsilon ordered a crackdown in their territory. Epsilon sees a case that a band of 5 gems have been discovered fusing unpermitted. They go to trial and are judged by Epsilon herself. She finds them guilty, sentencing them to a few weeks bubbled. (Epsilon +4)\n\n**Crises**\n◈ Kandy answered the crisis in the outer colonies. Their crews are rebuilding the relays. (Kandy +4)\n◈ The Outer Colonies Are Dark: Every court has answered. The outer colonies are coming back online. (Epsilon +0)\n\n**Top issue in this week's poll:** Order in the courts\n\n**Deity Diamonds**\n1. Epsilon: 67 (▼ 3)\n2. Theta: 52 (▼ 3)\n3. Alpha: 43 (▼ 4)\n\n**Ruling Diamonds**\n1. Saturn: 85 (▲ 5)\n2. Kandy: 79 (▲ 7)\n3. Maroon: 67 (▲ 3)\n4. Nightshade: 63 (▲ 5)\n\n**Grand Regents**\n1. Florentino: 75 (▼ 1)\n2. Magda: 71 (–)\n3. Law: 69 (▲ 4)\n4. Antton: 64 (▲ 3)\n5. Tethys: 63 (▲ 1)\n6. Cece: 63 (▲ 8)\n7. Reina: 62 (▼ 1)\n8. Ordr: 62 (▼ 1)\n9. Cotton: 56 (▲ 4)\n10. Dante: 46 (▲ 1)\n\nUnrest: **39/100** (Uneasy)"
-   }
-  ]
- },
+ "post": null,
  "appliedNews": [
   "regent-summit-and-reconnection",
   "tv:crystal-hour/2026-11-24-it-was-half-a-joke",
@@ -1812,7 +1802,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797165375818,
+ "lastRun": 1797172570091,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -1938,7 +1928,8 @@
    "song": 1796717572605,
    "nightshade-bug": 1797031079787,
    "poll-race": 1797067113066,
-   "statue-polished": 1797075805937
+   "statue-polished": 1797075805937,
+   "nightshade-rest": 1797172570091
   },
   "antton": {
    "crowd-fight-handled": 1796130110886,

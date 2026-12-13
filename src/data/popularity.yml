@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-13'
-unrest: 39
+unrest: 38
 issue:
   text: Order in the courts
   group: aristocrats
@@ -29,17 +29,17 @@ deity:
     previous: 47
     votes: 50247
     groups:
-      workers: 7.2
+      workers: 7.1
       soldiers: -4.5
-      aristocrats: -7.5
+      aristocrats: -7.4
       servants: 0.5
   - slug: epsilon-blue
     score: 67
-    previous: 70
+    previous: 69
     votes: 54509
     groups:
       workers: -4.3
-      soldiers: 5.7
+      soldiers: 5.6
       aristocrats: -0.3
       servants: 0.7
   - slug: theta-gold
@@ -63,7 +63,7 @@ ruling:
       servants: 3.6
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 63
+    score: 64
     previous: 58
     votes: 29068
     groups:
@@ -87,9 +87,9 @@ ruling:
     previous: 72
     votes: 30664
     groups:
-      workers: 6.8
+      workers: 6.7
       soldiers: -1.2
-      aristocrats: -7.2
+      aristocrats: -7.1
       servants: -3.2
 regents:
   - slug: antton
@@ -100,7 +100,7 @@ regents:
       workers: 4.2
       soldiers: 1.2
       aristocrats: -2.8
-      servants: -5.8
+      servants: -5.7
   - slug: florentino
     score: 75
     previous: 76
@@ -134,7 +134,7 @@ regents:
     votes: 9538
     groups:
       workers: -4.7
-      soldiers: 5.6
+      soldiers: 5.5
       aristocrats: 2.1
       servants: -2.9
   - slug: law
@@ -142,7 +142,7 @@ regents:
     previous: 65
     votes: 6022
     groups:
-      workers: 6.2
+      workers: 6.1
       soldiers: -2.7
       aristocrats: -3.7
       servants: -3.6
@@ -153,7 +153,7 @@ regents:
     groups:
       workers: 4.5
       soldiers: -0.5
-      aristocrats: -6.5
+      aristocrats: -6.4
       servants: -0.5
   - slug: cece
     score: 63
@@ -430,128 +430,133 @@ earlier_news:
         text: 'Decree: Crackdown'
 log:
   - date: '2026-12-13'
+    who: nightshade-violet
+    change: +1
+    kind: small
+    text: Gems in Court Nightshade say they've been resting better since the court set new rest hours.
+  - date: '2026-12-13'
     who: saturn-light
-    change: +4
+    change: 4
     kind: big
     text: A trade deal between the Ruling Diamonds went through this week. Gems expect more supplies to reach the colonies.
   - date: '2026-12-13'
     who: florentino
-    change: +1
+    change: 1
     kind: ripple
     text: Saturn's news reached Florentino's side of the court too.
   - date: '2026-12-13'
     who: nightshade-violet
-    change: +4
+    change: 4
     kind: big
     text: 'Also part of this week''s headline: A trade deal between the Ruling Diamonds went through this week. Gems expect more supplies to reach the colonies.'
   - date: '2026-12-13'
     who: reina
-    change: +1
+    change: 1
     kind: ripple
     text: Nightshade's news reached Reina's side of the court too.
   - date: '2026-12-13'
     who: antton
-    change: +1
+    change: 1
     kind: ripple
     text: Nightshade's news reached Antton's side of the court too.
   - date: '2026-12-13'
     who: maroon-red
-    change: +4
+    change: 4
     kind: big
     text: 'Also part of this week''s headline: A trade deal between the Ruling Diamonds went through this week. Gems expect more supplies to reach the colonies.'
   - date: '2026-12-13'
     who: magda
-    change: +1
+    change: 1
     kind: ripple
     text: Maroon's news reached Magda's side of the court too.
   - date: '2026-12-13'
     who: bi-colored-kandy
-    change: +4
+    change: 4
     kind: big
     text: 'Also part of this week''s headline: A trade deal between the Ruling Diamonds went through this week. Gems expect more supplies to reach the colonies.'
   - date: '2026-12-13'
     who: cece
-    change: +1
+    change: 1
     kind: ripple
     text: Kandy's news reached Cece's side of the court too.
   - date: '2026-12-13'
     who: cotton
-    change: +1
+    change: 1
     kind: ripple
     text: Kandy's news reached Cotton's side of the court too.
   - date: '2026-12-13'
     who: saturn-light
-    change: +4
+    change: 4
     kind: decree
     text: Saturn's reform from last week is starting to show results. Gems in their court have noticed the difference.
   - date: '2026-12-13'
     who: florentino
-    change: +1
+    change: 1
     kind: ripple
     text: Saturn's news reached Florentino's side of the court too.
   - date: '2026-12-13'
     who: tethys
-    change: +0
+    change: 0
     kind: decree
     text: 'Decree, Lie Low: Tethys kept out of the public eye this week.'
   - date: '2026-12-13'
     who: cece
-    change: +4
+    change: 4
     kind: decree
     text: 'Decree, Public Appearance: Cece made a public appearance on Homeworld. Cece is making appearances at various court Kandy colonies to go ease their worries about storm supplies!'
   - date: '2026-12-13'
     who: bi-colored-kandy
-    change: +1
+    change: 1
     kind: ripple
     text: Cece's news reached Kandy's side of the court too.
   - date: '2026-12-13'
     who: bi-colored-kandy
-    change: +1
+    change: 1
     kind: decree
     text: 'Decree, Send Aid: Kandy sent supplies and crews to struggling colonies. Hope this helps with the outer colony problem'
   - date: '2026-12-13'
     who: nightshade-violet
-    change: +2
+    change: 2
     kind: decree
     text: 'Decree, Public Appearance: Nightshade made a public appearance on Homeworld. Nightshade takes a walk in broad daylight'
   - date: '2026-12-13'
     who: cotton
-    change: +1
+    change: 1
     kind: decree
     text: 'Decree, Reform: Cotton announced a reform in their court. Most gems are waiting to see if it does anything. Data now runs smoother on newer model holopads'
   - date: '2026-12-13'
     who: maroon-red
-    change: +2
+    change: 2
     kind: decree
     text: 'Decree, Crackdown: Maroon ordered a crackdown in their territory.'
   - date: '2026-12-13'
     who: saturn-light
-    change: +2
+    change: 2
     kind: decree
     text: 'Decree, Crackdown: Saturn ordered a crackdown in their territory.'
   - date: '2026-12-13'
     who: ordr
-    change: +3
+    change: 3
     kind: decree
     text: 'Decree, Festival: Ordr threw a festival for their court. Celebrating the recent surplus in resources!'
   - date: '2026-12-13'
     who: law
-    change: +1
+    change: 1
     kind: decree
     text: 'Decree, Reform: Law announced a reform in their court. Most gems are waiting to see if it does anything. Law introduces new laws introducing more rights for metals and non gems'
   - date: '2026-12-13'
     who: reina
-    change: +2
+    change: 2
     kind: decree
     text: 'Decree, Public Appearance: Reina made a public appearance on Homeworld.'
   - date: '2026-12-13'
     who: antton
-    change: +1
+    change: 1
     kind: decree
     text: 'Decree, Send Aid: Antton sent supplies and crews to struggling colonies.'
   - date: '2026-12-13'
     who: alpha-black
-    change: +1
+    change: 1
     kind: decree
     text: 'Decree, Send Aid: Alpha sent supplies and crews to struggling colonies. Alpha Black secretly sends aid to the Outer Colonies while she goes on break.'
   - date: '2026-12-13'
@@ -566,42 +571,42 @@ log:
     text: Theta's news reached Ordr's side of the court too.
   - date: '2026-12-13'
     who: dante
-    change: +0
+    change: 0
     kind: decree
     text: 'Decree, Lie Low: Dante kept out of the public eye this week.'
   - date: '2026-12-13'
     who: epsilon-blue
-    change: +4
+    change: 4
     kind: decree
     text: 'Decree, Crackdown: Epsilon ordered a crackdown in their territory. Epsilon sees a case that a band of 5 gems have been discovered fusing unpermitted. They go to trial and are judged by Epsilon herself. She finds them guilty, sentencing them to a few weeks bubbled.'
   - date: '2026-12-13'
     who: tethys
-    change: +1
+    change: 1
     kind: ripple
     text: Epsilon's news reached Tethys's side of the court too.
   - date: '2026-12-13'
     who: law
-    change: +1
+    change: 1
     kind: ripple
     text: Epsilon's news reached Law's side of the court too.
   - date: '2026-12-13'
     who: bi-colored-kandy
-    change: +4
+    change: 4
     kind: crisis
     text: Kandy answered the crisis in the outer colonies. Their crews are rebuilding the relays.
   - date: '2026-12-13'
     who: cece
-    change: +1
+    change: 1
     kind: ripple
     text: Kandy's news reached Cece's side of the court too.
   - date: '2026-12-13'
     who: cotton
-    change: +1
+    change: 1
     kind: ripple
     text: Kandy's news reached Cotton's side of the court too.
   - date: '2026-12-13'
     who: epsilon-blue
-    change: +0
+    change: 0
     kind: crisis
     text: 'The Outer Colonies Are Dark: Every court has answered. The outer colonies are coming back online.'
   - date: '2026-12-13'
@@ -621,12 +626,12 @@ log:
     text: Their numbers dipped a little in this week's poll.
   - date: '2026-12-13'
     who: antton
-    change: +2
+    change: 2
     kind: roll
     text: Their numbers went up a little in this week's poll.
   - date: '2026-12-13'
     who: tethys
-    change: +2
+    change: 2
     kind: roll
     text: Their numbers went up a little in this week's poll.
   - date: '2026-12-13'
@@ -646,12 +651,12 @@ log:
     text: Their numbers dipped a little in this week's poll.
   - date: '2026-12-13'
     who: cece
-    change: +1
+    change: 1
     kind: roll
     text: Their numbers went up a little in this week's poll.
   - date: '2026-12-13'
     who: cotton
-    change: +2
+    change: 2
     kind: roll
     text: Their numbers went up a little in this week's poll.
   - date: '2026-12-13'
