@@ -76,7 +76,7 @@ ruling:
       workers: -1
       soldiers: -3.9
       aristocrats: 1.1
-      servants: 5.5
+      servants: 5.4
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 58
@@ -119,7 +119,7 @@ regents:
       servants: -4.9
   - slug: florentino
     score: 73
-    previous: 70
+    previous: 72
     votes: 11511
     groups:
       workers: -0.4
@@ -136,7 +136,7 @@ regents:
       aristocrats: -2.9
       servants: -4.5
   - slug: reina
-    score: 60
+    score: 59
     previous: 59
     votes: 11090
     groups:
@@ -150,7 +150,7 @@ regents:
     votes: 9543
     groups:
       workers: -4.7
-      soldiers: 5.9
+      soldiers: 5.8
       aristocrats: 2.1
       servants: -2.9
   - slug: law
@@ -384,6 +384,11 @@ earlier_news:
         change: -3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-13'
+    who: reina
+    change: -1
+    kind: small
+    text: A senior gem in Court Nightshade did not enjoy being called "Sweetie" by Reina in front of her crew.
   - date: '2026-12-13'
     who: reina
     change: -1
