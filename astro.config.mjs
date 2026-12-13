@@ -46,6 +46,7 @@ export default defineConfig({
             { label: 'Gempire Life', collapsed: false, items: [{ autogenerate: { directory: 'lore/gempire-life' } }] },
             { label: 'How Gems Work', collapsed: false, items: [{ autogenerate: { directory: 'lore/how-gems-work' } }] },
             { label: 'Wildlife & Ships', collapsed: false, items: [{ autogenerate: { directory: 'lore/world' } }] },
+            { label: 'Earth', collapsed: false, items: [{ autogenerate: { directory: 'lore/earth' } }] },
             { label: 'Nuggets of Lore', link: '/lore/nuggets/' },
             { label: 'Height Chart', link: '/lore/height-chart/' },
             { label: 'Glossary', link: '/lore/glossary/' },
