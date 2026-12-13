@@ -29,17 +29,17 @@ deity:
     previous: 47
     votes: 50247
     groups:
-      workers: 6.9
+      workers: 6.8
       soldiers: -4.5
-      aristocrats: -7.2
+      aristocrats: -7.1
       servants: 0.5
   - slug: epsilon-blue
     score: 66
-    previous: 69
+    previous: 68
     votes: 54509
     groups:
       workers: -4.3
-      soldiers: 5.4
+      soldiers: 5.3
       aristocrats: -0.3
       servants: 0.7
   - slug: theta-gold
@@ -83,13 +83,13 @@ ruling:
       servants: 1.4
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 79
+    score: 78
     previous: 72
     votes: 30664
     groups:
-      workers: 6.5
+      workers: 6.4
       soldiers: -1.2
-      aristocrats: -6.9
+      aristocrats: -6.8
       servants: -3.2
 regents:
   - slug: antton
@@ -100,7 +100,7 @@ regents:
       workers: 4.2
       soldiers: 1.2
       aristocrats: -2.8
-      servants: -5.5
+      servants: -5.4
   - slug: florentino
     score: 76
     previous: 74
@@ -134,7 +134,7 @@ regents:
     votes: 9538
     groups:
       workers: -4.7
-      soldiers: 5.3
+      soldiers: 5.2
       aristocrats: 2.1
       servants: -2.9
   - slug: law
@@ -142,7 +142,7 @@ regents:
     previous: 65
     votes: 6022
     groups:
-      workers: 5.9
+      workers: 5.8
       soldiers: -2.7
       aristocrats: -3.7
       servants: -3.6
@@ -153,7 +153,7 @@ regents:
     groups:
       workers: 4.5
       soldiers: -0.5
-      aristocrats: -6.2
+      aristocrats: -6.1
       servants: -0.5
   - slug: cece
     score: 63
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-13'
+    who: bi-colored-kandy
+    change: -1
+    kind: small
+    text: Someone painted over the face of a statue of Kandy in a colony square. It was cleaned off by morning.
   - date: '2026-12-13'
     who: epsilon-blue
     change: -1
