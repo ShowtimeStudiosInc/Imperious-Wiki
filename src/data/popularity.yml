@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-13'
-unrest: 35
+unrest: 37
 issue:
   text: Order in the courts
   group: aristocrats
@@ -29,9 +29,9 @@ deity:
     previous: 47
     votes: 50247
     groups:
-      workers: 6.6
+      workers: 6.5
       soldiers: -4.5
-      aristocrats: -6.9
+      aristocrats: -6.8
       servants: 0.5
   - slug: epsilon-blue
     score: 66
@@ -39,7 +39,7 @@ deity:
     votes: 54509
     groups:
       workers: -4.3
-      soldiers: 5.1
+      soldiers: 5
       aristocrats: -0.3
       servants: 0.7
   - slug: theta-gold
@@ -63,7 +63,7 @@ ruling:
       servants: 3.6
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 64
+    score: 63
     previous: 56
     votes: 29068
     groups:
@@ -87,9 +87,9 @@ ruling:
     previous: 72
     votes: 30664
     groups:
-      workers: 6.2
+      workers: 6.1
       soldiers: -1.2
-      aristocrats: -6.6
+      aristocrats: -6.5
       servants: -3.2
 regents:
   - slug: antton
@@ -100,10 +100,10 @@ regents:
       workers: 4.2
       soldiers: 1.2
       aristocrats: -2.8
-      servants: -5.2
+      servants: -5.1
   - slug: florentino
     score: 76
-    previous: 74
+    previous: 73
     votes: 11394
     groups:
       workers: -0.4
@@ -142,7 +142,7 @@ regents:
     previous: 65
     votes: 6022
     groups:
-      workers: 5.6
+      workers: 5.5
       soldiers: -2.7
       aristocrats: -3.7
       servants: -3.6
@@ -153,7 +153,7 @@ regents:
     groups:
       workers: 4.5
       soldiers: -0.5
-      aristocrats: -5.9
+      aristocrats: -5.8
       servants: -0.5
   - slug: cece
     score: 62
@@ -163,7 +163,7 @@ regents:
       workers: 2.2
       soldiers: 2.2
       aristocrats: -0.8
-      servants: -5.7
+      servants: -5.6
   - slug: cotton
     score: 56
     previous: 52
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-13'
+    who: nightshade-violet
+    change: -1
+    kind: small
+    text: A gem says she found a listening device in her quarters. People are pointing at Nightshade's watchers.
   - date: '2026-12-13'
     who: law
     change: -1
