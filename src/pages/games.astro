@@ -93,6 +93,24 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
           <span class="gx-tag">Three on three, with the real battle rules.</span>
           <span class="gx-last" data-last="duel" hidden>Last played</span>
         </button>
+        <button type="button" class="gx-app" data-tab="rim" style="--c1:#3ac07a;--c2:#0a0a22">
+          <span class="gx-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#14102e"/><circle cx="12" cy="14" r="1.5" fill="#fff"/><circle cx="50" cy="10" r="1.2" fill="#fff"/><circle cx="44" cy="30" r="1" fill="#fff"/><path d="M32 18 l8 11 -1 17 h-14 l-1-17z" fill="#3ac07a"/><path d="M32 18 l-8 11 1 17 h7z" fill="#2a9a62"/><path d="M18 42 l8-10 2 14z M46 42 l-8-10 -2 14z" fill="#2a8a5a"/><path d="M32 26 l4 5 -4 4 -4-4z" fill="#e8fff0"/><rect x="31" y="6" width="2.5" height="8" rx="1" fill="#b8ffd8"/><path d="M28 47 h8 l-4 9z" fill="#78ffc8"/></svg></span>
+          <span class="gx-name">Rim Defense</span>
+          <span class="gx-tag">Cover the Outer Rim evacuation.</span>
+          <span class="gx-last" data-last="rim" hidden>Last played</span>
+        </button>
+        <button type="button" class="gx-app" data-tab="pearl" style="--c1:#d8c0ff;--c2:#2f1d52">
+          <span class="gx-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#1e1434"/><path d="M6 6 h52 v8 h-44 v10 h-8z M58 58 h-52 v-8 h44 v-10 h8z" fill="#4a2f7a"/><circle cx="22" cy="32" r="2" fill="#e0d8f0"/><circle cx="30" cy="32" r="2" fill="#e0d8f0"/><circle cx="38" cy="32" r="2" fill="#e0d8f0"/><rect x="42" y="24" width="12" height="15" fill="#d9a83a"/><rect x="44" y="26" width="8" height="11" fill="#2a1a3a"/><path d="M48 28 l2.5 3.5 -2.5 3.5 -2.5-3.5z" fill="#e8e0ff"/><circle cx="14" cy="32" r="6" fill="#e6d6f4"/><rect x="8" y="23" width="12" height="7" rx="3" fill="#8a6ab8"/></svg></span>
+          <span class="gx-name">Pearl Patrol</span>
+          <span class="gx-tag">Clean the palace. Dodge the night watch.</span>
+          <span class="gx-last" data-last="pearl" hidden>Last played</span>
+        </button>
+        <button type="button" class="gx-app" data-tab="fusiondrop" style="--c1:#a86ad8;--c2:#1c1430">
+          <span class="gx-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#120c20"/><g><path d="M14 44 l-5-4 2-5 h8 l2 5z" fill="#e0444c"/><path d="M26 44 l-5-4 2-5 h8 l2 5z" fill="#e0444c"/><path d="M14 56 l-5-4 2-5 h8 l2 5z" fill="#3f7fe0"/><path d="M26 56 l-5-4 2-5 h8 l2 5z" fill="#e0444c"/><path d="M38 56 l-5-4 2-5 h8 l2 5z" fill="#e0444c"/><path d="M50 56 l-5-4 2-5 h8 l2 5z" fill="#4fb85f"/><path d="M38 20 l-5-4 2-5 h8 l2 5z" fill="#f2c14e"/><path d="M38 32 l-5-4 2-5 h8 l2 5z" fill="#a86ad8"/></g><path d="M8 50 q10-12 32 0" fill="none" stroke="#ffd94a" stroke-width="2" stroke-dasharray="3 3"/></svg></span>
+          <span class="gx-name">Fusion Drop</span>
+          <span class="gx-tag">Link four to fuse. Chain them for more.</span>
+          <span class="gx-last" data-last="fusiondrop" hidden>Last played</span>
+        </button>
         <button type="button" class="gx-app" data-tab="quiz" style="--c1:#ffd36b;--c2:#d18a2a">
           <span class="gx-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10 l18 14 -18 30 -18-30z" fill="#fff4d0"/><path d="M14 24 h36 l-18 30z" fill="#ffe7a3"/><path d="M26 22 q0-6 6-6 q6 0 6 6 q0 4-6 6 v4" stroke="#c45a3c" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="32" cy="40" r="2.6" fill="#c45a3c"/></svg></span>
           <span class="gx-name">Name That Gem</span>
@@ -308,6 +326,11 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
       <canvas id="fd-canvas" class="gx-canvas tall"></canvas>
     </section>
 
+    <!-- RIM DEFENSE / PEARL PATROL / FUSION DROP -->
+    <section class="gx-pane" data-pane="rim" hidden><div class="rim-wrap arc-wrap"><canvas id="rim-canvas"></canvas></div></section>
+    <section class="gx-pane" data-pane="pearl" hidden><div class="pp-wrap arc-wrap"><canvas id="pp-canvas"></canvas></div></section>
+    <section class="gx-pane" data-pane="fusiondrop" hidden><div class="fdrop-wrap arc-wrap"><canvas id="fdrop-canvas"></canvas></div></section>
+
     <!-- GEM DUEL -->
     <section class="gx-pane" data-pane="duel" hidden>
       <div id="du-stage" hidden><div class="du-wrap"><canvas id="du-canvas"></canvas></div><div class="du-log" id="du-log"></div></div>
@@ -405,6 +428,9 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
   import { initActFight } from '../scripts/games/actfight';
   import { initCheckpoint } from '../scripts/games/checkpoint';
   import { initDuel } from '../scripts/games/duel';
+  import { initRim } from '../scripts/games/rim';
+  import { initPearl } from '../scripts/games/pearl';
+  import { initFusionDrop } from '../scripts/games/fusiondrop';
   import { initStocks } from '../scripts/games/stocks';
   import { initRogue } from '../scripts/games/rogue';
   import { initKinder, fmtBig } from '../scripts/games/kinder';
@@ -650,6 +676,9 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
   initActFight(document.querySelector<HTMLElement>('[data-pane="actfight"]')!);
   initCheckpoint(document.querySelector<HTMLElement>('[data-pane="checkpoint"]')!);
   initDuel(document.querySelector<HTMLElement>('[data-pane="duel"]')!);
+  initRim(document.querySelector<HTMLElement>('[data-pane="rim"]')!);
+  initPearl(document.querySelector<HTMLElement>('[data-pane="pearl"]')!);
+  initFusionDrop(document.querySelector<HTMLElement>('[data-pane="fusiondrop"]')!);
   const boardInit: Record<string, (r: HTMLElement) => void> = { chess: initChess, checkers: initCheckers, four: initFour, reversi: initReversi, mancala: initMancala, fleet: initFleet, colony: initColony, holdings: initHoldings, facet: initFacet };
   for (const [k, f] of Object.entries(boardInit)) { const el = document.querySelector<HTMLElement>(`[data-board="${k}"]`); if (el) f(el); }
   function renderAch() {
@@ -1295,6 +1324,13 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
   .du-ladder { margin: 0.7rem 0 0.4rem; font-size: 0.8rem; text-align: center; color: #aaa; } .du-ladder .won { color: #7ae08a; } .du-ladder .next { color: #fff; font-weight: 700; }
   .du-go { display: block; margin: 0.6rem auto 0; font: inherit; font-weight: 800; color: #1e1424; background: #ffd94a; border: 0; border-radius: 10px; padding: 0.6rem 1.4rem; cursor: pointer; box-shadow: 0 3px 0 #1e1424; } .du-go:disabled { opacity: 0.5; cursor: default; }
   .du-end { text-align: center; }
+
+  /* Arcade games */
+  [data-pane="rim"] { --bg: linear-gradient(180deg, #0a0a22, #2a1438); --panel: rgba(10,14,34,0.9); --panel-bd: rgba(58,192,122,0.4); --btn: #0a2a1a; --btn-bd: #3ac07a; --title: #b8ffd8; }
+  [data-pane="pearl"] { --bg: linear-gradient(180deg, #1e1434, #140c24); --panel: rgba(30,20,52,0.9); --panel-bd: rgba(216,192,255,0.4); --btn: #2f1d52; --btn-bd: #d8c0ff; --title: #e8d8ff; }
+  [data-pane="fusiondrop"] { --bg: linear-gradient(180deg, #1c1430, #2e1a3e); --panel: rgba(28,20,48,0.9); --panel-bd: rgba(168,106,216,0.4); --btn: #2e1a3e; --btn-bd: #a86ad8; --title: #ead8ff; }
+  .arc-wrap { width: 100%; display: flex; justify-content: center; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .arc-wrap canvas { display: block; border-radius: 12px; border: 3px solid #1e1424; box-shadow: 0 6px 20px rgba(0,0,0,0.4); }
 
   @media (max-width: 800px) {
     .st-row { grid-template-columns: 1fr auto; } .st-spark, .st-own { grid-column: 1 / -1; }
