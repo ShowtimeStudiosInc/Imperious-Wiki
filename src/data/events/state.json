@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "petition-rumor",
    "help-after-storm",
    "missed-storm",
    "epsilon-strict-sentence",
@@ -20,8 +21,7 @@
    "holo-interview-bad",
    "rule-clarified",
    "ordr-strict-time",
-   "law-hard",
-   "statue-polished"
+   "law-hard"
   ],
   "big": [
    "ruling-trade-deal",
@@ -1773,6 +1773,28 @@
     "cotton": 56,
     "dante": 46
    }
+  },
+  {
+   "t": 1797249055427,
+   "scores": {
+    "alpha-black": 43,
+    "epsilon-blue": 64,
+    "theta-gold": 52,
+    "saturn-light": 85,
+    "nightshade-violet": 63,
+    "maroon-red": 67,
+    "bi-colored-kandy": 78,
+    "antton": 64,
+    "florentino": 76,
+    "tethys": 63,
+    "reina": 62,
+    "magda": 71,
+    "law": 68,
+    "ordr": 62,
+    "cece": 62,
+    "cotton": 56,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1797165375818,
@@ -1802,7 +1824,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797241851117,
+ "lastRun": 1797249055427,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -1922,7 +1944,8 @@
    "skipped-appearance": 1796886920412,
    "confusing-rule": 1797186978400,
    "missed-storm": 1797234644504,
-   "help-after-storm": 1797241851117
+   "help-after-storm": 1797241851117,
+   "petition-rumor": 1797249055427
   },
   "nightshade-violet": {
    "warp-delay": 1796531888132,
