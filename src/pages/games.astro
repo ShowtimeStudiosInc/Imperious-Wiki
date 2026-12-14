@@ -81,6 +81,12 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
           <span class="gx-tag">Talk your way past them, or don't.</span>
           <span class="gx-last" data-last="actfight" hidden>Last played</span>
         </button>
+        <button type="button" class="gx-app" data-tab="checkpoint" style="--c1:#7ae0ff;--c2:#16324a">
+          <span class="gx-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="8" width="40" height="48" rx="3" fill="#f4ecd8"/><rect x="12" y="8" width="40" height="10" rx="3" fill="#3a6ad8"/><rect x="18" y="24" width="20" height="3" fill="#9aa"/><rect x="18" y="31" width="26" height="3" fill="#9aa"/><rect x="18" y="38" width="16" height="3" fill="#9aa"/><g transform="rotate(-14 38 46)"><rect x="24" y="38" width="30" height="14" rx="2" fill="none" stroke="#3aa84a" stroke-width="3"/><text x="39" y="49" font-size="8" font-weight="900" text-anchor="middle" fill="#3aa84a">OK</text></g></svg></span>
+          <span class="gx-name">Checkpoint</span>
+          <span class="gx-tag">Check their papers. Stamp or turn them away.</span>
+          <span class="gx-last" data-last="checkpoint" hidden>Last played</span>
+        </button>
         <button type="button" class="gx-app" data-tab="quiz" style="--c1:#ffd36b;--c2:#d18a2a">
           <span class="gx-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10 l18 14 -18 30 -18-30z" fill="#fff4d0"/><path d="M14 24 h36 l-18 30z" fill="#ffe7a3"/><path d="M26 22 q0-6 6-6 q6 0 6 6 q0 4-6 6 v4" stroke="#c45a3c" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="32" cy="40" r="2.6" fill="#c45a3c"/></svg></span>
           <span class="gx-name">Name That Gem</span>
@@ -296,6 +302,24 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
       <canvas id="fd-canvas" class="gx-canvas tall"></canvas>
     </section>
 
+    <!-- CHECKPOINT -->
+    <section class="gx-pane" data-pane="checkpoint" hidden>
+      <div class="cp-top" id="cp-status"></div>
+      <div class="cp-desk">
+        <div class="cp-booth"><canvas id="cp-gem"></canvas><p class="cp-name" id="cp-name"></p><p class="cp-say" id="cp-say"></p></div>
+        <div class="cp-papers">
+          <div id="cp-pass"></div>
+          <div class="cp-stamps"><button type="button" class="cp-decide ok" data-ok="1">APPROVE <small>A</small></button><button type="button" class="cp-decide no" data-ok="0">DENY <small>D</small></button></div>
+          <p id="cp-flash" class="cp-flash"></p>
+        </div>
+        <div class="cp-rulebook">
+          <div class="cp-tabs"><button type="button" data-tab-cp="rules">Rules</button><button type="button" data-tab-cp="codes">Courts</button><button type="button" data-tab-cp="types">Gem-Types</button><button type="button" data-tab-cp="places">Places</button></div>
+          <div id="cp-book" class="cp-book"></div>
+        </div>
+      </div>
+      <div class="cp-over" id="cp-over" hidden></div>
+    </section>
+
     <!-- ACT OR FIGHT -->
     <section class="gx-pane" data-pane="actfight" hidden>
       <div class="af-wrap"><canvas id="af-canvas"></canvas></div>
@@ -367,6 +391,7 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
   import { initBubble } from '../scripts/games/bubble';
   import { initRunner } from '../scripts/games/runner/runner';
   import { initActFight } from '../scripts/games/actfight';
+  import { initCheckpoint } from '../scripts/games/checkpoint';
   import { initStocks } from '../scripts/games/stocks';
   import { initRogue } from '../scripts/games/rogue';
   import { initKinder, fmtBig } from '../scripts/games/kinder';
@@ -610,6 +635,7 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
   initRogue();
   initRunner(document.querySelector<HTMLElement>('[data-pane="runner"]')!);
   initActFight(document.querySelector<HTMLElement>('[data-pane="actfight"]')!);
+  initCheckpoint(document.querySelector<HTMLElement>('[data-pane="checkpoint"]')!);
   const boardInit: Record<string, (r: HTMLElement) => void> = { chess: initChess, checkers: initCheckers, four: initFour, reversi: initReversi, mancala: initMancala, fleet: initFleet, colony: initColony, holdings: initHoldings, facet: initFacet };
   for (const [k, f] of Object.entries(boardInit)) { const el = document.querySelector<HTMLElement>(`[data-board="${k}"]`); if (el) f(el); }
   function renderAch() {
@@ -1198,6 +1224,43 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
   .af-hint { width: 100%; text-align: center; font-size: 0.82rem; color: #ccb; margin: 0.2rem 0 0; }
   .af-keys { text-align: center; font-size: 0.75rem; opacity: 0.7; margin: 0.5rem 0 0; }
   @media (max-width: 560px) { .af-btn { min-width: 0; flex: 1 1 40%; } }
+
+  /* Checkpoint */
+  .gx-pane { z-index: 1; }
+  .z0 { position: relative; display: inline-block; } .z0::after { content: ''; position: absolute; left: 50%; top: 18%; bottom: 18%; border-left: 1.5px solid currentColor; transform: rotate(28deg); }
+  [data-pane="checkpoint"] { --bg: linear-gradient(180deg, #0f2232, #081420); --panel: rgba(16,40,56,0.9); --panel-bd: rgba(122,224,255,0.35); --btn: #16324a; --btn-bd: #7ae0ff; --title: #bff0ff; }
+  .cp-top { text-align: center; font-size: 0.9rem; margin-bottom: 0.5rem; color: #bff0ff; } .cp-top .bad, .cp-book .bad, .cp-flash.bad { color: #ff8a8a; }
+  .cp-desk { display: grid; grid-template-columns: 260px minmax(0, 1fr) minmax(0, 0.9fr); gap: 0.8rem; align-items: start; }
+  .cp-booth { background: #0c1c2c; border: 3px solid #3a5868; border-radius: 10px; overflow: hidden; text-align: center; }
+  #cp-gem { display: block; width: 100%; max-width: 260px; height: auto; aspect-ratio: 260 / 240; margin: 0 auto; }
+  .cp-name { margin: 0.3rem 0 0; font-weight: 800; color: #bff0ff; } .cp-say { margin: 0.2rem 0.5rem 0.6rem; font-size: 0.85rem; font-style: italic; min-height: 2.4em; }
+  .cp-doc { position: relative; background: #f4ecd8; color: #2a2a2a; border-radius: 6px; padding: 0.6rem 0.8rem 0.8rem; box-shadow: 0 4px 0 #0008; min-height: 13rem; overflow: hidden; }
+  .cp-doc h4 { margin: 0 0 0.4rem; font-size: 0.95rem; letter-spacing: 0.1em; color: #f4ecd8; background: #3a6ad8; margin: -0.6rem -0.8rem 0.5rem; padding: 0.35rem 0.8rem; } .cp-doc h4 small { float: right; font-weight: 400; letter-spacing: 0; opacity: 0.85; }
+  .cp-doc dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.7rem; margin: 0; font-size: 0.92rem; } .cp-doc dt { color: #667; font-size: 0.8rem; align-self: center; } .cp-doc dd { margin: 0; font-weight: 700; }
+  .code { font-family: ui-monospace, 'Courier New', monospace; letter-spacing: 0.06em; }
+  .cp-seal { position: absolute; right: 0.6rem; bottom: 0.5rem; display: grid; justify-items: center; font-size: 0.6rem; color: #555; }
+  .cp-seal svg { width: 44px; height: 44px; } .cp-seal circle { fill: var(--sc); stroke: var(--sr); stroke-width: 3; } .cp-seal path { fill: var(--sr); }
+  .cp-dot { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: var(--sc); border: 3px solid var(--sr); vertical-align: middle; }
+  .cp-stamp { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-14deg); font-size: 2rem; font-weight: 900; letter-spacing: 0.1em; border: 5px solid; border-radius: 8px; padding: 0.1rem 0.7rem; opacity: 0.85; animation: cp-stamp 0.25s ease-out; }
+  .cp-stamp.ok { color: #2a9a3a; } .cp-stamp.no { color: #c8283a; }
+  @keyframes cp-stamp { from { transform: translate(-50%, -50%) rotate(-14deg) scale(2); opacity: 0; } }
+  .cp-empty { text-align: center; opacity: 0.7; padding: 3rem 0; }
+  .cp-stamps { display: flex; gap: 0.6rem; margin-top: 0.7rem; }
+  .cp-decide { flex: 1; font: inherit; font-weight: 900; letter-spacing: 0.08em; padding: 0.7rem; border-radius: 10px; border: 3px solid #0008; cursor: pointer; color: #fff; box-shadow: 0 4px 0 #0008; }
+  .cp-decide small { opacity: 0.6; font-weight: 400; } .cp-decide.ok { background: #2a9a3a; } .cp-decide.no { background: #c8283a; } .cp-decide:disabled { opacity: 0.4; cursor: default; }
+  .cp-flash { min-height: 1.4em; font-size: 0.85rem; margin: 0.4rem 0 0; color: #9fe8a8; }
+  .cp-rulebook { background: #f0e4c8; color: #2a2a2a; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 0 #0008; }
+  .cp-tabs { display: flex; background: #8a6a3a; } .cp-tabs button { flex: 1; font: inherit; font-size: 0.78rem; font-weight: 700; color: #f0e4c8; background: none; border: 0; padding: 0.45rem 0.2rem; cursor: pointer; } .cp-tabs button.on { background: #f0e4c8; color: #5a3a1a; }
+  .cp-book { padding: 0.6rem 0.8rem; font-size: 0.85rem; max-height: 22rem; overflow: auto; } .cp-book ol { padding-left: 1.2rem; margin: 0; display: grid; gap: 0.5rem; } .cp-book li.new { font-weight: 600; }
+  .cp-book table { width: 100%; border-collapse: collapse; } .cp-book th { text-align: left; font-size: 0.75rem; color: #775; } .cp-book td { padding: 0.15rem 0.2rem; border-bottom: 1px solid #d8c8a8; } .cp-book small { color: #887; }
+  .cp-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 0.35rem; vertical-align: -1px; } .cp-small { font-size: 0.78rem; color: #775; }
+  .cp-over { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(4,12,20,0.72); z-index: 5; padding: 1rem; }
+  .cp-over[hidden] { display: none; }
+  .cp-card { background: #f0e4c8; color: #2a2a2a; border-radius: 12px; padding: 1rem 1.2rem; max-width: 460px; box-shadow: 0 6px 0 #0008; text-align: center; } .cp-card h3 { margin: 0 0 0.4rem; color: #3a6ad8; }
+  .cp-btns, .cp-days { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-top: 0.6rem; }
+  .cp-btn { font: inherit; font-weight: 700; color: #f0e4c8; background: #5a3a1a; border: 0; border-radius: 8px; padding: 0.45rem 0.9rem; cursor: pointer; } .cp-btn.go { background: #3a6ad8; } .cp-btn:disabled { opacity: 0.4; cursor: default; }
+  @media (max-width: 900px) { .cp-desk { grid-template-columns: 1fr 1fr; } .cp-rulebook { grid-column: 1 / -1; } }
+  @media (max-width: 560px) { .cp-desk { grid-template-columns: 1fr; } .cp-booth { display: grid; grid-template-columns: 130px 1fr; align-items: center; text-align: left; } #cp-gem { grid-row: span 2; } }
 
   @media (max-width: 800px) {
     .st-row { grid-template-columns: 1fr auto; } .st-spark, .st-own { grid-column: 1 / -1; }
