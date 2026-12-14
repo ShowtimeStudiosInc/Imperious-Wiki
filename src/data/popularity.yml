@@ -29,9 +29,9 @@ deity:
     previous: 47
     votes: 50247
     groups:
-      workers: 6
+      workers: 5.9
       soldiers: -4.5
-      aristocrats: -6.3
+      aristocrats: -6.2
       servants: 0.5
   - slug: epsilon-blue
     score: 64
@@ -87,9 +87,9 @@ ruling:
     previous: 72
     votes: 30664
     groups:
-      workers: 5.6
+      workers: 5.5
       soldiers: -1.2
-      aristocrats: -6
+      aristocrats: -5.9
       servants: -3.2
 regents:
   - slug: antton
@@ -147,13 +147,13 @@ regents:
       aristocrats: -3.7
       servants: -3.6
   - slug: ordr
-    score: 62
+    score: 61
     previous: 62
     votes: 5201
     groups:
       workers: 4.5
       soldiers: -0.5
-      aristocrats: -5.3
+      aristocrats: -5.2
       servants: -0.5
   - slug: cece
     score: 62
@@ -163,10 +163,10 @@ regents:
       workers: 2.2
       soldiers: 2.2
       aristocrats: -0.8
-      servants: -5.1
+      servants: -5
   - slug: cotton
     score: 56
-    previous: 52
+    previous: 50
     votes: 2906
     groups:
       workers: -2.9
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-14'
+    who: ordr
+    change: -1
+    kind: small
+    text: A parody song about Ordr is going around the colonies. It isn't kind, but it is catchy.
   - date: '2026-12-14'
     who: nightshade-violet
     change: -1
