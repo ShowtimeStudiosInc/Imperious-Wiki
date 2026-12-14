@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-14'
-unrest: 36
+unrest: 35
 issue:
   text: Order in the courts
   group: aristocrats
@@ -29,12 +29,12 @@ deity:
     previous: 47
     votes: 50247
     groups:
-      workers: 6.4
+      workers: 6.3
       soldiers: -4.5
-      aristocrats: -6.7
+      aristocrats: -6.6
       servants: 0.5
   - slug: epsilon-blue
-    score: 65
+    score: 63
     previous: 68
     votes: 54509
     groups:
@@ -54,7 +54,7 @@ deity:
 ruling:
   - slug: saturn-light
     score: 85
-    previous: 80
+    previous: 79
     votes: 37707
     groups:
       workers: -3.6
@@ -87,9 +87,9 @@ ruling:
     previous: 72
     votes: 30664
     groups:
-      workers: 6
+      workers: 5.9
       soldiers: -1.2
-      aristocrats: -6.4
+      aristocrats: -6.3
       servants: -3.2
 regents:
   - slug: antton
@@ -100,7 +100,7 @@ regents:
       workers: 4.2
       soldiers: 1.2
       aristocrats: -2.8
-      servants: -5
+      servants: -4.9
   - slug: florentino
     score: 76
     previous: 73
@@ -142,18 +142,18 @@ regents:
     previous: 65
     votes: 6022
     groups:
-      workers: 5.4
+      workers: 5.3
       soldiers: -2.7
       aristocrats: -3.7
       servants: -3.6
   - slug: ordr
     score: 62
-    previous: 63
+    previous: 62
     votes: 5201
     groups:
       workers: 4.5
       soldiers: -0.5
-      aristocrats: -5.7
+      aristocrats: -5.6
       servants: -0.5
   - slug: cece
     score: 62
@@ -163,7 +163,7 @@ regents:
       workers: 2.2
       soldiers: 2.2
       aristocrats: -0.8
-      servants: -5.5
+      servants: -5.4
   - slug: cotton
     score: 56
     previous: 52
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-14'
+    who: epsilon-blue
+    change: -2
+    kind: small
+    text: After a dust storm hit a colony, it took Epsilon's court three days to send anyone. Gems there remember.
   - date: '2026-12-14'
     who: epsilon-blue
     change: -1
