@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "empty-open-day",
    "wrong-name",
    "florentino-crash",
    "parody-song",
@@ -20,8 +21,7 @@
    "nightshade-eyes-creepy",
    "reina-sweetie",
    "reina-couch",
-   "quit-loudly",
-   "alpha-empty-seat"
+   "quit-loudly"
   ],
   "big": [
    "ruling-trade-deal",
@@ -36,28 +36,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796668006165,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 67,
-    "theta-gold": 54,
-    "saturn-light": 79,
-    "nightshade-violet": 56,
-    "maroon-red": 64,
-    "bi-colored-kandy": 72,
-    "antton": 61,
-    "florentino": 73,
-    "tethys": 62,
-    "reina": 62,
-    "magda": 72,
-    "law": 65,
-    "ordr": 61,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
   {
    "t": 1796675214411,
    "scores": {
@@ -1795,6 +1773,28 @@
     "cotton": 56,
     "dante": 46
    }
+  },
+  {
+   "t": 1797286964134,
+   "scores": {
+    "alpha-black": 43,
+    "epsilon-blue": 64,
+    "theta-gold": 52,
+    "saturn-light": 85,
+    "nightshade-violet": 62,
+    "maroon-red": 67,
+    "bi-colored-kandy": 77,
+    "antton": 64,
+    "florentino": 75,
+    "tethys": 63,
+    "reina": 62,
+    "magda": 71,
+    "law": 68,
+    "ordr": 60,
+    "cece": 62,
+    "cotton": 56,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1797165375818,
@@ -1824,7 +1824,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797279756931,
+ "lastRun": 1797286964134,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -1924,7 +1924,6 @@
    "law-lecture": 1797213026039
   },
   "cotton": {
-   "empty-open-day": 1796072394801,
    "holo-interview-bad": 1796653584466
   },
   "dante": {
@@ -2038,7 +2037,8 @@
    "kandy-warp-broke": 1796950687790,
    "misquoted-numbers": 1796965110385,
    "statue-vandal": 1797194189388,
-   "warp-delay": 1797002260964
+   "warp-delay": 1797002260964,
+   "empty-open-day": 1797286964134
   },
   "ordr": {
    "kind-word-shift": 1796197863010,

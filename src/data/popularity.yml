@@ -29,9 +29,9 @@ deity:
     previous: 47
     votes: 50247
     groups:
-      workers: 5.7
+      workers: 5.6
       soldiers: -4.5
-      aristocrats: -6
+      aristocrats: -5.9
       servants: 0.5
   - slug: epsilon-blue
     score: 64
@@ -54,7 +54,7 @@ deity:
 ruling:
   - slug: saturn-light
     score: 85
-    previous: 79
+    previous: 81
     votes: 37707
     groups:
       workers: -3.6
@@ -83,13 +83,13 @@ ruling:
       servants: 1.4
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 78
+    score: 77
     previous: 72
     votes: 30664
     groups:
-      workers: 5.3
+      workers: 5.2
       soldiers: -1.2
-      aristocrats: -5.7
+      aristocrats: -5.6
       servants: -3.2
 regents:
   - slug: antton
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-14'
+    who: bi-colored-kandy
+    change: -1
+    kind: small
+    text: Kandy's court held an open day for visitors. Far fewer gems showed up than they planned for.
   - date: '2026-12-14'
     who: ordr
     change: -1
