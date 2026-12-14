@@ -29,9 +29,9 @@ deity:
     previous: 47
     votes: 50247
     groups:
-      workers: 5.9
+      workers: 5.8
       soldiers: -4.5
-      aristocrats: -6.2
+      aristocrats: -6.1
       servants: 0.5
   - slug: epsilon-blue
     score: 64
@@ -87,9 +87,9 @@ ruling:
     previous: 72
     votes: 30664
     groups:
-      workers: 5.5
+      workers: 5.4
       soldiers: -1.2
-      aristocrats: -5.9
+      aristocrats: -5.8
       servants: -3.2
 regents:
   - slug: antton
@@ -102,7 +102,7 @@ regents:
       aristocrats: -2.8
       servants: -4.9
   - slug: florentino
-    score: 76
+    score: 75
     previous: 73
     votes: 11394
     groups:
@@ -148,12 +148,12 @@ regents:
       servants: -3.6
   - slug: ordr
     score: 61
-    previous: 62
+    previous: 61
     votes: 5201
     groups:
       workers: 4.5
       soldiers: -0.5
-      aristocrats: -5.2
+      aristocrats: -5.1
       servants: -0.5
   - slug: cece
     score: 62
@@ -163,7 +163,7 @@ regents:
       workers: 2.2
       soldiers: 2.2
       aristocrats: -0.8
-      servants: -5
+      servants: -4.9
   - slug: cotton
     score: 56
     previous: 50
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-14'
+    who: florentino
+    change: -1
+    kind: small
+    text: Florentino ran into a market stall at full speed. He apologized and paid for it, but the stall owner is still annoyed.
   - date: '2026-12-14'
     who: ordr
     change: -1
