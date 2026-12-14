@@ -87,6 +87,12 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
           <span class="gx-tag">Check their papers. Stamp or turn them away.</span>
           <span class="gx-last" data-last="checkpoint" hidden>Last played</span>
         </button>
+        <button type="button" class="gx-app" data-tab="duel" style="--c1:#ff7a8a;--c2:#2a1d4a">
+          <span class="gx-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="40" width="56" height="16" rx="3" fill="#3a2a40"/><circle cx="18" cy="26" r="9" fill="#b44a3c"/><rect x="11" y="33" width="14" height="10" rx="3" fill="#3a2a2a"/><circle cx="27" cy="36" r="4" fill="#b44a3c"/><circle cx="46" cy="26" r="9" fill="#7ab4e6"/><rect x="39" y="33" width="14" height="10" rx="3" fill="#1f2a4a"/><circle cx="37" cy="36" r="4" fill="#7ab4e6"/><path d="M32 14 l3 6 6 1 -5 4 1 6 -5-3 -5 3 1-6 -5-4 6-1z" fill="#ffd94a"/></svg></span>
+          <span class="gx-name">Gem Duel</span>
+          <span class="gx-tag">Three on three, with the real battle rules.</span>
+          <span class="gx-last" data-last="duel" hidden>Last played</span>
+        </button>
         <button type="button" class="gx-app" data-tab="quiz" style="--c1:#ffd36b;--c2:#d18a2a">
           <span class="gx-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10 l18 14 -18 30 -18-30z" fill="#fff4d0"/><path d="M14 24 h36 l-18 30z" fill="#ffe7a3"/><path d="M26 22 q0-6 6-6 q6 0 6 6 q0 4-6 6 v4" stroke="#c45a3c" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="32" cy="40" r="2.6" fill="#c45a3c"/></svg></span>
           <span class="gx-name">Name That Gem</span>
@@ -302,6 +308,12 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
       <canvas id="fd-canvas" class="gx-canvas tall"></canvas>
     </section>
 
+    <!-- GEM DUEL -->
+    <section class="gx-pane" data-pane="duel" hidden>
+      <div id="du-stage" hidden><div class="du-wrap"><canvas id="du-canvas"></canvas></div><div class="du-log" id="du-log"></div></div>
+      <div id="du-ctl" class="du-ctl"></div>
+    </section>
+
     <!-- CHECKPOINT -->
     <section class="gx-pane" data-pane="checkpoint" hidden>
       <div class="cp-top" id="cp-status"></div>
@@ -392,6 +404,7 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
   import { initRunner } from '../scripts/games/runner/runner';
   import { initActFight } from '../scripts/games/actfight';
   import { initCheckpoint } from '../scripts/games/checkpoint';
+  import { initDuel } from '../scripts/games/duel';
   import { initStocks } from '../scripts/games/stocks';
   import { initRogue } from '../scripts/games/rogue';
   import { initKinder, fmtBig } from '../scripts/games/kinder';
@@ -636,6 +649,7 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
   initRunner(document.querySelector<HTMLElement>('[data-pane="runner"]')!);
   initActFight(document.querySelector<HTMLElement>('[data-pane="actfight"]')!);
   initCheckpoint(document.querySelector<HTMLElement>('[data-pane="checkpoint"]')!);
+  initDuel(document.querySelector<HTMLElement>('[data-pane="duel"]')!);
   const boardInit: Record<string, (r: HTMLElement) => void> = { chess: initChess, checkers: initCheckers, four: initFour, reversi: initReversi, mancala: initMancala, fleet: initFleet, colony: initColony, holdings: initHoldings, facet: initFacet };
   for (const [k, f] of Object.entries(boardInit)) { const el = document.querySelector<HTMLElement>(`[data-board="${k}"]`); if (el) f(el); }
   function renderAch() {
@@ -1261,6 +1275,26 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
   .cp-btn { font: inherit; font-weight: 700; color: #f0e4c8; background: #5a3a1a; border: 0; border-radius: 8px; padding: 0.45rem 0.9rem; cursor: pointer; } .cp-btn.go { background: #3a6ad8; } .cp-btn:disabled { opacity: 0.4; cursor: default; }
   @media (max-width: 900px) { .cp-desk { grid-template-columns: 1fr 1fr; } .cp-rulebook { grid-column: 1 / -1; } }
   @media (max-width: 560px) { .cp-desk { grid-template-columns: 1fr; } .cp-booth { display: grid; grid-template-columns: 130px 1fr; align-items: center; text-align: left; } #cp-gem { grid-row: span 2; } }
+
+  /* Gem Duel */
+  [data-pane="duel"] { --bg: linear-gradient(180deg, #2a1d4a, #160f28); --panel: rgba(30,20,50,0.9); --panel-bd: rgba(255,122,138,0.4); --btn: #2a1d4a; --btn-bd: #ff7a8a; --title: #ffd0d8; }
+  .du-wrap { width: 100%; max-width: 760px; margin: 0 auto; }
+  #du-canvas { display: block; width: 100%; border-radius: 12px; border: 3px solid #1e1424; }
+  .du-log { max-width: 760px; margin: 0.5rem auto 0; font-size: 0.85rem; min-height: 4.5rem; } .du-log p { margin: 0.1rem 0; } .du-log p:not(:first-child) { opacity: 0.55; }
+  .du-ctl { max-width: 760px; margin: 0.5rem auto 0; }
+  .du-acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.4rem; }
+  .du-b { font: inherit; font-weight: 800; letter-spacing: 0.05em; color: #fff; background: #3a2a5a; border: 0; border-radius: 10px; padding: 0.55rem 0.5rem; cursor: pointer; display: grid; box-shadow: 0 3px 0 #1e1424; }
+  .du-b small { font-weight: 400; font-size: 0.72rem; opacity: 0.8; letter-spacing: 0; } .du-b:disabled { opacity: 0.4; cursor: default; }
+  .du-b.fight { background: #c8283a; } .du-b.actb { background: #e08a2a; } .du-b.spell { background: #3a6ad8; } .du-b.def { background: #2a8a5a; } .du-b.swap { background: #5a4a7a; }
+  .du-small { font-size: 0.8rem; opacity: 0.85; margin: 0.4rem 0 0; }
+  .du-pick h3, .du-end h3 { margin: 0 0 0.3rem; color: #ffd0d8; }
+  .du-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 0.5rem; margin-top: 0.6rem; }
+  .du-card { font: inherit; color: #eee; text-align: left; background: rgba(40,28,64,0.9); border: 2px solid transparent; border-radius: 12px; padding: 0.4rem 0.55rem; cursor: pointer; display: grid; gap: 0.15rem; font-size: 0.72rem; }
+  .du-card canvas { width: 90px; height: 100px; justify-self: center; } .du-card b { font-size: 0.95rem; color: #fff; } .du-card i { font-style: normal; font-weight: 800; color: #ffb36a; } .du-stats { color: #9fd0ff; }
+  .du-card.on { border-color: #ffd94a; background: rgba(90,60,30,0.85); }
+  .du-ladder { margin: 0.7rem 0 0.4rem; font-size: 0.8rem; text-align: center; color: #aaa; } .du-ladder .won { color: #7ae08a; } .du-ladder .next { color: #fff; font-weight: 700; }
+  .du-go { display: block; margin: 0.6rem auto 0; font: inherit; font-weight: 800; color: #1e1424; background: #ffd94a; border: 0; border-radius: 10px; padding: 0.6rem 1.4rem; cursor: pointer; box-shadow: 0 3px 0 #1e1424; } .du-go:disabled { opacity: 0.5; cursor: default; }
+  .du-end { text-align: center; }
 
   @media (max-width: 800px) {
     .st-row { grid-template-columns: 1fr auto; } .st-spark, .st-own { grid-column: 1 / -1; }
