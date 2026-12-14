@@ -7,7 +7,7 @@ import { LEVELS, ROWS, type Theme } from './levels';
 
 const T = 32;
 const VW = 18 * T, VH = ROWS * T;
-const G = 1900, JUMP = 655, MAXFALL = 720;
+const G = 1900, JUMP = 790, MAXFALL = 760;
 const SOLID = new Set(['#', '=', '?', 'B', 'x']);
 
 type Kind = 'crab' | 'shrimp' | 'moth' | 'tortoise' | 'shell' | 'worm' | 'finch' | 'mover' | 'item' | 'pop';
@@ -194,7 +194,7 @@ export function initRunner(root: HTMLElement) {
     P.buffer -= dt; P.coyote -= dt;
     if (P.onGround || P.ride) P.coyote = 0.1;
     if (P.buffer > 0 && P.coyote > 0) { P.vy = -JUMP; P.buffer = 0; P.coyote = 0; P.ride = null; P.cut = false; }
-    if (!keys.jump && P.vy < -200 && !P.cut) { P.vy *= 0.5; P.cut = true; }
+    if (!keys.jump && P.vy < -220 && !P.cut) { P.vy *= 0.45; P.cut = true; }
     const floating = av.float && keys.jump && P.vy > 0;
     P.vy = Math.min(P.vy + G * (floating ? 0.32 : 1) * dt, floating ? 130 : MAXFALL);
 
@@ -360,7 +360,7 @@ export function initRunner(root: HTMLElement) {
 
   function drawTiles() {
     const tx0 = Math.floor(camX / T) - 1, tx1 = tx0 + 20;
-    c.lineWidth = 2; c.strokeStyle = OUT; c.lineJoin = 'round';
+    c.lineWidth = 2; c.strokeStyle = theme.groundDark; c.lineJoin = 'round';
     for (let ty = 0; ty < ROWS; ty++) for (let tx = tx0; tx <= tx1; tx++) {
       if (tx < 0 || tx >= W) continue;
       const ch = map[ty][tx], x = tx * T - camX, y = ty * T;

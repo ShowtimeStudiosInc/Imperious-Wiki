@@ -75,6 +75,12 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
           <span class="gx-tag">Run and jump through four colonies.</span>
           <span class="gx-last" data-last="runner" hidden>Last played</span>
         </button>
+        <button type="button" class="gx-app" data-tab="actfight" style="--c1:#ffd94a;--c2:#3a1a4a">
+          <span class="gx-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1e1424" stroke-width="2.5" stroke-linejoin="round"><rect x="8" y="22" width="48" height="34" fill="#0c0612" stroke="#fff4e0" stroke-width="3"/><path d="M32 29 l7 8 -7 10 -7 -10z" fill="#ffd94a"/><path d="M29 33 l3-2 -1 4z" fill="#fff" stroke="none"/><circle cx="16" cy="30" r="3" fill="#c8b0e8"/><circle cx="48" cy="48" r="3" fill="#c8b0e8"/><circle cx="46" cy="28" r="2.5" fill="#c8b0e8"/><rect x="6" y="6" width="24" height="10" rx="2" fill="#ff9a3a"/><rect x="34" y="6" width="24" height="10" rx="2" fill="#ffd94a"/></g></svg></span>
+          <span class="gx-name">ACT or FIGHT</span>
+          <span class="gx-tag">Talk your way past them, or don't.</span>
+          <span class="gx-last" data-last="actfight" hidden>Last played</span>
+        </button>
         <button type="button" class="gx-app" data-tab="quiz" style="--c1:#ffd36b;--c2:#d18a2a">
           <span class="gx-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10 l18 14 -18 30 -18-30z" fill="#fff4d0"/><path d="M14 24 h36 l-18 30z" fill="#ffe7a3"/><path d="M26 22 q0-6 6-6 q6 0 6 6 q0 4-6 6 v4" stroke="#c45a3c" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="32" cy="40" r="2.6" fill="#c45a3c"/></svg></span>
           <span class="gx-name">Name That Gem</span>
@@ -290,6 +296,13 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
       <canvas id="fd-canvas" class="gx-canvas tall"></canvas>
     </section>
 
+    <!-- ACT OR FIGHT -->
+    <section class="gx-pane" data-pane="actfight" hidden>
+      <div class="af-wrap"><canvas id="af-canvas"></canvas></div>
+      <div class="af-ctl" id="af-ctl"></div>
+      <p class="af-keys">Arrow keys or WASD to move your gem. Space, Enter or Z to read on and to strike. On a phone, tap the box and drag to move.</p>
+    </section>
+
     <!-- WARP RUNNER -->
     <section class="gx-pane" data-pane="runner" hidden>
       <div class="wr-wrap">
@@ -353,6 +366,7 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
   import { initDance } from '../scripts/games/dance';
   import { initBubble } from '../scripts/games/bubble';
   import { initRunner } from '../scripts/games/runner/runner';
+  import { initActFight } from '../scripts/games/actfight';
   import { initStocks } from '../scripts/games/stocks';
   import { initRogue } from '../scripts/games/rogue';
   import { initKinder, fmtBig } from '../scripts/games/kinder';
@@ -595,6 +609,7 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
   initStocks(data.stockRows ?? [], data.updated ?? '');
   initRogue();
   initRunner(document.querySelector<HTMLElement>('[data-pane="runner"]')!);
+  initActFight(document.querySelector<HTMLElement>('[data-pane="actfight"]')!);
   const boardInit: Record<string, (r: HTMLElement) => void> = { chess: initChess, checkers: initCheckers, four: initFour, reversi: initReversi, mancala: initMancala, fleet: initFleet, colony: initColony, holdings: initHoldings, facet: initFacet };
   for (const [k, f] of Object.entries(boardInit)) { const el = document.querySelector<HTMLElement>(`[data-board="${k}"]`); if (el) f(el); }
   function renderAch() {
@@ -1166,6 +1181,23 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
     .wr-touch button.down { transform: translateY(3px); box-shadow: 0 1px 0 #1e1424; }
   }
   @media (max-width: 560px) { .wr-avatars { gap: 0.3rem; } .wr-av canvas { width: 70px; height: 70px; } .wr-levels { grid-template-columns: 1fr; } .wr-card h3 { font-size: 1.3rem; } }
+
+  /* ACT or FIGHT */
+  [data-pane="actfight"] { --bg: #0c0612; --panel: rgba(20,10,30,0.9); --panel-bd: rgba(255,244,224,0.4); --btn: #1a0e24; --btn-bd: #ff9a3a; --title: #fff4e0; }
+  .gx-pane[data-pane="actfight"] { z-index: 1; }
+  .af-wrap { width: 100%; max-width: 760px; margin: 0 auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #af-canvas { display: block; width: 100%; border: 3px solid #fff4e0; border-radius: 6px; background: #0c0612; }
+  .af-ctl { max-width: 760px; margin: 0.6rem auto 0; display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; min-height: 3.2rem; }
+  .af-btn { font: inherit; font-weight: 800; letter-spacing: 0.08em; color: #ff9a3a; background: #0c0612; border: 3px solid #ff9a3a; border-radius: 4px; padding: 0.5rem 0.9rem; min-width: 7rem; cursor: pointer; }
+  .af-btn:hover, .af-btn:focus-visible { color: #ffd94a; border-color: #ffd94a; }
+  .af-btn.wide { min-width: 14rem; }
+  .af-opt { font: inherit; color: #fff4e0; background: #1a0e24; border: 2px solid #fff4e0; border-radius: 4px; padding: 0.4rem 0.8rem; cursor: pointer; }
+  .af-opt:hover { border-color: #ffd94a; color: #ffd94a; } .af-opt:disabled { opacity: 0.4; cursor: default; } .af-opt.back { opacity: 0.75; }
+  .af-route { width: 100%; text-align: center; font-size: 0.82rem; color: #aa9; margin: 0.3rem 0 0; }
+  .af-route .spared { color: #ffd94a; } .af-route .poofed { color: #ff6a6a; text-decoration: line-through; } .af-route .next { color: #fff; font-weight: 700; }
+  .af-hint { width: 100%; text-align: center; font-size: 0.82rem; color: #ccb; margin: 0.2rem 0 0; }
+  .af-keys { text-align: center; font-size: 0.75rem; opacity: 0.7; margin: 0.5rem 0 0; }
+  @media (max-width: 560px) { .af-btn { min-width: 0; flex: 1 1 40%; } }
 
   @media (max-width: 800px) {
     .st-row { grid-template-columns: 1fr auto; } .st-spark, .st-own { grid-column: 1 / -1; }
