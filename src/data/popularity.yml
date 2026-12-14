@@ -29,19 +29,19 @@ deity:
     previous: 47
     votes: 50247
     groups:
-      workers: 6.3
+      workers: 6.2
       soldiers: -4.5
-      aristocrats: -6.6
+      aristocrats: -6.5
       servants: 0.5
   - slug: epsilon-blue
-    score: 63
+    score: 65
     previous: 68
     votes: 54509
     groups:
-      workers: -4.3
-      soldiers: 5
-      aristocrats: -0.3
-      servants: 0.7
+      workers: -2.8
+      soldiers: 4.5
+      aristocrats: -0.8
+      servants: 0.2
   - slug: theta-gold
     score: 52
     previous: 54
@@ -87,9 +87,9 @@ ruling:
     previous: 72
     votes: 30664
     groups:
-      workers: 5.9
+      workers: 5.8
       soldiers: -1.2
-      aristocrats: -6.3
+      aristocrats: -6.2
       servants: -3.2
 regents:
   - slug: antton
@@ -130,7 +130,7 @@ regents:
       servants: -3.7
   - slug: magda
     score: 71
-    previous: 71
+    previous: 72
     votes: 9538
     groups:
       workers: -4.7
@@ -142,7 +142,7 @@ regents:
     previous: 65
     votes: 6022
     groups:
-      workers: 5.3
+      workers: 5.2
       soldiers: -2.7
       aristocrats: -3.7
       servants: -3.6
@@ -153,7 +153,7 @@ regents:
     groups:
       workers: 4.5
       soldiers: -0.5
-      aristocrats: -5.6
+      aristocrats: -5.5
       servants: -0.5
   - slug: cece
     score: 62
@@ -163,7 +163,7 @@ regents:
       workers: 2.2
       soldiers: 2.2
       aristocrats: -0.8
-      servants: -5.4
+      servants: -5.3
   - slug: cotton
     score: 56
     previous: 52
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-14'
+    who: epsilon-blue
+    change: +2
+    kind: small
+    text: After a dust storm hit a colony, Epsilon's court had crews there before the storm had even finished.
   - date: '2026-12-14'
     who: epsilon-blue
     change: -2
