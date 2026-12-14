@@ -69,6 +69,12 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
           <span class="gx-tag">Bubble the gems before they get loose.</span>
           <span class="gx-last" data-last="bubble" hidden>Last played</span>
         </button>
+        <button type="button" class="gx-app" data-tab="runner" style="--c1:#ffb36a;--c2:#d9533b">
+          <span class="gx-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1e1424" stroke-width="2.5" stroke-linejoin="round"><path d="M6 24 h10 M4 32 h12 M8 40 h8" stroke="#fff4d6" stroke-linecap="round"/><path d="M22 20 l-2-10 6 3 2-9 5 6 5-8 3 8 7-2-2 8z" fill="#5a1a1f"/><ellipse cx="36" cy="30" rx="15" ry="14" fill="#e0623f"/><path d="M21 28 q2-14 15-14 q12 0 15 10 l-5-2-2 4-5-4-3 4-4-4q-6 2-7 8z" fill="#5a1a1f"/><ellipse cx="38" cy="32" rx="2.6" ry="4" fill="#1e1424" stroke="none"/><ellipse cx="46" cy="32" rx="3" ry="4.4" fill="#1e1424" stroke="none"/><path d="M40 40 q3 2 6 -0.5" fill="none" stroke-width="2"/><path d="M26 46 h20 v12 h-20z" fill="#7d2232"/><path d="M33 50 l3-3 3 3-3 3z" fill="#ff9a6a"/></g></svg></span>
+          <span class="gx-name">Warp Runner</span>
+          <span class="gx-tag">Run and jump through four colonies.</span>
+          <span class="gx-last" data-last="runner" hidden>Last played</span>
+        </button>
         <button type="button" class="gx-app" data-tab="quiz" style="--c1:#ffd36b;--c2:#d18a2a">
           <span class="gx-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10 l18 14 -18 30 -18-30z" fill="#fff4d0"/><path d="M14 24 h36 l-18 30z" fill="#ffe7a3"/><path d="M26 22 q0-6 6-6 q6 0 6 6 q0 4-6 6 v4" stroke="#c45a3c" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="32" cy="40" r="2.6" fill="#c45a3c"/></svg></span>
           <span class="gx-name">Name That Gem</span>
@@ -284,6 +290,16 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
       <canvas id="fd-canvas" class="gx-canvas tall"></canvas>
     </section>
 
+    <!-- WARP RUNNER -->
+    <section class="gx-pane" data-pane="runner" hidden>
+      <div class="wr-wrap">
+        <canvas id="wr-canvas"></canvas>
+        <button type="button" class="wr-pause" hidden aria-label="Pause">❚❚</button>
+        <div class="wr-ov" id="wr-ov"></div>
+        <div class="wr-touch"><button type="button" data-key="left" aria-label="Run left">◀</button><button type="button" data-key="right" aria-label="Run right">▶</button><button type="button" data-key="jump" class="jump">Jump</button></div>
+      </div>
+    </section>
+
     <!-- BUBBLE KEEPER -->
     <section class="gx-pane" data-pane="bubble" hidden>
       <div class="row"><button type="button" id="bk-start">Start the watch</button><span class="pill">Best <b id="bk-best">0s</b></span></div>
@@ -336,6 +352,7 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
   import { initQuiz } from '../scripts/games/quiz';
   import { initDance } from '../scripts/games/dance';
   import { initBubble } from '../scripts/games/bubble';
+  import { initRunner } from '../scripts/games/runner/runner';
   import { initStocks } from '../scripts/games/stocks';
   import { initRogue } from '../scripts/games/rogue';
   import { initKinder, fmtBig } from '../scripts/games/kinder';
@@ -577,6 +594,7 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
   initBubble(visible('bubble'));
   initStocks(data.stockRows ?? [], data.updated ?? '');
   initRogue();
+  initRunner(document.querySelector<HTMLElement>('[data-pane="runner"]')!);
   const boardInit: Record<string, (r: HTMLElement) => void> = { chess: initChess, checkers: initCheckers, four: initFour, reversi: initReversi, mancala: initMancala, fleet: initFleet, colony: initColony, holdings: initHoldings, facet: initFacet };
   for (const [k, f] of Object.entries(boardInit)) { const el = document.querySelector<HTMLElement>(`[data-board="${k}"]`); if (el) f(el); }
   function renderAch() {
@@ -1110,6 +1128,44 @@ const gameData = JSON.stringify({ quizGems, stockRows, updated });
   .fa-pick { font: inherit; font-weight: 700; color: #fff; background: var(--cc); border: 2px solid #fff8e6; border-radius: 8px; padding: 0.35rem 0.8rem; cursor: pointer; text-shadow: 0 1px 1px #000; }
   .fa-lf { background: #f2cd6a; color: #1a1208; font-weight: 800; }
   @media (max-width: 560px) { .fa-card, .fa-deck { width: 3.4rem; height: 4.9rem; } .fa-card b { font-size: 1.15rem; } .fa-card i { font-size: 0.7rem; } .fa-opps { gap: 0.3rem; } .fa-back { width: 1rem; height: 1.5rem; margin-left: -0.55rem; } }
+
+  /* Warp Runner */
+  [data-pane="runner"] { --bg: linear-gradient(180deg, #3a1d3a, #1a0f24); --panel: rgba(40,20,44,0.85); --panel-bd: rgba(255,179,106,0.45);
+    --btn: rgba(90,30,50,0.92); --btn-bd: #ffb36a; --title: #ffd9a8; --display: 'Fredoka', 'Baloo 2', system-ui, sans-serif; }
+  .gx-pane[data-pane="runner"] { z-index: 1; }
+  .wr-wrap { position: relative; width: 100%; max-width: 900px; margin: 0 auto; user-select: none; -webkit-user-select: none; touch-action: none; }
+  #wr-canvas { display: block; width: 100%; border: 4px solid #1e1424; border-radius: 14px; box-shadow: 0 6px 0 #1e1424, 0 0 40px rgba(255,150,90,0.2); background: #2a1a2a; }
+  .wr-ov { position: absolute; inset: 0; display: grid; place-items: center; padding: 0.6rem; background: rgba(20,10,30,0.55); border-radius: 14px; overflow: auto; }
+  .wr-ov[hidden] { display: none; }
+  .wr-card { background: #fff4e0; color: #2a1424; border: 4px solid #1e1424; border-radius: 18px; padding: 0.8rem 1rem; box-shadow: 0 5px 0 #1e1424; text-align: center; max-width: 420px; width: 100%; }
+  .wr-card.wide { max-width: 680px; }
+  .wr-card h3 { margin: 0; font-family: var(--display); font-size: 1.7rem; color: #d9533b; text-shadow: 2px 2px 0 #1e1424; letter-spacing: 0.02em; }
+  .wr-card p { margin: 0.2rem 0; }
+  .wr-sub { font-weight: 800; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #8a4a3a; margin-top: 0.5rem !important; }
+  .wr-avatars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .wr-av { font: inherit; color: inherit; background: #ffe3c2; border: 3px solid #1e1424; border-radius: 14px; padding: 0.3rem; cursor: pointer; display: grid; justify-items: center; gap: 0.1rem; box-shadow: 0 3px 0 #1e1424; }
+  .wr-av canvas { width: 96px; height: 96px; }
+  .wr-av b { font-family: var(--display); font-size: 1rem; }
+  .wr-av span { font-size: 0.72rem; line-height: 1.2; }
+  .wr-av.on { background: #ffb36a; transform: translateY(-3px); box-shadow: 0 6px 0 #1e1424; }
+  .wr-levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+  .wr-lv { font: inherit; color: #fff4e0; background: #7d2232; border: 3px solid #1e1424; border-radius: 12px; padding: 0.35rem 0.5rem; cursor: pointer; display: grid; text-align: left; box-shadow: 0 3px 0 #1e1424; }
+  .wr-lv span { font-size: 0.78rem; color: #ffd9a8; }
+  .wr-lv:disabled { background: #6a5a5a; cursor: default; opacity: 0.7; }
+  .wr-help { font-size: 0.75rem; color: #6a3a3a; margin-top: 0.5rem !important; }
+  .wr-stats { list-style: none; padding: 0; margin: 0.5rem 0; display: grid; gap: 0.15rem; } .wr-stats b { color: #d9533b; font-size: 1.15rem; }
+  .wr-btns { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-top: 0.5rem; }
+  .wr-btn { font: inherit; font-weight: 800; color: #fff4e0; background: #3a5fd0; border: 3px solid #1e1424; border-radius: 12px; padding: 0.4rem 0.9rem; cursor: pointer; box-shadow: 0 3px 0 #1e1424; }
+  .wr-btn.big { background: #d9533b; }
+  .wr-pause { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); font: inherit; font-size: 0.8rem; color: #fff; background: rgba(30,20,36,0.6); border: 2px solid #1e1424; border-radius: 8px; padding: 0.1rem 0.5rem; cursor: pointer; }
+  .wr-touch { display: none; }
+  @media (pointer: coarse) {
+    .wr-touch { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 0.6rem; }
+    .wr-touch button { font: inherit; font-weight: 800; font-size: 1.4rem; color: #fff4e0; background: #7d2232; border: 3px solid #1e1424; border-radius: 16px; box-shadow: 0 4px 0 #1e1424; width: 4.2rem; height: 4.2rem; touch-action: none; }
+    .wr-touch button.jump { margin-left: auto; width: 6rem; background: #d9533b; font-size: 1.1rem; }
+    .wr-touch button.down { transform: translateY(3px); box-shadow: 0 1px 0 #1e1424; }
+  }
+  @media (max-width: 560px) { .wr-avatars { gap: 0.3rem; } .wr-av canvas { width: 70px; height: 70px; } .wr-levels { grid-template-columns: 1fr; } .wr-card h3 { font-size: 1.3rem; } }
 
   @media (max-width: 800px) {
     .st-row { grid-template-columns: 1fr auto; } .st-spark, .st-own { grid-column: 1 / -1; }
