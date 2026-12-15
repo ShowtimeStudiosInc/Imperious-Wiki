@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "kandy-warp-broke",
    "gift-ignored",
    "alpha-questions",
    "dante-feared",
@@ -20,8 +21,7 @@
    "help-after-storm",
    "missed-storm",
    "epsilon-strict-sentence",
-   "nightshade-bug",
-   "law-lecture"
+   "nightshade-bug"
   ],
   "big": [
    "ruling-trade-deal",
@@ -36,28 +36,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796746401233,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 68,
-    "theta-gold": 55,
-    "saturn-light": 80,
-    "nightshade-violet": 58,
-    "maroon-red": 64,
-    "bi-colored-kandy": 71,
-    "antton": 59,
-    "florentino": 73,
-    "tethys": 62,
-    "reina": 62,
-    "magda": 72,
-    "law": 69,
-    "ordr": 63,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
   {
    "t": 1796753606744,
    "scores": {
@@ -1795,6 +1773,28 @@
     "cotton": 56,
     "dante": 45
    }
+  },
+  {
+   "t": 1797364986389,
+   "scores": {
+    "alpha-black": 43,
+    "epsilon-blue": 64,
+    "theta-gold": 51,
+    "saturn-light": 85,
+    "nightshade-violet": 62,
+    "maroon-red": 67,
+    "bi-colored-kandy": 76,
+    "antton": 64,
+    "florentino": 75,
+    "tethys": 63,
+    "reina": 61,
+    "magda": 71,
+    "law": 69,
+    "ordr": 59,
+    "cece": 62,
+    "cotton": 56,
+    "dante": 45
+   }
   }
  ],
  "lastMedium": 1797165375818,
@@ -1824,7 +1824,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797357779919,
+ "lastRun": 1797364986389,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -1983,7 +1983,6 @@
    "sculpture-contest": 1797045495876
   },
   "theta-gold": {
-   "theta-defect-turned-away": 1796151710886,
    "theta-workaholic": 1796549169422,
    "pearl-complaint": 1796219463010,
    "gift-returned": 1796234157466,
@@ -2033,7 +2032,7 @@
    "kandy-coffee": 1797009456500,
    "ignored-question": 1796689624560,
    "kandy-carvings": 1796930156060,
-   "kandy-warp-broke": 1796950687790,
+   "kandy-warp-broke": 1797364986389,
    "misquoted-numbers": 1796965110385,
    "statue-vandal": 1797194189388,
    "warp-delay": 1797002260964,

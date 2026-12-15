@@ -26,12 +26,12 @@ stories: []
 deity:
   - slug: alpha-black
     score: 43
-    previous: 47
+    previous: 45
     votes: 50247
     groups:
       workers: 5
       soldiers: -4.5
-      aristocrats: -5
+      aristocrats: -4.9
       servants: 0.5
   - slug: epsilon-blue
     score: 64
@@ -83,14 +83,14 @@ ruling:
       servants: 1.4
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 77
+    score: 76
     previous: 71
     votes: 30664
     groups:
-      workers: 5
-      soldiers: -1.2
-      aristocrats: -4.9
-      servants: -3.2
+      workers: 3.9
+      soldiers: -0.3
+      aristocrats: -4
+      servants: -2.3
 regents:
   - slug: antton
     score: 64
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-15'
+    who: bi-colored-kandy
+    change: -1
+    kind: small
+    text: A new warp pad built by Kandy's crews broke down on its first day. It's fixed now, but people remember.
   - date: '2026-12-15'
     who: ordr
     change: -1
