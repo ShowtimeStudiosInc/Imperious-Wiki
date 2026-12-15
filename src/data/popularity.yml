@@ -31,7 +31,7 @@ deity:
     groups:
       workers: 5
       soldiers: -4.5
-      aristocrats: -5.3
+      aristocrats: -5.2
       servants: 0.5
   - slug: epsilon-blue
     score: 64
@@ -54,7 +54,7 @@ deity:
 ruling:
   - slug: saturn-light
     score: 85
-    previous: 81
+    previous: 80
     votes: 37707
     groups:
       workers: -3.6
@@ -89,7 +89,7 @@ ruling:
     groups:
       workers: 5
       soldiers: -1.2
-      aristocrats: -5
+      aristocrats: -4.9
       servants: -3.2
 regents:
   - slug: antton
@@ -174,7 +174,7 @@ regents:
       aristocrats: -1.9
       servants: 3.1
   - slug: dante
-    score: 46
+    score: 45
     previous: 46
     votes: 952
     groups:
@@ -430,8 +430,13 @@ earlier_news:
         text: 'Decree: Crackdown'
 log:
   - date: '2026-12-15'
+    who: dante
+    change: -1
+    kind: small
+    text: Older gems in the colonies have started using Grand Regent Dante's name to scare newly emerged gems into behaving.
+  - date: '2026-12-15'
     who: law
-    change: +1
+    change: 1
     kind: small
     text: Gems are passing around a quote from Law that Law never actually said. It makes them sound kind, so nobody is correcting it.
   - date: '2026-12-15'
