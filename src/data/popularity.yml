@@ -35,7 +35,7 @@ deity:
       servants: 0.5
   - slug: epsilon-blue
     score: 64
-    previous: 68
+    previous: 67
     votes: 54509
     groups:
       workers: -2.8
@@ -102,14 +102,14 @@ regents:
       aristocrats: -2.8
       servants: -4.9
   - slug: florentino
-    score: 75
+    score: 73
     previous: 73
     votes: 11394
     groups:
-      workers: -0.4
-      soldiers: -0.4
-      aristocrats: 2.6
-      servants: -1.4
+      workers: -0.0
+      soldiers: -0.0
+      aristocrats: 1
+      servants: -1
   - slug: tethys
     score: 63
     previous: 62
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-15'
+    who: florentino
+    change: -2
+    kind: small
+    text: Florentino told an Aristocrat to her face that she was lying to herself. Her friends are not happy about it.
   - date: '2026-12-15'
     who: bi-colored-kandy
     change: -1
