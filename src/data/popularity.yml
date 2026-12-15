@@ -25,13 +25,13 @@ crises: []
 stories: []
 deity:
   - slug: alpha-black
-    score: 43
+    score: 44
     previous: 47
     votes: 50247
     groups:
-      workers: 5.6
+      workers: 5.5
       soldiers: -4.5
-      aristocrats: -5.9
+      aristocrats: -5.8
       servants: 0.5
   - slug: epsilon-blue
     score: 64
@@ -87,9 +87,9 @@ ruling:
     previous: 72
     votes: 30664
     groups:
-      workers: 5.2
+      workers: 5.1
       soldiers: -1.2
-      aristocrats: -5.6
+      aristocrats: -5.5
       servants: -3.2
 regents:
   - slug: antton
@@ -139,7 +139,7 @@ regents:
       servants: -2.9
   - slug: law
     score: 68
-    previous: 65
+    previous: 67
     votes: 6022
     groups:
       workers: 5
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-14'
+    who: alpha-black
+    change: +1
+    kind: small
+    text: An old Era 0 gem told a crowd that Alpha Black once saved her colony. She wouldn't say how.
   - date: '2026-12-14'
     who: bi-colored-kandy
     change: -1
@@ -1589,53 +1594,3 @@ log:
     change: 1
     kind: small
     text: Theta sent his Cubic Zirconia to another social event in his place. Some gems respect the work ethic. Some feel brushed off.
-  - date: '2026-12-01'
-    who: bi-colored-kandy
-    change: -1
-    kind: small
-    text: After a dust storm hit a colony, it took Kandy's court three days to send anyone. Gems there remember.
-  - date: '2026-12-01'
-    who: tethys
-    change: 2
-    kind: small
-    text: Tethys opened part of Court Epsilon's library to the public. Gems lined up to read old court records.
-  - date: '2026-12-01'
-    who: saturn-light
-    change: -2
-    kind: small
-    text: Gems near District 4 are complaining that the music from Saturn's venues never seems to stop.
-  - date: '2026-12-01'
-    who: maroon-red
-    change: -2
-    kind: small
-    text: Maroon's troops ran training drills next to a mining colony. The miners say the noise went on for days.
-  - date: '2026-12-01'
-    who: theta-gold
-    change: -1
-    kind: small
-    text: A defective gem from one of Theta's kindergartens was turned away from his court. Others saw it happen.
-  - date: '2026-12-01'
-    who: magda
-    change: 2
-    kind: small
-    text: Gems who trained under Magda keep getting promoted. Court Maroon has noticed the pattern.
-  - date: '2026-12-01'
-    who: reina
-    change: 2
-    kind: small
-    text: A clip of Reina's visor flashing a reply mid-meeting is going around Court Nightshade. Gems think it's funny.
-  - date: '2026-12-01'
-    who: antton
-    change: 1
-    kind: small
-    text: A fight broke out at an event in Antton's name, and their guards settled it without anyone getting poofed.
-  - date: '2026-12-01'
-    who: nightshade-violet
-    change: -1
-    kind: small
-    text: Warp pads in Nightshade's territory ran hours behind all day. Most gems blamed the court, fair or not.
-  - date: '2026-12-01'
-    who: epsilon-blue
-    change: -2
-    kind: small
-    text: An Obsidian who worked in Epsilon's court quit and told everyone why. Most of it was about the hours.
