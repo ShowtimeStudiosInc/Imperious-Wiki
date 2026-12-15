@@ -29,9 +29,9 @@ deity:
     previous: 47
     votes: 50247
     groups:
-      workers: 5.2
+      workers: 5.1
       soldiers: -4.5
-      aristocrats: -5.5
+      aristocrats: -5.4
       servants: 0.5
   - slug: epsilon-blue
     score: 64
@@ -64,7 +64,7 @@ ruling:
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 62
-    previous: 56
+    previous: 58
     votes: 29068
     groups:
       workers: -3.1
@@ -89,7 +89,7 @@ ruling:
     groups:
       workers: 5
       soldiers: -1.2
-      aristocrats: -5.2
+      aristocrats: -5.1
       servants: -3.2
 regents:
   - slug: antton
@@ -111,7 +111,7 @@ regents:
       aristocrats: 2.6
       servants: -1.4
   - slug: tethys
-    score: 64
+    score: 63
     previous: 62
     votes: 1974
     groups:
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-15'
+    who: tethys
+    change: -1
+    kind: small
+    text: Gems who met Tethys say they couldn't tell what Tethys was thinking, and it left them uneasy.
   - date: '2026-12-15'
     who: theta-gold
     change: -1
