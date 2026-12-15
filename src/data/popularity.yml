@@ -29,9 +29,9 @@ deity:
     previous: 47
     votes: 50247
     groups:
-      workers: 5.1
+      workers: 5
       soldiers: -4.5
-      aristocrats: -5.4
+      aristocrats: -5.3
       servants: 0.5
   - slug: epsilon-blue
     score: 64
@@ -89,7 +89,7 @@ ruling:
     groups:
       workers: 5
       soldiers: -1.2
-      aristocrats: -5.1
+      aristocrats: -5
       servants: -3.2
 regents:
   - slug: antton
@@ -138,8 +138,8 @@ regents:
       aristocrats: 2.1
       servants: -2.9
   - slug: law
-    score: 68
-    previous: 67
+    score: 69
+    previous: 69
     votes: 6022
     groups:
       workers: 5
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-15'
+    who: law
+    change: +1
+    kind: small
+    text: Gems are passing around a quote from Law that Law never actually said. It makes them sound kind, so nobody is correcting it.
   - date: '2026-12-15'
     who: tethys
     change: -1
