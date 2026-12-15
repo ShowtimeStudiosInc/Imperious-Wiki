@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-14'
+updated: '2026-12-15'
 unrest: 35
 issue:
   text: Order in the courts
@@ -29,9 +29,9 @@ deity:
     previous: 47
     votes: 50247
     groups:
-      workers: 5.3
+      workers: 5.2
       soldiers: -4.5
-      aristocrats: -5.6
+      aristocrats: -5.5
       servants: 0.5
   - slug: epsilon-blue
     score: 64
@@ -43,14 +43,14 @@ deity:
       aristocrats: -0.8
       servants: 0.2
   - slug: theta-gold
-    score: 52
+    score: 51
     previous: 54
     votes: 44645
     groups:
-      workers: 3.4
-      soldiers: -1.8
-      aristocrats: 0.9
-      servants: -4.6
+      workers: 2.1
+      soldiers: -1.1
+      aristocrats: 1.6
+      servants: -3.9
 ruling:
   - slug: saturn-light
     score: 85
@@ -89,12 +89,12 @@ ruling:
     groups:
       workers: 5
       soldiers: -1.2
-      aristocrats: -5.3
+      aristocrats: -5.2
       servants: -3.2
 regents:
   - slug: antton
     score: 64
-    previous: 61
+    previous: 59
     votes: 11753
     groups:
       workers: 4.2
@@ -429,9 +429,14 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-15'
+    who: theta-gold
+    change: -1
+    kind: small
+    text: A new schedule from Theta's court means longer work hours at Solstice Kindergarten.
   - date: '2026-12-14'
     who: tethys
-    change: +1
+    change: 1
     kind: small
     text: Tethys opened part of Court Epsilon's library to the public. Gems lined up to read old court records.
   - date: '2026-12-14'
