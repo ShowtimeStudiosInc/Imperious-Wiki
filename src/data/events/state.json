@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "fake-quote-cold",
    "alpha-old-gem",
    "empty-open-day",
    "wrong-name",
@@ -20,8 +21,7 @@
    "florentino-race",
    "nightshade-rest",
    "nightshade-eyes-creepy",
-   "reina-sweetie",
-   "reina-couch"
+   "reina-sweetie"
   ],
   "big": [
    "ruling-trade-deal",
@@ -36,28 +36,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796682417458,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 67,
-    "theta-gold": 54,
-    "saturn-light": 81,
-    "nightshade-violet": 56,
-    "maroon-red": 64,
-    "bi-colored-kandy": 72,
-    "antton": 61,
-    "florentino": 73,
-    "tethys": 62,
-    "reina": 62,
-    "magda": 72,
-    "law": 67,
-    "ordr": 61,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
   {
    "t": 1796689624560,
    "scores": {
@@ -1795,6 +1773,28 @@
     "cotton": 56,
     "dante": 46
    }
+  },
+  {
+   "t": 1797301384976,
+   "scores": {
+    "alpha-black": 44,
+    "epsilon-blue": 64,
+    "theta-gold": 52,
+    "saturn-light": 85,
+    "nightshade-violet": 62,
+    "maroon-red": 67,
+    "bi-colored-kandy": 77,
+    "antton": 64,
+    "florentino": 75,
+    "tethys": 63,
+    "reina": 61,
+    "magda": 71,
+    "law": 68,
+    "ordr": 60,
+    "cece": 62,
+    "cotton": 56,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1797165375818,
@@ -1824,7 +1824,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797294163128,
+ "lastRun": 1797301384976,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -1931,7 +1931,6 @@
    "fake-quote-kind": 1796392810618
   },
   "epsilon-blue": {
-   "quit-loudly": 1796086794801,
    "court-supplies": 1796564606344,
    "ignored-question": 1796446641964,
    "wall-crack": 1796586221788,
@@ -1974,7 +1973,8 @@
    "reina-sweetie": 1797150956867,
    "best-dressed": 1796517471563,
    "reina-drink": 1796979507318,
-   "petition-rumor": 1796769609223
+   "petition-rumor": 1796769609223,
+   "fake-quote-cold": 1797301384976
   },
   "magda": {
    "magda-ranks": 1796144510886,
