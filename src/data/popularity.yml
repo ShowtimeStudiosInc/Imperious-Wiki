@@ -25,17 +25,17 @@ crises: []
 stories: []
 deity:
   - slug: alpha-black
-    score: 44
+    score: 43
     previous: 47
     votes: 50247
     groups:
       workers: 5
       soldiers: -4.5
-      aristocrats: -5.2
+      aristocrats: -5.1
       servants: 0.5
   - slug: epsilon-blue
     score: 64
-    previous: 67
+    previous: 68
     votes: 54509
     groups:
       workers: -2.8
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-15'
+    who: alpha-black
+    change: -1
+    kind: small
+    text: Younger gems keep asking why Alpha Black never shows herself anymore. Some of the answers going around aren't kind.
   - date: '2026-12-15'
     who: dante
     change: -1
