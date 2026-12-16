@@ -121,7 +121,7 @@ regents:
       servants: -4.5
   - slug: reina
     score: 61
-    previous: 62
+    previous: 60
     votes: 11300
     groups:
       workers: 1.3
@@ -138,7 +138,7 @@ regents:
       aristocrats: 2.1
       servants: -2.9
   - slug: law
-    score: 69
+    score: 68
     previous: 69
     votes: 6022
     groups:
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-15'
+    who: law
+    change: -1
+    kind: small
+    text: Gems who have dealt with Law say he is hard to please and harder to argue with. Not everyone means it as a compliment.
   - date: '2026-12-15'
     who: florentino
     change: -2
@@ -1584,63 +1589,3 @@ log:
     change: -1
     kind: small
     text: A report from Theta's court had the wrong numbers in it. The fix came out quickly, but the first version spread further.
-  - date: '2026-12-02'
-    who: tethys
-    change: 2
-    kind: small
-    text: A song about Tethys is going around the colonies. Most gems take it as a compliment.
-  - date: '2026-12-02'
-    who: dante
-    change: 1
-    kind: small
-    text: Gems keep trading guesses about Grand Regent Dante. Nobody they know has seen him, and the guesses get stranger every week.
-  - date: '2026-12-02'
-    who: alpha-black
-    change: 1
-    kind: small
-    text: An old Era 0 gem told a crowd that Alpha Black once saved her colony. She wouldn't say how.
-  - date: '2026-12-02'
-    who: bi-colored-kandy
-    change: 2
-    kind: small
-    text: One of Kandy's digs turned up an old Era 0 tool that still works. The find is on display in District 3.
-  - date: '2026-12-02'
-    who: saturn-light
-    change: -1
-    kind: small
-    text: A new rule from Saturn's court has gems confused. Three different offices gave three different answers about it.
-  - date: '2026-12-02'
-    who: theta-gold
-    change: 2
-    kind: small
-    text: A Padparadscha Sapphire sent Theta a handmade gift and got a short note back. She has it framed now.
-  - date: '2026-12-02'
-    who: cece
-    change: -1
-    kind: small
-    text: A Holovision segment ranked the best-dressed rulers in the Gempire. Cece came in last, and the hosts had a lot to say about it.
-  - date: '2026-12-02'
-    who: theta-gold
-    change: -1
-    kind: small
-    text: A Pearl who left Theta's court says the hours were impossible. Other Pearls are passing the story along.
-  - date: '2026-12-02'
-    who: tethys
-    change: 2
-    kind: small
-    text: A Watermelon Tourmaline told a crowd that Tethys's court once helped her get a better assignment. The story spread fast.
-  - date: '2026-12-02'
-    who: antton
-    change: -2
-    kind: small
-    text: A prank on Antton's show went too far, and the contestant left in tears. Some viewers stopped watching.
-  - date: '2026-12-02'
-    who: ordr
-    change: 1
-    kind: small
-    text: A Jasper on a night crew says Ordr stopped to thank her crew by name. She hasn't stopped telling people.
-  - date: '2026-12-02'
-    who: theta-gold
-    change: 1
-    kind: small
-    text: Theta sent his Cubic Zirconia to another social event in his place. Some gems respect the work ethic. Some feel brushed off.
