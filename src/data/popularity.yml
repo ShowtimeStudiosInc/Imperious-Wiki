@@ -63,7 +63,7 @@ ruling:
       servants: 3.6
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 62
+    score: 61
     previous: 58
     votes: 29068
     groups:
@@ -74,7 +74,7 @@ ruling:
   - slug: maroon-red
     name: Maroon Red Diamond
     score: 67
-    previous: 64
+    previous: 63
     votes: 34224
     groups:
       workers: -1.6
@@ -430,8 +430,13 @@ earlier_news:
         text: 'Decree: Crackdown'
 log:
   - date: '2026-12-16'
+    who: nightshade-violet
+    change: -1
+    kind: small
+    text: Someone dug up a promise Nightshade made a long time ago and never kept. It's being passed around again.
+  - date: '2026-12-16'
     who: alpha-black
-    change: +1
+    change: 1
     kind: small
     text: Someone claims to have seen Alpha Black in District 0 late at night. Half the gems who hear it don't believe it.
   - date: '2026-12-16'
