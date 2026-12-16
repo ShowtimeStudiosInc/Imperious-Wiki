@@ -73,14 +73,14 @@ ruling:
       servants: 1.9
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 63
+    score: 62
     previous: 63
     votes: 34224
     groups:
-      workers: -1.6
-      soldiers: 2.4
-      aristocrats: -1.6
-      servants: 1.4
+      workers: -1.1
+      soldiers: 0.9
+      aristocrats: -1.1
+      servants: 1.9
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 76
@@ -139,7 +139,7 @@ regents:
       servants: -2.9
   - slug: law
     score: 68
-    previous: 69
+    previous: 68
     votes: 6022
     groups:
       workers: 5
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-16'
+    who: maroon-red
+    change: -1
+    kind: small
+    text: A Quartz asked Maroon a question in public and was walked past without an answer. The moment was caught on a recording.
   - date: '2026-12-16'
     who: magda
     change: -1
