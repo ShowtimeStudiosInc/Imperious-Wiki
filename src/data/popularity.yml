@@ -44,7 +44,7 @@ deity:
       servants: 0.2
   - slug: theta-gold
     score: 51
-    previous: 54
+    previous: 52
     votes: 44645
     groups:
       workers: 2.1
@@ -93,14 +93,14 @@ ruling:
       servants: -2.3
 regents:
   - slug: antton
-    score: 64
+    score: 66
     previous: 59
     votes: 11753
     groups:
-      workers: 4.2
-      soldiers: 1.2
-      aristocrats: -2.8
-      servants: -4.9
+      workers: 3.5
+      soldiers: 2.5
+      aristocrats: -3.5
+      servants: -5.6
   - slug: florentino
     score: 73
     previous: 73
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-16'
+    who: antton
+    change: +2
+    kind: small
+    text: A fight broke out at an event in Antton's name, and their guards settled it without anyone getting poofed.
   - date: '2026-12-16'
     who: maroon-red
     change: -1
