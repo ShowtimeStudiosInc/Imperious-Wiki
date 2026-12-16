@@ -64,7 +64,7 @@ ruling:
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 61
-    previous: 58
+    previous: 57
     votes: 29068
     groups:
       workers: -3.1
@@ -102,7 +102,7 @@ regents:
       aristocrats: -2.8
       servants: -4.9
   - slug: florentino
-    score: 72
+    score: 73
     previous: 73
     votes: 11394
     groups:
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-16'
+    who: florentino
+    change: +1
+    kind: small
+    text: Florentino raced a delivery crew across District 4 for fun and lost. He paid for their whole night out.
   - date: '2026-12-16'
     who: maroon-red
     change: -4
