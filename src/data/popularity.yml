@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-15'
-unrest: 35
+unrest: 37
 issue:
   text: Order in the courts
   group: aristocrats
@@ -102,17 +102,17 @@ regents:
       aristocrats: -2.8
       servants: -4.9
   - slug: florentino
-    score: 73
+    score: 72
     previous: 73
     votes: 11394
     groups:
-      workers: -0.0
-      soldiers: -0.0
-      aristocrats: 1
-      servants: -1
+      workers: -1.3
+      soldiers: 0.7
+      aristocrats: 1.7
+      servants: -0.3
   - slug: tethys
     score: 63
-    previous: 62
+    previous: 61
     votes: 1974
     groups:
       workers: 2.1
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-15'
+    who: florentino
+    change: -1
+    kind: small
+    text: Someone painted Florentino's symbol on a wall in the Service Trade quarter with a crack drawn through it.
   - date: '2026-12-15'
     who: epsilon-blue
     change: -1
