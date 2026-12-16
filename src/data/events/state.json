@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "club-line",
    "wall-crack",
    "epsilon-strict-sentence",
    "law-hard",
@@ -20,8 +21,7 @@
    "wrong-name",
    "florentino-crash",
    "parody-song",
-   "transfers-out",
-   "petition-rumor"
+   "transfers-out"
   ],
   "big": [
    "ruling-trade-deal",
@@ -1795,6 +1795,28 @@
     "cotton": 56,
     "dante": 45
    }
+  },
+  {
+   "t": 1797401024708,
+   "scores": {
+    "alpha-black": 43,
+    "epsilon-blue": 63,
+    "theta-gold": 51,
+    "saturn-light": 84,
+    "nightshade-violet": 62,
+    "maroon-red": 67,
+    "bi-colored-kandy": 76,
+    "antton": 64,
+    "florentino": 72,
+    "tethys": 63,
+    "reina": 61,
+    "magda": 71,
+    "law": 68,
+    "ordr": 59,
+    "cece": 62,
+    "cotton": 56,
+    "dante": 45
+   }
   }
  ],
  "lastMedium": 1797165375818,
@@ -1824,7 +1846,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797393801580,
+ "lastRun": 1797401024708,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -2009,7 +2031,7 @@
    "saturn-healer": 1797052696831,
    "statue-vandal": 1796731985985,
    "misquoted-numbers": 1796776813755,
-   "club-line": 1796879712037,
+   "club-line": 1797401024708,
    "gift-ignored": 1797016669442,
    "quit-loudly": 1797133449129
   },

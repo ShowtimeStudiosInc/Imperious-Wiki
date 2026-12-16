@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-15'
+updated: '2026-12-16'
 unrest: 37
 issue:
   text: Order in the courts
@@ -53,7 +53,7 @@ deity:
       servants: -3.9
 ruling:
   - slug: saturn-light
-    score: 85
+    score: 84
     previous: 79
     votes: 37707
     groups:
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-16'
+    who: saturn-light
+    change: -1
+    kind: small
+    text: A fight broke out in the line outside Club Imperious. Gems blame the club for letting it get that crowded.
   - date: '2026-12-15'
     who: florentino
     change: -1
