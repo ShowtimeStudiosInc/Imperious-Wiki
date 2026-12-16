@@ -34,7 +34,7 @@ deity:
       aristocrats: -4.9
       servants: 0.5
   - slug: epsilon-blue
-    score: 64
+    score: 63
     previous: 67
     votes: 54509
     groups:
@@ -54,7 +54,7 @@ deity:
 ruling:
   - slug: saturn-light
     score: 85
-    previous: 80
+    previous: 79
     votes: 37707
     groups:
       workers: -3.6
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-15'
+    who: epsilon-blue
+    change: -1
+    kind: small
+    text: A sentence handed down in Epsilon's court is being called too harsh by gems who knew the accused.
   - date: '2026-12-15'
     who: law
     change: -1
