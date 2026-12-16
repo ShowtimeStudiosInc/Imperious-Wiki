@@ -73,7 +73,7 @@ ruling:
       servants: 1.9
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 67
+    score: 63
     previous: 63
     votes: 34224
     groups:
@@ -84,7 +84,7 @@ ruling:
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 76
-    previous: 71
+    previous: 70
     votes: 30664
     groups:
       workers: 3.9
@@ -129,7 +129,7 @@ regents:
       aristocrats: -2.7
       servants: -3.7
   - slug: magda
-    score: 71
+    score: 70
     previous: 72
     votes: 9538
     groups:
@@ -429,6 +429,16 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-16'
+    who: maroon-red
+    change: -4
+    kind: medium
+    text: A well-known performer quit Maroon's court and told Holovision why. It wasn't flattering.
+  - date: '2026-12-16'
+    who: magda
+    change: -1
+    kind: ripple
+    text: Maroon's news reached Magda's side of the court too.
   - date: '2026-12-16'
     who: nightshade-violet
     change: -1
