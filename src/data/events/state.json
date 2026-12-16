@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "magda-quiet",
    "florentino-race",
    "old-promise",
    "alpha-sighting",
@@ -20,8 +21,7 @@
    "tethys-library",
    "fake-quote-cold",
    "alpha-old-gem",
-   "empty-open-day",
-   "wrong-name"
+   "empty-open-day"
   ],
   "big": [
    "ruling-trade-deal",
@@ -37,28 +37,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796823345064,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 67,
-    "theta-gold": 54,
-    "saturn-light": 79,
-    "nightshade-violet": 57,
-    "maroon-red": 63,
-    "bi-colored-kandy": 70,
-    "antton": 59,
-    "florentino": 73,
-    "tethys": 61,
-    "reina": 60,
-    "magda": 72,
-    "law": 69,
-    "ordr": 63,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
   {
    "t": 1796830551233,
    "scores": {
@@ -1818,6 +1796,28 @@
     "cotton": 56,
     "dante": 45
    }
+  },
+  {
+   "t": 1797439238417,
+   "scores": {
+    "alpha-black": 44,
+    "epsilon-blue": 63,
+    "theta-gold": 51,
+    "saturn-light": 84,
+    "nightshade-violet": 61,
+    "maroon-red": 63,
+    "bi-colored-kandy": 76,
+    "antton": 64,
+    "florentino": 73,
+    "tethys": 63,
+    "reina": 61,
+    "magda": 69,
+    "law": 68,
+    "ordr": 59,
+    "cece": 62,
+    "cotton": 56,
+    "dante": 45
+   }
   }
  ],
  "lastMedium": 1797424821985,
@@ -1847,7 +1847,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797432026192,
+ "lastRun": 1797439238417,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -2003,7 +2003,8 @@
    "magda-blunt": 1796486261387,
    "game-show-mention": 1796633687754,
    "worst-dressed": 1796852169359,
-   "sculpture-contest": 1797045495876
+   "sculpture-contest": 1797045495876,
+   "magda-quiet": 1797439238417
   },
   "theta-gold": {
    "theta-workaholic": 1796549169422,
@@ -2071,7 +2072,6 @@
    "gift-ignored": 1797357779919
   },
   "cece": {
-   "worst-dressed": 1796226957466,
    "slow-reply": 1796378404609,
    "old-promise": 1796524675544,
    "pearl-complaint": 1797205815161

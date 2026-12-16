@@ -129,7 +129,7 @@ regents:
       aristocrats: -2.7
       servants: -3.7
   - slug: magda
-    score: 70
+    score: 69
     previous: 72
     votes: 9538
     groups:
@@ -148,7 +148,7 @@ regents:
       servants: -3.6
   - slug: ordr
     score: 59
-    previous: 63
+    previous: 62
     votes: 5201
     groups:
       workers: 2.9
@@ -430,8 +430,13 @@ earlier_news:
         text: 'Decree: Crackdown'
 log:
   - date: '2026-12-16'
+    who: magda
+    change: -1
+    kind: small
+    text: Magda left a Court Maroon gathering early after barely talking to anyone. Some took it as a snub.
+  - date: '2026-12-16'
     who: florentino
-    change: +1
+    change: 1
     kind: small
     text: Florentino raced a delivery crew across District 4 for fun and lost. He paid for their whole night out.
   - date: '2026-12-16'
