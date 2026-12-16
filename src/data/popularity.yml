@@ -83,14 +83,14 @@ ruling:
       servants: 1.9
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 76
+    score: 75
     previous: 70
     votes: 30664
     groups:
-      workers: 3.9
-      soldiers: -0.3
-      aristocrats: -4
-      servants: -2.3
+      workers: 2.6
+      soldiers: 0.4
+      aristocrats: -3.3
+      servants: -1.6
 regents:
   - slug: antton
     score: 66
@@ -100,7 +100,7 @@ regents:
       workers: 3.5
       soldiers: 2.5
       aristocrats: -3.5
-      servants: -5.6
+      servants: -5.5
   - slug: florentino
     score: 73
     previous: 73
@@ -130,7 +130,7 @@ regents:
       servants: -3.7
   - slug: magda
     score: 69
-    previous: 72
+    previous: 71
     votes: 9538
     groups:
       workers: -4.7
@@ -430,8 +430,13 @@ earlier_news:
         text: 'Decree: Crackdown'
 log:
   - date: '2026-12-16'
+    who: bi-colored-kandy
+    change: -1
+    kind: small
+    text: A report says a kindergarten under Kandy made fewer gems than planned this cycle.
+  - date: '2026-12-16'
     who: antton
-    change: +2
+    change: 2
     kind: small
     text: A fight broke out at an event in Antton's name, and their guards settled it without anyone getting poofed.
   - date: '2026-12-16'
