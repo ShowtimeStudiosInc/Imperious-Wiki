@@ -25,7 +25,7 @@ crises: []
 stories: []
 deity:
   - slug: alpha-black
-    score: 43
+    score: 44
     previous: 45
     votes: 50247
     groups:
@@ -44,7 +44,7 @@ deity:
       servants: 0.2
   - slug: theta-gold
     score: 51
-    previous: 55
+    previous: 54
     votes: 44645
     groups:
       workers: 2.1
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-16'
+    who: alpha-black
+    change: +1
+    kind: small
+    text: Someone claims to have seen Alpha Black in District 0 late at night. Half the gems who hear it don't believe it.
   - date: '2026-12-16'
     who: saturn-light
     change: -1

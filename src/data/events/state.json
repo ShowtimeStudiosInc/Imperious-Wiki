@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "alpha-sighting",
    "club-line",
    "wall-crack",
    "epsilon-strict-sentence",
@@ -20,8 +21,7 @@
    "empty-open-day",
    "wrong-name",
    "florentino-crash",
-   "parody-song",
-   "transfers-out"
+   "parody-song"
   ],
   "big": [
    "ruling-trade-deal",
@@ -36,28 +36,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796784020408,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 67,
-    "theta-gold": 55,
-    "saturn-light": 79,
-    "nightshade-violet": 58,
-    "maroon-red": 64,
-    "bi-colored-kandy": 71,
-    "antton": 59,
-    "florentino": 73,
-    "tethys": 61,
-    "reina": 60,
-    "magda": 72,
-    "law": 69,
-    "ordr": 63,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
   {
    "t": 1796796289989,
    "scores": {
@@ -1817,6 +1795,28 @@
     "cotton": 56,
     "dante": 45
    }
+  },
+  {
+   "t": 1797408219381,
+   "scores": {
+    "alpha-black": 44,
+    "epsilon-blue": 63,
+    "theta-gold": 51,
+    "saturn-light": 84,
+    "nightshade-violet": 62,
+    "maroon-red": 67,
+    "bi-colored-kandy": 76,
+    "antton": 64,
+    "florentino": 72,
+    "tethys": 63,
+    "reina": 61,
+    "magda": 71,
+    "law": 68,
+    "ordr": 59,
+    "cece": 62,
+    "cotton": 56,
+    "dante": 45
+   }
   }
  ],
  "lastMedium": 1797165375818,
@@ -1846,7 +1846,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797401024708,
+ "lastRun": 1797408219381,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -2060,7 +2060,6 @@
    "empty-open-day": 1797286964134
   },
   "ordr": {
-   "kind-word-shift": 1796197863010,
    "mural": 1796313376516,
    "empty-open-day": 1796660800402,
    "pearl-praise": 1796703160906,
@@ -2080,7 +2079,7 @@
   "alpha-black": {
    "alpha-old-gem": 1797294163128,
    "alpha-empty-seat": 1797126246882,
-   "alpha-sighting": 1797023874055,
+   "alpha-sighting": 1797408219381,
    "alpha-questions": 1797350572857
   },
   "florentino": {
