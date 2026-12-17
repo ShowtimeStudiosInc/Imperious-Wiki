@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "confusing-rule",
    "maroon-drills",
    "kindergarten-short",
    "crowd-fight-handled",
@@ -20,8 +21,7 @@
    "alpha-questions",
    "dante-feared",
    "fake-quote-kind",
-   "tethys-unsettling",
-   "theta-hours"
+   "tethys-unsettling"
   ],
   "big": [
    "ruling-trade-deal",
@@ -37,28 +37,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796859379213,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 66,
-    "theta-gold": 52,
-    "saturn-light": 79,
-    "nightshade-violet": 57,
-    "maroon-red": 63,
-    "bi-colored-kandy": 70,
-    "antton": 59,
-    "florentino": 73,
-    "tethys": 61,
-    "reina": 60,
-    "magda": 71,
-    "law": 68,
-    "ordr": 62,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
   {
    "t": 1796866587330,
    "scores": {
@@ -1818,6 +1796,28 @@
     "cotton": 56,
     "dante": 45
    }
+  },
+  {
+   "t": 1797477042498,
+   "scores": {
+    "alpha-black": 44,
+    "epsilon-blue": 63,
+    "theta-gold": 51,
+    "saturn-light": 84,
+    "nightshade-violet": 60,
+    "maroon-red": 61,
+    "bi-colored-kandy": 75,
+    "antton": 66,
+    "florentino": 73,
+    "tethys": 63,
+    "reina": 61,
+    "magda": 69,
+    "law": 68,
+    "ordr": 59,
+    "cece": 62,
+    "cotton": 56,
+    "dante": 45
+   }
   }
  ],
  "lastMedium": 1797424821985,
@@ -1847,7 +1847,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797469835738,
+ "lastRun": 1797477042498,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -1980,7 +1980,8 @@
    "statue-polished": 1797075805937,
    "nightshade-rest": 1797172570091,
    "transfers-out": 1797256267987,
-   "old-promise": 1797417614727
+   "old-promise": 1797417614727,
+   "confusing-rule": 1797477042498
   },
   "antton": {
    "regent-sibling-feud": 1796298957466,

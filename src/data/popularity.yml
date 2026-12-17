@@ -63,7 +63,7 @@ ruling:
       servants: 3.6
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 61
+    score: 60
     previous: 57
     votes: 29068
     groups:
@@ -100,7 +100,7 @@ regents:
       workers: 3.5
       soldiers: 2.5
       aristocrats: -3.5
-      servants: -5.4
+      servants: -5.3
   - slug: florentino
     score: 73
     previous: 73
@@ -139,7 +139,7 @@ regents:
       servants: -2.9
   - slug: law
     score: 68
-    previous: 68
+    previous: 69
     votes: 6022
     groups:
       workers: 5
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-16'
+    who: nightshade-violet
+    change: -1
+    kind: small
+    text: A new rule from Nightshade's court has gems confused. Three different offices gave three different answers about it.
   - date: '2026-12-16'
     who: maroon-red
     change: -1
