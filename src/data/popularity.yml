@@ -35,7 +35,7 @@ deity:
       servants: 0.5
   - slug: epsilon-blue
     score: 61
-    previous: 66
+    previous: 64
     votes: 54509
     groups:
       workers: -2.8
@@ -54,7 +54,7 @@ deity:
 ruling:
   - slug: saturn-light
     score: 84
-    previous: 79
+    previous: 77
     votes: 37707
     groups:
       workers: -3.6
@@ -73,7 +73,7 @@ ruling:
       servants: 1.9
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 61
+    score: 60
     previous: 63
     votes: 34224
     groups:
@@ -100,7 +100,7 @@ regents:
       workers: 3.5
       soldiers: 2.5
       aristocrats: -3.5
-      servants: -5.2
+      servants: -5.1
   - slug: florentino
     score: 73
     previous: 73
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-17'
+    who: maroon-red
+    change: -1
+    kind: small
+    text: A Holovision segment ranked the best-dressed rulers in the Gempire. Maroon came in last, and the hosts had a lot to say about it.
   - date: '2026-12-17'
     who: epsilon-blue
     change: -2
