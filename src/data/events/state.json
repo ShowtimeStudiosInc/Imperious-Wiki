@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "rule-clarified",
    "warp-delay",
    "empty-open-day",
    "worst-dressed",
@@ -20,8 +21,7 @@
    "epsilon-strict-sentence",
    "law-hard",
    "florentino-honest",
-   "kandy-warp-broke",
-   "gift-ignored"
+   "kandy-warp-broke"
   ],
   "big": [
    "ruling-trade-deal",
@@ -37,50 +37,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796901327511,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 64,
-    "theta-gold": 52,
-    "saturn-light": 77,
-    "nightshade-violet": 57,
-    "maroon-red": 63,
-    "bi-colored-kandy": 70,
-    "antton": 60,
-    "florentino": 72,
-    "tethys": 61,
-    "reina": 60,
-    "magda": 71,
-    "law": 69,
-    "ordr": 62,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
-  {
-   "t": 1796908529252,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 64,
-    "theta-gold": 52,
-    "saturn-light": 77,
-    "nightshade-violet": 57,
-    "maroon-red": 63,
-    "bi-colored-kandy": 70,
-    "antton": 60,
-    "florentino": 72,
-    "tethys": 59,
-    "reina": 60,
-    "magda": 71,
-    "law": 69,
-    "ordr": 62,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
   {
    "t": 1796915744257,
    "scores": {
@@ -1818,6 +1774,28 @@
     "cotton": 56,
     "dante": 45
    }
+  },
+  {
+   "t": 1797520745433,
+   "scores": {
+    "alpha-black": 44,
+    "epsilon-blue": 61,
+    "theta-gold": 51,
+    "saturn-light": 83,
+    "nightshade-violet": 61,
+    "maroon-red": 60,
+    "bi-colored-kandy": 75,
+    "antton": 66,
+    "florentino": 73,
+    "tethys": 63,
+    "reina": 61,
+    "magda": 69,
+    "law": 68,
+    "ordr": 59,
+    "cece": 61,
+    "cotton": 56,
+    "dante": 45
+   }
   }
  ],
  "lastMedium": 1797424821985,
@@ -1847,7 +1825,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797508854180,
+ "lastRun": 1797520745433,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -1982,7 +1960,8 @@
    "nightshade-rest": 1797172570091,
    "transfers-out": 1797256267987,
    "old-promise": 1797417614727,
-   "confusing-rule": 1797477042498
+   "confusing-rule": 1797477042498,
+   "rule-clarified": 1797520745433
   },
   "antton": {
    "antton-contract": 1796922959331,
