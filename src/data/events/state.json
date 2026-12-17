@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "empty-open-day",
    "worst-dressed",
    "holo-interview-bad",
    "confusing-rule",
@@ -20,8 +21,7 @@
    "florentino-honest",
    "kandy-warp-broke",
    "gift-ignored",
-   "alpha-questions",
-   "dante-feared"
+   "alpha-questions"
   ],
   "big": [
    "ruling-trade-deal",
@@ -37,28 +37,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796886920412,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 64,
-    "theta-gold": 52,
-    "saturn-light": 77,
-    "nightshade-violet": 57,
-    "maroon-red": 63,
-    "bi-colored-kandy": 70,
-    "antton": 59,
-    "florentino": 73,
-    "tethys": 61,
-    "reina": 60,
-    "magda": 71,
-    "law": 69,
-    "ordr": 62,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
   {
    "t": 1796894121633,
    "scores": {
@@ -1818,6 +1796,28 @@
     "cotton": 56,
     "dante": 45
    }
+  },
+  {
+   "t": 1797501653120,
+   "scores": {
+    "alpha-black": 44,
+    "epsilon-blue": 61,
+    "theta-gold": 51,
+    "saturn-light": 84,
+    "nightshade-violet": 60,
+    "maroon-red": 60,
+    "bi-colored-kandy": 75,
+    "antton": 66,
+    "florentino": 73,
+    "tethys": 63,
+    "reina": 61,
+    "magda": 69,
+    "law": 68,
+    "ordr": 59,
+    "cece": 61,
+    "cotton": 56,
+    "dante": 45
+   }
   }
  ],
  "lastMedium": 1797424821985,
@@ -1847,7 +1847,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797494441116,
+ "lastRun": 1797501653120,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -2075,7 +2075,8 @@
   "cece": {
    "slow-reply": 1796378404609,
    "old-promise": 1796524675544,
-   "pearl-complaint": 1797205815161
+   "pearl-complaint": 1797205815161,
+   "empty-open-day": 1797501653120
   },
   "alpha-black": {
    "alpha-old-gem": 1797294163128,
@@ -2084,7 +2085,6 @@
    "alpha-questions": 1797350572857
   },
   "florentino": {
-   "holo-interview-bad": 1796291757466,
    "florentino-race": 1797432026192,
    "off-color-reported": 1796579014437,
    "florentino-crash": 1797272550460,

@@ -100,10 +100,10 @@ regents:
       workers: 3.5
       soldiers: 2.5
       aristocrats: -3.5
-      servants: -5.1
+      servants: -5
   - slug: florentino
     score: 73
-    previous: 73
+    previous: 72
     votes: 11394
     groups:
       workers: -1.3
@@ -156,7 +156,7 @@ regents:
       aristocrats: -4.6
       servants: -0.1
   - slug: cece
-    score: 62
+    score: 61
     previous: 55
     votes: 3325
     groups:
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-17'
+    who: cece
+    change: -1
+    kind: small
+    text: Cece's court held an open day for visitors. Far fewer gems showed up than they planned for.
   - date: '2026-12-17'
     who: maroon-red
     change: -1
