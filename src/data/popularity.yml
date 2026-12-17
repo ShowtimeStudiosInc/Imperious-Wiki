@@ -35,7 +35,7 @@ deity:
       servants: 0.5
   - slug: epsilon-blue
     score: 63
-    previous: 67
+    previous: 66
     votes: 54509
     groups:
       workers: -2.8
@@ -73,14 +73,14 @@ ruling:
       servants: 1.9
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 62
+    score: 61
     previous: 63
     votes: 34224
     groups:
-      workers: -1.1
-      soldiers: 0.9
-      aristocrats: -1.1
-      servants: 1.9
+      workers: -0.6
+      soldiers: -0.6
+      aristocrats: -0.6
+      servants: 2.4
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 75
@@ -100,7 +100,7 @@ regents:
       workers: 3.5
       soldiers: 2.5
       aristocrats: -3.5
-      servants: -5.5
+      servants: -5.4
   - slug: florentino
     score: 73
     previous: 73
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-16'
+    who: maroon-red
+    change: -1
+    kind: small
+    text: Maroon's troops ran training drills next to a mining colony. The miners say the noise went on for days.
   - date: '2026-12-16'
     who: bi-colored-kandy
     change: -1
@@ -1584,68 +1589,3 @@ log:
     change: 2
     kind: small
     text: Theta was seen on a warp pad platform talking with ordinary workers for almost an hour.
-  - date: '2026-12-03'
-    who: epsilon-blue
-    change: -2
-    kind: small
-    text: Gems in Epsilon's court were caught keeping supplies that were meant for a nearby colony.
-  - date: '2026-12-03'
-    who: law
-    change: 1
-    kind: small
-    text: Law backed a Service Trade gem in a dispute with her overseer, and the overseer had to apologize in front of everyone.
-  - date: '2026-12-03'
-    who: maroon-red
-    change: 1
-    kind: small
-    text: Maroon came up as a question on a Holovision game show. The contestant got it right and the crowd went wild.
-  - date: '2026-12-03'
-    who: antton
-    change: -2
-    kind: small
-    text: Word is going around that Antton's court reported an off-color gem who had asked them for help.
-  - date: '2026-12-03'
-    who: theta-gold
-    change: -2
-    kind: small
-    text: A new schedule from Theta's court means longer work hours at Solstice Kindergarten.
-  - date: '2026-12-03'
-    who: tethys
-    change: 2
-    kind: small
-    text: A Holovision report explained that Tethys organizes the court cases that reach the Kyanites. A lot of gems had no idea.
-  - date: '2026-12-03'
-    who: ordr
-    change: 1
-    kind: small
-    text: A new mural of Ordr went up next to a busy warp pad. Gems keep stopping to look at it.
-  - date: '2026-12-03'
-    who: antton
-    change: -2
-    kind: small
-    text: A contestant says she was tricked into signing something on Antton's show. Antton says that's the fun part.
-  - date: '2026-12-03'
-    who: antton
-    change: -2
-    kind: medium
-    text: Antton and Nightshade were heard arguing loudly in a court hallway. Neither will say what started it.
-  - date: '2026-12-03'
-    who: nightshade-violet
-    change: -2
-    kind: medium
-    text: 'Also part of this: Antton and Nightshade were heard arguing loudly in a court hallway. Neither will say what started it.'
-  - date: '2026-12-03'
-    who: florentino
-    change: -2
-    kind: small
-    text: A short Holovision interview with Florentino was cut off early. Nobody has explained why, which only made gems talk more.
-  - date: '2026-12-03'
-    who: theta-gold
-    change: 1
-    kind: small
-    text: A Jasper from Theta's court won a race at a Militia sports day. The whole court made a big deal of it.
-  - date: '2026-12-03'
-    who: theta-gold
-    change: -1
-    kind: small
-    text: A report from Theta's court had the wrong numbers in it. The fix came out quickly, but the first version spread further.
