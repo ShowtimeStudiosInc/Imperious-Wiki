@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "hallway-argument",
    "rule-clarified",
    "warp-delay",
    "empty-open-day",
@@ -20,8 +21,7 @@
    "wall-crack",
    "epsilon-strict-sentence",
    "law-hard",
-   "florentino-honest",
-   "kandy-warp-broke"
+   "florentino-honest"
   ],
   "big": [
    "ruling-trade-deal",
@@ -37,28 +37,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796915744257,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 64,
-    "theta-gold": 53,
-    "saturn-light": 77,
-    "nightshade-violet": 57,
-    "maroon-red": 63,
-    "bi-colored-kandy": 70,
-    "antton": 60,
-    "florentino": 72,
-    "tethys": 59,
-    "reina": 60,
-    "magda": 71,
-    "law": 69,
-    "ordr": 62,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
   {
    "t": 1796922959331,
    "scores": {
@@ -1796,6 +1774,28 @@
     "cotton": 56,
     "dante": 45
    }
+  },
+  {
+   "t": 1797527953939,
+   "scores": {
+    "alpha-black": 44,
+    "epsilon-blue": 61,
+    "theta-gold": 51,
+    "saturn-light": 83,
+    "nightshade-violet": 61,
+    "maroon-red": 60,
+    "bi-colored-kandy": 75,
+    "antton": 66,
+    "florentino": 72,
+    "tethys": 63,
+    "reina": 61,
+    "magda": 69,
+    "law": 67,
+    "ordr": 59,
+    "cece": 61,
+    "cotton": 56,
+    "dante": 45
+   }
   }
  ],
  "lastMedium": 1797424821985,
@@ -1825,7 +1825,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797520745433,
+ "lastRun": 1797527953939,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -2041,7 +2041,6 @@
    "empty-open-day": 1797286964134
   },
   "ordr": {
-   "mural": 1796313376516,
    "empty-open-day": 1796660800402,
    "pearl-praise": 1796703160906,
    "quit-loudly": 1796830551233,
@@ -2070,7 +2069,8 @@
    "parody-song": 1796894121633,
    "florentino-strays": 1796995060964,
    "florentino-honest": 1797372190639,
-   "wall-crack": 1797393801580
+   "wall-crack": 1797393801580,
+   "hallway-argument": 1797527953939
   }
  },
  "arcs": [],

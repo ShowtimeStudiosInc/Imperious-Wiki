@@ -94,7 +94,7 @@ ruling:
 regents:
   - slug: antton
     score: 66
-    previous: 60
+    previous: 59
     votes: 11753
     groups:
       workers: 3.5
@@ -102,7 +102,7 @@ regents:
       aristocrats: -3.5
       servants: -4.9
   - slug: florentino
-    score: 73
+    score: 72
     previous: 72
     votes: 11394
     groups:
@@ -138,7 +138,7 @@ regents:
       aristocrats: 2.1
       servants: -2.9
   - slug: law
-    score: 68
+    score: 67
     previous: 69
     votes: 6022
     groups:
@@ -430,8 +430,18 @@ earlier_news:
         text: 'Decree: Crackdown'
 log:
   - date: '2026-12-17'
+    who: florentino
+    change: -1
+    kind: small
+    text: Florentino and Law were seen arguing in a hallway. The story gets bigger every time someone retells it.
+  - date: '2026-12-17'
+    who: law
+    change: -1
+    kind: small
+    text: 'Also part of this: Florentino and Law were seen arguing in a hallway. The story gets bigger every time someone retells it.'
+  - date: '2026-12-17'
     who: nightshade-violet
-    change: +1
+    change: 1
     kind: small
     text: Nightshade's court cleared up a confusing rule with one plain announcement. Gems appreciated not having to guess.
   - date: '2026-12-17'
