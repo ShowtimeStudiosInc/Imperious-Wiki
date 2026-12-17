@@ -63,7 +63,7 @@ ruling:
       servants: 3.6
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 61
+    score: 62
     previous: 57
     votes: 29068
     groups:
@@ -84,7 +84,7 @@ ruling:
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 75
-    previous: 70
+    previous: 72
     votes: 30664
     groups:
       workers: 2.6
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-17'
+    who: nightshade-violet
+    change: +1
+    kind: small
+    text: Every report Court Nightshade owed this month was handed in early. Again.
   - date: '2026-12-17'
     who: florentino
     change: -1
