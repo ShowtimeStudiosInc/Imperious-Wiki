@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-16'
+updated: '2026-12-17'
 unrest: 37
 issue:
   text: Order in the courts
@@ -34,7 +34,7 @@ deity:
       aristocrats: -4.9
       servants: 0.5
   - slug: epsilon-blue
-    score: 63
+    score: 61
     previous: 66
     votes: 54509
     groups:
@@ -100,7 +100,7 @@ regents:
       workers: 3.5
       soldiers: 2.5
       aristocrats: -3.5
-      servants: -5.3
+      servants: -5.2
   - slug: florentino
     score: 73
     previous: 73
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-17'
+    who: epsilon-blue
+    change: -2
+    kind: small
+    text: A short Holovision interview with Epsilon was cut off early. Nobody has explained why, which only made gems talk more.
   - date: '2026-12-16'
     who: nightshade-violet
     change: -1
