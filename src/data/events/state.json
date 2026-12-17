@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "warp-delay",
    "empty-open-day",
    "worst-dressed",
    "holo-interview-bad",
@@ -20,8 +21,7 @@
    "law-hard",
    "florentino-honest",
    "kandy-warp-broke",
-   "gift-ignored",
-   "alpha-questions"
+   "gift-ignored"
   ],
   "big": [
    "ruling-trade-deal",
@@ -37,28 +37,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796894121633,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 64,
-    "theta-gold": 52,
-    "saturn-light": 77,
-    "nightshade-violet": 57,
-    "maroon-red": 63,
-    "bi-colored-kandy": 70,
-    "antton": 59,
-    "florentino": 72,
-    "tethys": 61,
-    "reina": 60,
-    "magda": 71,
-    "law": 69,
-    "ordr": 62,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
   {
    "t": 1796901327511,
    "scores": {
@@ -1818,6 +1796,28 @@
     "cotton": 56,
     "dante": 45
    }
+  },
+  {
+   "t": 1797508854180,
+   "scores": {
+    "alpha-black": 44,
+    "epsilon-blue": 61,
+    "theta-gold": 51,
+    "saturn-light": 83,
+    "nightshade-violet": 60,
+    "maroon-red": 60,
+    "bi-colored-kandy": 75,
+    "antton": 66,
+    "florentino": 73,
+    "tethys": 63,
+    "reina": 61,
+    "magda": 69,
+    "law": 68,
+    "ordr": 59,
+    "cece": 61,
+    "cotton": 56,
+    "dante": 45
+   }
   }
  ],
  "lastMedium": 1797424821985,
@@ -1847,7 +1847,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797501653120,
+ "lastRun": 1797508854180,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -1985,7 +1985,6 @@
    "confusing-rule": 1797477042498
   },
   "antton": {
-   "regent-sibling-feud": 1796298957466,
    "antton-contract": 1796922959331,
    "off-color-reported": 1796334995188,
    "crowd-fight-poorly": 1796710369244,
@@ -2037,7 +2036,8 @@
    "misquoted-numbers": 1796776813755,
    "club-line": 1797401024708,
    "gift-ignored": 1797016669442,
-   "quit-loudly": 1797133449129
+   "quit-loudly": 1797133449129,
+   "warp-delay": 1797508854180
   },
   "tethys": {
    "tethys-library": 1797308585727,

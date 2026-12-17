@@ -53,7 +53,7 @@ deity:
       servants: -3.9
 ruling:
   - slug: saturn-light
-    score: 84
+    score: 83
     previous: 77
     votes: 37707
     groups:
@@ -94,13 +94,13 @@ ruling:
 regents:
   - slug: antton
     score: 66
-    previous: 59
+    previous: 60
     votes: 11753
     groups:
       workers: 3.5
       soldiers: 2.5
       aristocrats: -3.5
-      servants: -5
+      servants: -4.9
   - slug: florentino
     score: 73
     previous: 72
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-17'
+    who: saturn-light
+    change: -1
+    kind: small
+    text: Warp pads in Saturn's territory ran hours behind all day. Most gems blamed the court, fair or not.
   - date: '2026-12-17'
     who: cece
     change: -1
