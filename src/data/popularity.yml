@@ -43,14 +43,14 @@ deity:
       aristocrats: -0.8
       servants: 0.2
   - slug: theta-gold
-    score: 51
+    score: 50
     previous: 53
     votes: 44645
     groups:
-      workers: 2.1
-      soldiers: -1.1
-      aristocrats: 1.6
-      servants: -3.9
+      workers: 0.8
+      soldiers: -0.4
+      aristocrats: 2.3
+      servants: -3.2
 ruling:
   - slug: saturn-light
     score: 83
@@ -112,7 +112,7 @@ regents:
       servants: -0.3
   - slug: tethys
     score: 63
-    previous: 59
+    previous: 60
     votes: 1974
     groups:
       workers: 2.1
@@ -430,8 +430,13 @@ earlier_news:
         text: 'Decree: Crackdown'
 log:
   - date: '2026-12-17'
+    who: theta-gold
+    change: -1
+    kind: small
+    text: A new schedule from Theta's court means longer work hours at Solstice Kindergarten.
+  - date: '2026-12-17'
     who: nightshade-violet
-    change: +1
+    change: 1
     kind: small
     text: Every report Court Nightshade owed this month was handed in early. Again.
   - date: '2026-12-17'
