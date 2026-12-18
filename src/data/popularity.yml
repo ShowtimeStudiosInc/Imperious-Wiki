@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-17'
+updated: '2026-12-18'
 unrest: 38
 issue:
   text: Order in the courts
@@ -84,7 +84,7 @@ ruling:
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 75
-    previous: 70
+    previous: 69
     votes: 30664
     groups:
       workers: 2.6
@@ -111,7 +111,7 @@ regents:
       aristocrats: 1.7
       servants: -0.3
   - slug: tethys
-    score: 62
+    score: 63
     previous: 60
     votes: 1974
     groups:
@@ -429,9 +429,14 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-18'
+    who: tethys
+    change: +1
+    kind: small
+    text: Tethys opened part of Court Epsilon's library to the public. Gems lined up to read old court records.
   - date: '2026-12-17'
     who: dante
-    change: +1
+    change: 1
     kind: small
     text: A gem says a HUNTER patrol with Dante's mark on it passed through her colony at night. Nobody else saw it.
   - date: '2026-12-17'

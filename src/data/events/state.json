@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "tethys-library",
    "dante-sealed",
    "statue-vandal",
    "tethys-unsettling",
@@ -20,8 +21,7 @@
    "ignored-question",
    "magda-quiet",
    "florentino-race",
-   "old-promise",
-   "alpha-sighting"
+   "old-promise"
   ],
   "big": [
    "ruling-trade-deal",
@@ -37,50 +37,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796957894541,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 63,
-    "theta-gold": 53,
-    "saturn-light": 77,
-    "nightshade-violet": 57,
-    "maroon-red": 63,
-    "bi-colored-kandy": 70,
-    "antton": 59,
-    "florentino": 72,
-    "tethys": 60,
-    "reina": 60,
-    "magda": 71,
-    "law": 69,
-    "ordr": 62,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
-  {
-   "t": 1796965110385,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 63,
-    "theta-gold": 53,
-    "saturn-light": 77,
-    "nightshade-violet": 57,
-    "maroon-red": 63,
-    "bi-colored-kandy": 69,
-    "antton": 59,
-    "florentino": 72,
-    "tethys": 60,
-    "reina": 60,
-    "magda": 71,
-    "law": 69,
-    "ordr": 62,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
   {
    "t": 1796972309462,
    "scores": {
@@ -1818,6 +1774,28 @@
     "cotton": 56,
     "dante": 46
    }
+  },
+  {
+   "t": 1797577682901,
+   "scores": {
+    "alpha-black": 44,
+    "epsilon-blue": 61,
+    "theta-gold": 49,
+    "saturn-light": 83,
+    "nightshade-violet": 62,
+    "maroon-red": 60,
+    "bi-colored-kandy": 75,
+    "antton": 66,
+    "florentino": 72,
+    "tethys": 63,
+    "reina": 61,
+    "magda": 69,
+    "law": 67,
+    "ordr": 59,
+    "cece": 61,
+    "cotton": 56,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1797424821985,
@@ -1847,7 +1825,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797567131965,
+ "lastRun": 1797577682901,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -2012,7 +1990,6 @@
    "theta-workaholic": 1796549169422,
    "sports-day": 1796746401233,
    "theta-hours": 1797542372637,
-   "warp-pad-chat": 1796363817935,
    "theta-numbers": 1796371024058,
    "statue-vandal": 1797559943626,
    "missed-storm": 1796844973466,
@@ -2039,7 +2016,7 @@
    "warp-delay": 1797508854180
   },
   "tethys": {
-   "tethys-library": 1797308585727,
+   "tethys-library": 1797577682901,
    "tethys-report": 1796937368855,
    "fast-reply": 1796400035436,
    "tethys-lies": 1796784020408,
