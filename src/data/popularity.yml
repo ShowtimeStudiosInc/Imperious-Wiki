@@ -84,7 +84,7 @@ ruling:
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 74
-    previous: 68
+    previous: 67
     votes: 30664
     groups:
       workers: 2.6
@@ -111,7 +111,7 @@ regents:
       aristocrats: 1.7
       servants: -0.3
   - slug: tethys
-    score: 63
+    score: 62
     previous: 60
     votes: 1974
     groups:
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-18'
+    who: tethys
+    change: -1
+    kind: small
+    text: Gems at court say Tethys can tell when they're lying. Some find that comforting. Others find it creepy.
   - date: '2026-12-18'
     who: bi-colored-kandy
     change: -1

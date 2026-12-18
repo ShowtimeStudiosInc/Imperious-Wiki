@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "tethys-lies",
    "slow-reply",
    "maroon-injuries",
    "alpha-sighting",
@@ -20,8 +21,7 @@
    "confusing-rule",
    "maroon-drills",
    "kindergarten-short",
-   "crowd-fight-handled",
-   "ignored-question"
+   "crowd-fight-handled"
   ],
   "big": [
    "ruling-trade-deal",
@@ -37,28 +37,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796995060964,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 63,
-    "theta-gold": 53,
-    "saturn-light": 77,
-    "nightshade-violet": 57,
-    "maroon-red": 63,
-    "bi-colored-kandy": 68,
-    "antton": 59,
-    "florentino": 73,
-    "tethys": 60,
-    "reina": 61,
-    "magda": 71,
-    "law": 69,
-    "ordr": 62,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
   {
    "t": 1797002260964,
    "scores": {
@@ -1796,6 +1774,28 @@
     "cotton": 56,
     "dante": 46
    }
+  },
+  {
+   "t": 1797612988886,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 61,
+    "theta-gold": 49,
+    "saturn-light": 83,
+    "nightshade-violet": 62,
+    "maroon-red": 59,
+    "bi-colored-kandy": 74,
+    "antton": 66,
+    "florentino": 72,
+    "tethys": 62,
+    "reina": 61,
+    "magda": 69,
+    "law": 67,
+    "ordr": 59,
+    "cece": 61,
+    "cotton": 56,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1797424821985,
@@ -1825,7 +1825,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797603618106,
+ "lastRun": 1797612988886,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -2017,8 +2017,7 @@
   "tethys": {
    "tethys-library": 1797577682901,
    "tethys-report": 1796937368855,
-   "fast-reply": 1796400035436,
-   "tethys-lies": 1796784020408,
+   "tethys-lies": 1797612988886,
    "crowd-fight-poorly": 1796908529252,
    "tethys-unsettling": 1797552719055
   },
