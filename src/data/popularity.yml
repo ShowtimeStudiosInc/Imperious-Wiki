@@ -35,7 +35,7 @@ deity:
       servants: 0.5
   - slug: epsilon-blue
     score: 61
-    previous: 64
+    previous: 63
     votes: 54509
     groups:
       workers: -2.8
@@ -174,14 +174,14 @@ regents:
       aristocrats: -1.9
       servants: 3.1
   - slug: dante
-    score: 45
+    score: 46
     previous: 46
     votes: 952
     groups:
-      workers: -0.5
-      soldiers: -2.5
-      aristocrats: 5
-      servants: -1.5
+      workers: -0.9
+      soldiers: -0.9
+      aristocrats: 4.6
+      servants: -1.9
 earlier_news:
   - title: The Gugungagap Disaster
     news: gugungagap-disaster
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-17'
+    who: dante
+    change: +1
+    kind: small
+    text: A gem says a HUNTER patrol with Dante's mark on it passed through her colony at night. Nobody else saw it.
   - date: '2026-12-17'
     who: theta-gold
     change: -1
