@@ -111,7 +111,7 @@ regents:
       aristocrats: 1.7
       servants: -0.3
   - slug: tethys
-    score: 63
+    score: 62
     previous: 60
     votes: 1974
     groups:
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-17'
+    who: tethys
+    change: -1
+    kind: small
+    text: Gems who met Tethys say they couldn't tell what Tethys was thinking, and it left them uneasy.
   - date: '2026-12-17'
     who: theta-gold
     change: -1
@@ -1569,73 +1574,3 @@ log:
     change: -1
     kind: small
     text: Gems who have dealt with Law say he is hard to please and harder to argue with. Not everyone means it as a compliment.
-  - date: '2026-12-04'
-    who: epsilon-blue
-    change: -1
-    kind: small
-    text: A Specialty Pearl asked Epsilon a question in public and was walked past without an answer. The moment was caught on a recording.
-  - date: '2026-12-04'
-    who: theta-gold
-    change: -1
-    kind: small
-    text: Someone painted over the face of a statue of Theta in a colony square. It was cleaned off by morning.
-  - date: '2026-12-04'
-    who: nightshade-violet
-    change: 2
-    kind: small
-    text: Every report Court Nightshade owed this month was handed in early. Again.
-  - date: '2026-12-04'
-    who: law
-    change: 2
-    kind: small
-    text: Law passed Ordr in one district's poll this week. Their courts are both pretending not to care.
-  - date: '2026-12-04'
-    who: ordr
-    change: -1
-    kind: small
-    text: 'Also part of this: Law passed Ordr in one district''s poll this week. Their courts are both pretending not to care.'
-  - date: '2026-12-04'
-    who: bi-colored-kandy
-    change: 1
-    kind: small
-    text: Gems all over Homeworld have started copying an outfit Kandy wore last week.
-  - date: '2026-12-04'
-    who: reina
-    change: -1
-    kind: small
-    text: Reina and Saturn were seen arguing in a hallway. The story gets bigger every time someone retells it.
-  - date: '2026-12-04'
-    who: saturn-light
-    change: -1
-    kind: small
-    text: 'Also part of this: Reina and Saturn were seen arguing in a hallway. The story gets bigger every time someone retells it.'
-  - date: '2026-12-04'
-    who: tethys
-    change: 1
-    kind: small
-    text: Gems say Tethys's office has been answering messages the same day. Nobody is sure what changed.
-  - date: '2026-12-04'
-    who: dante
-    change: 1
-    kind: small
-    text: Gems are passing around a quote from Dante that Dante never actually said. It makes them sound kind, so nobody is correcting it.
-  - date: '2026-12-04'
-    who: reina
-    change: -2
-    kind: small
-    text: A petitioner says Reina heard her whole case from her Couch without looking up once. The story is getting around.
-  - date: '2026-12-04'
-    who: cece
-    change: -1
-    kind: small
-    text: Gems say messages sent to Cece's office take weeks to get an answer.
-  - date: '2026-12-04'
-    who: theta-gold
-    change: 1
-    kind: small
-    text: Theta's production numbers came out, and they beat last cycle. Most of the credit is going to the workers in Canopus Reach.
-  - date: '2026-12-04'
-    who: theta-gold
-    change: 2
-    kind: small
-    text: Theta was seen on a warp pad platform talking with ordinary workers for almost an hour.

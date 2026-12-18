@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "tethys-unsettling",
    "theta-hours",
    "nightshade-early-work",
    "hallway-argument",
@@ -20,8 +21,7 @@
    "old-promise",
    "alpha-sighting",
    "club-line",
-   "wall-crack",
-   "epsilon-strict-sentence"
+   "wall-crack"
   ],
   "big": [
    "ruling-trade-deal",
@@ -1796,6 +1796,28 @@
     "cotton": 56,
     "dante": 45
    }
+  },
+  {
+   "t": 1797552719055,
+   "scores": {
+    "alpha-black": 44,
+    "epsilon-blue": 61,
+    "theta-gold": 50,
+    "saturn-light": 83,
+    "nightshade-violet": 62,
+    "maroon-red": 60,
+    "bi-colored-kandy": 75,
+    "antton": 66,
+    "florentino": 72,
+    "tethys": 62,
+    "reina": 61,
+    "magda": 69,
+    "law": 67,
+    "ordr": 59,
+    "cece": 61,
+    "cotton": 56,
+    "dante": 45
+   }
   }
  ],
  "lastMedium": 1797424821985,
@@ -1825,7 +1847,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797542372637,
+ "lastRun": 1797552719055,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -1965,7 +1987,6 @@
   },
   "antton": {
    "antton-contract": 1796922959331,
-   "off-color-reported": 1796334995188,
    "crowd-fight-poorly": 1796710369244,
    "fast-reply": 1796901327511,
    "reassigned-story": 1797059920846,
@@ -2001,7 +2022,6 @@
   },
   "maroon-red": {
    "maroon-drills": 1797469835738,
-   "game-show-mention": 1796342190710,
    "famous-gem-leaves": 1797424821985,
    "ignored-question": 1797446435919,
    "worst-dressed": 1797494441116
@@ -2024,7 +2044,7 @@
    "fast-reply": 1796400035436,
    "tethys-lies": 1796784020408,
    "crowd-fight-poorly": 1796908529252,
-   "tethys-unsettling": 1797322991929
+   "tethys-unsettling": 1797552719055
   },
   "bi-colored-kandy": {
    "kandy-dig-find": 1796493456525,
