@@ -73,7 +73,7 @@ ruling:
       servants: 1.9
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 60
+    score: 59
     previous: 63
     votes: 34224
     groups:
@@ -84,7 +84,7 @@ ruling:
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 75
-    previous: 69
+    previous: 68
     votes: 30664
     groups:
       workers: 2.6
@@ -430,8 +430,13 @@ earlier_news:
         text: 'Decree: Crackdown'
 log:
   - date: '2026-12-18'
+    who: maroon-red
+    change: -1
+    kind: small
+    text: Too many recruits came back cracked from a Court Maroon training camp. Gems are asking if the drills went too far.
+  - date: '2026-12-18'
     who: alpha-black
-    change: +1
+    change: 1
     kind: small
     text: Someone claims to have seen Alpha Black in District 0 late at night. Half the gems who hear it don't believe it.
   - date: '2026-12-18'

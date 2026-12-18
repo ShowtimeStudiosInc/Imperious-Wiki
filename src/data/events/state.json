@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "maroon-injuries",
    "alpha-sighting",
    "tethys-library",
    "dante-sealed",
@@ -20,8 +21,7 @@
    "kindergarten-short",
    "crowd-fight-handled",
    "ignored-question",
-   "magda-quiet",
-   "florentino-race"
+   "magda-quiet"
   ],
   "big": [
    "ruling-trade-deal",
@@ -37,28 +37,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796979507318,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 63,
-    "theta-gold": 53,
-    "saturn-light": 77,
-    "nightshade-violet": 57,
-    "maroon-red": 63,
-    "bi-colored-kandy": 69,
-    "antton": 59,
-    "florentino": 72,
-    "tethys": 60,
-    "reina": 61,
-    "magda": 71,
-    "law": 69,
-    "ordr": 62,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
   {
    "t": 1796987860964,
    "scores": {
@@ -1796,6 +1774,28 @@
     "cotton": 56,
     "dante": 46
    }
+  },
+  {
+   "t": 1797593539495,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 61,
+    "theta-gold": 49,
+    "saturn-light": 83,
+    "nightshade-violet": 62,
+    "maroon-red": 59,
+    "bi-colored-kandy": 75,
+    "antton": 66,
+    "florentino": 72,
+    "tethys": 63,
+    "reina": 61,
+    "magda": 69,
+    "law": 67,
+    "ordr": 59,
+    "cece": 61,
+    "cotton": 56,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1797424821985,
@@ -1825,7 +1825,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797586323697,
+ "lastRun": 1797593539495,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -2000,7 +2000,8 @@
    "maroon-drills": 1797469835738,
    "famous-gem-leaves": 1797424821985,
    "ignored-question": 1797446435919,
-   "worst-dressed": 1797494441116
+   "worst-dressed": 1797494441116,
+   "maroon-injuries": 1797593539495
   },
   "saturn-light": {
    "saturn-noise": 1797038295811,
@@ -2047,7 +2048,6 @@
    "gift-ignored": 1797357779919
   },
   "cece": {
-   "slow-reply": 1796378404609,
    "old-promise": 1796524675544,
    "pearl-complaint": 1797205815161,
    "empty-open-day": 1797501653120
