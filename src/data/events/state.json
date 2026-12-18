@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "slow-reply",
    "maroon-injuries",
    "alpha-sighting",
    "tethys-library",
@@ -20,8 +21,7 @@
    "maroon-drills",
    "kindergarten-short",
    "crowd-fight-handled",
-   "ignored-question",
-   "magda-quiet"
+   "ignored-question"
   ],
   "big": [
    "ruling-trade-deal",
@@ -37,28 +37,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796987860964,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 63,
-    "theta-gold": 53,
-    "saturn-light": 77,
-    "nightshade-violet": 57,
-    "maroon-red": 63,
-    "bi-colored-kandy": 68,
-    "antton": 59,
-    "florentino": 72,
-    "tethys": 60,
-    "reina": 61,
-    "magda": 71,
-    "law": 69,
-    "ordr": 62,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
   {
    "t": 1796995060964,
    "scores": {
@@ -1796,6 +1774,28 @@
     "cotton": 56,
     "dante": 46
    }
+  },
+  {
+   "t": 1797603618106,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 61,
+    "theta-gold": 49,
+    "saturn-light": 83,
+    "nightshade-violet": 62,
+    "maroon-red": 59,
+    "bi-colored-kandy": 74,
+    "antton": 66,
+    "florentino": 72,
+    "tethys": 63,
+    "reina": 61,
+    "magda": 69,
+    "law": 67,
+    "ordr": 59,
+    "cece": 61,
+    "cotton": 56,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1797424821985,
@@ -1825,7 +1825,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797593539495,
+ "lastRun": 1797603618106,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -1929,7 +1929,6 @@
   },
   "dante": {
    "dante-rumor": 1796618336973,
-   "fake-quote-kind": 1796392810618,
    "dante-feared": 1797337401641,
    "dante-sealed": 1797567131965
   },
@@ -2035,7 +2034,8 @@
    "misquoted-numbers": 1796965110385,
    "statue-vandal": 1797194189388,
    "warp-delay": 1797002260964,
-   "empty-open-day": 1797286964134
+   "empty-open-day": 1797286964134,
+   "slow-reply": 1797603618106
   },
   "ordr": {
    "empty-open-day": 1796660800402,

@@ -83,7 +83,7 @@ ruling:
       servants: 2.4
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 75
+    score: 74
     previous: 68
     votes: 30664
     groups:
@@ -103,7 +103,7 @@ regents:
       servants: -4.9
   - slug: florentino
     score: 72
-    previous: 72
+    previous: 73
     votes: 11394
     groups:
       workers: -1.3
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-18'
+    who: bi-colored-kandy
+    change: -1
+    kind: small
+    text: Gems say messages sent to Kandy's office take weeks to get an answer.
   - date: '2026-12-18'
     who: maroon-red
     change: -1
