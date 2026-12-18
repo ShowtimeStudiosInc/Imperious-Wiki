@@ -84,7 +84,7 @@ ruling:
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 74
-    previous: 67
+    previous: 66
     votes: 30664
     groups:
       workers: 2.6
@@ -120,7 +120,7 @@ regents:
       aristocrats: -2.9
       servants: -4.5
   - slug: reina
-    score: 61
+    score: 62
     previous: 61
     votes: 11300
     groups:
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-18'
+    who: reina
+    change: +1
+    kind: small
+    text: A clip of Reina's visor flashing a reply mid-meeting is going around Court Nightshade. Gems think it's funny.
   - date: '2026-12-18'
     who: tethys
     change: -1
