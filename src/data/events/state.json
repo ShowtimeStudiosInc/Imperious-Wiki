@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "alpha-sighting",
    "tethys-library",
    "dante-sealed",
    "statue-vandal",
@@ -20,8 +21,7 @@
    "crowd-fight-handled",
    "ignored-question",
    "magda-quiet",
-   "florentino-race",
-   "old-promise"
+   "florentino-race"
   ],
   "big": [
    "ruling-trade-deal",
@@ -37,28 +37,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796972309462,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 63,
-    "theta-gold": 53,
-    "saturn-light": 77,
-    "nightshade-violet": 57,
-    "maroon-red": 63,
-    "bi-colored-kandy": 69,
-    "antton": 59,
-    "florentino": 72,
-    "tethys": 60,
-    "reina": 60,
-    "magda": 71,
-    "law": 69,
-    "ordr": 62,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
   {
    "t": 1796979507318,
    "scores": {
@@ -1796,6 +1774,28 @@
     "cotton": 56,
     "dante": 46
    }
+  },
+  {
+   "t": 1797586323697,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 61,
+    "theta-gold": 49,
+    "saturn-light": 83,
+    "nightshade-violet": 62,
+    "maroon-red": 60,
+    "bi-colored-kandy": 75,
+    "antton": 66,
+    "florentino": 72,
+    "tethys": 63,
+    "reina": 61,
+    "magda": 69,
+    "law": 67,
+    "ordr": 59,
+    "cece": 61,
+    "cotton": 56,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1797424821985,
@@ -1825,7 +1825,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797577682901,
+ "lastRun": 1797586323697,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -1990,7 +1990,6 @@
    "theta-workaholic": 1796549169422,
    "sports-day": 1796746401233,
    "theta-hours": 1797542372637,
-   "theta-numbers": 1796371024058,
    "statue-vandal": 1797559943626,
    "missed-storm": 1796844973466,
    "help-after-storm": 1796915744257,
@@ -2056,7 +2055,7 @@
   "alpha-black": {
    "alpha-old-gem": 1797294163128,
    "alpha-empty-seat": 1797126246882,
-   "alpha-sighting": 1797408219381,
+   "alpha-sighting": 1797586323697,
    "alpha-questions": 1797350572857
   },
   "florentino": {
