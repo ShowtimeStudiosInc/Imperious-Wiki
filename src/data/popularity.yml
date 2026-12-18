@@ -120,7 +120,7 @@ regents:
       aristocrats: -2.9
       servants: -4.5
   - slug: reina
-    score: 62
+    score: 61
     previous: 61
     votes: 11300
     groups:
@@ -430,8 +430,13 @@ earlier_news:
         text: 'Decree: Crackdown'
 log:
   - date: '2026-12-18'
+    who: reina
+    change: -1
+    kind: small
+    text: A petitioner says Reina heard her whole case from her Couch without looking up once. The story is getting around.
+  - date: '2026-12-18'
     who: bi-colored-kandy
-    change: +1
+    change: 1
     kind: small
     text: Gems all over Homeworld have started copying an outfit Kandy wore last week.
   - date: '2026-12-18'

@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "reina-couch",
    "same-outfit",
    "reina-visor",
    "tethys-lies",
@@ -20,8 +21,7 @@
    "empty-open-day",
    "worst-dressed",
    "holo-interview-bad",
-   "confusing-rule",
-   "maroon-drills"
+   "confusing-rule"
   ],
   "big": [
    "ruling-trade-deal",
@@ -37,28 +37,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797016669442,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 63,
-    "theta-gold": 53,
-    "saturn-light": 76,
-    "nightshade-violet": 57,
-    "maroon-red": 63,
-    "bi-colored-kandy": 66,
-    "antton": 59,
-    "florentino": 73,
-    "tethys": 60,
-    "reina": 61,
-    "magda": 71,
-    "law": 69,
-    "ordr": 62,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
   {
    "t": 1797023874055,
    "scores": {
@@ -1796,6 +1774,28 @@
     "cotton": 56,
     "dante": 46
    }
+  },
+  {
+   "t": 1797634928702,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 61,
+    "theta-gold": 49,
+    "saturn-light": 83,
+    "nightshade-violet": 62,
+    "maroon-red": 59,
+    "bi-colored-kandy": 75,
+    "antton": 66,
+    "florentino": 72,
+    "tethys": 62,
+    "reina": 61,
+    "magda": 69,
+    "law": 67,
+    "ordr": 59,
+    "cece": 61,
+    "cotton": 56,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1797424821985,
@@ -1825,7 +1825,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797627408364,
+ "lastRun": 1797634928702,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -1918,7 +1918,6 @@
  "seen": {
   "law": {
    "law-hard": 1797379394252,
-   "poll-race": 1796425024107,
    "law-fair": 1796866587330,
    "old-promise-kept": 1796724782528,
    "law-lecture": 1797213026039,
@@ -1970,7 +1969,7 @@
    "crowd-fight-handled": 1797453652220
   },
   "reina": {
-   "reina-couch": 1797143748689,
+   "reina-couch": 1797634928702,
    "reina-sweetie": 1797150956867,
    "best-dressed": 1796517471563,
    "reina-drink": 1796979507318,
