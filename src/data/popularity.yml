@@ -54,7 +54,7 @@ deity:
 ruling:
   - slug: saturn-light
     score: 83
-    previous: 77
+    previous: 76
     votes: 37707
     groups:
       workers: -3.6
@@ -83,7 +83,7 @@ ruling:
       servants: 2.4
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 74
+    score: 75
     previous: 66
     votes: 30664
     groups:
@@ -430,8 +430,13 @@ earlier_news:
         text: 'Decree: Crackdown'
 log:
   - date: '2026-12-18'
-    who: reina
+    who: bi-colored-kandy
     change: +1
+    kind: small
+    text: Gems all over Homeworld have started copying an outfit Kandy wore last week.
+  - date: '2026-12-18'
+    who: reina
+    change: 1
     kind: small
     text: A clip of Reina's visor flashing a reply mid-meeting is going around Court Nightshade. Gems think it's funny.
   - date: '2026-12-18'

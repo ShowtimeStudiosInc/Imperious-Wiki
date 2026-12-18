@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "same-outfit",
    "reina-visor",
    "tethys-lies",
    "slow-reply",
@@ -20,8 +21,7 @@
    "worst-dressed",
    "holo-interview-bad",
    "confusing-rule",
-   "maroon-drills",
-   "kindergarten-short"
+   "maroon-drills"
   ],
   "big": [
    "ruling-trade-deal",
@@ -37,28 +37,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797009456500,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 63,
-    "theta-gold": 53,
-    "saturn-light": 77,
-    "nightshade-violet": 57,
-    "maroon-red": 63,
-    "bi-colored-kandy": 66,
-    "antton": 59,
-    "florentino": 73,
-    "tethys": 60,
-    "reina": 61,
-    "magda": 71,
-    "law": 69,
-    "ordr": 62,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
   {
    "t": 1797016669442,
    "scores": {
@@ -1796,6 +1774,28 @@
     "cotton": 56,
     "dante": 46
    }
+  },
+  {
+   "t": 1797627408364,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 61,
+    "theta-gold": 49,
+    "saturn-light": 83,
+    "nightshade-violet": 62,
+    "maroon-red": 59,
+    "bi-colored-kandy": 75,
+    "antton": 66,
+    "florentino": 72,
+    "tethys": 62,
+    "reina": 62,
+    "magda": 69,
+    "law": 67,
+    "ordr": 59,
+    "cece": 61,
+    "cotton": 56,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1797424821985,
@@ -1825,7 +1825,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797620176032,
+ "lastRun": 1797627408364,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -2023,7 +2023,7 @@
   },
   "bi-colored-kandy": {
    "kandy-dig-find": 1796493456525,
-   "same-outfit": 1796414436829,
+   "same-outfit": 1797627408364,
    "lost-shipment-found": 1796471841121,
    "kindergarten-short": 1797461109165,
    "kandy-coffee": 1797009456500,
