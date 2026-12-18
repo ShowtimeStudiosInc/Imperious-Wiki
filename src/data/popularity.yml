@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-17'
-unrest: 37
+unrest: 38
 issue:
   text: Order in the courts
   group: aristocrats
@@ -43,7 +43,7 @@ deity:
       aristocrats: -0.8
       servants: 0.2
   - slug: theta-gold
-    score: 50
+    score: 49
     previous: 53
     votes: 44645
     groups:
@@ -84,7 +84,7 @@ ruling:
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 75
-    previous: 72
+    previous: 70
     votes: 30664
     groups:
       workers: 2.6
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-17'
+    who: theta-gold
+    change: -1
+    kind: small
+    text: Someone painted over the face of a statue of Theta in a colony square. It was cleaned off by morning.
   - date: '2026-12-17'
     who: tethys
     change: -1
