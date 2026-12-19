@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "empty-open-day",
    "worst-dressed",
    "crowd-fight-handled",
    "pearl-complaint",
@@ -20,8 +21,7 @@
    "theta-hours",
    "nightshade-early-work",
    "hallway-argument",
-   "rule-clarified",
-   "warp-delay"
+   "rule-clarified"
   ],
   "big": [
    "ruling-trade-deal",
@@ -38,50 +38,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797067113066,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 63,
-    "theta-gold": 53,
-    "saturn-light": 76,
-    "nightshade-violet": 57,
-    "maroon-red": 62,
-    "bi-colored-kandy": 66,
-    "antton": 60,
-    "florentino": 73,
-    "tethys": 60,
-    "reina": 61,
-    "magda": 72,
-    "law": 69,
-    "ordr": 62,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
-  {
-   "t": 1797075805937,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 63,
-    "theta-gold": 53,
-    "saturn-light": 76,
-    "nightshade-violet": 58,
-    "maroon-red": 62,
-    "bi-colored-kandy": 66,
-    "antton": 60,
-    "florentino": 73,
-    "tethys": 60,
-    "reina": 61,
-    "magda": 72,
-    "law": 69,
-    "ordr": 62,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
   {
    "t": 1797083014031,
    "scores": {
@@ -1775,6 +1731,28 @@
     "cotton": 55,
     "dante": 46
    }
+  },
+  {
+   "t": 1797690224051,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 61,
+    "theta-gold": 49,
+    "saturn-light": 83,
+    "nightshade-violet": 63,
+    "maroon-red": 59,
+    "bi-colored-kandy": 75,
+    "antton": 71,
+    "florentino": 70,
+    "tethys": 62,
+    "reina": 61,
+    "magda": 69,
+    "law": 67,
+    "ordr": 59,
+    "cece": 61,
+    "cotton": 54,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1797664994778,
@@ -1804,7 +1782,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797679424524,
+ "lastRun": 1797690224051,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -1904,7 +1882,8 @@
   },
   "cotton": {
    "holo-interview-bad": 1796653584466,
-   "worst-dressed": 1797679424524
+   "worst-dressed": 1797679424524,
+   "empty-open-day": 1797690224051
   },
   "dante": {
    "dante-rumor": 1796618336973,
@@ -1928,7 +1907,6 @@
   "nightshade-violet": {
    "warp-delay": 1796531888132,
    "nightshade-early-work": 1797535156701,
-   "help-after-storm": 1796479046726,
    "nightshade-eyes-creepy": 1797158158327,
    "song": 1796717572605,
    "nightshade-bug": 1797220229341,
@@ -2003,7 +1981,6 @@
   "bi-colored-kandy": {
    "kandy-dig-find": 1796493456525,
    "same-outfit": 1797627408364,
-   "lost-shipment-found": 1796471841121,
    "kindergarten-short": 1797461109165,
    "kandy-coffee": 1797009456500,
    "ignored-question": 1796689624560,

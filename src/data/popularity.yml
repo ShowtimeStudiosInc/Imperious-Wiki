@@ -64,7 +64,7 @@ ruling:
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 63
-    previous: 57
+    previous: 58
     votes: 29068
     groups:
       workers: -3.1
@@ -97,10 +97,10 @@ regents:
     previous: 60
     votes: 11753
     groups:
-      workers: 6.4
+      workers: 6.3
       soldiers: 0.6
-      aristocrats: -5.2
-      servants: -6.6
+      aristocrats: -5.1
+      servants: -6.5
   - slug: florentino
     score: 70
     previous: 73
@@ -139,7 +139,7 @@ regents:
       servants: -2.9
   - slug: law
     score: 67
-    previous: 69
+    previous: 68
     votes: 6022
     groups:
       workers: 5
@@ -165,7 +165,7 @@ regents:
       aristocrats: -0.8
       servants: -4.9
   - slug: cotton
-    score: 55
+    score: 54
     previous: 50
     votes: 2906
     groups:
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-19'
+    who: cotton
+    change: -1
+    kind: small
+    text: Cotton's court held an open day for visitors. Far fewer gems showed up than they planned for.
   - date: '2026-12-19'
     who: cotton
     change: -1
