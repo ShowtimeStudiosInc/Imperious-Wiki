@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "crowd-fight-handled",
    "pearl-complaint",
    "kandy-warp-broke",
    "reina-couch",
@@ -20,8 +21,7 @@
    "hallway-argument",
    "rule-clarified",
    "warp-delay",
-   "empty-open-day",
-   "worst-dressed"
+   "empty-open-day"
   ],
   "big": [
    "ruling-trade-deal",
@@ -38,28 +38,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797059920846,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 63,
-    "theta-gold": 53,
-    "saturn-light": 76,
-    "nightshade-violet": 55,
-    "maroon-red": 63,
-    "bi-colored-kandy": 66,
-    "antton": 60,
-    "florentino": 73,
-    "tethys": 60,
-    "reina": 61,
-    "magda": 72,
-    "law": 69,
-    "ordr": 62,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
   {
    "t": 1797067113066,
    "scores": {
@@ -1753,22 +1731,34 @@
     "cotton": 56,
     "dante": 46
    }
+  },
+  {
+   "t": 1797672209455,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 61,
+    "theta-gold": 49,
+    "saturn-light": 83,
+    "nightshade-violet": 63,
+    "maroon-red": 59,
+    "bi-colored-kandy": 75,
+    "antton": 71,
+    "florentino": 70,
+    "tethys": 62,
+    "reina": 61,
+    "magda": 69,
+    "law": 67,
+    "ordr": 59,
+    "cece": 61,
+    "cotton": 56,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1797664994778,
  "lastBig": 1797165375818,
  "nextMediumGap": 240615586,
- "post": {
-  "run": "50459447405",
-  "embeds": [
-   {
-    "title": "Gempire News",
-    "url": "https://showtimestudiosinc.github.io/Imperious-Wiki/approval-rating/",
-    "color": 16732067,
-    "description": "Antton's show gave a whole Service Trade crew a week off as a prize. Viewers loved it.\n\n**Antton** +5 · Nightshade +1\nUnrest: **37/100** (Uneasy)"
-   }
-  ]
- },
+ "post": null,
  "appliedNews": [
   "regent-summit-and-reconnection",
   "tv:crystal-hour/2026-11-24-it-was-half-a-joke",
@@ -1792,7 +1782,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797664994778,
+ "lastRun": 1797672209455,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -2000,7 +1990,8 @@
    "statue-vandal": 1797194189388,
    "warp-delay": 1797002260964,
    "empty-open-day": 1797286964134,
-   "slow-reply": 1797603618106
+   "slow-reply": 1797603618106,
+   "crowd-fight-handled": 1797672209455
   },
   "ordr": {
    "empty-open-day": 1796660800402,

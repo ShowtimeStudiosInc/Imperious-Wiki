@@ -64,7 +64,7 @@ ruling:
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 63
-    previous: 55
+    previous: 57
     votes: 29068
     groups:
       workers: -3.1
@@ -74,7 +74,7 @@ ruling:
   - slug: maroon-red
     name: Maroon Red Diamond
     score: 59
-    previous: 63
+    previous: 62
     votes: 34224
     groups:
       workers: -0.6
@@ -83,24 +83,24 @@ ruling:
       servants: 2.4
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 74
+    score: 75
     previous: 66
     votes: 30664
     groups:
-      workers: 1.3
-      soldiers: 1.1
-      aristocrats: -2.6
-      servants: -0.9
+      workers: 0.8
+      soldiers: 2.6
+      aristocrats: -3.1
+      servants: -1.4
 regents:
   - slug: antton
     score: 71
     previous: 60
     votes: 11753
     groups:
-      workers: 6.6
+      workers: 6.5
       soldiers: 0.6
-      aristocrats: -5.4
-      servants: -6.8
+      aristocrats: -5.3
+      servants: -6.7
   - slug: florentino
     score: 70
     previous: 73
@@ -430,13 +430,18 @@ earlier_news:
         text: 'Decree: Crackdown'
 log:
   - date: '2026-12-19'
+    who: bi-colored-kandy
+    change: +1
+    kind: small
+    text: A fight broke out at an event in Kandy's name, and their guards settled it without anyone getting poofed.
+  - date: '2026-12-19'
     who: antton
-    change: +5
+    change: 5
     kind: medium
     text: Antton's show gave a whole Service Trade crew a week off as a prize. Viewers loved it.
   - date: '2026-12-19'
     who: nightshade-violet
-    change: +1
+    change: 1
     kind: ripple
     text: Antton's news reached Nightshade's side of the court too.
   - date: '2026-12-18'
