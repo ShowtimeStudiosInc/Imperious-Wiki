@@ -84,7 +84,7 @@ ruling:
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 76
-    previous: 66
+    previous: 69
     votes: 30664
     groups:
       workers: 2.1
@@ -97,10 +97,10 @@ regents:
     previous: 60
     votes: 11753
     groups:
-      workers: 6
+      workers: 5.9
       soldiers: 0.6
       aristocrats: -4.9
-      servants: -6.2
+      servants: -6.1
   - slug: florentino
     score: 71
     previous: 73
@@ -147,7 +147,7 @@ regents:
       aristocrats: -3.7
       servants: -3.6
   - slug: ordr
-    score: 59
+    score: 60
     previous: 62
     votes: 5201
     groups:
@@ -157,7 +157,7 @@ regents:
       servants: -0.1
   - slug: cece
     score: 61
-    previous: 55
+    previous: 56
     votes: 3325
     groups:
       workers: 2.2
@@ -166,7 +166,7 @@ regents:
       servants: -4.9
   - slug: cotton
     score: 54
-    previous: 50
+    previous: 51
     votes: 2906
     groups:
       workers: -2.9
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-19'
+    who: ordr
+    change: +1
+    kind: small
+    text: Work schedules sent out by Ordr's office are clearer than the old ones. Gems in Court Theta noticed.
   - date: '2026-12-19'
     who: nightshade-violet
     change: -1
