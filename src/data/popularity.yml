@@ -15,8 +15,8 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-18'
-unrest: 38
+updated: '2026-12-19'
+unrest: 37
 issue:
   text: Order in the courts
   group: aristocrats
@@ -54,7 +54,7 @@ deity:
 ruling:
   - slug: saturn-light
     score: 83
-    previous: 75
+    previous: 76
     votes: 37707
     groups:
       workers: -3.6
@@ -63,7 +63,7 @@ ruling:
       servants: 3.6
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 62
+    score: 63
     previous: 55
     votes: 29068
     groups:
@@ -93,14 +93,14 @@ ruling:
       servants: -0.9
 regents:
   - slug: antton
-    score: 66
-    previous: 59
+    score: 71
+    previous: 60
     votes: 11753
     groups:
-      workers: 3.5
-      soldiers: 2.5
-      aristocrats: -3.5
-      servants: -4.9
+      workers: 6.6
+      soldiers: 0.6
+      aristocrats: -5.4
+      servants: -6.8
   - slug: florentino
     score: 70
     previous: 73
@@ -429,6 +429,16 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-19'
+    who: antton
+    change: +5
+    kind: medium
+    text: Antton's show gave a whole Service Trade crew a week off as a prize. Viewers loved it.
+  - date: '2026-12-19'
+    who: nightshade-violet
+    change: +1
+    kind: ripple
+    text: Antton's news reached Nightshade's side of the court too.
   - date: '2026-12-18'
     who: florentino
     change: -2

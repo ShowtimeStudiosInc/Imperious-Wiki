@@ -30,6 +30,7 @@
    "solar-flares"
   ],
   "medium": [
+   "antton-prize",
    "famous-gem-leaves",
    "supply-surplus",
    "regent-sibling-feud",
@@ -37,50 +38,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797045495876,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 63,
-    "theta-gold": 53,
-    "saturn-light": 75,
-    "nightshade-violet": 55,
-    "maroon-red": 63,
-    "bi-colored-kandy": 66,
-    "antton": 59,
-    "florentino": 73,
-    "tethys": 60,
-    "reina": 61,
-    "magda": 72,
-    "law": 69,
-    "ordr": 62,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
-  {
-   "t": 1797052696831,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 63,
-    "theta-gold": 53,
-    "saturn-light": 76,
-    "nightshade-violet": 55,
-    "maroon-red": 63,
-    "bi-colored-kandy": 66,
-    "antton": 59,
-    "florentino": 73,
-    "tethys": 60,
-    "reina": 61,
-    "magda": 72,
-    "law": 69,
-    "ordr": 62,
-    "cece": 55,
-    "cotton": 50,
-    "dante": 46
-   }
-  },
   {
    "t": 1797059920846,
    "scores": {
@@ -1774,12 +1731,44 @@
     "cotton": 56,
     "dante": 46
    }
+  },
+  {
+   "t": 1797664994778,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 61,
+    "theta-gold": 49,
+    "saturn-light": 83,
+    "nightshade-violet": 63,
+    "maroon-red": 59,
+    "bi-colored-kandy": 74,
+    "antton": 71,
+    "florentino": 70,
+    "tethys": 62,
+    "reina": 61,
+    "magda": 69,
+    "law": 67,
+    "ordr": 59,
+    "cece": 61,
+    "cotton": 56,
+    "dante": 46
+   }
   }
  ],
- "lastMedium": 1797424821985,
+ "lastMedium": 1797664994778,
  "lastBig": 1797165375818,
- "nextMediumGap": 228674449,
- "post": null,
+ "nextMediumGap": 240615586,
+ "post": {
+  "run": "50459447405",
+  "embeds": [
+   {
+    "title": "Gempire News",
+    "url": "https://showtimestudiosinc.github.io/Imperious-Wiki/approval-rating/",
+    "color": 16732067,
+    "description": "Antton's show gave a whole Service Trade crew a week off as a prize. Viewers loved it.\n\n**Antton** +5 · Nightshade +1\nUnrest: **37/100** (Uneasy)"
+   }
+  ]
+ },
  "appliedNews": [
   "regent-summit-and-reconnection",
   "tv:crystal-hour/2026-11-24-it-was-half-a-joke",
@@ -1803,7 +1792,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797653234854,
+ "lastRun": 1797664994778,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -1911,7 +1900,6 @@
   },
   "epsilon-blue": {
    "court-supplies": 1796564606344,
-   "ignored-question": 1796446641964,
    "wall-crack": 1796586221788,
    "epsilon-long-line": 1796957894541,
    "epsilon-sees-through": 1796739196146,
@@ -1944,7 +1932,8 @@
    "crowd-fight-poorly": 1796710369244,
    "fast-reply": 1796901327511,
    "reassigned-story": 1797059920846,
-   "crowd-fight-handled": 1797453652220
+   "crowd-fight-handled": 1797453652220,
+   "antton-prize": 1797664994778
   },
   "reina": {
    "reina-couch": 1797634928702,
