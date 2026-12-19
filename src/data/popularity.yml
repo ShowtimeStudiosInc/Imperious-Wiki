@@ -44,7 +44,7 @@ deity:
       servants: 0.2
   - slug: theta-gold
     score: 49
-    previous: 54
+    previous: 57
     votes: 44645
     groups:
       workers: 0.8
@@ -63,7 +63,7 @@ ruling:
       servants: 3.6
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 63
+    score: 62
     previous: 58
     votes: 29068
     groups:
@@ -97,10 +97,10 @@ regents:
     previous: 60
     votes: 11753
     groups:
-      workers: 6.1
+      workers: 6
       soldiers: 0.6
       aristocrats: -4.9
-      servants: -6.3
+      servants: -6.2
   - slug: florentino
     score: 71
     previous: 73
@@ -148,7 +148,7 @@ regents:
       servants: -3.6
   - slug: ordr
     score: 59
-    previous: 61
+    previous: 62
     votes: 5201
     groups:
       workers: 2.9
@@ -430,8 +430,13 @@ earlier_news:
         text: 'Decree: Crackdown'
 log:
   - date: '2026-12-19'
+    who: nightshade-violet
+    change: -1
+    kind: small
+    text: Gems in District 1 have started covering their windows. They say they're tired of being watched.
+  - date: '2026-12-19'
     who: bi-colored-kandy
-    change: +1
+    change: 1
     kind: small
     text: Kandy's dig team uncovered carvings on the wall of an old, abandoned kindergarten. Gems are trading guesses about what they mean.
   - date: '2026-12-19'
