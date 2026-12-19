@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "worst-dressed",
    "crowd-fight-handled",
    "pearl-complaint",
    "kandy-warp-broke",
@@ -20,8 +21,7 @@
    "nightshade-early-work",
    "hallway-argument",
    "rule-clarified",
-   "warp-delay",
-   "empty-open-day"
+   "warp-delay"
   ],
   "big": [
    "ruling-trade-deal",
@@ -1753,6 +1753,28 @@
     "cotton": 56,
     "dante": 46
    }
+  },
+  {
+   "t": 1797679424524,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 61,
+    "theta-gold": 49,
+    "saturn-light": 83,
+    "nightshade-violet": 63,
+    "maroon-red": 59,
+    "bi-colored-kandy": 75,
+    "antton": 71,
+    "florentino": 70,
+    "tethys": 62,
+    "reina": 61,
+    "magda": 69,
+    "law": 67,
+    "ordr": 59,
+    "cece": 61,
+    "cotton": 55,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1797664994778,
@@ -1782,7 +1804,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797672209455,
+ "lastRun": 1797679424524,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -1881,7 +1903,8 @@
    "fake-quote-kind": 1797330200209
   },
   "cotton": {
-   "holo-interview-bad": 1796653584466
+   "holo-interview-bad": 1796653584466,
+   "worst-dressed": 1797679424524
   },
   "dante": {
    "dante-rumor": 1796618336973,

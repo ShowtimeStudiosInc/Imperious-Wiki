@@ -97,10 +97,10 @@ regents:
     previous: 60
     votes: 11753
     groups:
-      workers: 6.5
+      workers: 6.4
       soldiers: 0.6
-      aristocrats: -5.3
-      servants: -6.7
+      aristocrats: -5.2
+      servants: -6.6
   - slug: florentino
     score: 70
     previous: 73
@@ -165,7 +165,7 @@ regents:
       aristocrats: -0.8
       servants: -4.9
   - slug: cotton
-    score: 56
+    score: 55
     previous: 50
     votes: 2906
     groups:
@@ -430,8 +430,13 @@ earlier_news:
         text: 'Decree: Crackdown'
 log:
   - date: '2026-12-19'
+    who: cotton
+    change: -1
+    kind: small
+    text: A Holovision segment ranked the best-dressed rulers in the Gempire. Cotton came in last, and the hosts had a lot to say about it.
+  - date: '2026-12-19'
     who: bi-colored-kandy
-    change: +1
+    change: 1
     kind: small
     text: A fight broke out at an event in Kandy's name, and their guards settled it without anyone getting poofed.
   - date: '2026-12-19'
