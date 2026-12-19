@@ -97,12 +97,12 @@ regents:
     previous: 60
     votes: 11753
     groups:
-      workers: 6.3
+      workers: 6.2
       soldiers: 0.6
-      aristocrats: -5.1
-      servants: -6.5
+      aristocrats: -5
+      servants: -6.4
   - slug: florentino
-    score: 70
+    score: 71
     previous: 73
     votes: 11394
     groups:
@@ -148,7 +148,7 @@ regents:
       servants: -3.6
   - slug: ordr
     score: 59
-    previous: 62
+    previous: 61
     votes: 5201
     groups:
       workers: 2.9
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-19'
+    who: florentino
+    change: +1
+    kind: small
+    text: Gems say Florentino's office has been answering messages the same day. Nobody is sure what changed.
   - date: '2026-12-19'
     who: cotton
     change: -1
