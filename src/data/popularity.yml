@@ -54,7 +54,7 @@ deity:
 ruling:
   - slug: saturn-light
     score: 83
-    previous: 76
+    previous: 75
     votes: 37707
     groups:
       workers: -3.6
@@ -64,7 +64,7 @@ ruling:
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 62
-    previous: 57
+    previous: 55
     votes: 29068
     groups:
       workers: -3.1
@@ -83,14 +83,14 @@ ruling:
       servants: 2.4
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 75
+    score: 74
     previous: 66
     votes: 30664
     groups:
-      workers: 2.6
-      soldiers: 0.4
-      aristocrats: -3.3
-      servants: -1.6
+      workers: 1.3
+      soldiers: 1.1
+      aristocrats: -2.6
+      servants: -0.9
 regents:
   - slug: antton
     score: 66
@@ -429,6 +429,11 @@ earlier_news:
         change: 4
         text: 'Decree: Crackdown'
 log:
+  - date: '2026-12-18'
+    who: bi-colored-kandy
+    change: -1
+    kind: small
+    text: A new warp pad built by Kandy's crews broke down on its first day. It's fixed now, but people remember.
   - date: '2026-12-18'
     who: reina
     change: -1
@@ -1569,58 +1574,3 @@ log:
     change: 2
     kind: small
     text: Florentino raced a delivery crew across District 4 for fun and lost. He paid for their whole night out.
-  - date: '2026-12-05'
-    who: nightshade-violet
-    change: -1
-    kind: small
-    text: Warp pads in Nightshade's territory ran hours behind all day. Most gems blamed the court, fair or not.
-  - date: '2026-12-05'
-    who: cece
-    change: -2
-    kind: small
-    text: Someone dug up a promise Cece made a long time ago and never kept. It's being passed around again.
-  - date: '2026-12-05'
-    who: reina
-    change: 2
-    kind: small
-    text: A Holovision segment ranked the best-dressed rulers in the Gempire. Reina came in first.
-  - date: '2026-12-05'
-    who: saturn-light
-    change: -1
-    kind: small
-    text: A fight broke out at an event in Saturn's name, and two gems were poofed before the guards stepped in.
-  - date: '2026-12-05'
-    who: bi-colored-kandy
-    change: -1
-    kind: small
-    text: A report says a kindergarten under Kandy made fewer gems than planned this cycle.
-  - date: '2026-12-05'
-    who: bi-colored-kandy
-    change: 1
-    kind: small
-    text: One of Kandy's digs turned up an old Era 0 tool that still works. The find is on display in District 3.
-  - date: '2026-12-05'
-    who: magda
-    change: -1
-    kind: small
-    text: Magda told a group of new recruits exactly what she thought of their form. Some of them are still recovering.
-  - date: '2026-12-05'
-    who: nightshade-violet
-    change: 1
-    kind: small
-    text: After a dust storm hit a colony, Nightshade's court had crews there before the storm had even finished.
-  - date: '2026-12-05'
-    who: bi-colored-kandy
-    change: 1
-    kind: small
-    text: A shipment that went missing in Kandy's territory turned up a week later with nothing gone. Gems were relieved.
-  - date: '2026-12-05'
-    who: reina
-    change: -1
-    kind: small
-    text: A senior gem in Court Nightshade did not enjoy being called "Sweetie" by Reina in front of her crew.
-  - date: '2026-12-05'
-    who: law
-    change: -1
-    kind: small
-    text: Gems who have dealt with Law say he is hard to please and harder to argue with. Not everyone means it as a compliment.
