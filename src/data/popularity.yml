@@ -106,13 +106,13 @@ regents:
     previous: 64
     votes: 11636
     groups:
-      workers: 5.2
+      workers: 5.1
       soldiers: 0.6
       aristocrats: -4.9
-      servants: -5.4
+      servants: -5.3
   - slug: florentino
     score: 73
-    previous: 75
+    previous: 76
     votes: 11021
     groups:
       workers: -0.9
@@ -129,7 +129,7 @@ regents:
       aristocrats: -2.9
       servants: -4.5
   - slug: reina
-    score: 61
+    score: 60
     previous: 62
     votes: 11200
     groups:
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-20'
+    who: reina
+    change: -1
+    kind: small
+    text: When Reina passed through a busy warp hub, nobody said a word. Gems are reading a lot into that.
   - date: '2026-12-20'
     who: antton
     change: -1
