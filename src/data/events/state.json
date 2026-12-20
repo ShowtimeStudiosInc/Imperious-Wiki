@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "transfers-out",
    "late-shipment",
    "sports-day",
    "ordr-schedules",
@@ -20,8 +21,7 @@
    "slow-reply",
    "maroon-injuries",
    "alpha-sighting",
-   "tethys-library",
-   "dante-sealed"
+   "tethys-library"
   ],
   "big": [
    "ruling-trade-deal",
@@ -38,50 +38,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797126246882,
-   "scores": {
-    "alpha-black": 44,
-    "epsilon-blue": 63,
-    "theta-gold": 57,
-    "saturn-light": 76,
-    "nightshade-violet": 58,
-    "maroon-red": 62,
-    "bi-colored-kandy": 69,
-    "antton": 60,
-    "florentino": 73,
-    "tethys": 60,
-    "reina": 61,
-    "magda": 72,
-    "law": 68,
-    "ordr": 61,
-    "cece": 56,
-    "cotton": 51,
-    "dante": 46
-   }
-  },
-  {
-   "t": 1797133449129,
-   "scores": {
-    "alpha-black": 44,
-    "epsilon-blue": 63,
-    "theta-gold": 57,
-    "saturn-light": 75,
-    "nightshade-violet": 58,
-    "maroon-red": 62,
-    "bi-colored-kandy": 69,
-    "antton": 60,
-    "florentino": 73,
-    "tethys": 60,
-    "reina": 61,
-    "magda": 72,
-    "law": 68,
-    "ordr": 61,
-    "cece": 56,
-    "cotton": 51,
-    "dante": 46
-   }
-  },
   {
    "t": 1797143748689,
    "scores": {
@@ -1753,6 +1709,28 @@
     "cotton": 54,
     "dante": 46
    }
+  },
+  {
+   "t": 1797750106845,
+   "scores": {
+    "alpha-black": 45,
+    "epsilon-blue": 61,
+    "theta-gold": 49,
+    "saturn-light": 82,
+    "nightshade-violet": 62,
+    "maroon-red": 57,
+    "bi-colored-kandy": 76,
+    "antton": 71,
+    "florentino": 71,
+    "tethys": 62,
+    "reina": 61,
+    "magda": 69,
+    "law": 67,
+    "ordr": 61,
+    "cece": 61,
+    "cotton": 54,
+    "dante": 46
+   }
   }
  ],
  "lastMedium": 1797664994778,
@@ -1782,7 +1760,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797737241599,
+ "lastRun": 1797750106845,
  "unrestLevel": "Uneasy",
  "reforms": {
   "cotton": {
@@ -1905,7 +1883,6 @@
    "holo-interview-bad": 1797484249022
   },
   "nightshade-violet": {
-   "warp-delay": 1796531888132,
    "nightshade-early-work": 1797535156701,
    "nightshade-eyes-creepy": 1797714800463,
    "song": 1796717572605,
@@ -1967,7 +1944,8 @@
    "club-line": 1797401024708,
    "gift-ignored": 1797016669442,
    "quit-loudly": 1797133449129,
-   "warp-delay": 1797508854180
+   "warp-delay": 1797508854180,
+   "transfers-out": 1797750106845
   },
   "tethys": {
    "tethys-library": 1797577682901,
