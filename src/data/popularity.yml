@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-20'
-unrest: 34
+unrest: 36
 issue:
   text: Supply Shortage
   date: '2026-12-20'
@@ -35,7 +35,7 @@ stories: []
 deity:
   - slug: alpha-black
     score: 47
-    previous: 44
+    previous: 43
     votes: 53232
     groups:
       workers: 5
@@ -44,7 +44,7 @@ deity:
       servants: 0.5
   - slug: epsilon-blue
     score: 62
-    previous: 63
+    previous: 67
     votes: 52329
     groups:
       workers: -2.8
@@ -53,7 +53,7 @@ deity:
       servants: 0.2
   - slug: theta-gold
     score: 49
-    previous: 57
+    previous: 52
     votes: 46880
     groups:
       workers: 0.8
@@ -62,8 +62,8 @@ deity:
       servants: -3.2
 ruling:
   - slug: saturn-light
-    score: 84
-    previous: 75
+    score: 82
+    previous: 85
     votes: 39854
     groups:
       workers: -3.6
@@ -73,7 +73,7 @@ ruling:
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 65
-    previous: 57
+    previous: 63
     votes: 28649
     groups:
       workers: -3.1
@@ -83,7 +83,7 @@ ruling:
   - slug: maroon-red
     name: Maroon Red Diamond
     score: 56
-    previous: 62
+    previous: 67
     votes: 32868
     groups:
       workers: -0.6
@@ -93,7 +93,7 @@ ruling:
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 77
-    previous: 69
+    previous: 79
     votes: 29927
     groups:
       workers: 2.1
@@ -103,16 +103,16 @@ ruling:
 regents:
   - slug: antton
     score: 73
-    previous: 60
+    previous: 64
     votes: 11636
     groups:
-      workers: 5.4
+      workers: 5.3
       soldiers: 0.6
       aristocrats: -4.9
-      servants: -5.6
+      servants: -5.5
   - slug: florentino
     score: 73
-    previous: 73
+    previous: 75
     votes: 11021
     groups:
       workers: -0.9
@@ -121,7 +121,7 @@ regents:
       servants: -1.9
   - slug: tethys
     score: 66
-    previous: 60
+    previous: 63
     votes: 2061
     groups:
       workers: 2.1
@@ -130,7 +130,7 @@ regents:
       servants: -4.5
   - slug: reina
     score: 61
-    previous: 59
+    previous: 62
     votes: 11200
     groups:
       workers: 1.3
@@ -139,7 +139,7 @@ regents:
       servants: -3.7
   - slug: magda
     score: 68
-    previous: 72
+    previous: 71
     votes: 9857
     groups:
       workers: -4.7
@@ -148,7 +148,7 @@ regents:
       servants: -2.9
   - slug: law
     score: 73
-    previous: 68
+    previous: 69
     votes: 6022
     groups:
       workers: 5
@@ -157,7 +157,7 @@ regents:
       servants: -3.6
   - slug: ordr
     score: 61
-    previous: 61
+    previous: 62
     votes: 5204
     groups:
       workers: 2.4
@@ -166,7 +166,7 @@ regents:
       servants: -0.6
   - slug: cece
     score: 60
-    previous: 56
+    previous: 63
     votes: 3143
     groups:
       workers: 2.2
@@ -175,7 +175,7 @@ regents:
       servants: -4.9
   - slug: cotton
     score: 58
-    previous: 51
+    previous: 56
     votes: 2912
     groups:
       workers: -2.9
@@ -484,108 +484,113 @@ earlier_news:
         text: Reform paid off
 log:
   - date: '2026-12-20'
+    who: saturn-light
+    change: -2
+    kind: small
+    text: Gems in Saturn's court were caught keeping supplies that were meant for a nearby colony.
+  - date: '2026-12-20'
     who: alpha-black
-    change: +2
+    change: 2
     kind: big
     text: This week's Hematite poll had its biggest turnout yet. Most gems said they feel safer than they did last month.
   - date: '2026-12-20'
     who: epsilon-blue
-    change: +1
+    change: 1
     kind: big
     text: 'Also part of this week''s headline: This week''s Hematite poll had its biggest turnout yet. Most gems said they feel safer than they did last month.'
   - date: '2026-12-20'
     who: theta-gold
-    change: +2
+    change: 2
     kind: big
     text: 'Also part of this week''s headline: This week''s Hematite poll had its biggest turnout yet. Most gems said they feel safer than they did last month.'
   - date: '2026-12-20'
     who: saturn-light
-    change: +2
+    change: 2
     kind: big
     text: 'Also part of this week''s headline: This week''s Hematite poll had its biggest turnout yet. Most gems said they feel safer than they did last month.'
   - date: '2026-12-20'
     who: nightshade-violet
-    change: +2
+    change: 2
     kind: big
     text: 'Also part of this week''s headline: This week''s Hematite poll had its biggest turnout yet. Most gems said they feel safer than they did last month.'
   - date: '2026-12-20'
     who: maroon-red
-    change: +1
+    change: 1
     kind: big
     text: 'Also part of this week''s headline: This week''s Hematite poll had its biggest turnout yet. Most gems said they feel safer than they did last month.'
   - date: '2026-12-20'
     who: bi-colored-kandy
-    change: +2
+    change: 2
     kind: big
     text: 'Also part of this week''s headline: This week''s Hematite poll had its biggest turnout yet. Most gems said they feel safer than they did last month.'
   - date: '2026-12-20'
     who: antton
-    change: +1
+    change: 1
     kind: big
     text: 'Also part of this week''s headline: This week''s Hematite poll had its biggest turnout yet. Most gems said they feel safer than they did last month.'
   - date: '2026-12-20'
     who: florentino
-    change: +1
+    change: 1
     kind: big
     text: 'Also part of this week''s headline: This week''s Hematite poll had its biggest turnout yet. Most gems said they feel safer than they did last month.'
   - date: '2026-12-20'
     who: tethys
-    change: +2
+    change: 2
     kind: big
     text: 'Also part of this week''s headline: This week''s Hematite poll had its biggest turnout yet. Most gems said they feel safer than they did last month.'
   - date: '2026-12-20'
     who: reina
-    change: +1
+    change: 1
     kind: big
     text: 'Also part of this week''s headline: This week''s Hematite poll had its biggest turnout yet. Most gems said they feel safer than they did last month.'
   - date: '2026-12-20'
     who: magda
-    change: +1
+    change: 1
     kind: big
     text: 'Also part of this week''s headline: This week''s Hematite poll had its biggest turnout yet. Most gems said they feel safer than they did last month.'
   - date: '2026-12-20'
     who: law
-    change: +1
+    change: 1
     kind: big
     text: 'Also part of this week''s headline: This week''s Hematite poll had its biggest turnout yet. Most gems said they feel safer than they did last month.'
   - date: '2026-12-20'
     who: ordr
-    change: +2
+    change: 2
     kind: big
     text: 'Also part of this week''s headline: This week''s Hematite poll had its biggest turnout yet. Most gems said they feel safer than they did last month.'
   - date: '2026-12-20'
     who: cece
-    change: +1
+    change: 1
     kind: big
     text: 'Also part of this week''s headline: This week''s Hematite poll had its biggest turnout yet. Most gems said they feel safer than they did last month.'
   - date: '2026-12-20'
     who: cotton
-    change: +2
+    change: 2
     kind: big
     text: 'Also part of this week''s headline: This week''s Hematite poll had its biggest turnout yet. Most gems said they feel safer than they did last month.'
   - date: '2026-12-20'
     who: dante
-    change: +1
+    change: 1
     kind: big
     text: 'Also part of this week''s headline: This week''s Hematite poll had its biggest turnout yet. Most gems said they feel safer than they did last month.'
   - date: '2026-12-20'
     who: cotton
-    change: +4
+    change: 4
     kind: decree
     text: Cotton's reform from last week is starting to show results. Gems in their court have noticed the difference.
   - date: '2026-12-20'
     who: bi-colored-kandy
-    change: +1
+    change: 1
     kind: ripple
     text: Cotton's news reached Kandy's side of the court too.
   - date: '2026-12-20'
     who: law
-    change: +5
+    change: 5
     kind: decree
     text: Law's reform from last week is starting to show results. Gems in their court have noticed the difference.
   - date: '2026-12-20'
     who: epsilon-blue
-    change: +1
+    change: 1
     kind: ripple
     text: Law's news reached Epsilon's side of the court too.
   - date: '2026-12-20'
@@ -610,17 +615,17 @@ log:
     text: Their numbers dipped a little in this week's poll.
   - date: '2026-12-20'
     who: antton
-    change: +1
+    change: 1
     kind: roll
     text: Their numbers went up a little in this week's poll.
   - date: '2026-12-20'
     who: florentino
-    change: +1
+    change: 1
     kind: roll
     text: Their numbers went up a little in this week's poll.
   - date: '2026-12-20'
     who: tethys
-    change: +2
+    change: 2
     kind: roll
     text: Their numbers went up a little in this week's poll.
   - date: '2026-12-20'
@@ -650,7 +655,7 @@ log:
     text: Their numbers dipped a little in this week's poll.
   - date: '2026-12-20'
     who: dante
-    change: +1
+    change: 1
     kind: roll
     text: Their numbers went up a little in this week's poll.
   - date: '2026-12-20'

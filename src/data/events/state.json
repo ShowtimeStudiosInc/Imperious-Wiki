@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "court-supplies",
    "nightshade-rest",
    "transfers-out",
    "late-shipment",
@@ -20,8 +21,7 @@
    "reina-visor",
    "tethys-lies",
    "slow-reply",
-   "maroon-injuries",
-   "alpha-sighting"
+   "maroon-injuries"
   ],
   "big": [
    "big-turnout",
@@ -38,28 +38,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797158158327,
-   "scores": {
-    "alpha-black": 44,
-    "epsilon-blue": 63,
-    "theta-gold": 57,
-    "saturn-light": 75,
-    "nightshade-violet": 57,
-    "maroon-red": 62,
-    "bi-colored-kandy": 69,
-    "antton": 60,
-    "florentino": 73,
-    "tethys": 60,
-    "reina": 59,
-    "magda": 72,
-    "law": 68,
-    "ordr": 61,
-    "cece": 56,
-    "cotton": 51,
-    "dante": 46
-   }
-  },
   {
    "t": 1797165375818,
    "scores": {
@@ -1731,28 +1709,34 @@
     "cotton": 58,
     "dante": 48
    }
+  },
+  {
+   "t": 1797774231808,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 62,
+    "theta-gold": 49,
+    "saturn-light": 82,
+    "nightshade-violet": 65,
+    "maroon-red": 56,
+    "bi-colored-kandy": 77,
+    "antton": 73,
+    "florentino": 73,
+    "tethys": 66,
+    "reina": 61,
+    "magda": 68,
+    "law": 73,
+    "ordr": 61,
+    "cece": 60,
+    "cotton": 58,
+    "dante": 48
+   }
   }
  ],
  "lastMedium": 1797765153707,
  "lastBig": 1797765153707,
  "nextMediumGap": 277997044,
- "post": {
-  "run": "50617670504",
-  "embeds": [
-   {
-    "title": "Weekly Approval Report",
-    "url": "https://showtimestudiosinc.github.io/Imperious-Wiki/approval-rating/",
-    "color": 16732067,
-    "description": "This week's Hematite poll had its biggest turnout yet. Most gems said they feel safer than they did last month.\n\n**Decrees**\n◈ Cotton's reform from last week is starting to show results. Gems in their court have noticed the difference. (Cotton +4)\n◈ Law's reform from last week is starting to show results. Gems in their court have noticed the difference. (Law +5)\n\n**Still open**\n◈ Supply Shortage: waiting on Theta\n\n**Top issue in this week's poll:** Supply Shortage\n\n**Deity Diamonds**\n1. Epsilon: 62 (▼ 1)\n2. Theta: 49 (▼ 8)\n3. Alpha: 47 (▲ 3)\n\n**Ruling Diamonds**\n1. Saturn: 84 (▲ 9)\n2. Kandy: 77 (▲ 8)\n3. Nightshade: 65 (▲ 8)\n4. Maroon: 56 (▼ 6)\n\n**Grand Regents**\n1. Antton: 73 (▲ 13)\n2. Florentino: 73 (–)\n3. Law: 73 (▲ 5)\n4. Magda: 68 (▼ 4)\n5. Tethys: 66 (▲ 6)\n6. Reina: 61 (▲ 2)\n7. Ordr: 61 (–)\n8. Cece: 60 (▲ 4)\n9. Cotton: 58 (▲ 7)\n10. Dante: 48 (▲ 2)\n\nUnrest: **34/100** (Uneasy)"
-   },
-   {
-    "title": "Crisis: Supply Shortage",
-    "url": "https://showtimestudiosinc.github.io/Imperious-Wiki/approval-rating/",
-    "color": 16751452,
-    "description": "Colonies under Theta are running short of supplies after a run of bad shipments.\n\n**Must answer:** Theta\n**Answered by the decrees:** Send Aid\nUntil they answer, it costs them points every weekly report."
-   }
-  ]
- },
+ "post": null,
  "appliedNews": [
   "regent-summit-and-reconnection",
   "tv:crystal-hour/2026-11-24-it-was-half-a-joke",
@@ -1776,7 +1760,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797765153707,
+ "lastRun": 1797774231808,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1847,10 +1831,7 @@
    "aid": 1797165375818
   }
  },
- "shield": {
-  "tethys": 1797770175818,
-  "dante": 1797770175818
- },
+ "shield": {},
  "seen": {
   "law": {
    "law-hard": 1797379394252,
@@ -1870,7 +1851,6 @@
    "dante-sealed": 1797567131965
   },
   "epsilon-blue": {
-   "court-supplies": 1796564606344,
    "wall-crack": 1796586221788,
    "epsilon-long-line": 1796957894541,
    "epsilon-sees-through": 1796739196146,
@@ -1945,7 +1925,8 @@
    "gift-ignored": 1797016669442,
    "quit-loudly": 1797133449129,
    "warp-delay": 1797508854180,
-   "transfers-out": 1797750106845
+   "transfers-out": 1797750106845,
+   "court-supplies": 1797774231808
   },
   "tethys": {
    "tethys-library": 1797577682901,
