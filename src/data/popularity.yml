@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-19'
-unrest: 37
+unrest: 38
 issue:
   text: Order in the courts
   group: aristocrats
@@ -26,7 +26,7 @@ stories: []
 deity:
   - slug: alpha-black
     score: 45
-    previous: 45
+    previous: 44
     votes: 50247
     groups:
       workers: 5
@@ -73,7 +73,7 @@ ruling:
       servants: 1.9
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 59
+    score: 57
     previous: 62
     votes: 34224
     groups:
@@ -97,10 +97,10 @@ regents:
     previous: 60
     votes: 11753
     groups:
-      workers: 5.8
+      workers: 5.7
       soldiers: 0.6
       aristocrats: -4.9
-      servants: -6
+      servants: -5.9
   - slug: florentino
     score: 71
     previous: 73
@@ -153,7 +153,7 @@ regents:
     groups:
       workers: 2.4
       soldiers: 1.4
-      aristocrats: -5.1
+      aristocrats: -5
       servants: -0.6
   - slug: cece
     score: 61
@@ -430,8 +430,13 @@ earlier_news:
         text: 'Decree: Crackdown'
 log:
   - date: '2026-12-19'
+    who: maroon-red
+    change: -2
+    kind: small
+    text: A shipment to one of Maroon's colonies showed up three weeks late. Gems there blame the court.
+  - date: '2026-12-19'
     who: ordr
-    change: +1
+    change: 1
     kind: small
     text: A Carnelian from Ordr's court won a race at a Militia sports day. The whole court made a big deal of it.
   - date: '2026-12-19'
