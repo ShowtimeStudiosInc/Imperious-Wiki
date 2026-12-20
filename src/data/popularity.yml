@@ -72,7 +72,7 @@ ruling:
       servants: 3.6
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 65
+    score: 63
     previous: 64
     votes: 28649
     groups:
@@ -93,7 +93,7 @@ ruling:
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 77
-    previous: 79
+    previous: 78
     votes: 29927
     groups:
       workers: 2.1
@@ -109,7 +109,7 @@ regents:
       workers: 5
       soldiers: 0.6
       aristocrats: -4.9
-      servants: -5.2
+      servants: -5.1
   - slug: florentino
     score: 73
     previous: 76
@@ -484,8 +484,13 @@ earlier_news:
         text: Reform paid off
 log:
   - date: '2026-12-20'
+    who: nightshade-violet
+    change: -2
+    kind: small
+    text: A colony sent Nightshade's court a list of complaints. It was nine pages long.
+  - date: '2026-12-20'
     who: tethys
-    change: +1
+    change: 1
     kind: small
     text: An Orange Spodumene sent Tethys a handmade gift and got a short note back. She has it framed now.
   - date: '2026-12-20'

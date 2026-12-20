@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "colony-complaint",
    "gift-returned",
    "crowd-silent",
    "antton-contract",
@@ -20,8 +21,7 @@
    "pearl-complaint",
    "kandy-warp-broke",
    "reina-couch",
-   "same-outfit",
-   "reina-visor"
+   "same-outfit"
   ],
   "big": [
    "big-turnout",
@@ -38,28 +38,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797186978400,
-   "scores": {
-    "alpha-black": 43,
-    "epsilon-blue": 66,
-    "theta-gold": 52,
-    "saturn-light": 85,
-    "nightshade-violet": 64,
-    "maroon-red": 67,
-    "bi-colored-kandy": 79,
-    "antton": 64,
-    "florentino": 76,
-    "tethys": 63,
-    "reina": 62,
-    "magda": 71,
-    "law": 69,
-    "ordr": 62,
-    "cece": 63,
-    "cotton": 56,
-    "dante": 46
-   }
-  },
   {
    "t": 1797194189388,
    "scores": {
@@ -1731,6 +1709,28 @@
     "cotton": 58,
     "dante": 48
    }
+  },
+  {
+   "t": 1797806691446,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 62,
+    "theta-gold": 49,
+    "saturn-light": 82,
+    "nightshade-violet": 63,
+    "maroon-red": 56,
+    "bi-colored-kandy": 77,
+    "antton": 72,
+    "florentino": 73,
+    "tethys": 67,
+    "reina": 60,
+    "magda": 68,
+    "law": 73,
+    "ordr": 61,
+    "cece": 60,
+    "cotton": 58,
+    "dante": 48
+   }
   }
  ],
  "lastMedium": 1797765153707,
@@ -1760,7 +1760,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797798622990,
+ "lastRun": 1797806691446,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1873,7 +1873,8 @@
    "transfers-out": 1797256267987,
    "old-promise": 1797417614727,
    "confusing-rule": 1797477042498,
-   "rule-clarified": 1797520745433
+   "rule-clarified": 1797520745433,
+   "colony-complaint": 1797806691446
   },
   "antton": {
    "antton-contract": 1797784204979,
