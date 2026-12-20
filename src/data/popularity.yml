@@ -73,7 +73,7 @@ ruling:
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 65
-    previous: 63
+    previous: 64
     votes: 28649
     groups:
       workers: -3.1
@@ -102,14 +102,14 @@ ruling:
       servants: -2.1
 regents:
   - slug: antton
-    score: 73
+    score: 72
     previous: 64
     votes: 11636
     groups:
-      workers: 5.3
+      workers: 5.2
       soldiers: 0.6
       aristocrats: -4.9
-      servants: -5.5
+      servants: -5.4
   - slug: florentino
     score: 73
     previous: 75
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-20'
+    who: antton
+    change: -1
+    kind: small
+    text: A contestant says she was tricked into signing something on Antton's show. Antton says that's the fun part.
   - date: '2026-12-20'
     who: saturn-light
     change: -2
