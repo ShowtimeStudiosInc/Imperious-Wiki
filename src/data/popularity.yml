@@ -44,7 +44,7 @@ deity:
       servants: 0.5
   - slug: epsilon-blue
     score: 62
-    previous: 67
+    previous: 66
     votes: 52329
     groups:
       workers: -2.8
@@ -106,10 +106,10 @@ regents:
     previous: 64
     votes: 11636
     groups:
-      workers: 5.1
+      workers: 5
       soldiers: 0.6
       aristocrats: -4.9
-      servants: -5.3
+      servants: -5.2
   - slug: florentino
     score: 73
     previous: 76
@@ -120,7 +120,7 @@ regents:
       aristocrats: 2.1
       servants: -1.9
   - slug: tethys
-    score: 66
+    score: 67
     previous: 63
     votes: 2061
     groups:
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-20'
+    who: tethys
+    change: +1
+    kind: small
+    text: An Orange Spodumene sent Tethys a handmade gift and got a short note back. She has it framed now.
   - date: '2026-12-20'
     who: reina
     change: -1
