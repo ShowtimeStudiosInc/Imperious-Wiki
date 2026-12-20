@@ -97,10 +97,10 @@ regents:
     previous: 60
     votes: 11753
     groups:
-      workers: 5.9
+      workers: 5.8
       soldiers: 0.6
       aristocrats: -4.9
-      servants: -6.1
+      servants: -6
   - slug: florentino
     score: 71
     previous: 73
@@ -147,14 +147,14 @@ regents:
       aristocrats: -3.7
       servants: -3.6
   - slug: ordr
-    score: 60
-    previous: 62
+    score: 61
+    previous: 61
     votes: 5201
     groups:
-      workers: 2.9
-      soldiers: -0.1
-      aristocrats: -4.6
-      servants: -0.1
+      workers: 2.4
+      soldiers: 1.4
+      aristocrats: -5.1
+      servants: -0.6
   - slug: cece
     score: 61
     previous: 56
@@ -432,6 +432,11 @@ log:
   - date: '2026-12-19'
     who: ordr
     change: +1
+    kind: small
+    text: A Carnelian from Ordr's court won a race at a Militia sports day. The whole court made a big deal of it.
+  - date: '2026-12-19'
+    who: ordr
+    change: 1
     kind: small
     text: Work schedules sent out by Ordr's office are clearer than the old ones. Gems in Court Theta noticed.
   - date: '2026-12-19'
@@ -1389,238 +1394,3 @@ log:
     change: -1
     kind: small
     text: 'Also part of this: Saturn and Ordr were seen arguing in a hallway. The story gets bigger every time someone retells it.'
-  - date: '2026-12-06'
-    who: dante
-    change: 1
-    kind: small
-    text: Gems keep trading guesses about Grand Regent Dante. Nobody they know has seen him, and the guesses get stranger every week.
-  - date: '2026-12-06'
-    who: florentino
-    change: -1
-    kind: small
-    text: Florentino ran into a market stall at full speed. He apologized and paid for it, but the stall owner is still annoyed.
-  - date: '2026-12-06'
-    who: nightshade-violet
-    change: -2
-    kind: small
-    text: Gems in District 1 have started covering their windows. They say they're tired of being watched.
-  - date: '2026-12-06'
-    who: theta-gold
-    change: -1
-    kind: small
-    text: A new schedule from Theta's court means longer work hours at Solstice Kindergarten.
-  - date: '2026-12-06'
-    who: epsilon-blue
-    change: -1
-    kind: small
-    text: Someone painted Epsilon's symbol on a wall in the Service Trade quarter with a crack drawn through it.
-  - date: '2026-12-06'
-    who: florentino
-    change: -2
-    kind: small
-    text: Word is going around that Florentino's court reported an off-color gem who had asked them for help.
-  - date: '2026-12-06'
-    who: bi-colored-kandy
-    change: 0
-    kind: small
-    text: Kandy's labs ran out of coffee for a whole day. District 3 is calling it the worst day of the year.
-  - date: '2026-12-06'
-    who: epsilon-blue
-    change: -1
-    kind: small
-    text: Gems in Epsilon's court were caught keeping supplies that were meant for a nearby colony.
-  - date: '2026-12-06'
-    who: antton
-    change: 2
-    kind: big
-    text: Off-duty Militia gems held a parade for the Grand Regents. Nobody organized it officially, and it was bigger than any planned parade this year.
-  - date: '2026-12-06'
-    who: florentino
-    change: 3
-    kind: big
-    text: 'Also part of this week''s headline: Off-duty Militia gems held a parade for the Grand Regents. Nobody organized it officially, and it was bigger than any planned parade this year.'
-  - date: '2026-12-06'
-    who: tethys
-    change: 3
-    kind: big
-    text: 'Also part of this week''s headline: Off-duty Militia gems held a parade for the Grand Regents. Nobody organized it officially, and it was bigger than any planned parade this year.'
-  - date: '2026-12-06'
-    who: reina
-    change: 3
-    kind: big
-    text: 'Also part of this week''s headline: Off-duty Militia gems held a parade for the Grand Regents. Nobody organized it officially, and it was bigger than any planned parade this year.'
-  - date: '2026-12-06'
-    who: magda
-    change: 4
-    kind: big
-    text: 'Also part of this week''s headline: Off-duty Militia gems held a parade for the Grand Regents. Nobody organized it officially, and it was bigger than any planned parade this year.'
-  - date: '2026-12-06'
-    who: maroon-red
-    change: 1
-    kind: ripple
-    text: Magda's news reached Maroon's side of the court too.
-  - date: '2026-12-06'
-    who: law
-    change: 2
-    kind: big
-    text: 'Also part of this week''s headline: Off-duty Militia gems held a parade for the Grand Regents. Nobody organized it officially, and it was bigger than any planned parade this year.'
-  - date: '2026-12-06'
-    who: ordr
-    change: 4
-    kind: big
-    text: 'Also part of this week''s headline: Off-duty Militia gems held a parade for the Grand Regents. Nobody organized it officially, and it was bigger than any planned parade this year.'
-  - date: '2026-12-06'
-    who: theta-gold
-    change: 1
-    kind: ripple
-    text: Ordr's news reached Theta's side of the court too.
-  - date: '2026-12-06'
-    who: cece
-    change: 3
-    kind: big
-    text: 'Also part of this week''s headline: Off-duty Militia gems held a parade for the Grand Regents. Nobody organized it officially, and it was bigger than any planned parade this year.'
-  - date: '2026-12-06'
-    who: cotton
-    change: 4
-    kind: big
-    text: 'Also part of this week''s headline: Off-duty Militia gems held a parade for the Grand Regents. Nobody organized it officially, and it was bigger than any planned parade this year.'
-  - date: '2026-12-06'
-    who: bi-colored-kandy
-    change: 1
-    kind: ripple
-    text: Cotton's news reached Kandy's side of the court too.
-  - date: '2026-12-06'
-    who: saturn-light
-    change: 1
-    kind: decree
-    text: 'Decree, Reform: Saturn announced a reform in their court. Most gems are waiting to see if it does anything.'
-  - date: '2026-12-06'
-    who: tethys
-    change: 2
-    kind: decree
-    text: 'Decree, Send Aid: Tethys sent supplies and crews to struggling colonies.'
-  - date: '2026-12-06'
-    who: nightshade-violet
-    change: 0
-    kind: decree
-    text: 'Decree, Lie Low: Nightshade kept out of the public eye this week.'
-  - date: '2026-12-06'
-    who: theta-gold
-    change: 2
-    kind: decree
-    text: 'Decree, Send Aid: Theta sent supplies and crews to struggling colonies. Theta Gold has sent aid to workers in his kindergartens to try and find the source of the off color gems as well as filling requests put in by workers'
-  - date: '2026-12-06'
-    who: maroon-red
-    change: 1
-    kind: decree
-    text: 'Decree, Send Aid: Maroon sent supplies and crews to struggling colonies. Maroon Red sends supplies and militia to the outer colonies.'
-  - date: '2026-12-06'
-    who: cece
-    change: 2
-    kind: decree
-    text: 'Decree, Send Aid: Cece sent supplies and crews to struggling colonies. This has taken too long! Cece is sending help and supplies to colonies still struggling to recover from the storm!'
-  - date: '2026-12-06'
-    who: cotton
-    change: -3
-    kind: decree
-    text: 'Decree, Public Appearance: Cotton made a public appearance on Homeworld, and it didn''t go the way their court hoped.'
-  - date: '2026-12-06'
-    who: saturn-light
-    change: 5
-    kind: crisis
-    text: Saturn answered the crisis in the outer colonies. Their crews are rebuilding the relays.
-  - date: '2026-12-06'
-    who: florentino
-    change: 2
-    kind: ripple
-    text: Saturn's news reached Florentino's side of the court too.
-  - date: '2026-12-06'
-    who: maroon-red
-    change: 5
-    kind: crisis
-    text: Maroon answered the crisis in the outer colonies. Their crews are rebuilding the relays.
-  - date: '2026-12-06'
-    who: magda
-    change: 2
-    kind: ripple
-    text: Maroon's news reached Magda's side of the court too.
-  - date: '2026-12-06'
-    who: bi-colored-kandy
-    change: -3
-    kind: crisis
-    text: The Outer Colonies Are Dark is still open, and gems are waiting on Kandy.
-  - date: '2026-12-06'
-    who: cece
-    change: -1
-    kind: ripple
-    text: Kandy's news reached Cece's side of the court too.
-  - date: '2026-12-06'
-    who: cotton
-    change: -1
-    kind: ripple
-    text: Kandy's news reached Cotton's side of the court too.
-  - date: '2026-12-06'
-    who: alpha-black
-    change: -1
-    kind: roll
-    text: Their numbers dipped a little in this week's poll.
-  - date: '2026-12-06'
-    who: epsilon-blue
-    change: -2
-    kind: roll
-    text: Their numbers dipped a little in this week's poll.
-  - date: '2026-12-06'
-    who: saturn-light
-    change: -1
-    kind: roll
-    text: Their numbers dipped a little in this week's poll.
-  - date: '2026-12-06'
-    who: maroon-red
-    change: -2
-    kind: roll
-    text: Their numbers dipped a little in this week's poll.
-  - date: '2026-12-06'
-    who: bi-colored-kandy
-    change: 1
-    kind: roll
-    text: Their numbers went up a little in this week's poll.
-  - date: '2026-12-06'
-    who: florentino
-    change: -1
-    kind: roll
-    text: Their numbers dipped a little in this week's poll.
-  - date: '2026-12-06'
-    who: reina
-    change: 1
-    kind: roll
-    text: Their numbers went up a little in this week's poll.
-  - date: '2026-12-06'
-    who: law
-    change: 2
-    kind: roll
-    text: Their numbers went up a little in this week's poll.
-  - date: '2026-12-06'
-    who: cece
-    change: -1
-    kind: roll
-    text: Their numbers dipped a little in this week's poll.
-  - date: '2026-12-06'
-    who: cotton
-    change: -1
-    kind: roll
-    text: Their numbers dipped a little in this week's poll.
-  - date: '2026-12-06'
-    who: dante
-    change: 1
-    kind: roll
-    text: Their numbers went up a little in this week's poll.
-  - date: '2026-12-06'
-    who: theta-gold
-    change: -1
-    kind: small
-    text: Theta sent his Cubic Zirconia to another social event in his place. Some gems respect the work ethic. Some feel brushed off.
-  - date: '2026-12-06'
-    who: florentino
-    change: 2
-    kind: small
-    text: Florentino raced a delivery crew across District 4 for fun and lost. He paid for their whole night out.
