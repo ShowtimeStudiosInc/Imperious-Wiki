@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "reina-couch",
    "magda-blunt",
    "missed-storm",
    "old-promise",
@@ -20,8 +21,7 @@
    "sports-day",
    "ordr-schedules",
    "nightshade-eyes-creepy",
-   "kandy-carvings",
-   "fast-reply"
+   "kandy-carvings"
   ],
   "big": [
    "big-turnout",
@@ -38,50 +38,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797249055427,
-   "scores": {
-    "alpha-black": 43,
-    "epsilon-blue": 64,
-    "theta-gold": 52,
-    "saturn-light": 85,
-    "nightshade-violet": 63,
-    "maroon-red": 67,
-    "bi-colored-kandy": 78,
-    "antton": 64,
-    "florentino": 76,
-    "tethys": 63,
-    "reina": 62,
-    "magda": 71,
-    "law": 68,
-    "ordr": 62,
-    "cece": 62,
-    "cotton": 56,
-    "dante": 46
-   }
-  },
-  {
-   "t": 1797256267987,
-   "scores": {
-    "alpha-black": 43,
-    "epsilon-blue": 64,
-    "theta-gold": 52,
-    "saturn-light": 85,
-    "nightshade-violet": 62,
-    "maroon-red": 67,
-    "bi-colored-kandy": 78,
-    "antton": 64,
-    "florentino": 76,
-    "tethys": 63,
-    "reina": 62,
-    "magda": 71,
-    "law": 68,
-    "ordr": 62,
-    "cece": 62,
-    "cotton": 56,
-    "dante": 46
-   }
-  },
   {
    "t": 1797265342806,
    "scores": {
@@ -1731,6 +1687,28 @@
     "cotton": 58,
     "dante": 49
    }
+  },
+  {
+   "t": 1797874748793,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 62,
+    "theta-gold": 48,
+    "saturn-light": 83,
+    "nightshade-violet": 62,
+    "maroon-red": 54,
+    "bi-colored-kandy": 77,
+    "antton": 72,
+    "florentino": 73,
+    "tethys": 67,
+    "reina": 60,
+    "magda": 67,
+    "law": 73,
+    "ordr": 61,
+    "cece": 60,
+    "cotton": 58,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1797765153707,
@@ -1760,7 +1738,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797861042803,
+ "lastRun": 1797874748793,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1841,7 +1819,6 @@
    "fake-quote-kind": 1797330200209
   },
   "cotton": {
-   "holo-interview-bad": 1796653584466,
    "worst-dressed": 1797679424524,
    "empty-open-day": 1797690224051
   },
@@ -1885,7 +1862,7 @@
    "antton-prize": 1797664994778
   },
   "reina": {
-   "reina-couch": 1797634928702,
+   "reina-couch": 1797874748793,
    "reina-sweetie": 1797150956867,
    "reina-drink": 1797817386168,
    "petition-rumor": 1796769609223,
@@ -1954,7 +1931,6 @@
    "crowd-fight-handled": 1797672209455
   },
   "ordr": {
-   "empty-open-day": 1796660800402,
    "pearl-praise": 1796703160906,
    "quit-loudly": 1796830551233,
    "ordr-strict-time": 1797090218366,
