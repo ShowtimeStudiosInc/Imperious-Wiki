@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "missed-storm",
    "old-promise",
    "old-promise-kept",
    "confusing-rule",
@@ -20,8 +21,7 @@
    "nightshade-eyes-creepy",
    "kandy-carvings",
    "fast-reply",
-   "empty-open-day",
-   "worst-dressed"
+   "empty-open-day"
   ],
   "big": [
    "big-turnout",
@@ -38,28 +38,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797234644504,
-   "scores": {
-    "alpha-black": 43,
-    "epsilon-blue": 63,
-    "theta-gold": 52,
-    "saturn-light": 85,
-    "nightshade-violet": 63,
-    "maroon-red": 67,
-    "bi-colored-kandy": 78,
-    "antton": 64,
-    "florentino": 76,
-    "tethys": 63,
-    "reina": 62,
-    "magda": 71,
-    "law": 68,
-    "ordr": 62,
-    "cece": 62,
-    "cotton": 56,
-    "dante": 46
-   }
-  },
   {
    "t": 1797241851117,
    "scores": {
@@ -1731,6 +1709,28 @@
     "cotton": 58,
     "dante": 49
    }
+  },
+  {
+   "t": 1797853830526,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 62,
+    "theta-gold": 48,
+    "saturn-light": 83,
+    "nightshade-violet": 62,
+    "maroon-red": 54,
+    "bi-colored-kandy": 77,
+    "antton": 72,
+    "florentino": 73,
+    "tethys": 67,
+    "reina": 61,
+    "magda": 68,
+    "law": 73,
+    "ordr": 61,
+    "cece": 60,
+    "cotton": 58,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1797765153707,
@@ -1760,7 +1760,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797846622774,
+ "lastRun": 1797853830526,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1914,7 +1914,8 @@
    "ignored-question": 1797446435919,
    "worst-dressed": 1797494441116,
    "maroon-injuries": 1797593539495,
-   "late-shipment": 1797737241599
+   "late-shipment": 1797737241599,
+   "missed-storm": 1797853830526
   },
   "saturn-light": {
    "saturn-noise": 1797038295811,

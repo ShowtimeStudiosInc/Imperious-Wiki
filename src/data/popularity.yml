@@ -44,7 +44,7 @@ deity:
       servants: 0.5
   - slug: epsilon-blue
     score: 62
-    previous: 63
+    previous: 65
     votes: 52329
     groups:
       workers: -2.8
@@ -82,7 +82,7 @@ ruling:
       servants: 1.9
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 56
+    score: 54
     previous: 67
     votes: 32868
     groups:
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-21'
+    who: maroon-red
+    change: -2
+    kind: small
+    text: After a dust storm hit a colony, it took Maroon's court three days to send anyone. Gems there remember.
   - date: '2026-12-21'
     who: nightshade-violet
     change: -1
