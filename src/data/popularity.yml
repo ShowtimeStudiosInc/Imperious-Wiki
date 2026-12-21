@@ -109,7 +109,7 @@ regents:
       workers: 5
       soldiers: 0.6
       aristocrats: -4.9
-      servants: -5.1
+      servants: -5
   - slug: florentino
     score: 73
     previous: 76
@@ -129,7 +129,7 @@ regents:
       aristocrats: -2.9
       servants: -4.5
   - slug: reina
-    score: 60
+    score: 61
     previous: 62
     votes: 11200
     groups:
@@ -166,7 +166,7 @@ regents:
       servants: -0.6
   - slug: cece
     score: 60
-    previous: 63
+    previous: 62
     votes: 3143
     groups:
       workers: 2.2
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-20'
+    who: reina
+    change: +1
+    kind: small
+    text: Reina threw her drink at a broken machine to fix it. It worked. Nobody knows how.
   - date: '2026-12-20'
     who: nightshade-violet
     change: -2
@@ -1603,58 +1608,3 @@ log:
     change: -2
     kind: small
     text: A fight broke out at an event in Antton's name, and two gems were poofed before the guards stepped in.
-  - date: '2026-12-07'
-    who: ordr
-    change: 2
-    kind: small
-    text: Pearls who have served in Ordr's court say they were treated well there. Word gets around among Pearls fast.
-  - date: '2026-12-07'
-    who: bi-colored-kandy
-    change: -1
-    kind: small
-    text: An Opal asked Kandy a question in public and was walked past without an answer. The moment was caught on a recording.
-  - date: '2026-12-07'
-    who: law
-    change: 2
-    kind: small
-    text: Law ruled against one of his own court's gems in a dispute. Gems were surprised he didn't take her side.
-  - date: '2026-12-07'
-    who: saturn-light
-    change: 2
-    kind: small
-    text: Saturn stopped at an accident near a warp hub and patched up three gems himself before medics arrived.
-  - date: '2026-12-07'
-    who: reina
-    change: -1
-    kind: small
-    text: Reina threw her drink at a broken machine to fix it. It worked. Nobody knows how.
-  - date: '2026-12-07'
-    who: ordr
-    change: -1
-    kind: small
-    text: Ordr's court held an open day for visitors. Far fewer gems showed up than they planned for.
-  - date: '2026-12-07'
-    who: cotton
-    change: -2
-    kind: small
-    text: A short Holovision interview with Cotton was cut off early. Nobody has explained why, which only made gems talk more.
-  - date: '2026-12-07'
-    who: epsilon-blue
-    change: -1
-    kind: small
-    text: Gems say the wait to file a complaint in Epsilon's courts is now weeks long.
-  - date: '2026-12-07'
-    who: magda
-    change: 1
-    kind: small
-    text: Magda came up as a question on a Holovision game show. The contestant got it right and the crowd went wild.
-  - date: '2026-12-07'
-    who: saturn-light
-    change: -1
-    kind: small
-    text: Saturn and Ordr were seen arguing in a hallway. The story gets bigger every time someone retells it.
-  - date: '2026-12-07'
-    who: ordr
-    change: -1
-    kind: small
-    text: 'Also part of this: Saturn and Ordr were seen arguing in a hallway. The story gets bigger every time someone retells it.'
