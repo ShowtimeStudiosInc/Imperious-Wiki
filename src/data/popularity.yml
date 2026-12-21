@@ -109,7 +109,7 @@ regents:
       workers: 5
       soldiers: 0.6
       aristocrats: -4.9
-      servants: -5
+      servants: -4.9
   - slug: florentino
     score: 73
     previous: 76
@@ -148,7 +148,7 @@ regents:
       servants: -2.9
   - slug: law
     score: 73
-    previous: 69
+    previous: 68
     votes: 6022
     groups:
       workers: 5
@@ -183,7 +183,7 @@ regents:
       aristocrats: -1.9
       servants: 3.1
   - slug: dante
-    score: 48
+    score: 49
     previous: 46
     votes: 916
     groups:
@@ -484,8 +484,13 @@ earlier_news:
         text: Reform paid off
 log:
   - date: '2026-12-20'
-    who: reina
+    who: dante
     change: +1
+    kind: small
+    text: Gems keep trading guesses about Grand Regent Dante. Nobody they know has seen him, and the guesses get stranger every week.
+  - date: '2026-12-20'
+    who: reina
+    change: 1
     kind: small
     text: Reina threw her drink at a broken machine to fix it. It worked. Nobody knows how.
   - date: '2026-12-20'
