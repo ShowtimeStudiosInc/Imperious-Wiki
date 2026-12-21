@@ -93,7 +93,7 @@ ruling:
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 77
-    previous: 78
+    previous: 77
     votes: 29927
     groups:
       workers: 2.1
@@ -147,7 +147,7 @@ regents:
       aristocrats: 2.1
       servants: -2.9
   - slug: law
-    score: 73
+    score: 72
     previous: 68
     votes: 6022
     groups:
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-21'
+    who: law
+    change: -1
+    kind: small
+    text: Gems who have dealt with Law say he is hard to please and harder to argue with. Not everyone means it as a compliment.
   - date: '2026-12-21'
     who: theta-gold
     change: -1
