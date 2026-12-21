@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "old-promise",
    "old-promise-kept",
    "confusing-rule",
    "dante-rumor",
@@ -20,8 +21,7 @@
    "kandy-carvings",
    "fast-reply",
    "empty-open-day",
-   "worst-dressed",
-   "crowd-fight-handled"
+   "worst-dressed"
   ],
   "big": [
    "big-turnout",
@@ -38,28 +38,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797227440949,
-   "scores": {
-    "alpha-black": 43,
-    "epsilon-blue": 65,
-    "theta-gold": 52,
-    "saturn-light": 85,
-    "nightshade-violet": 63,
-    "maroon-red": 67,
-    "bi-colored-kandy": 78,
-    "antton": 64,
-    "florentino": 76,
-    "tethys": 63,
-    "reina": 62,
-    "magda": 71,
-    "law": 68,
-    "ordr": 62,
-    "cece": 62,
-    "cotton": 56,
-    "dante": 46
-   }
-  },
   {
    "t": 1797234644504,
    "scores": {
@@ -1731,6 +1709,28 @@
     "cotton": 58,
     "dante": 49
    }
+  },
+  {
+   "t": 1797846622774,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 62,
+    "theta-gold": 48,
+    "saturn-light": 83,
+    "nightshade-violet": 62,
+    "maroon-red": 56,
+    "bi-colored-kandy": 77,
+    "antton": 72,
+    "florentino": 73,
+    "tethys": 67,
+    "reina": 61,
+    "magda": 68,
+    "law": 73,
+    "ordr": 61,
+    "cece": 60,
+    "cotton": 58,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1797765153707,
@@ -1760,7 +1760,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797839397176,
+ "lastRun": 1797846622774,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1871,7 +1871,7 @@
    "statue-polished": 1797075805937,
    "nightshade-rest": 1797757976885,
    "transfers-out": 1797256267987,
-   "old-promise": 1797417614727,
+   "old-promise": 1797846622774,
    "confusing-rule": 1797477042498,
    "rule-clarified": 1797520745433,
    "colony-complaint": 1797806691446
@@ -1894,7 +1894,6 @@
    "crowd-silent": 1797791409375
   },
   "magda": {
-   "game-show-mention": 1796633687754,
    "worst-dressed": 1796852169359,
    "sculpture-contest": 1797045495876,
    "magda-quiet": 1797439238417
