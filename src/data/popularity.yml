@@ -44,7 +44,7 @@ deity:
       servants: 0.5
   - slug: epsilon-blue
     score: 62
-    previous: 66
+    previous: 65
     votes: 52329
     groups:
       workers: -2.8
@@ -62,7 +62,7 @@ deity:
       servants: -3.2
 ruling:
   - slug: saturn-light
-    score: 82
+    score: 83
     previous: 85
     votes: 39854
     groups:
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-21'
+    who: saturn-light
+    change: +1
+    kind: small
+    text: Someone dug up a promise Saturn made a long time ago. Turns out it was kept years back, and nobody made a fuss about it.
   - date: '2026-12-21'
     who: theta-gold
     change: -1
