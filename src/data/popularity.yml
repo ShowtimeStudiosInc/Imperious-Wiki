@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-20'
+updated: '2026-12-21'
 unrest: 36
 issue:
   text: Supply Shortage
@@ -52,7 +52,7 @@ deity:
       aristocrats: -0.8
       servants: 0.2
   - slug: theta-gold
-    score: 49
+    score: 48
     previous: 52
     votes: 46880
     groups:
@@ -73,7 +73,7 @@ ruling:
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 63
-    previous: 64
+    previous: 63
     votes: 28649
     groups:
       workers: -3.1
@@ -483,9 +483,14 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-21'
+    who: theta-gold
+    change: -1
+    kind: small
+    text: A new rule from Theta's court has gems confused. Three different offices gave three different answers about it.
   - date: '2026-12-20'
     who: dante
-    change: +1
+    change: 1
     kind: small
     text: Gems keep trading guesses about Grand Regent Dante. Nobody they know has seen him, and the guesses get stranger every week.
   - date: '2026-12-20'
