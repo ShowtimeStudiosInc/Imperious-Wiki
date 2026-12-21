@@ -52,7 +52,7 @@ deity:
       aristocrats: -0.8
       servants: 0.2
   - slug: theta-gold
-    score: 48
+    score: 47
     previous: 52
     votes: 46880
     groups:
@@ -157,7 +157,7 @@ regents:
       servants: -3.6
   - slug: ordr
     score: 61
-    previous: 61
+    previous: 60
     votes: 5204
     groups:
       workers: 2.4
@@ -174,7 +174,7 @@ regents:
       aristocrats: -0.8
       servants: -4.9
   - slug: cotton
-    score: 58
+    score: 57
     previous: 56
     votes: 2912
     groups:
@@ -484,8 +484,18 @@ earlier_news:
         text: Reform paid off
 log:
   - date: '2026-12-21'
+    who: theta-gold
+    change: -1
+    kind: small
+    text: Theta and Cotton were seen arguing in a hallway. The story gets bigger every time someone retells it.
+  - date: '2026-12-21'
+    who: cotton
+    change: -1
+    kind: small
+    text: 'Also part of this: Theta and Cotton were seen arguing in a hallway. The story gets bigger every time someone retells it.'
+  - date: '2026-12-21'
     who: nightshade-violet
-    change: +1
+    change: 1
     kind: small
     text: A lost gem in District 1 says one of Nightshade's watching eyes led her guards right to her.
   - date: '2026-12-21'
