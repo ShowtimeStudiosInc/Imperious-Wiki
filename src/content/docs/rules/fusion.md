@@ -56,7 +56,8 @@ The empire has never settled one question: what rank does a perma-fusion hold wh
 2. **HP.** Add up each component's own HP total. Don't use the 20 + (DEF x 2) formula on the fused DEF.
 3. **Abilities.** Everything from both halves carries over. Abilities that fit together merge into one parent ability on the fusion's sheet, with the spells listed under it.
 4. **Fusion Ability.** A fusion may have one ability of her own, on top of what her halves bring.
-5. **Threat Class.** Every fusion Gem-Type gets a Threat Class, like Standard, Elite, Champion, or Titan, so members can tell how dangerous she is. It's judged for each fusion on its own, not by a formula.
+5. **Components and level.** Name both halves on the sheet. They don't need to be submitted, but they do need names. A fusion starts at LVL 1 and doesn't get level growth from her halves, unless there's a lore reason for a higher level, written in parentheses next to it.
+6. **Threat Class.** Every fusion Gem-Type gets a Threat Class, like Standard, Elite, Champion, or Titan, so members can tell how dangerous she is. It's judged for each fusion on its own, not by a formula.
 
 Geodes and Alloys are **not** fusions. They're Gem-Types of their own, with their own stats.
 

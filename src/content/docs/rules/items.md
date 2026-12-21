@@ -105,7 +105,7 @@ Armor adds DEF, usually **+1 to +4**. Some armor and most accessories give a sma
 
 ### Weight (optional)
 
-Heavy weapons and armor can list a Weight. If your base ATK is lower than the Weight, your FIGHTs have disadvantage while it's equipped.
+Heavy weapons and armor can list a Weight. Weight is a plain number, not kilograms or pounds: it's the ATK someone needs to lift the item properly. If your base ATK is lower than the Weight, your FIGHTs have disadvantage while it's equipped.
 
 ## Consumables
 
