@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-22'
-unrest: 37
+unrest: 38
 issue:
   text: Supply Shortage
   date: '2026-12-20'
@@ -62,7 +62,7 @@ deity:
       servants: -3.2
 ruling:
   - slug: saturn-light
-    score: 83
+    score: 82
     previous: 85
     votes: 39854
     groups:
@@ -121,7 +121,7 @@ regents:
       servants: -1.9
   - slug: tethys
     score: 67
-    previous: 64
+    previous: 63
     votes: 2061
     groups:
       workers: 2.1
@@ -484,8 +484,13 @@ earlier_news:
         text: Reform paid off
 log:
   - date: '2026-12-22'
+    who: saturn-light
+    change: -1
+    kind: small
+    text: A shipment to one of Saturn's colonies showed up three weeks late. Gems there blame the court.
+  - date: '2026-12-22'
     who: bi-colored-kandy
-    change: +0
+    change: 0
     kind: small
     text: Kandy's labs ran out of coffee for a whole day. District 3 is calling it the worst day of the year.
   - date: '2026-12-21'
