@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "same-outfit",
    "wall-crack",
    "law-hard",
    "hallway-argument",
@@ -20,8 +21,7 @@
    "antton-contract",
    "court-supplies",
    "nightshade-rest",
-   "transfers-out",
-   "late-shipment"
+   "transfers-out"
   ],
   "big": [
    "big-turnout",
@@ -38,50 +38,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797294163128,
-   "scores": {
-    "alpha-black": 44,
-    "epsilon-blue": 64,
-    "theta-gold": 52,
-    "saturn-light": 85,
-    "nightshade-violet": 62,
-    "maroon-red": 67,
-    "bi-colored-kandy": 77,
-    "antton": 64,
-    "florentino": 75,
-    "tethys": 63,
-    "reina": 62,
-    "magda": 71,
-    "law": 68,
-    "ordr": 60,
-    "cece": 62,
-    "cotton": 56,
-    "dante": 46
-   }
-  },
-  {
-   "t": 1797301384976,
-   "scores": {
-    "alpha-black": 44,
-    "epsilon-blue": 64,
-    "theta-gold": 52,
-    "saturn-light": 85,
-    "nightshade-violet": 62,
-    "maroon-red": 67,
-    "bi-colored-kandy": 77,
-    "antton": 64,
-    "florentino": 75,
-    "tethys": 63,
-    "reina": 61,
-    "magda": 71,
-    "law": 68,
-    "ordr": 60,
-    "cece": 62,
-    "cotton": 56,
-    "dante": 46
-   }
-  },
   {
    "t": 1797308585727,
    "scores": {
@@ -1709,6 +1665,28 @@
     "cotton": 57,
     "dante": 49
    }
+  },
+  {
+   "t": 1797914683425,
+   "scores": {
+    "alpha-black": 46,
+    "epsilon-blue": 62,
+    "theta-gold": 47,
+    "saturn-light": 83,
+    "nightshade-violet": 63,
+    "maroon-red": 54,
+    "bi-colored-kandy": 77,
+    "antton": 73,
+    "florentino": 73,
+    "tethys": 67,
+    "reina": 60,
+    "magda": 67,
+    "law": 72,
+    "ordr": 61,
+    "cece": 60,
+    "cotton": 57,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1797765153707,
@@ -1738,7 +1716,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797906128034,
+ "lastRun": 1797914683425,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1860,7 +1838,8 @@
    "fast-reply": 1796901327511,
    "reassigned-story": 1797059920846,
    "crowd-fight-handled": 1797453652220,
-   "antton-prize": 1797664994778
+   "antton-prize": 1797664994778,
+   "same-outfit": 1797914683425
   },
   "reina": {
    "reina-couch": 1797874748793,
@@ -1932,7 +1911,6 @@
    "crowd-fight-handled": 1797672209455
   },
   "ordr": {
-   "pearl-praise": 1796703160906,
    "quit-loudly": 1796830551233,
    "ordr-strict-time": 1797090218366,
    "holo-interview-bad": 1797119040599,
