@@ -35,7 +35,7 @@ stories: []
 deity:
   - slug: alpha-black
     score: 46
-    previous: 44
+    previous: 43
     votes: 53232
     groups:
       workers: 4
@@ -62,7 +62,7 @@ deity:
       servants: -3.2
 ruling:
   - slug: saturn-light
-    score: 82
+    score: 81
     previous: 85
     votes: 39854
     groups:
@@ -484,8 +484,13 @@ earlier_news:
         text: Reform paid off
 log:
   - date: '2026-12-22'
+    who: saturn-light
+    change: -1
+    kind: small
+    text: A fight broke out in the line outside Club Imperious. Gems blame the club for letting it get that crowded.
+  - date: '2026-12-22'
     who: epsilon-blue
-    change: +1
+    change: 1
     kind: small
     text: A gem tried to lie in Epsilon's courtroom and was caught in seconds. The story is being retold with a lot of enjoyment.
   - date: '2026-12-22'
