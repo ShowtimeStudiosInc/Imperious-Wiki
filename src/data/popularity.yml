@@ -52,7 +52,7 @@ deity:
       aristocrats: -0.8
       servants: 0.2
   - slug: theta-gold
-    score: 47
+    score: 45
     previous: 51
     votes: 46880
     groups:
@@ -148,7 +148,7 @@ regents:
       servants: -2.9
   - slug: law
     score: 72
-    previous: 68
+    previous: 69
     votes: 6022
     groups:
       workers: 5
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-22'
+    who: theta-gold
+    change: -2
+    kind: small
+    text: A defective gem from one of Theta's kindergartens was turned away from his court. Others saw it happen.
   - date: '2026-12-22'
     who: saturn-light
     change: -1
