@@ -92,8 +92,8 @@ ruling:
       servants: 2.4
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 77
-    previous: 77
+    score: 79
+    previous: 76
     votes: 29927
     groups:
       workers: 2.1
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-22'
+    who: bi-colored-kandy
+    change: +2
+    kind: small
+    text: A small gadget from Kandy's labs that keeps warp pads clean is now in every hub. Gems love it.
   - date: '2026-12-22'
     who: reina
     change: -2
