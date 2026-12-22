@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-22'
-unrest: 38
+unrest: 37
 issue:
   text: Supply Shortage
   date: '2026-12-20'
@@ -43,7 +43,7 @@ deity:
       aristocrats: -3.9
       servants: 1.5
   - slug: epsilon-blue
-    score: 62
+    score: 63
     previous: 64
     votes: 52329
     groups:
@@ -184,7 +184,7 @@ regents:
       servants: 3.1
   - slug: dante
     score: 49
-    previous: 46
+    previous: 45
     votes: 916
     groups:
       workers: -0.9
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-22'
+    who: epsilon-blue
+    change: +1
+    kind: small
+    text: A gem tried to lie in Epsilon's courtroom and was caught in seconds. The story is being retold with a lot of enjoyment.
   - date: '2026-12-22'
     who: theta-gold
     change: -2
