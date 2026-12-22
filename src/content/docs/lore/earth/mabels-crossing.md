@@ -7,9 +7,15 @@ sidebar:
 
 <span class="ia-label in-world">In-World</span>
 
-Mabel's Crossing is a small town in the state of Absaroka, out in the American West. It sits on a river at the foot of the **Absaroka Range**, a stretch of steep mountains, pine forest and high, empty country. Most people in town work cattle, work at the shops on Main Street, or used to work the Holloway Mine before it closed.
+Mabel's Crossing is a small town in the state of Absaroka, out in the American West. It sits in a valley between two mountains of the **Absaroka Range**, a stretch of steep peaks, pine forest and high, empty country. Most people in town work cattle, work at the shops on Main Street, or used to work the Holloway Mine before it closed.
 
 It's the kind of place where everyone knows everyone, the radio loses signal past the switchbacks, and the nearest big city is a long drive away. Kids go to the one public high school, rent tapes from the video store, and drive out to the turnouts at night when there's nothing else to do.
+
+## The land around town
+
+The town isn't up on the mountains. It's down in the valley between two of them, with a river running through the middle. That river is the only water source in town, which is where the "Crossing" part of the name comes from.
+
+Just outside town is a big swamp, and it's full of crocodiles. There are so many that croc is the town's specialty dish, and you'll find it on the menu at most places on Main Street. People do fish the river, but nobody makes a living at it for long, since overfishing it can end a career fast. Hunting is the better trade. Between the swamp and the woods, a good hunter in Mabel's Crossing never runs out of work.
 
 ## How the town got its name
 
