@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "epsilon-strict-sentence",
    "kandy-gadget",
    "off-color-reported",
    "club-line",
@@ -20,8 +21,7 @@
    "old-promise",
    "old-promise-kept",
    "confusing-rule",
-   "dante-rumor",
-   "reina-drink"
+   "dante-rumor"
   ],
   "big": [
    "big-turnout",
@@ -38,28 +38,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797364986389,
-   "scores": {
-    "alpha-black": 43,
-    "epsilon-blue": 64,
-    "theta-gold": 51,
-    "saturn-light": 85,
-    "nightshade-violet": 62,
-    "maroon-red": 67,
-    "bi-colored-kandy": 76,
-    "antton": 64,
-    "florentino": 75,
-    "tethys": 63,
-    "reina": 61,
-    "magda": 71,
-    "law": 69,
-    "ordr": 59,
-    "cece": 62,
-    "cotton": 56,
-    "dante": 45
-   }
-  },
   {
    "t": 1797372190639,
    "scores": {
@@ -1687,6 +1665,28 @@
     "cotton": 57,
     "dante": 49
    }
+  },
+  {
+   "t": 1797977720441,
+   "scores": {
+    "alpha-black": 46,
+    "epsilon-blue": 62,
+    "theta-gold": 45,
+    "saturn-light": 81,
+    "nightshade-violet": 63,
+    "maroon-red": 54,
+    "bi-colored-kandy": 79,
+    "antton": 73,
+    "florentino": 73,
+    "tethys": 67,
+    "reina": 58,
+    "magda": 67,
+    "law": 72,
+    "ordr": 61,
+    "cece": 60,
+    "cotton": 57,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1797765153707,
@@ -1716,7 +1716,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797970491657,
+ "lastRun": 1797977720441,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1807,8 +1807,7 @@
   "epsilon-blue": {
    "epsilon-long-line": 1796957894541,
    "epsilon-sees-through": 1797943511256,
-   "wrong-name": 1796762406802,
-   "epsilon-strict-sentence": 1797386600777,
+   "epsilon-strict-sentence": 1797977720441,
    "skipped-appearance": 1796886920412,
    "confusing-rule": 1797186978400,
    "missed-storm": 1797234644504,
