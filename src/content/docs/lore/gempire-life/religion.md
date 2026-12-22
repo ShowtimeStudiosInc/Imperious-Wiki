@@ -5,8 +5,6 @@ sidebar:
   order: 7
 ---
 
-<span class="ia-label in-world">In-World</span>
-
 Gems practice two religions. Nearly every Gem in the empire belongs to the first, Triadism. A small number belong to the second, Monolithism, which the empire treats as heresy.
 
 The two share holidays, history, and most of their words. What divides them is one question: did the Deity Diamonds make the universe, or are they part of something that made them?

@@ -5,8 +5,6 @@ sidebar:
   order: 1
 ---
 
-<span class="ia-label in-world">In-World</span>
-
 There are many species across this galaxy cluster... However, among all those species, few are intelligent... And even fewer have gotten to a stage where they have civilization... Amongst all these species, only one has reached the stage where they are capable of conquering galaxies...
 
 Let us come together and talk of the species which inhabit our galaxy cluster.

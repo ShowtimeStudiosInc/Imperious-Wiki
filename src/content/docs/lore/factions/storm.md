@@ -5,8 +5,6 @@ sidebar:
   order: 4
 ---
 
-<span class="ia-label in-world">In-World</span>
-
 S.T.O.R.M. is the biggest Rebel group in the Gempire, and most Gems will never knowingly meet one of its members. Usually the only way anyone knows they were there is the mark they leave scratched into the walls.
 
 This page covers what being in S.T.O.R.M. is actually like, and what it's like to deal with them, for anyone who wants to play either side. For where they came from, see [Rogues & Rebels](../rogues-and-rebels/).

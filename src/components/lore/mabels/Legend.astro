@@ -1,0 +1,35 @@
+---
+const { n, title, note, tilt = 0, circled = false, photo = false } = Astro.props;
+---
+<section class:list={['mc-card', { red: circled }]} style={`--r:${tilt}deg`}>
+  {photo && (
+    <div class="mc-photo" aria-hidden="true">
+      <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
+        <rect width="400" height="150" fill="#141611" />
+        {[20, 70, 120, 260, 310, 360].map((x, i) => <rect x={x} y="0" width={12 + (i % 3) * 5} height="150" fill="#262a21" />)}
+        {[45, 95, 285, 335].map((x) => <rect x={x} y="0" width="7" height="150" fill="#1c1f18" />)}
+        <g class="gw"><ellipse cx="200" cy="64" rx="5" ry="7" fill="#dfe9ec" opacity=".5" /><path d="M195 72 L205 72 L208 150 L192 150 Z" fill="#dfe9ec" opacity=".32" /><path d="M197 74 L199 150" stroke="#ffffff" stroke-width="1.2" opacity=".5" /></g>
+        <rect width="400" height="150" fill="url(#mcfog)" />
+        <defs><linearGradient id="mcfog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".1" /><stop offset="1" stop-color="#000" stop-opacity=".7" /></linearGradient></defs>
+      </svg>
+    </div>
+  )}
+  {note && <span class="mc-note">{note}</span>}
+  <p class="mc-ex">EXHIBIT {n}</p>
+  <h3>{title}</h3>
+  <slot />
+</section>
+{photo && (
+  <script>
+    // She only moves while you aren't looking.
+    const fig = document.querySelector<SVGGElement>('.mc-photo .gw');
+    const card = fig?.closest('.mc-card');
+    if (fig && card) {
+      let gone = 0, seen = false;
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { seen = true; return; }
+        if (seen) { gone = Math.min(gone + 1, 5); fig.style.transform = `scale(${1 + gone * 0.2})`; }
+      }, { threshold: 0.2 }).observe(card);
+    }
+  </script>
+)}

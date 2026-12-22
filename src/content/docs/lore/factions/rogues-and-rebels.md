@@ -5,8 +5,6 @@ sidebar:
   order: 3
 ---
 
-<span class="ia-label in-world">In-World</span>
-
 Not every Gem who lives outside the empire is its enemy. Like Off-Colors and Defectives, Rogues and Rebels are often confused, and the difference matters.
 
 A Rogue is a Gem who walked away from the Gempire to live her own life. Off-Colors and Defectives who fear what the empire would do with them, Pearls who sided with a superior against the law, and old Gems who no longer recognize the empire they served all end up as Rogues. Most want nothing more than to be left alone. Leaving one's post is still a crime, but the empire rarely chases Rogues who keep their heads down. On Census Day, every one of them disappears.

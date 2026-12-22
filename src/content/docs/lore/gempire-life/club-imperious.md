@@ -5,8 +5,6 @@ sidebar:
   order: 2
 ---
 
-<span class="ia-label in-world">In-World</span>
-
 Club Imperious was built by Saturn Light Diamond in his own district, District 4 of Homeworld, to give Gems a place to rest from their work and keep the empire's spirits up. It's the best-known club in the empire, and on a busy night, Gems from every rank and court are under the same roof.
 
 ## The Door Rule

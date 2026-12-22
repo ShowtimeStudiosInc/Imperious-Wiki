@@ -56,4 +56,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   /* Lore pages have no left sidebar, so keep the reading column a comfortable width and centered. */
   body:has(.lore-head) { --sl-content-width: 46rem; }
   body:has(.lore-head) .sl-container { margin-inline: auto; }
+  /* Lore pages don't use the right-hand column, so drop it and center the page. */
+  @media (min-width: 72rem) {
+    body:has(.lore-head) .right-sidebar-container { display: none; }
+    body:has(.lore-head) .main-pane { width: 100%; }
+  }
 </style>

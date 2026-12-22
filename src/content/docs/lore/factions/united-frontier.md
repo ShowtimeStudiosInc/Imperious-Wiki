@@ -5,8 +5,6 @@ sidebar:
   order: 1
 ---
 
-<span class="ia-label in-world">In-World</span>
-
 The United Frontier is the oldest society Gems have ever managed to build, and they've had plenty of practice. It started back in Era 0 as the Frontier, a handful of settlements the very first Gems put together themselves, and building things from scratch has been something of a national hobby ever since. When they packed up and moved to Hades 9, they rebuilt the lot, and they're still at it today, one colony at a time. They brought most of Era 0's technology along too, and they haven't stopped tinkering with it.
 
 Hades 9 is split into republics, each with its own provinces and cities, and the whole Frontier votes for the High Council that runs it. Whether the Council actually runs it or just argues about running it depends on who you ask.

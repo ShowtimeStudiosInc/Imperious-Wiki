@@ -5,8 +5,6 @@ sidebar:
   order: 6
 ---
 
-<span class="ia-label in-world">In-World</span>
-
 A Civil War is how Diamonds settle a dispute they can't resolve any other way. A real war between Diamonds could tear the empire apart, so instead, the two sides meet on a barren planet with a small, fixed force each, and fight under rules everyone has agreed to. Whoever wins decides the matter.
 
 ## Grounds for War

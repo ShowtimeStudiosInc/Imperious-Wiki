@@ -1,0 +1,80 @@
+---
+// Horror theme wrapper for the Mabel's Crossing page.
+---
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&display=swap" />
+<div class="mc">
+  <div class="mc-vhs" aria-hidden="true"></div>
+  <div class="mc-osd" aria-hidden="true">
+    <span class="mc-play">PLAY &#9654;</span>
+    <span class="mc-tape">TAPE 07 &middot; ABSAROKA</span>
+    <span class="mc-clock">AM 3:12:00</span>
+  </div>
+  <slot />
+</div>
+<script>
+  const el = document.querySelector('.mc-clock');
+  if (el) {
+    let s = 3 * 3600 + 12 * 60;
+    setInterval(() => {
+      s++;
+      const h = Math.floor(s / 3600) % 12 || 12, m = Math.floor(s / 60) % 60, x = s % 60;
+      el.textContent = `AM ${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`;
+    }, 1000);
+  }
+</script>
+<style is:global>
+  body:has(.mc) {
+    background: #090908 radial-gradient(ellipse at 50% 0%, #1c2019 0%, #0d0e0c 45%, #060605 100%) fixed;
+    --mc-ink: #d9d3c3; --mc-dim: #8b877b; --mc-red: #b3261e; --mc-paper: #e6dcc4;
+  }
+  html:has(.mc) { background: #060605; }
+  body:has(.mc)::before, body:has(.mc) .season-fx, body:has(.mc) .season-decor, body:has(.mc) .stars { display: none !important; }
+  body:has(.mc) header.header { background: rgba(6, 6, 5, 0.85) !important; border-bottom-color: #2a2a24 !important; }
+  body:has(.mc) .right-sidebar { background: rgba(6, 6, 5, 0.6); }
+  /* Page title */
+  body:has(.mc) .lore-head { --c: #b3261e; }
+  body:has(.mc) .lh-icon { display: none; }
+  body:has(.mc) .lore-head h1 {
+    font-family: 'Special Elite', monospace; font-size: clamp(2.4rem, 6vw, 3.6rem); color: #ece6d6; letter-spacing: 0.02em;
+    text-shadow: 2px 0 0 rgba(179, 38, 30, 0.6), -2px 0 0 rgba(60, 140, 160, 0.35);
+    animation: mc-jit 6s infinite steps(1);
+  }
+  body:has(.mc) .lh-desc { font-family: 'Courier Prime', monospace; font-style: italic; color: var(--mc-dim); }
+  body:has(.mc) .lh-meta, body:has(.mc) .crumbs { font-family: 'Courier Prime', monospace; }
+  body:has(.mc) .lh-wing { border-top: 1px dashed #3a3a33; }
+  body:has(.mc) .lh-wing a { border-radius: 2px; font-family: 'Courier Prime', monospace; border-color: #3a3a33; color: var(--mc-dim); }
+  body:has(.mc) .lh-wing a[aria-current] { background: var(--mc-paper); border-color: var(--mc-paper); color: #1a1a16; }
+  @keyframes mc-jit { 0%, 92%, 100% { transform: none; } 93% { transform: translateX(3px) skewX(-4deg); } 95% { transform: translateX(-2px); } }
+
+  .mc { position: relative; font-family: 'Courier Prime', monospace; color: var(--mc-ink); }
+  .mc p { line-height: 1.75; }
+  .mc h2 { font-family: 'Special Elite', monospace; font-weight: 400; color: #ece6d6; font-size: 1.7rem; border-bottom: 1px dashed #3a3a33; padding-bottom: 0.4rem; margin-top: 2.6rem; }
+  .mc strong { color: #fff; }
+  .mc-vhs {
+    position: fixed; inset: 0; pointer-events: none; z-index: 50;
+    background:
+      repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.22) 2px 3px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%);
+    mix-blend-mode: normal;
+  }
+  .mc-osd { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 0.95rem; color: #f2f2ea; text-shadow: 0 0 6px rgba(255,255,255,0.35); letter-spacing: 0.08em; margin: 0.5rem 0 1.6rem; padding: 0.5rem 0.7rem; background: rgba(0,0,0,0.35); border: 1px solid #22221d; }
+  .mc-play { animation: mc-blink 1.6s infinite steps(1); }
+  @keyframes mc-blink { 50% { opacity: 0.25; } }
+
+  .mc-legends { display: grid; gap: 1.6rem; margin-top: 1.6rem; }
+  .mc-card { position: relative; background: var(--mc-paper); color: #1d1b16; padding: 1.4rem 1.4rem 1.2rem; box-shadow: 0 10px 24px rgba(0,0,0,0.6); transform: rotate(var(--r, 0deg)); margin-top: 0 !important; }
+  .mc-card::before { content: ''; position: absolute; top: -10px; left: 50%; width: 90px; height: 22px; margin-left: -45px; background: rgba(214, 206, 170, 0.75); transform: rotate(-3deg); }
+  .mc-card .mc-ex { font-family: 'Special Elite', monospace; font-size: 0.75rem; letter-spacing: 0.2em; color: #6b665a; margin: 0; }
+  .mc-card h3 { font-family: 'Special Elite', monospace; font-weight: 400; font-size: 1.45rem; color: #14130f; margin: 0.2rem 0 0.6rem; }
+  .mc-card p { color: #2a2721; margin: 0; }
+  .mc-note { position: absolute; right: 1rem; top: 0.9rem; font-family: 'Permanent Marker', cursive; color: var(--mc-red); font-size: 1.05rem; transform: rotate(6deg); }
+  .mc-card.red h3 { display: inline-block; padding: 0 0.35rem; border: 2px solid var(--mc-red); border-radius: 50% 46% 52% 44%; }
+  .mc-card:has(.mc-photo) .mc-note { top: auto; bottom: auto; position: static; display: block; text-align: right; margin: -0.4rem 0 -0.6rem; }
+  .mc-photo { margin: 0 0 0.9rem; background: #10110e; height: 150px; overflow: hidden; border: 6px solid #f4efe2; }
+  .mc-photo svg { width: 100%; height: 100%; display: block; }
+  .mc-photo .gw { transform-origin: 50% 100%; transform-box: fill-box; }
+  @media (prefers-reduced-motion: reduce) { body:has(.mc) .lore-head h1, .mc-play { animation: none; } }
+  @media (max-width: 560px) { .mc-osd { font-size: 0.8rem; flex-wrap: nowrap; } .mc-tape { display: none; } }
+  @media (max-width: 560px) { .mc-note { position: static; display: block; margin-bottom: 0.3rem; } }
+</style>

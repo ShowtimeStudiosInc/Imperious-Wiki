@@ -5,8 +5,6 @@ sidebar:
   order: 2
 ---
 
-<span class="ia-label in-world">In-World</span>
-
 Making a Diamond takes some very interesting procedures. The four Deity Diamonds, Alpha Black, Omega White, Theta Gold, and Epsilon Blue, were never made this way. They emerged on their own, and most Gems believe they came into being alongside the universe itself. Every Diamond since has been made like this:
 
 1. **Choose a planet** whose materials or scenery suit the kind of Diamond being made, in looks or in role.

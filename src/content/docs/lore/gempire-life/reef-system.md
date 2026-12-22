@@ -5,8 +5,6 @@ sidebar:
   order: 4
 ---
 
-<span class="ia-label in-world">In-World</span>
-
 Every Pearl begins in a Reef. A Reef is run by a Nacre, and it is three things at once: the place where Pearls are made, the school that trains them, and the home they return to when they have nowhere else to go. To the Gems who visit, a Reef looks like the finest jewelry store they will ever walk into. To the Pearls who grow up there, it's home.
 
 ## Inside a Reef

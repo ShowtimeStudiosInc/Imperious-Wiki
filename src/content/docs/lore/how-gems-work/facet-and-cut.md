@@ -5,8 +5,6 @@ sidebar:
   order: 3
 ---
 
-<span class="ia-label in-world">In-World</span>
-
 Every Gem made in a Gempire kindergarten is given a Facet & Cut code when they emerge. The code isn't unique to one Gem. It marks the batch they came out of, so Gems who emerged together in the same batch share the same code. Some of them treat that like being family. Others would rather not talk about it.
 
 *United Frontier Gems and Cubic Zirconias don't have a Facet & Cut.*

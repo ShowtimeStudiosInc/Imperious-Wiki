@@ -5,8 +5,6 @@ sidebar:
   order: 3
 ---
 
-<span class="ia-label in-world">In-World</span>
-
 The first Grand Ball was held by Theta Gold Diamond at the end of the first Festival of the First Light. Since then, balls have become the most important social events in the empire. Any Gem of Aristocratic rank or higher may host one. Alliances are made at balls, reputations are ruined at them, and more court business happens on the ballroom floor than in any meeting room.
 
 ## Who Attends

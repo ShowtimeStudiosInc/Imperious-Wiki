@@ -5,8 +5,6 @@ sidebar:
   order: 1
 ---
 
-<span class="ia-label in-world">In-World</span>
-
 A Title is a proper name, given to a Gem who has done something the empire will remember. Once granted, it replaces her designation for good. A Ruby known by her Facet and Cut becomes, from that day on, Scarlet.
 
 ## Worth Remembering

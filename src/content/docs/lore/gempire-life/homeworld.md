@@ -6,8 +6,6 @@ sidebar:
   label: Homeworld
 ---
 
-<span class="ia-label in-world">In-World</span>
-
 Homeworld doesn't orbit a star. It's a rogue planet, drifting on its own through a cluster of galaxies, with no sun to light it and no air of its own. You might expect it to be dark forever. It isn't.
 
 ## The Sky
