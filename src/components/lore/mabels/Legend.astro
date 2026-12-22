@@ -1,17 +1,33 @@
 ---
-const { n, title, note, tilt = 0, circled = false, photo = false } = Astro.props;
+const { n, title, note, tilt = 0, circled = false, photo = false, img, alt = '' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <section class:list={['mc-card', { red: circled }]} style={`--r:${tilt}deg`}>
-  {photo && (
-    <div class="mc-photo" aria-hidden="true">
-      <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
-        <rect width="400" height="150" fill="#141611" />
-        {[20, 70, 120, 260, 310, 360].map((x, i) => <rect x={x} y="0" width={12 + (i % 3) * 5} height="150" fill="#262a21" />)}
-        {[45, 95, 285, 335].map((x) => <rect x={x} y="0" width="7" height="150" fill="#1c1f18" />)}
-        <g class="gw"><ellipse cx="200" cy="64" rx="5" ry="7" fill="#dfe9ec" opacity=".5" /><path d="M195 72 L205 72 L208 150 L192 150 Z" fill="#dfe9ec" opacity=".32" /><path d="M197 74 L199 150" stroke="#ffffff" stroke-width="1.2" opacity=".5" /></g>
-        <rect width="400" height="150" fill="url(#mcfog)" />
-        <defs><linearGradient id="mcfog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".1" /><stop offset="1" stop-color="#000" stop-opacity=".7" /></linearGradient></defs>
-      </svg>
+  {img && (
+    <div class:list={['mc-photo', 'real', { haunt: photo }]}>
+      <img src={`${base}images/mabels/${img}`} alt={alt} loading="lazy" />
+      {photo && (
+        <svg viewBox="0 0 1000 751" preserveAspectRatio="none" aria-hidden="true">
+          <defs><filter id="gwblur" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="4" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d" /><feGaussianBlur in="d" stdDeviation="1.2" /></filter></defs>
+          <g class="gw" filter="url(#gwblur)">
+            {/* hair behind */}
+            <path d="M861 398 C858 384 866 377 873 377 C882 377 888 385 886 399 C888 420 889 446 885 470 L879 472 C880 450 879 430 876 418 L869 418 C866 432 865 452 866 472 L859 470 C856 446 858 420 861 398 Z" fill="#c9d6da" opacity=".22"/>
+            {/* head */}
+            <ellipse cx="873.5" cy="398" rx="9.5" ry="12.5" fill="#dbe6e9" opacity=".3"/>
+            {/* body: neck, shoulders, long dress */}
+            <path d="M870 410 L877 410 L878 421 C884 423 891 425 894 431 C895 446 891 466 888 488 C890 520 895 570 898 612 L895 616 L851 616 L848 612 C851 570 856 520 858 488 C855 466 851 446 852 431 C855 425 862 423 868 421 Z" fill="#d6e2e5" opacity=".2"/>
+            {/* arms hanging, a little too long */}
+            <path d="M852 432 C848 455 847 490 848 530 C848 544 849 552 851 556 L854 555 C854 540 854 520 855 490 C856 470 857 450 858 436 Z" fill="#d6e2e5" opacity=".2"/>
+            <path d="M894 432 C898 455 899 490 898 530 C898 544 897 552 895 556 L892 555 C892 540 892 520 891 490 C890 470 889 450 888 436 Z" fill="#d6e2e5" opacity=".2"/>
+            {/* legs below the hem */}
+            <path d="M864 616 L869 616 L869 646 L862 647 Z M878 616 L883 616 L885 647 L878 646 Z" fill="#d6e2e5" opacity=".2"/>
+            {/* glassy edge highlights */}
+            <path d="M866 382 C861 388 861 400 864 408" fill="none" stroke="#ffffff" stroke-width="1.6" opacity=".45"/>
+            <path d="M856 436 C855 470 858 520 855 610" fill="none" stroke="#ffffff" stroke-width="2" opacity=".32"/>
+            <path d="M890 440 C889 470 892 540 894 608" fill="none" stroke="#eaf3f5" stroke-width="1.2" opacity=".22"/>
+          </g>
+        </svg>
+      )}
     </div>
   )}
   {note && <span class="mc-note">{note}</span>}
@@ -22,7 +38,7 @@ const { n, title, note, tilt = 0, circled = false, photo = false } = Astro.props
 {photo && (
   <script>
     // She only moves while you aren't looking.
-    const fig = document.querySelector<SVGGElement>('.mc-photo .gw');
+    const fig = document.querySelector<SVGGElement>('.mc-photo.haunt .gw');
     const card = fig?.closest('.mc-card');
     if (fig && card) {
       let gone = 0, seen = false;

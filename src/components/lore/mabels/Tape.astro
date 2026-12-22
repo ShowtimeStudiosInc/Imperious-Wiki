@@ -1,5 +1,7 @@
 ---
 // Horror theme wrapper for the Mabel's Crossing page.
+const { banner } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&display=swap" />
 <div class="mc">
@@ -9,6 +11,7 @@
     <span class="mc-tape">TAPE 07 &middot; ABSAROKA</span>
     <span class="mc-clock">AM 3:12:00</span>
   </div>
+  {banner && <figure class="mc-fig mc-banner"><img src={`${base}images/mabels/${banner}`} alt="Main Street in Mabel's Crossing" /></figure>}
   <slot />
 </div>
 <script>
@@ -71,6 +74,14 @@
   .mc-note { position: absolute; right: 1rem; top: 0.9rem; font-family: 'Permanent Marker', cursive; color: var(--mc-red); font-size: 1.05rem; transform: rotate(6deg); }
   .mc-card.red h3 { display: inline-block; padding: 0 0.35rem; border: 2px solid var(--mc-red); border-radius: 50% 46% 52% 44%; }
   .mc-card:has(.mc-photo) .mc-note { top: auto; bottom: auto; position: static; display: block; text-align: right; margin: -0.4rem 0 -0.6rem; }
+  .mc-photo.real { height: auto; position: relative; }
+  .mc-photo.real img { display: block; width: 100%; height: auto; max-height: 340px; object-fit: cover; }
+  .mc-photo.haunt img { max-height: none; }
+  .mc-photo.real svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .mc-fig { margin: 1.4rem 0; border: 8px solid #e9e0c9; border-bottom-width: 34px; box-shadow: 0 12px 28px rgba(0,0,0,0.7); position: relative; transform: rotate(-0.4deg); background: #e9e0c9; }
+  .mc-fig img { display: block; width: 100%; height: auto; }
+  .mc-fig figcaption { position: absolute; left: 0.6rem; right: 0.6rem; bottom: -30px; font-family: 'Permanent Marker', cursive; color: #2a2721; font-size: 1rem; }
+  .mc-banner { transform: rotate(0.5deg); }
   .mc-photo { margin: 0 0 0.9rem; background: #10110e; height: 150px; overflow: hidden; border: 6px solid #f4efe2; }
   .mc-photo svg { width: 100%; height: 100%; display: block; }
   .mc-photo .gw { transform-origin: 50% 100%; transform-box: fill-box; }

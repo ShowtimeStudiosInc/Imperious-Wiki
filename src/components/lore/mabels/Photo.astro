@@ -1,0 +1,8 @@
+---
+const { src, alt = '', caption } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<figure class="mc-fig">
+  <img src={`${base}images/mabels/${src}`} alt={alt} loading="lazy" />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

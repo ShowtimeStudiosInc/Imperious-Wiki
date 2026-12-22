@@ -6,16 +6,19 @@ sidebar:
 ---
 
 import Tape from '../../../../components/lore/mabels/Tape.astro';
+import Photo from '../../../../components/lore/mabels/Photo.astro';
 import Legend from '../../../../components/lore/mabels/Legend.astro';
 
-<Tape>
-Mabel's Crossing is a small town in the state of Absaroka, out in the American West. It sits in a valley between two mountains of the **Absaroka Range**, a stretch of steep peaks, pine forest and high, empty country. Most people in town work cattle, work at the shops on Main Street, or used to work the Holloway Mine before it closed.
+<Tape banner="town.jpg">
+Mabel's Crossing is a small town in the state of Absaroka, out in the American West, tucked into the **Absaroka Range**, a stretch of steep peaks, pine forest and high, empty country. Most people in town work cattle, hunt, keep the shops on Main Street, or used to work the Holloway Mine before it closed.
 
 It's the kind of place where everyone knows everyone, the radio loses signal past the switchbacks, and the nearest big city is a long drive away. Kids go to the one public high school, rent tapes from the video store, and drive out to the turnouts at night when there's nothing else to do.
 
 ## The valley
 
 Mabel's Crossing sits low, in the valley between two peaks of the range, one to the north and one to the south. The river comes down between them and runs right through the middle of town. It's the only water for miles, and before there was a town, it was the only way across. That's what Mabel was ferrying wagons over.
+
+<Photo src="swamp.jpg" alt="The swamp downriver of town, in fog" caption="downriver" />
 
 Downriver, the water slows and spreads out into swamp, and the swamp is full of crocodiles. Nobody in town can tell you why there are crocs this far out, but there are plenty of them. Croc is on the menu at most places on Main Street, and people in town will tell you it's the best thing on it.
 
@@ -33,39 +36,39 @@ Everyone in Mabel's Crossing knows these stories. Not everyone admits to believi
 
 <div class="mc-legends">
 
-<Legend n="01" title="Mabel herself" note="1880s" tilt={-0.6}>
+<Legend n="01" title="Mabel herself" img="mabel.jpg" alt="A foggy trail into the woods" note="1880s" tilt={-0.6}>
 
 Hunters who get lost in the range sometimes say a woman in a gray coat waved them down the right trail. Most people in town find that comforting. The older folks don't. They say she doesn't always point down.
 
 </Legend>
 
-<Legend n="02" title="Ridge Lamps" note="Turnout 9" tilt={0.5}>
+<Legend n="02" title="Ridge Lamps" img="lamps.jpg" alt="The north peak at night" note="Turnout 9" tilt={0.5}>
 
-Most falls, lights move along the high ridge at night. They're too slow to be cars and too high up to be hunters. The sheriff's office writes down every call about them and has never sent anyone to look. On clear nights, kids park at Turnout 9 to watch them.
-
-</Legend>
-
-<Legend n="03" title="The Third Holler" note="DON'T ANSWER" tilt={-0.4} circled>
-
-Out in the woods, you might hear someone call your name from far away, in the voice of someone you know. The rule in town is simple: don't answer it. If it calls a third time, turn around and walk the other way. Nobody remembers who made the rule. Everybody follows it.
+Most falls, lights move along the ridge of the north peak at night. They're too slow to be cars and too high up to be hunters. The sheriff's office writes down every call about them and has never sent anyone to look. On clear nights, kids park at Turnout 9 to watch them.
 
 </Legend>
 
-<Legend n="04" title="The Knockers" note="1971" tilt={0.7}>
+<Legend n="03" title="The Third Holler" img="holler.jpg" alt="Mossy woods at night" note="DON'T ANSWER" tilt={-0.4} circled>
+
+Out in the woods, you might hear someone holler your name from far off, in the voice of someone you know. The rule in town is simple: don't answer it. If it hollers a third time, turn around and walk the other way. That's how it got its name. Nobody remembers who made the rule. Everybody follows it.
+
+</Legend>
+
+<Legend n="04" title="The Knockers" img="knockers.jpg" alt="The entrance to the Holloway Mine" note="1971" tilt={0.7}>
 
 Miners at the Holloway Mine used to leave bread crusts in the tunnels for whatever knocked on the walls. It was a joke, mostly. In 1971, a crew followed the knocking down a shaft that wasn't on any map. The mine closed that same year, and the company never said why. The old miners still won't talk about it.
 
 </Legend>
 
-<Legend n="05" title="The Pasture Thing" note="not wolves" tilt={-0.5}>
+<Legend n="05" title="The Pasture Thing" img="pasture.jpg" alt="Cattle in a foggy field" note="not wolves" tilt={-0.5}>
 
-Every so often, a rancher walks out in the morning and finds cattle dead in the field. There isn't a mark on them, and some are still standing up. In the 70s the newspaper blamed wolves. Nobody in town thinks it was wolves.
+Every so often, a rancher on the valley floor walks out in the morning and finds cattle dead in the field. There isn't a mark on them, and some are still standing up. In the 70s the newspaper blamed wolves. Nobody in town thinks it was wolves.
 
 </Legend>
 
-<Legend n="06" title="The Glass Woman" note="don't look away" tilt={0.4} circled photo>
+<Legend n="06" title="The Glass Woman" img="glass.jpg" alt="Trail camera photo of trees at night" note="don't look away" tilt={0.4} circled photo>
 
-Hikers have reported a tall woman standing between the trees. She catches the light like a window, and she doesn't move while you're looking at her. People who've seen her all say the same thing: when you look away and look back, she's closer.
+Hunters have reported a tall woman standing between the trees. She catches the light like a window, and she doesn't move while you're looking at her. People who've seen her all say the same thing: when you look away and look back, she's closer.
 
 </Legend>
 
