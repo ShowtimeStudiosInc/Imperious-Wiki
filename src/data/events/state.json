@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "wall-crack",
    "law-hard",
    "hallway-argument",
    "nightshade-eyes-help",
@@ -20,8 +21,7 @@
    "court-supplies",
    "nightshade-rest",
    "transfers-out",
-   "late-shipment",
-   "sports-day"
+   "late-shipment"
   ],
   "big": [
    "big-turnout",
@@ -38,28 +38,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797286964134,
-   "scores": {
-    "alpha-black": 43,
-    "epsilon-blue": 64,
-    "theta-gold": 52,
-    "saturn-light": 85,
-    "nightshade-violet": 62,
-    "maroon-red": 67,
-    "bi-colored-kandy": 77,
-    "antton": 64,
-    "florentino": 75,
-    "tethys": 63,
-    "reina": 62,
-    "magda": 71,
-    "law": 68,
-    "ordr": 60,
-    "cece": 62,
-    "cotton": 56,
-    "dante": 46
-   }
-  },
   {
    "t": 1797294163128,
    "scores": {
@@ -1709,6 +1687,28 @@
     "cotton": 57,
     "dante": 49
    }
+  },
+  {
+   "t": 1797906128034,
+   "scores": {
+    "alpha-black": 46,
+    "epsilon-blue": 62,
+    "theta-gold": 47,
+    "saturn-light": 83,
+    "nightshade-violet": 63,
+    "maroon-red": 54,
+    "bi-colored-kandy": 77,
+    "antton": 72,
+    "florentino": 73,
+    "tethys": 67,
+    "reina": 60,
+    "magda": 67,
+    "law": 72,
+    "ordr": 61,
+    "cece": 60,
+    "cotton": 57,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1797765153707,
@@ -1738,7 +1738,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797896349792,
+ "lastRun": 1797906128034,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1922,7 +1922,6 @@
    "same-outfit": 1797627408364,
    "kindergarten-short": 1797461109165,
    "kandy-coffee": 1797009456500,
-   "ignored-question": 1796689624560,
    "kandy-carvings": 1797706030993,
    "kandy-warp-broke": 1797646030857,
    "misquoted-numbers": 1796965110385,
@@ -1951,7 +1950,8 @@
    "alpha-old-gem": 1797294163128,
    "alpha-empty-seat": 1797126246882,
    "alpha-sighting": 1797586323697,
-   "alpha-questions": 1797350572857
+   "alpha-questions": 1797350572857,
+   "wall-crack": 1797906128034
   },
   "florentino": {
    "florentino-race": 1797432026192,
