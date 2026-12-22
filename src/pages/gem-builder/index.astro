@@ -1,0 +1,101 @@
+---
+import Site from '../../layouts/Site.astro';
+import { url } from '../../lib/gems';
+---
+<Site title="Submission Builder" description="Build a character submission. Pick a human for Main Story Side-B on 1990s Earth, or a Gem for Homeworld and the Frontier.">
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&family=Chakra+Petch:wght@500;600;700&family=Share+Tech+Mono&display=swap" />
+  <main class="pick" data-pagefind-body>
+    <nav class="sb-tabs" aria-label="Builders">
+      <a href={url('/gem-builder/')} aria-current="page">Character Sheet</a>
+      <a href={url('/workshop/')}>SKILLs, Items &amp; Gem-Types</a>
+      <a href={url('/dictionary/')}>Dictionary</a>
+      <a href={url('/abilities/')}>Ability Browser</a>
+    </nav>
+    <h1 class="sr">Submission Builder</h1>
+    <div class="split">
+      <a class="side human" href={url('/gem-builder/human/')}>
+        <span class="photo" style={`background-image:url(${url('/images/mabels/town.jpg')})`} aria-hidden="true"></span>
+        <span class="osd" aria-hidden="true"><span class="rec">PLAY &#9654;</span><span>AM 3:12</span></span>
+        <span class="body">
+          <span class="kicker">MAIN STORY SIDE-B &middot; EARTH &middot; THE 1990s</span>
+          <span class="big">HUMAN</span>
+          <span class="desc">A regular person living in Mabel's Crossing, Absaroka.</span>
+          <span class="go">&#9654; PLAY</span>
+        </span>
+      </a>
+      <span class="or" aria-hidden="true">OR</span>
+      <a class="side gem" href={url('/gem-builder/gem/')}>
+        <span class="hex" aria-hidden="true"></span>
+        <span class="body">
+          <img class="stone" src={url('/images/gemstones/clear-quartz.svg')} alt="" />
+          <span class="kicker">GEMPIRE REGISTRY &middot; HOMEWORLD &amp; THE FRONTIER</span>
+          <span class="big">GEM</span>
+          <span class="desc">A single Gem or a fusion, with her Gem-Type, Era and Facet &amp; Cut.</span>
+          <span class="go">BEGIN INTAKE &rsaquo;<i aria-hidden="true"></i></span>
+        </span>
+      </a>
+    </div>
+  </main>
+</Site>
+<style>
+  :global(body:has(.pick))::before, :global(body:has(.pick) .season-fx), :global(body:has(.pick) .season-decor) { display: none !important; }
+  :global(body:has(.pick)) { background: #05070d !important; }
+  .pick { max-width: 1400px; margin: 0 auto; padding: 0 1rem 2rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .sb-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0.6rem 0 1rem; border-bottom: 1px solid var(--line); }
+  .sb-tabs a { padding: 10px 16px; border-bottom: 2px solid transparent; font: 600 12px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+  .sb-tabs a:hover { color: var(--text); }
+  .sb-tabs a[aria-current] { color: #f2cd6a; border-color: #f2cd6a; }
+  .split { position: relative; display: flex; min-height: calc(100vh - 10rem); border: 1px solid rgba(255, 255, 255, 0.12); overflow: hidden; }
+  .side { position: relative; flex: 1; display: flex; align-items: flex-end; padding: 2.2rem; text-decoration: none; overflow: hidden; transition: flex 0.45s ease; isolation: isolate; }
+  .split:hover .side { flex: 0.8; }
+  .split .side:hover, .split .side:focus-visible { flex: 1.25; }
+  .body { position: relative; display: flex; flex-direction: column; gap: 0.5rem; max-width: 30rem; }
+  .big { line-height: 0.9; }
+  .desc { line-height: 1.3; }
+
+  /* Human: an old tape of Main Street, like the Mabel's Crossing page. */
+  .human { background: #090908 radial-gradient(ellipse at 50% 0%, #1c2019 0%, #0d0e0c 50%, #060605 100%); color: #d9d3c3; font-family: 'Courier Prime', 'Courier New', monospace; }
+  .human .photo { position: absolute; inset: 0; z-index: -1; background: center / cover no-repeat; filter: grayscale(1) contrast(1.05) brightness(0.8); opacity: 0.4; transition: opacity 0.4s, transform 0.6s; }
+  .human:hover .photo { opacity: 0.55; transform: scale(1.04); }
+  .human::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(6,6,5,0.95), rgba(6,6,5,0.2) 70%); }
+  .human::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.22) 2px 3px), radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.6) 100%); }
+  .human .osd { position: absolute; top: 1.4rem; left: 2.2rem; right: 2.2rem; display: flex; justify-content: space-between; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.1em; color: #f2f2ea; text-shadow: 0 0 6px rgba(255,255,255,0.35); }
+  .human .rec { animation: blink 1.6s steps(1) infinite; }
+  .human .kicker { color: #8b877b; font-size: 0.85rem; letter-spacing: 0.16em; }
+  .human .big { font-family: 'Special Elite', monospace; font-size: clamp(4rem, 10vw, 8rem); color: #ece6d6; text-shadow: 3px 0 0 rgba(179, 38, 30, 0.6), -3px 0 0 rgba(60, 140, 160, 0.35); }
+  .human .desc { font-size: 1.05rem; line-height: 1.6; }
+  .human .go { align-self: flex-start; margin-top: 0.6rem; padding: 0.4rem 1rem; border: 1px solid #d9d3c3; font-weight: 700; letter-spacing: 0.12em; }
+  .human:hover .go, .human:focus-visible .go { background: #e6dcc4; color: #1a1a16; border-color: #e6dcc4; }
+
+  /* Gem: a Homeworld intake terminal. */
+  .gem { justify-content: flex-end; text-align: right; color: #dcfaf5; font-family: 'Share Tech Mono', ui-monospace, monospace;
+    background: radial-gradient(ellipse at 60% 30%, rgba(64, 220, 205, 0.22), transparent 65%), #040a12; }
+  .gem .body { align-items: flex-end; isolation: isolate; }
+  .gem .hex { position: absolute; inset: 0; z-index: -1; opacity: 0.9;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z M28 64 L28 97' fill='none' stroke='%2340dccd' stroke-opacity='0.12' stroke-width='1'/%3E%3C/svg%3E"); }
+  .gem::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(94, 242, 224, 0.03) 0 1px, transparent 1px 4px); }
+  .gem .stone { position: absolute; z-index: -1; top: -88px; right: 50%; margin-right: -100px; width: 200px; opacity: 0.4; filter: drop-shadow(0 0 26px rgba(220, 250, 255, 0.5)) drop-shadow(0 0 6px rgba(94, 242, 224, 0.6)); transition: opacity 0.4s ease; pointer-events: none; }
+  .gem:hover .stone { opacity: 0.7; }
+  .gem .kicker { text-shadow: 0 0 6px #040a12, 0 0 2px #040a12; color: #ff6fb5; font-size: 0.85rem; letter-spacing: 0.24em; }
+  .gem .big { font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: clamp(4rem, 10vw, 8rem); letter-spacing: 0.08em; color: #effffc; text-shadow: 0 0 26px rgba(94, 242, 224, 0.55); }
+  .gem .desc { font-size: 1.05rem; color: #a9e8df; }
+  .gem .go { margin-top: 0.6rem; padding: 0.5rem 1rem; border: 1px solid #5ef2e0; background: rgba(94, 242, 224, 0.08); letter-spacing: 0.14em; color: #c9fbf4; }
+  .gem .go i { display: inline-block; width: 0.55em; height: 1em; margin-left: 0.4em; vertical-align: -0.15em; background: #5ef2e0; animation: blink 1s steps(1) infinite; }
+  .gem:hover .go, .gem:focus-visible .go { background: rgba(94, 242, 224, 0.22); box-shadow: 0 0 18px rgba(94, 242, 224, 0.4); color: #fff; }
+
+  .or { position: absolute; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 0.4rem 0.6rem; background: #05070d; color: #fff; border: 1px solid rgba(255, 255, 255, 0.3);
+    font: 600 0.8rem/1 var(--sans, sans-serif); letter-spacing: 0.2em; pointer-events: none; transition: left 0.45s ease; }
+  .split:hover .or { opacity: 0; }
+  .side:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (max-width: 760px) {
+    .split { flex-direction: column; min-height: 0; }
+    .side { min-height: 46vh; padding: 1.4rem; }
+    .split:hover .side, .split .side:hover { flex: 1; }
+    .human .osd { left: 1.4rem; right: 1.4rem; top: 1rem; font-size: 1.4rem; }
+    .human { padding-top: 4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .side, .photo, .stone { transition: none; } .human .osd span, .gem .go i { animation: none; } }
+</style>

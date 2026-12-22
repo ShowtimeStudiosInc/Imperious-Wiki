@@ -77,7 +77,7 @@ const related = [
   ...(siblings.length ? [{ label: 'Other versions', items: siblings }] : []),
 ];
 const attached = (g.attachments ?? []).map((a) => resolveSlug(all, a)).filter(Boolean) as Gem[];
-const builder = url(`/gem-builder/?type=${encodeURIComponent(g.slug)}`);
+const builder = url(`/gem-builder/gem/?type=${encodeURIComponent(g.slug)}`);
 const desc = g.role.split('. ').slice(0, 2).join('. ').slice(0, 200);
 ---
 <Site title={fullName(g)} description={desc} current="gem-types" glossary>

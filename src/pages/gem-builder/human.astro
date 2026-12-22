@@ -1,0 +1,384 @@
+---
+import Site from '../../layouts/Site.astro';
+import { url } from '../../lib/gems';
+
+const ALIGN = ['Lawful Good', 'Neutral Good', 'Chaotic Good', 'Lawful Neutral', 'True Neutral', 'Chaotic Neutral', 'Lawful Evil', 'Neutral Evil', 'Chaotic Evil'];
+const STATS = [
+  { k: 'atk', n: 'ATK', avg: 4 },
+  { k: 'def', n: 'DEF', avg: 4 },
+  { k: 'spd', n: 'SPD', avg: 5 },
+  { k: 'int', n: 'INT', avg: 5 },
+];
+---
+<Site title="Human Submission Builder" description="Build a human character for Main Story Side-B: 1990s Earth and the town of Mabel's Crossing. Fill it in, check it against the rules, and copy it into Discord.">
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" />
+  <main class="wrap vhs" data-pagefind-body>
+    <nav class="sb-tabs" aria-label="Builders">
+      <a href={url('/gem-builder/')} aria-current="page">Character Sheet</a>
+      <a href={url('/workshop/')}>SKILLs, Items &amp; Gem-Types</a>
+      <a href={url('/dictionary/')}>Dictionary</a>
+      <a href={url('/abilities/')}>Ability Browser</a>
+    </nav>
+
+    <div class="grain" aria-hidden="true"></div>
+    <div class="osd" aria-hidden="true">
+      <span class="play">PLAY &#9654;</span>
+      <span>TAPE 08 &middot; NEW RESIDENT</span>
+      <span class="clock" id="hb-clock">AM 3:12:00</span>
+    </div>
+
+    <header class="vh-head">
+      <p class="vh-back"><a href={url('/gem-builder/')}>&#9664;&#9664; HUMAN OR GEM</a></p>
+      <h1>Human Submission Builder</h1>
+      <p class="sub">MAIN STORY SIDE-B &middot; EARTH &middot; THE 1990s</p>
+      <p class="lede">Fill in each part and your sheet builds itself at the bottom, checked against the <a href={url('/rules/templates/')}>Human rules</a>. Copy it into Discord when the tracking says OK.</p>
+      <div class="savebar"><span id="hb-status">SAVED ON THIS DEVICE AS YOU TYPE</span><button type="button" id="hb-erase">&#9632; ERASE TAPE</button></div>
+      <nav class="menu" aria-label="Parts of this page">
+        <a href="#ch1">1. MAIN INFO</a><a href="#ch2">2. BEHAVIOR</a><a href="#ch3">3. SKILLS</a><a href="#ch4">4. STATS</a><a href="#ch5">5. LOOKS</a><a href="#ch6">6. PLAYBACK</a>
+      </nav>
+    </header>
+
+    <form id="hb" autocomplete="off" onsubmit="return false">
+      <section id="ch1" class="panel">
+        <h2><span>&#9654;</span> 1. MAIN INFO</h2>
+        <div class="row"><label for="name">NAME <i>*</i></label><input id="name" placeholder="First and last" /></div>
+        <div class="row"><label for="aliases">NICKNAMES</label><input id="aliases" placeholder="Optional" /></div>
+        <div class="row"><label for="gender">GENDER <i>*</i></label><input id="gender" /></div>
+        <div class="row"><label for="pronouns">PRONOUNS <i>*</i></label><input id="pronouns" placeholder="e.g. she/her" /></div>
+        <div class="row"><label for="age">AGE <i>*</i></label><input id="age" type="number" min="1" max="120" inputmode="numeric" /></div>
+        <div class="row"><label for="role">GROUP &amp; ROLE <i>*</i></label><input id="role" placeholder="e.g. Junior at the town's public high school" /></div>
+        <div class="row"><label for="hometown">HOMETOWN <i>*</i></label><input id="hometown" value="Mabel's Crossing, Absaroka" /></div>
+      </section>
+
+      <section id="ch2" class="panel">
+        <h2><span>&#9654;</span> 2. BEHAVIOR</h2>
+        <div class="row tall"><label for="personality">PERSONALITY <i>*</i></label><textarea id="personality" rows="5"></textarea></div>
+        <div class="row tall"><label for="likes">LIKES &amp; DISLIKES</label><textarea id="likes" rows="3"></textarea></div>
+        <div class="row"><label for="fears">FEARS</label><input id="fears" /></div>
+        <div class="row"><label for="traumas">TRAUMAS</label><input id="traumas" /></div>
+        <div class="row tall"><label for="relationships">RELATIONSHIPS</label><textarea id="relationships" rows="3" placeholder="Family, friends, rivals, crushes"></textarea></div>
+        <div class="row"><label for="oddities">ODDITIES</label><input id="oddities" placeholder="Psychological or neurological" /></div>
+        <div class="row"><label for="sexuality">SEXUALITY</label><input id="sexuality" /></div>
+        <div class="row"><label for="alignment">ALIGNMENT</label><select id="alignment"><option value="">CHOOSE</option>{ALIGN.map((a) => <option>{a}</option>)}</select></div>
+      </section>
+
+      <section id="ch3" class="panel">
+        <h2><span>&#9654;</span> 3. SKILLS</h2>
+        <p class="note">One Main SKILL at Standard, up to two Sub SKILLs at Basic. Use the name as it is on the wiki, or submit it with the SKILL template first.</p>
+        <div class="row"><label for="main">MAIN SKILL <i>*</i></label><input id="main" placeholder="e.g. Skateboarding" /></div>
+        <div class="row tall"><label for="mainDesc">WHAT IT DOES <i>*</i></label><textarea id="mainDesc" rows="3" placeholder="How they learned it, its stat changes and its passive"></textarea></div>
+        <div class="row"><label for="sub1">SUB SKILL 1</label><input id="sub1" placeholder="Optional" /></div>
+        <div class="row tall"><label for="sub1Desc">WHAT IT DOES</label><textarea id="sub1Desc" rows="2"></textarea></div>
+        <div class="row"><label for="sub2">SUB SKILL 2</label><input id="sub2" placeholder="Optional" /></div>
+        <div class="row tall"><label for="sub2Desc">WHAT IT DOES</label><textarea id="sub2Desc" rows="2"></textarea></div>
+        <div class="row"><label for="knack">KNACK <i>*</i></label><input id="knack" placeholder="One kind of ACT they're good at" /></div>
+        <div class="row tall"><label for="weak">WEAKNESSES <i>*</i></label><textarea id="weak" rows="2"></textarea></div>
+        <div class="row"><label for="belongings">BELONGINGS</label><input id="belongings" placeholder="What they keep on them" /></div>
+      </section>
+
+      <section id="ch4" class="panel">
+        <h2><span>&#9654;</span> 4. STATS</h2>
+        <p class="note">Start from the adult average and move each stat to fit them. Anything above average needs a short reason. Teens usually sit a point or two under on ATK and DEF. Bonuses from SKILLs and gear go in the last box, like <b>+1 Acrobatics, -1 Ballet</b>.</p>
+        <div class="hp">HP <b id="hp">--</b> <span>AGE x 2</span></div>
+        <div class="stats">
+          {STATS.map((s) => (
+            <div class="stat" data-stat={s.k} data-avg={s.avg}>
+              <div class="st-top">
+                <span class="st-name">{s.n}<small>AVG {s.avg}</small></span>
+                <button type="button" class="dn" aria-label={`Lower ${s.n}`}>&#9664;</button>
+                <input id={`${s.k}`} class="base" type="number" min="1" max="8" value={s.k === 'atk' || s.k === 'def' ? 3 : s.avg} aria-label={`${s.n} base`} />
+                <button type="button" class="up" aria-label={`Raise ${s.n}`}>&#9654;</button>
+                <span class="tot">= <b>--</b></span>
+              </div>
+              <input id={`${s.k}Why`} class="why" placeholder="Reason, if above average" aria-label={`${s.n} reason`} />
+              <input id={`${s.k}Bonus`} class="bonus" placeholder="Bonuses, e.g. +1 Football" aria-label={`${s.n} bonuses`} />
+            </div>
+          ))}
+          <div class="stat mag"><div class="st-top"><span class="st-name">MAG<small>NO MAGIC</small></span><b class="fixed">0</b></div></div>
+        </div>
+        <div class="row"><label for="weapon1">WEAPON 1</label><input id="weapon1" placeholder="Something real from the 90s. Needs an item card" /></div>
+        <div class="row"><label for="weapon2">WEAPON 2</label><input id="weapon2" /></div>
+        <div class="row"><label for="armor">ARMOR</label><input id="armor" /></div>
+        <div class="row"><label for="acc1">ACCESSORY 1</label><input id="acc1" /></div>
+        <div class="row"><label for="acc2">ACCESSORY 2</label><input id="acc2" /></div>
+      </section>
+
+      <section id="ch5" class="panel">
+        <h2><span>&#9654;</span> 5. LOOKS &amp; EXTRAS</h2>
+        <div class="row"><label for="height">HEIGHT</label><input id="height" placeholder={`e.g. 5'9"`} /></div>
+        <div class="row"><label for="weight">WEIGHT</label><input id="weight" placeholder="e.g. 140 lbs" /></div>
+        <div class="row"><label for="phys">ODDITIES</label><input id="phys" placeholder="Scars, eye color, anything that stands out" /></div>
+        <div class="row"><label for="image">IMAGE LINK</label><input id="image" placeholder="Optional" /></div>
+        <div class="row tall"><label for="trivia">TRIVIA</label><textarea id="trivia" rows="2" placeholder="Optional"></textarea></div>
+      </section>
+
+      <section id="ch6" class="panel play">
+        <h2><span>&#9654;</span> 6. PLAYBACK</h2>
+        <div class="tracking" id="tracking"></div>
+        <pre class="label" id="out"></pre>
+        <div class="actions"><button type="button" id="copy">&#9167; COPY SHEET</button><span id="copied" role="status"></span></div>
+      </section>
+    </form>
+  </main>
+</Site>
+
+<script>
+  const KEY = 'ia-human-draft';
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const form = document.getElementById('hb') as HTMLFormElement;
+  const fields = [...form.querySelectorAll<HTMLInputElement>('input[id], textarea[id], select[id]')];
+  const STATS = [...form.querySelectorAll<HTMLElement>('.stat[data-stat]')];
+  const OLD = /\b(smart ?phones?|iphones?|android|internet|wi-?fi|texting|texted|text message|social media|instagram|tiktok|youtube|google|facebook|twitter|discord|netflix|streaming|selfies?|emojis?|ipods?|xbox|ps[2-5]|playstation [2-5]|bluetooth|tablet|ipad|spotify|snapchat|wikipedia)\b/gi;
+
+  function load() {
+    try {
+      const d = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (d) for (const f of fields) if (d[f.id] != null) f.value = d[f.id];
+    } catch { /* storage blocked */ }
+  }
+  function save() {
+    const d: Record<string, string> = {};
+    for (const f of fields) d[f.id] = f.value;
+    try { localStorage.setItem(KEY, JSON.stringify(d)); $('hb-status').textContent = 'SAVED ON THIS DEVICE AS YOU TYPE'; }
+    catch { $('hb-status').textContent = 'THIS BROWSER WON\'T SAVE. COPY YOUR SHEET BEFORE YOU LEAVE'; }
+  }
+
+  const v = (id: string) => ($(id)?.value || '').trim();
+  function bonuses(text: string) {
+    const ok: { n: number; name: string }[] = [], bad: string[] = [];
+    for (const piece of text.split(',').map((p) => p.trim()).filter(Boolean)) {
+      const m = piece.match(/^([+-]\s*\d+)\s+(.+)$/);
+      if (m) ok.push({ n: parseInt(m[1].replace(/\s/g, ''), 10), name: m[2].trim() });
+      else bad.push(piece);
+    }
+    return { ok, bad };
+  }
+  function statLine(el: HTMLElement) {
+    const k = el.dataset.stat!, base = parseInt(v(k), 10), why = v(k + 'Why');
+    const { ok, bad } = bonuses(v(k + 'Bonus'));
+    const total = (isNaN(base) ? 0 : base) + ok.reduce((a, b) => a + b.n, 0);
+    let line: string;
+    if (ok.length) line = `${total} (Base ${isNaN(base) ? '?' : base}${why ? ', ' + why : ''}) ` + ok.map((b) => `(${b.n > 0 ? '+' : ''}${b.n} ${b.name})`).join(' ');
+    else line = `${isNaN(base) ? '' : base}${why ? ` (${why})` : ''}`;
+    return { k, base, why, total, line: line.trim(), bad, avg: Number(el.dataset.avg) };
+  }
+
+  function render() {
+    const age = parseInt(v('age'), 10);
+    const hp = age > 0 ? age * 2 : NaN;
+    $('hp').textContent = isNaN(hp) ? '--' : String(hp);
+    const st = Object.fromEntries(STATS.map((el) => {
+      const s = statLine(el);
+      (el.querySelector('.tot b') as HTMLElement).textContent = isNaN(s.base) ? '--' : String(s.total);
+      el.classList.toggle('above', s.base > s.avg);
+      el.classList.toggle('needs', s.base > s.avg && !s.why);
+      return [s.k, s];
+    }));
+
+    const subs = [1, 2].filter((i) => v('sub' + i));
+    const out = `## *Main Information*
+- _\`Name (First and Last):\`_ ${v('name')}
+  - _\`Aliases/Nicknames:\`_ ${v('aliases')}
+- _\`Gender:\`_ ${v('gender')}
+- _\`Pronouns:\`_ ${v('pronouns')}
+- _\`Age:\`_ ${v('age')}
+- _\`Group/Organization & Role:\`_ ${v('role')}
+- _\`Hometown:\`_ ${v('hometown')}
+## *Behavior*
+- _\`Personality:\`_ ${v('personality')}
+  - _\`Likes & Dislikes:\`_ ${v('likes')}
+  - _\`Fears:\`_ ${v('fears')}
+  - _\`Traumas:\`_ ${v('traumas')}
+- _\`Relationships:\`_ ${v('relationships')}
+- _\`Psychological/Neurological Oddities:\`_ ${v('oddities')}
+- _\`Sexuality:\`_ ${v('sexuality')}
+- _\`Alignment:\`_ ${v('alignment')}
+## *Capabilities*
+- _\`Main SKILL:\`_ ${v('main') ? 'Standard ' + v('main') : ''}
+  - _\`Main SKILL Description:\`_ ${v('mainDesc')}
+- _\`Sub SKILLs:\`_ ${subs.length ? subs.map((i) => 'Basic ' + v('sub' + i)).join(', ') : 'N/A'}
+  - _\`Sub SKILL Descriptions:\`_ ${subs.map((i) => (subs.length > 1 ? v('sub' + i) + ': ' : '') + v('sub' + i + 'Desc')).join(' ')}
+- _\`Knack (ACT Bonus):\`_ ${v('knack')}
+- _\`Weaknesses:\`_ ${v('weak')}
+- _\`Belongings:\`_ ${v('belongings')}
+## *Stats*
+- _\`HP:\`_ ${isNaN(hp) ? '' : `${hp} (Age ${age} x 2)`}
+- _\`ATK:\`_ ${st.atk.line}
+  - _\`Weapon 1:\`_ ${v('weapon1')}
+  - _\`Weapon 2:\`_ ${v('weapon2')}
+- _\`DEF:\`_ ${st.def.line}
+  - _\`Armor:\`_ ${v('armor')}
+  - _\`Accessory 1:\`_ ${v('acc1')}
+  - _\`Accessory 2:\`_ ${v('acc2')}
+- _\`SPD:\`_ ${st.spd.line}
+- _\`INT:\`_ ${st.int.line}
+- _\`MAG:\`_ 0
+- _\`LVL:\`_ 1
+  - _\`EXP:\`_ 0
+${v('trivia') ? `## *Extras*\n-# ${v('trivia')}\n` : ''}## *Appearance*
+- _\`Height:\`_ ${v('height')}
+- _\`Weight:\`_ ${v('weight')}
+- _\`Physical Oddities:\`_ ${v('phys')}
+- _\`Appearance (Image):\`_ ${v('image')}`;
+    $('out').textContent = out;
+
+    // Tracking: errors stop the tape, warnings are worth a look.
+    const errs: string[] = [], warns: string[] = [];
+    const need: [string, string][] = [['name', 'Name'], ['gender', 'Gender'], ['pronouns', 'Pronouns'], ['age', 'Age'], ['role', 'Group & Role'], ['hometown', 'Hometown'], ['personality', 'Personality'], ['main', 'Main SKILL'], ['mainDesc', 'Main SKILL description'], ['knack', 'Knack'], ['weak', 'Weaknesses']];
+    const missing = need.filter(([id]) => !v(id)).map(([, n]) => n);
+    if (missing.length) errs.push('Still blank: ' + missing.join(', '));
+    if (v('name') && !/\S+\s+\S+/.test(v('name'))) warns.push('Give them a first and last name.');
+    if (v('age') && !(age >= 1 && age <= 120)) errs.push('Age has to be a number.');
+    for (const s of Object.values(st)) {
+      const N = s.k.toUpperCase();
+      if (isNaN(s.base) || s.base < 1 || s.base > 8) errs.push(`${N} has to start between 1 and 8.`);
+      else if (s.base > s.avg && !s.why) errs.push(`${N} ${s.base} is above average (${s.avg}). Add a reason.`);
+      if (s.bad.length) warns.push(`${N} bonus "${s.bad.join(', ')}" should look like +1 Football.`);
+    }
+    if (age > 0 && age < 20) for (const k of ['atk', 'def']) if (st[k].base >= 4 && !st[k].why) warns.push(`${k.toUpperCase()} ${st[k].base} is high for a ${age}-year-old. Teens usually start at 2 or 3.`);
+    for (const i of [1, 2]) if (v('sub' + i) && !v('sub' + i + 'Desc')) warns.push(`Sub SKILL ${i} needs a description.`);
+    if (v('weapon1') || v('weapon2')) warns.push('Weapons need their own item card.');
+    const typed = [...new Set((fields.map((f) => f.value).join(' ').match(OLD) || []).map((w) => w.toLowerCase()))];
+    if (typed.length) warns.push(`1990s check: "${typed.join('", "')}" might not exist yet.`);
+
+    const t = document.getElementById('tracking')!;
+    t.className = 'tracking ' + (errs.length ? 'bad' : warns.length ? 'meh' : 'good');
+    t.innerHTML = `<b>${errs.length ? 'TRACKING ERROR' : warns.length ? 'TRACKING OK, WITH NOTES' : 'TRACKING OK'}</b>` +
+      (errs.length || warns.length ? '<ul>' + errs.map((e) => `<li class="e">${esc(e)}</li>`).join('') + warns.map((w) => `<li class="w">${esc(w)}</li>`).join('') + '</ul>' : '<p>Everything the rules ask for is filled in. Copy it into Discord.</p>');
+  }
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+
+  form.addEventListener('input', () => { render(); save(); });
+  form.addEventListener('change', () => { render(); save(); });
+  for (const el of STATS) {
+    const inp = el.querySelector<HTMLInputElement>('.base')!;
+    const step = (d: number) => { const n = Math.min(8, Math.max(1, (parseInt(inp.value, 10) || 0) + d)); inp.value = String(n); render(); save(); };
+    el.querySelector('.up')!.addEventListener('click', () => step(1));
+    el.querySelector('.dn')!.addEventListener('click', () => step(-1));
+  }
+  const erase = document.getElementById('hb-erase')!;
+  let armed = 0;
+  erase.addEventListener('click', () => {
+    if (!armed) { erase.textContent = '■ PRESS AGAIN TO ERASE'; armed = window.setTimeout(() => { armed = 0; erase.textContent = '■ ERASE TAPE'; }, 3000); return; }
+    clearTimeout(armed); armed = 0; erase.textContent = '■ ERASE TAPE';
+    try { localStorage.removeItem(KEY); } catch {}
+    form.reset(); render();
+  });
+  document.getElementById('copy')!.addEventListener('click', async () => {
+    const txt = $('out').textContent || '';
+    const msg = document.getElementById('copied')!;
+    try { await navigator.clipboard.writeText(txt); msg.textContent = 'COPIED'; }
+    catch {
+      const r = document.createRange(); r.selectNodeContents($('out')); const s = getSelection(); s?.removeAllRanges(); s?.addRange(r);
+      msg.textContent = 'SELECTED. PRESS CTRL+C';
+    }
+    setTimeout(() => (msg.textContent = ''), 2500);
+  });
+  load();
+  render();
+  const clock = document.getElementById('hb-clock');
+  let secs = 3 * 3600 + 12 * 60;
+  setInterval(() => {
+    secs++;
+    const h = Math.floor(secs / 3600) % 12 || 12, m = Math.floor(secs / 60) % 60, x = secs % 60;
+    if (clock) clock.textContent = `AM ${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`;
+  }, 1000);
+</script>
+
+<style>
+  :global(body:has(.vhs)) { background: #090908 radial-gradient(ellipse at 50% 0%, #1c2019 0%, #0d0e0c 45%, #060605 100%) fixed !important; }
+  :global(html:has(.vhs)) { background: #060605; }
+  :global(body:has(.vhs))::before, :global(body:has(.vhs) .season-fx), :global(body:has(.vhs) .season-decor), :global(body:has(.vhs) .stars) { display: none !important; }
+  :global(body:has(.vhs) header.header) { background: rgba(6, 6, 5, 0.85) !important; border-bottom-color: #2a2a24 !important; }
+  .grain {
+    position: fixed; inset: 0; pointer-events: none; z-index: 50;
+    background:
+      repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.22) 2px 3px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%);
+  }
+  .vhs { --w: #d9d3c3; --dim: #8b877b; --hi: #e0584d; --red: #b3261e; --paper: #e6dcc4; --line: #3a3a33;
+    color: var(--w); font-family: 'Courier Prime', 'Courier New', monospace; font-size: 1rem; padding-bottom: 4rem; }
+  .vhs :is(p, label, input, textarea, select, button, a, pre) { font-family: inherit; }
+  .sb-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0.6rem 0 1rem; border-bottom: 1px dashed var(--line); }
+  .sb-tabs a { padding: 8px 14px; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); text-decoration: none; }
+  .sb-tabs a[aria-current] { color: #1a1a16; background: var(--paper); }
+  .osd { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-weight: 700; font-size: 0.95rem; color: #f2f2ea;
+    text-shadow: 0 0 6px rgba(255,255,255,0.35); letter-spacing: 0.08em; margin: 0.5rem 0 1.4rem; padding: 0.5rem 0.7rem; background: rgba(0,0,0,0.35); border: 1px solid #22221d; }
+  .play { animation: vblink 1.6s steps(1) infinite; }
+  @keyframes vblink { 50% { opacity: 0.25; } }
+  .vh-back { margin: 0; font-size: 0.85rem; letter-spacing: 0.1em; }
+  .vh-back a, .lede a { color: var(--hi); text-decoration: none; }
+  .vh-back a:hover, .lede a:hover { text-decoration: underline; }
+  h1, h2 { font-family: 'Special Elite', monospace; font-weight: 400; }
+  h1 { margin: 0.4rem 0 0; font-size: clamp(2.2rem, 5.5vw, 3.4rem); line-height: 1.05; color: #ece6d6;
+    text-shadow: 2px 0 0 rgba(179, 38, 30, 0.6), -2px 0 0 rgba(60, 140, 160, 0.35); animation: jit 6s infinite steps(1); }
+  @keyframes jit { 0%, 92%, 100% { transform: none; } 93% { transform: translateX(3px) skewX(-4deg); } 95% { transform: translateX(-2px); } }
+  .sub { margin: 0.3rem 0 0.9rem; color: var(--dim); letter-spacing: 0.14em; font-size: 0.85rem; }
+  .lede { max-width: 62ch; line-height: 1.7; }
+  .savebar { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin: 0.9rem 0; color: var(--dim); font-size: 0.85rem; letter-spacing: 0.06em; }
+  .menu { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 1.6rem; }
+  .menu a { color: var(--w); text-decoration: none; padding: 0.3rem 0.7rem; border: 1px solid var(--line); font-size: 0.85rem; letter-spacing: 0.06em; }
+  .menu a:hover, .menu a:focus-visible { background: var(--paper); color: #1a1a16; border-color: var(--paper); }
+  button { font-size: 0.9rem; letter-spacing: 0.06em; color: var(--w); background: transparent; border: 1px solid var(--w); padding: 0.3rem 0.8rem; cursor: pointer; }
+  button:hover, button:focus-visible { background: var(--paper); color: #1a1a16; border-color: var(--paper); }
+  .panel { border: 1px dashed var(--line); padding: 1.1rem 1.3rem 1.3rem; margin: 0 0 1.5rem; background: rgba(0, 0, 0, 0.22); scroll-margin-top: 5rem; }
+  h2 { margin: 0 0 0.9rem; font-size: 1.6rem; color: #ece6d6; border-bottom: 1px dashed var(--line); padding-bottom: 0.4rem; }
+  h2 span { color: var(--hi); font-size: 0.8em; }
+  .note { margin: 0 0 0.9rem; color: var(--dim); line-height: 1.6; max-width: 72ch; font-size: 0.92rem; }
+  .note b { color: var(--w); }
+  .row { display: grid; grid-template-columns: 12rem 1fr; gap: 0.2rem 1rem; align-items: baseline; padding: 0.3rem 0; }
+  .row.tall { align-items: start; }
+  label { letter-spacing: 0.08em; font-size: 0.85rem; color: var(--w); }
+  label i { color: var(--hi); font-style: normal; }
+  input, textarea, select {
+    width: 100%; font-size: 1rem; color: #ece6d6; background: transparent; border: 0; border-bottom: 1px dotted #5a574d;
+    padding: 0.2rem 0.35rem; border-radius: 0; outline: none;
+  }
+  textarea { resize: vertical; border: 1px dotted #5a574d; line-height: 1.5; }
+  select { background: #0d0e0c; }
+  input::placeholder, textarea::placeholder { color: #5e5b52; }
+  input:focus, textarea:focus, select:focus { background: var(--paper); color: #1a1a16; border-color: var(--paper); }
+  .hp { font-family: 'Special Elite', monospace; font-size: 1.5rem; margin: 0 0 0.9rem; color: #ece6d6; }
+  .hp b { color: var(--hi); font-weight: 400; margin: 0 0.4rem; }
+  .hp span { font-family: 'Courier Prime', monospace; font-size: 0.8rem; color: var(--dim); letter-spacing: 0.1em; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.8rem; margin-bottom: 1.1rem; }
+  .stat { border: 1px dashed var(--line); padding: 0.6rem 0.75rem 0.75rem; background: rgba(0,0,0,0.2); }
+  .stat.needs { border: 1px solid var(--red); }
+  .st-top { display: flex; align-items: center; gap: 0.35rem; }
+  .st-name { display: flex; flex-direction: column; min-width: 3em; font-family: 'Special Elite', monospace; font-size: 1.3rem; line-height: 1; color: #ece6d6; }
+  .st-name small { font-family: 'Courier Prime', monospace; font-size: 0.7rem; color: var(--dim); letter-spacing: 0.06em; margin-top: 0.25rem; }
+  .st-top button { padding: 0 0.4rem; font-size: 0.75rem; }
+  .st-top .base { width: 2.6em; text-align: center; font-size: 1.3rem; border-bottom-style: solid; -moz-appearance: textfield; }
+  .st-top .base::-webkit-inner-spin-button, .st-top .base::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .tot { margin-left: auto; white-space: nowrap; font-family: 'Special Elite', monospace; font-size: 1.3rem; color: var(--dim); }
+  .tot b { color: #ece6d6; font-weight: 400; }
+  .stat .why, .stat .bonus { font-size: 0.88rem; margin-top: 0.4rem; }
+  .stat.above .why { border-bottom-color: var(--hi); }
+  .stat.mag { border-style: dotted; opacity: 0.8; }
+  .stat .fixed { font-family: 'Special Elite', monospace; color: #ece6d6; font-weight: 400; font-size: 1.3rem; margin-left: 0.6rem; }
+  .tracking { border: 1px solid var(--line); padding: 0.7rem 0.9rem; margin-bottom: 1.2rem; background: rgba(0,0,0,0.3); }
+  .tracking b { font-family: 'Special Elite', monospace; font-weight: 400; font-size: 1.25rem; letter-spacing: 0.06em; }
+  .tracking.good b { color: #9fcf86; }
+  .tracking.meh b { color: #d9b44a; }
+  .tracking.bad { border-color: var(--red); }
+  .tracking.bad b { color: var(--hi); animation: vblink 1.6s steps(1) infinite; }
+  .tracking ul { margin: 0.5rem 0 0; padding: 0; list-style: none; }
+  .tracking li { line-height: 1.5; margin: 0.15rem 0; font-size: 0.92rem; }
+  .tracking li::before { display: inline-block; width: 1.4em; font-weight: 700; }
+  .tracking li.e::before { content: 'X'; color: var(--hi); }
+  .tracking li.w::before { content: '!'; color: #d9b44a; }
+  .tracking p { margin: 0.3rem 0 0; font-size: 0.92rem; }
+  .vhs .label {
+    position: relative; margin: 1.6rem 0 0; max-height: 28rem; overflow: auto; padding: 1.3rem 1.3rem 1.1rem; white-space: pre-wrap; overflow-wrap: anywhere;
+    background: var(--paper); color: #1d1b16; font-size: 0.85rem; line-height: 1.5; box-shadow: 0 10px 24px rgba(0,0,0,0.6); transform: rotate(-0.3deg);
+  }
+  .actions { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; }
+  #copied { color: #9fcf86; letter-spacing: 0.08em; }
+  @media (max-width: 640px) {
+    .row { grid-template-columns: 1fr; }
+    .osd span:nth-child(2) { display: none; }
+    .panel { padding: 0.9rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .play, h1, .tracking.bad b { animation: none; } }
+</style>
