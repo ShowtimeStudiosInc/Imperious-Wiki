@@ -1,0 +1,52 @@
+---
+// A typed county fact sheet, in the same paper style as the legend cards.
+---
+<section class="mc-card mc-sheet" style="--r:-0.3deg">
+  <span class="mc-note">crocs?</span>
+  <p class="mc-ex">ABSAROKA COUNTY EXTENSION OFFICE &middot; FORM 12-B</p>
+  <h3>Mabel's Crossing: Land &amp; Weather</h3>
+  <table>
+    <tbody>
+      <tr><th>Elevation</th><td>7,000 to 7,500 feet</td></tr>
+      <tr><th>Biome</th><td>Montane coniferous forest</td></tr>
+      <tr><th>Climate</th><td>Temperate highland, seasonally mild</td></tr>
+      <tr><th>Watershed</th><td>Mountain-fed freshwater system</td></tr>
+      <tr><th>Soil</th><td>Rocky and loamy, rich in organic matter in some areas</td></tr>
+    </tbody>
+  </table>
+  <h4>Seasons</h4>
+  <table class="seasons">
+    <tbody>
+      <tr><th>Spring</th><td class="t">45 to 65&deg;F</td><td>Windy, fairly dry</td></tr>
+      <tr><th>Summer</th><td class="t">65 to 85&deg;F</td><td>Warm, with bad thunderstorms</td></tr>
+      <tr><th>Autumn</th><td class="t">30 to 45&deg;F</td><td>Cool and crisp, getting drier</td></tr>
+      <tr><th>Winter</th><td class="t">-10 to 30&deg;F</td><td>Snowfall and freezing nights</td></tr>
+    </tbody>
+  </table>
+  <h4>Other conditions</h4>
+  <ul>
+    <li>Fog over the swamp and river early in the morning</li>
+    <li>Droughts every so often</li>
+    <li>Hailstorms now and then</li>
+    <li>Heavy thunderstorms in summer, heavy snow in winter</li>
+  </ul>
+  <h4>Wildlife</h4>
+  <table>
+    <tbody>
+      <tr><th>River</th><td>Fish are sparse. Mostly trout. No salmon.</td></tr>
+      <tr><th>Deer</th><td>Mule deer and white-tailed deer, both common</td></tr>
+      <tr><th>Elk</th><td>Uncommon. They keep to the woods.</td></tr>
+      <tr><th>Bison</th><td>Rare</td></tr>
+    </tbody>
+  </table>
+</section>
+<style>
+  .mc-sheet table { width: 100%; border-collapse: collapse; margin: 0 0 0.6rem; font-size: 0.92rem; }
+  .mc-sheet th { text-align: left; font-weight: 700; color: #14130f; width: 7.5rem; padding: 0.25rem 0.6rem 0.25rem 0; vertical-align: top; border-bottom: 1px dotted #b9ae94; }
+  .mc-sheet td { color: #2a2721; padding: 0.25rem 0; border-bottom: 1px dotted #b9ae94; }
+  .mc-sheet td.t { width: 8.5rem; white-space: nowrap; }
+  .mc-sheet h4 { font-family: 'Special Elite', monospace; font-weight: 400; font-size: 1rem; letter-spacing: 0.12em; text-transform: uppercase; color: #6b665a; margin: 1rem 0 0.4rem; }
+  .mc-sheet ul { margin: 0; padding-left: 1.1rem; color: #2a2721; font-size: 0.92rem; }
+  .mc-sheet li { margin: 0.15rem 0; }
+  @media (max-width: 560px) { .mc-sheet td.t { width: auto; white-space: normal; } }
+</style>
