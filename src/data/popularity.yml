@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-21'
+updated: '2026-12-22'
 unrest: 37
 issue:
   text: Supply Shortage
@@ -53,7 +53,7 @@ deity:
       servants: 0.2
   - slug: theta-gold
     score: 47
-    previous: 52
+    previous: 51
     votes: 46880
     groups:
       workers: 0.8
@@ -483,9 +483,14 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-22'
+    who: bi-colored-kandy
+    change: +0
+    kind: small
+    text: Kandy's labs ran out of coffee for a whole day. District 3 is calling it the worst day of the year.
   - date: '2026-12-21'
     who: antton
-    change: +1
+    change: 1
     kind: small
     text: Gems all over Homeworld have started copying an outfit Antton wore last week.
   - date: '2026-12-21'
