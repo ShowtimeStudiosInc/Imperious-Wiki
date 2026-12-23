@@ -83,7 +83,7 @@ ruling:
   - slug: maroon-red
     name: Maroon Red Diamond
     score: 56
-    previous: 67
+    previous: 63
     votes: 32868
     groups:
       workers: -1.1
@@ -112,7 +112,7 @@ regents:
       servants: -4.9
   - slug: florentino
     score: 72
-    previous: 72
+    previous: 73
     votes: 11021
     groups:
       workers: -0.9
@@ -120,7 +120,7 @@ regents:
       aristocrats: 2.1
       servants: -1.9
   - slug: tethys
-    score: 66
+    score: 68
     previous: 63
     votes: 2061
     groups:
@@ -139,7 +139,7 @@ regents:
       servants: -3.7
   - slug: magda
     score: 67
-    previous: 71
+    previous: 70
     votes: 9857
     groups:
       workers: -4.7
@@ -151,7 +151,7 @@ regents:
     previous: 68
     votes: 6022
     groups:
-      workers: 5.4
+      workers: 5.3
       soldiers: -1.9
       aristocrats: -2.9
       servants: -4.8
@@ -484,8 +484,13 @@ earlier_news:
         text: Reform paid off
 log:
   - date: '2026-12-23'
+    who: tethys
+    change: +2
+    kind: small
+    text: A short Holovision interview with Tethys went better than anyone expected. Viewers liked how plainly they answered.
+  - date: '2026-12-23'
     who: alpha-black
-    change: +1
+    change: 1
     kind: small
     text: A song about Alpha is going around the colonies. Most gems take it as a compliment.
   - date: '2026-12-23'

@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "holo-interview-good",
    "song",
    "florentino-crash",
    "tethys-unsettling",
@@ -20,8 +21,7 @@
    "wall-crack",
    "law-hard",
    "hallway-argument",
-   "nightshade-eyes-help",
-   "reina-couch"
+   "nightshade-eyes-help"
   ],
   "big": [
    "big-turnout",
@@ -38,50 +38,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797417614727,
-   "scores": {
-    "alpha-black": 44,
-    "epsilon-blue": 63,
-    "theta-gold": 51,
-    "saturn-light": 84,
-    "nightshade-violet": 61,
-    "maroon-red": 67,
-    "bi-colored-kandy": 76,
-    "antton": 64,
-    "florentino": 72,
-    "tethys": 63,
-    "reina": 61,
-    "magda": 71,
-    "law": 68,
-    "ordr": 59,
-    "cece": 62,
-    "cotton": 56,
-    "dante": 45
-   }
-  },
-  {
-   "t": 1797424821985,
-   "scores": {
-    "alpha-black": 44,
-    "epsilon-blue": 63,
-    "theta-gold": 51,
-    "saturn-light": 84,
-    "nightshade-violet": 61,
-    "maroon-red": 63,
-    "bi-colored-kandy": 76,
-    "antton": 64,
-    "florentino": 72,
-    "tethys": 63,
-    "reina": 61,
-    "magda": 70,
-    "law": 68,
-    "ordr": 59,
-    "cece": 62,
-    "cotton": 56,
-    "dante": 45
-   }
-  },
   {
    "t": 1797432026192,
    "scores": {
@@ -1687,6 +1643,28 @@
     "cotton": 57,
     "dante": 49
    }
+  },
+  {
+   "t": 1798041452903,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 64,
+    "theta-gold": 45,
+    "saturn-light": 81,
+    "nightshade-violet": 63,
+    "maroon-red": 56,
+    "bi-colored-kandy": 79,
+    "antton": 73,
+    "florentino": 72,
+    "tethys": 68,
+    "reina": 58,
+    "magda": 67,
+    "law": 71,
+    "ordr": 61,
+    "cece": 60,
+    "cotton": 57,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1797765153707,
@@ -1716,7 +1694,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798027834380,
+ "lastRun": 1798041452903,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1893,7 +1871,8 @@
    "tethys-lies": 1797612988886,
    "crowd-fight-poorly": 1796908529252,
    "tethys-unsettling": 1798013417134,
-   "gift-returned": 1797798622990
+   "gift-returned": 1797798622990,
+   "holo-interview-good": 1798041452903
   },
   "bi-colored-kandy": {
    "same-outfit": 1797627408364,
@@ -1910,7 +1889,6 @@
    "kandy-gadget": 1797970491657
   },
   "ordr": {
-   "quit-loudly": 1796830551233,
    "ordr-strict-time": 1797090218366,
    "holo-interview-bad": 1797119040599,
    "parody-song": 1797265342806,
