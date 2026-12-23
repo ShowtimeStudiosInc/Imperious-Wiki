@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "pearl-complaint",
    "epsilon-witness",
    "epsilon-strict-sentence",
    "kandy-gadget",
@@ -20,8 +21,7 @@
    "magda-blunt",
    "missed-storm",
    "old-promise",
-   "old-promise-kept",
-   "confusing-rule"
+   "old-promise-kept"
   ],
   "big": [
    "big-turnout",
@@ -38,28 +38,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797379394252,
-   "scores": {
-    "alpha-black": 43,
-    "epsilon-blue": 64,
-    "theta-gold": 51,
-    "saturn-light": 85,
-    "nightshade-violet": 62,
-    "maroon-red": 67,
-    "bi-colored-kandy": 76,
-    "antton": 64,
-    "florentino": 73,
-    "tethys": 63,
-    "reina": 61,
-    "magda": 71,
-    "law": 68,
-    "ordr": 59,
-    "cece": 62,
-    "cotton": 56,
-    "dante": 45
-   }
-  },
   {
    "t": 1797386600777,
    "scores": {
@@ -1687,6 +1665,28 @@
     "cotton": 57,
     "dante": 49
    }
+  },
+  {
+   "t": 1797995678726,
+   "scores": {
+    "alpha-black": 46,
+    "epsilon-blue": 64,
+    "theta-gold": 45,
+    "saturn-light": 81,
+    "nightshade-violet": 63,
+    "maroon-red": 54,
+    "bi-colored-kandy": 79,
+    "antton": 73,
+    "florentino": 73,
+    "tethys": 67,
+    "reina": 58,
+    "magda": 67,
+    "law": 71,
+    "ordr": 61,
+    "cece": 60,
+    "cotton": 57,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1797765153707,
@@ -1716,7 +1716,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797988477134,
+ "lastRun": 1797995678726,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1793,7 +1793,8 @@
    "law-hard": 1797896349792,
    "law-fair": 1796866587330,
    "law-lecture": 1797213026039,
-   "fake-quote-kind": 1797330200209
+   "fake-quote-kind": 1797330200209,
+   "pearl-complaint": 1797995678726
   },
   "cotton": {
    "worst-dressed": 1797679424524,

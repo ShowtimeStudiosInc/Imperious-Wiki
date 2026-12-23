@@ -44,7 +44,7 @@ deity:
       servants: 1.5
   - slug: epsilon-blue
     score: 64
-    previous: 64
+    previous: 63
     votes: 52329
     groups:
       workers: -2.8
@@ -147,14 +147,14 @@ regents:
       aristocrats: 2.1
       servants: -2.9
   - slug: law
-    score: 72
+    score: 71
     previous: 68
     votes: 6022
     groups:
-      workers: 5
-      soldiers: -2.7
-      aristocrats: -3.7
-      servants: -3.6
+      workers: 5.8
+      soldiers: -1.9
+      aristocrats: -2.9
+      servants: -4.8
   - slug: ordr
     score: 61
     previous: 59
@@ -484,8 +484,13 @@ earlier_news:
         text: Reform paid off
 log:
   - date: '2026-12-22'
+    who: law
+    change: -1
+    kind: small
+    text: A Pearl who left Law's court says the hours were impossible. Other Pearls are passing the story along.
+  - date: '2026-12-22'
     who: epsilon-blue
-    change: +2
+    change: 2
     kind: small
     text: A gem who testified in Epsilon's courtroom says she felt heard for the first time in her life.
   - date: '2026-12-22'
