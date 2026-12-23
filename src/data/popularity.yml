@@ -34,7 +34,7 @@ crises:
 stories: []
 deity:
   - slug: alpha-black
-    score: 46
+    score: 47
     previous: 44
     votes: 53232
     groups:
@@ -73,7 +73,7 @@ ruling:
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 63
-    previous: 62
+    previous: 61
     votes: 28649
     groups:
       workers: -3.6
@@ -151,7 +151,7 @@ regents:
     previous: 68
     votes: 6022
     groups:
-      workers: 5.5
+      workers: 5.4
       soldiers: -1.9
       aristocrats: -2.9
       servants: -4.8
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-23'
+    who: alpha-black
+    change: +1
+    kind: small
+    text: A song about Alpha is going around the colonies. Most gems take it as a compliment.
   - date: '2026-12-23'
     who: florentino
     change: -1
