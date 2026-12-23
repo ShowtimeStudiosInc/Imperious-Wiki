@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "florentino-crash",
    "tethys-unsettling",
    "maroon-fire",
    "pearl-complaint",
@@ -20,8 +21,7 @@
    "hallway-argument",
    "nightshade-eyes-help",
    "reina-couch",
-   "magda-blunt",
-   "missed-storm"
+   "magda-blunt"
   ],
   "big": [
    "big-turnout",
@@ -1665,6 +1665,28 @@
     "cotton": 57,
     "dante": 49
    }
+  },
+  {
+   "t": 1798020641502,
+   "scores": {
+    "alpha-black": 46,
+    "epsilon-blue": 64,
+    "theta-gold": 45,
+    "saturn-light": 81,
+    "nightshade-violet": 63,
+    "maroon-red": 56,
+    "bi-colored-kandy": 79,
+    "antton": 73,
+    "florentino": 72,
+    "tethys": 66,
+    "reina": 58,
+    "magda": 67,
+    "law": 71,
+    "ordr": 61,
+    "cece": 60,
+    "cotton": 57,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1797765153707,
@@ -1694,7 +1716,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798013417134,
+ "lastRun": 1798020641502,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1910,7 +1932,7 @@
   },
   "florentino": {
    "florentino-race": 1797432026192,
-   "florentino-crash": 1797272550460,
+   "florentino-crash": 1798020641502,
    "parody-song": 1796894121633,
    "florentino-strays": 1796995060964,
    "florentino-honest": 1797372190639,

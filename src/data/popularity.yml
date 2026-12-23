@@ -111,7 +111,7 @@ regents:
       aristocrats: -4.9
       servants: -4.9
   - slug: florentino
-    score: 73
+    score: 72
     previous: 72
     votes: 11021
     groups:
@@ -151,7 +151,7 @@ regents:
     previous: 68
     votes: 6022
     groups:
-      workers: 5.6
+      workers: 5.5
       soldiers: -1.9
       aristocrats: -2.9
       servants: -4.8
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-23'
+    who: florentino
+    change: -1
+    kind: small
+    text: Florentino ran into a market stall at full speed. He apologized and paid for it, but the stall owner is still annoyed.
   - date: '2026-12-23'
     who: tethys
     change: -1
