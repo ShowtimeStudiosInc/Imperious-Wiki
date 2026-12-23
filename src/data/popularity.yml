@@ -72,7 +72,7 @@ ruling:
       servants: 3.6
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 68
+    score: 67
     previous: 61
     votes: 28649
     groups:
@@ -83,7 +83,7 @@ ruling:
   - slug: maroon-red
     name: Maroon Red Diamond
     score: 56
-    previous: 63
+    previous: 62
     votes: 32868
     groups:
       workers: -1.1
@@ -151,7 +151,7 @@ regents:
     previous: 68
     votes: 6022
     groups:
-      workers: 5.2
+      workers: 5.1
       soldiers: -1.9
       aristocrats: -2.9
       servants: -4.8
@@ -485,17 +485,22 @@ earlier_news:
 log:
   - date: '2026-12-23'
     who: nightshade-violet
-    change: +5
+    change: -1
+    kind: small
+    text: Nightshade's court held an open day for visitors. Far fewer gems showed up than they planned for.
+  - date: '2026-12-23'
+    who: nightshade-violet
+    change: 5
     kind: medium
     text: Nightshade's watchers broke up a theft ring that had been stealing from warehouses for months.
   - date: '2026-12-23'
     who: reina
-    change: +2
+    change: 2
     kind: ripple
     text: Nightshade's news reached Reina's side of the court too.
   - date: '2026-12-23'
     who: antton
-    change: +2
+    change: 2
     kind: ripple
     text: Nightshade's news reached Antton's side of the court too.
   - date: '2026-12-23'

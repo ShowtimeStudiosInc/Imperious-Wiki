@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "empty-open-day",
    "holo-interview-good",
    "song",
    "florentino-crash",
@@ -20,8 +21,7 @@
    "same-outfit",
    "wall-crack",
    "law-hard",
-   "hallway-argument",
-   "nightshade-eyes-help"
+   "hallway-argument"
   ],
   "big": [
    "big-turnout",
@@ -39,28 +39,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797439238417,
-   "scores": {
-    "alpha-black": 44,
-    "epsilon-blue": 63,
-    "theta-gold": 51,
-    "saturn-light": 84,
-    "nightshade-violet": 61,
-    "maroon-red": 63,
-    "bi-colored-kandy": 76,
-    "antton": 64,
-    "florentino": 73,
-    "tethys": 63,
-    "reina": 61,
-    "magda": 69,
-    "law": 68,
-    "ordr": 59,
-    "cece": 62,
-    "cotton": 56,
-    "dante": 45
-   }
-  },
   {
    "t": 1797446435919,
    "scores": {
@@ -1666,22 +1644,34 @@
     "cotton": 57,
     "dante": 49
    }
+  },
+  {
+   "t": 1798055864721,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 64,
+    "theta-gold": 45,
+    "saturn-light": 81,
+    "nightshade-violet": 67,
+    "maroon-red": 56,
+    "bi-colored-kandy": 79,
+    "antton": 75,
+    "florentino": 72,
+    "tethys": 68,
+    "reina": 60,
+    "magda": 67,
+    "law": 71,
+    "ordr": 61,
+    "cece": 60,
+    "cotton": 57,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1798048665814,
  "lastBig": 1797765153707,
  "nextMediumGap": 283878620,
- "post": {
-  "run": "51400549331",
-  "embeds": [
-   {
-    "title": "Gempire News",
-    "url": "https://showtimestudiosinc.github.io/Imperious-Wiki/approval-rating/",
-    "color": 16732067,
-    "description": "Nightshade's watchers broke up a theft ring that had been stealing from warehouses for months.\n\n**Nightshade** +5 · Reina +2, Antton +2\nUnrest: **36/100** (Uneasy)"
-   }
-  ]
- },
+ "post": null,
  "appliedNews": [
   "regent-summit-and-reconnection",
   "tv:crystal-hour/2026-11-24-it-was-half-a-joke",
@@ -1705,7 +1695,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798048665814,
+ "lastRun": 1798055864721,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1819,7 +1809,8 @@
    "rule-clarified": 1797520745433,
    "colony-complaint": 1797806691446,
    "nightshade-eyes-help": 1797881935201,
-   "nightshade-theft-ring": 1798048665814
+   "nightshade-theft-ring": 1798048665814,
+   "empty-open-day": 1798055864721
   },
   "antton": {
    "antton-contract": 1797784204979,
@@ -1847,7 +1838,6 @@
   "theta-gold": {
    "theta-hours": 1797542372637,
    "statue-vandal": 1797559943626,
-   "missed-storm": 1796844973466,
    "help-after-storm": 1796915744257,
    "rule-clarified": 1797097432680,
    "supply-surplus": 1797104634533,
