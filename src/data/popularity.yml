@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-22'
+updated: '2026-12-23'
 unrest: 37
 issue:
   text: Supply Shortage
@@ -82,14 +82,14 @@ ruling:
       servants: 1.4
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 54
+    score: 56
     previous: 67
     votes: 32868
     groups:
-      workers: -0.6
-      soldiers: -0.6
-      aristocrats: -0.6
-      servants: 2.4
+      workers: -1.1
+      soldiers: 0.9
+      aristocrats: -1.1
+      servants: 1.9
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 79
@@ -112,7 +112,7 @@ regents:
       servants: -4.9
   - slug: florentino
     score: 73
-    previous: 73
+    previous: 72
     votes: 11021
     groups:
       workers: -0.9
@@ -151,7 +151,7 @@ regents:
     previous: 68
     votes: 6022
     groups:
-      workers: 5.8
+      workers: 5.7
       soldiers: -1.9
       aristocrats: -2.9
       servants: -4.8
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-23'
+    who: maroon-red
+    change: +2
+    kind: small
+    text: A fire at a supply depot was put out quickly by Maroon's soldiers. Gems nearby are grateful.
   - date: '2026-12-22'
     who: law
     change: -1
