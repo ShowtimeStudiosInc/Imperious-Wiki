@@ -64,15 +64,15 @@ const STATS = [
 
       <section id="ch3" class="panel">
         <h2><span>&#9654;</span> 3. SKILLS</h2>
-        <p class="note">One Main SKILL at Standard, up to two Sub SKILLs at Basic. Use the name as it is on the wiki, or submit it with the SKILL template first.</p>
-        <div class="row"><label for="main">MAIN SKILL <i>*</i></label><input id="main" placeholder="e.g. Skateboarding" /></div>
-        <div class="row tall"><label for="mainDesc">WHAT IT DOES <i>*</i></label><textarea id="mainDesc" rows="3" placeholder="How they learned it, its stat changes and its passive"></textarea></div>
+        <p class="note">SKILLs are optional. If they have any: one Main SKILL at Standard, up to two Sub SKILLs at Basic. Use the name as it is on the wiki, or submit it with the SKILL template first.</p>
+        <div class="row"><label for="main">MAIN SKILL</label><input id="main" placeholder="e.g. Skateboarding" /></div>
+        <div class="row tall"><label for="mainDesc">WHAT IT DOES</label><textarea id="mainDesc" rows="3" placeholder="How they learned it, its stat changes and its passive"></textarea></div>
         <div class="row"><label for="sub1">SUB SKILL 1</label><input id="sub1" placeholder="Optional" /></div>
         <div class="row tall"><label for="sub1Desc">WHAT IT DOES</label><textarea id="sub1Desc" rows="2"></textarea></div>
         <div class="row"><label for="sub2">SUB SKILL 2</label><input id="sub2" placeholder="Optional" /></div>
         <div class="row tall"><label for="sub2Desc">WHAT IT DOES</label><textarea id="sub2Desc" rows="2"></textarea></div>
-        <div class="row"><label for="knack">KNACK <i>*</i></label><input id="knack" placeholder="One kind of ACT they're good at" /></div>
-        <div class="row tall"><label for="weak">WEAKNESSES <i>*</i></label><textarea id="weak" rows="2"></textarea></div>
+        <div class="row"><label for="knack">KNACK</label><input id="knack" placeholder="Optional. One kind of ACT they're good at" /></div>
+        <div class="row tall"><label for="weak">WEAKNESSES</label><textarea id="weak" rows="2" placeholder="Needed if they have a SKILL or an above-average stat"></textarea></div>
         <div class="row"><label for="belongings">BELONGINGS</label><input id="belongings" placeholder="What they keep on them" /></div>
       </section>
 
@@ -194,9 +194,9 @@ const STATS = [
 - _\`Sexuality:\`_ ${v('sexuality')}
 - _\`Alignment:\`_ ${v('alignment')}
 ## *Capabilities*
-- _\`Main SKILL:\`_ ${v('main') ? 'Standard ' + v('main') : ''}
+- _\`Main SKILL:\`_ ${v('main') ? v('main') + ' [Standard]' : 'N/A'}
   - _\`Main SKILL Description:\`_ ${v('mainDesc')}
-- _\`Sub SKILLs:\`_ ${subs.length ? subs.map((i) => 'Basic ' + v('sub' + i)).join(', ') : 'N/A'}
+- _\`Sub SKILLs:\`_ ${subs.length ? subs.map((i) => v('sub' + i) + ' [Basic]').join(', ') : 'N/A'}
   - _\`Sub SKILL Descriptions:\`_ ${subs.map((i) => (subs.length > 1 ? v('sub' + i) + ': ' : '') + v('sub' + i + 'Desc')).join(' ')}
 - _\`Knack (ACT Bonus):\`_ ${v('knack')}
 - _\`Weaknesses:\`_ ${v('weak')}
@@ -224,9 +224,13 @@ ${v('trivia') ? `## *Extras*\n-# ${v('trivia')}\n` : ''}## *Appearance*
 
     // Tracking: errors stop the tape, warnings are worth a look.
     const errs: string[] = [], warns: string[] = [];
-    const need: [string, string][] = [['name', 'Name'], ['gender', 'Gender'], ['pronouns', 'Pronouns'], ['age', 'Age'], ['role', 'Group & Role'], ['hometown', 'Hometown'], ['personality', 'Personality'], ['main', 'Main SKILL'], ['mainDesc', 'Main SKILL description'], ['knack', 'Knack'], ['weak', 'Weaknesses']];
+    const need: [string, string][] = [['name', 'Name'], ['gender', 'Gender'], ['pronouns', 'Pronouns'], ['age', 'Age'], ['role', 'Group & Role'], ['hometown', 'Hometown'], ['personality', 'Personality']];
     const missing = need.filter(([id]) => !v(id)).map(([, n]) => n);
     if (missing.length) errs.push('Still blank: ' + missing.join(', '));
+    if (v('main') && !v('mainDesc')) errs.push('Main SKILL needs a description.');
+    const hasSkill = !!(v('main') || v('sub1') || v('sub2'));
+    const aboveAvg = Object.values(st).some((s) => s.base > s.avg);
+    if (!v('weak') && (hasSkill || aboveAvg)) errs.push('Weaknesses: needed because they have a SKILL or an above-average stat.');
     if (v('name') && !/\S+\s+\S+/.test(v('name'))) warns.push('Give them a first and last name.');
     if (v('age') && !(age >= 1 && age <= 120)) errs.push('Age has to be a number.');
     for (const s of Object.values(st)) {
