@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-23'
-unrest: 37
+unrest: 36
 issue:
   text: Supply Shortage
   date: '2026-12-20'
@@ -72,7 +72,7 @@ ruling:
       servants: 3.6
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 63
+    score: 68
     previous: 61
     votes: 28649
     groups:
@@ -102,7 +102,7 @@ ruling:
       servants: -2.1
 regents:
   - slug: antton
-    score: 73
+    score: 75
     previous: 64
     votes: 11636
     groups:
@@ -129,7 +129,7 @@ regents:
       aristocrats: -2.9
       servants: -4.5
   - slug: reina
-    score: 58
+    score: 60
     previous: 61
     votes: 11200
     groups:
@@ -139,7 +139,7 @@ regents:
       servants: -3.7
   - slug: magda
     score: 67
-    previous: 70
+    previous: 69
     votes: 9857
     groups:
       workers: -4.7
@@ -151,7 +151,7 @@ regents:
     previous: 68
     votes: 6022
     groups:
-      workers: 5.3
+      workers: 5.2
       soldiers: -1.9
       aristocrats: -2.9
       servants: -4.8
@@ -484,8 +484,23 @@ earlier_news:
         text: Reform paid off
 log:
   - date: '2026-12-23'
-    who: tethys
+    who: nightshade-violet
+    change: +5
+    kind: medium
+    text: Nightshade's watchers broke up a theft ring that had been stealing from warehouses for months.
+  - date: '2026-12-23'
+    who: reina
     change: +2
+    kind: ripple
+    text: Nightshade's news reached Reina's side of the court too.
+  - date: '2026-12-23'
+    who: antton
+    change: +2
+    kind: ripple
+    text: Nightshade's news reached Antton's side of the court too.
+  - date: '2026-12-23'
+    who: tethys
+    change: 2
     kind: small
     text: A short Holovision interview with Tethys went better than anyone expected. Viewers liked how plainly they answered.
   - date: '2026-12-23'
