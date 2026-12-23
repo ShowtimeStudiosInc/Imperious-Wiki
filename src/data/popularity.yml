@@ -35,7 +35,7 @@ stories: []
 deity:
   - slug: alpha-black
     score: 46
-    previous: 43
+    previous: 44
     votes: 53232
     groups:
       workers: 4
@@ -63,7 +63,7 @@ deity:
 ruling:
   - slug: saturn-light
     score: 81
-    previous: 85
+    previous: 84
     votes: 39854
     groups:
       workers: -3.6
@@ -120,7 +120,7 @@ regents:
       aristocrats: 2.1
       servants: -1.9
   - slug: tethys
-    score: 67
+    score: 66
     previous: 63
     votes: 2061
     groups:
@@ -151,7 +151,7 @@ regents:
     previous: 68
     votes: 6022
     groups:
-      workers: 5.7
+      workers: 5.6
       soldiers: -1.9
       aristocrats: -2.9
       servants: -4.8
@@ -484,8 +484,13 @@ earlier_news:
         text: Reform paid off
 log:
   - date: '2026-12-23'
+    who: tethys
+    change: -1
+    kind: small
+    text: Gems who met Tethys say they couldn't tell what Tethys was thinking, and it left them uneasy.
+  - date: '2026-12-23'
     who: maroon-red
-    change: +2
+    change: 2
     kind: small
     text: A fire at a supply depot was put out quickly by Maroon's soldiers. Gems nearby are grateful.
   - date: '2026-12-22'

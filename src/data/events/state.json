@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "tethys-unsettling",
    "maroon-fire",
    "pearl-complaint",
    "epsilon-witness",
@@ -20,8 +21,7 @@
    "nightshade-eyes-help",
    "reina-couch",
    "magda-blunt",
-   "missed-storm",
-   "old-promise"
+   "missed-storm"
   ],
   "big": [
    "big-turnout",
@@ -38,50 +38,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797393801580,
-   "scores": {
-    "alpha-black": 43,
-    "epsilon-blue": 63,
-    "theta-gold": 51,
-    "saturn-light": 85,
-    "nightshade-violet": 62,
-    "maroon-red": 67,
-    "bi-colored-kandy": 76,
-    "antton": 64,
-    "florentino": 72,
-    "tethys": 63,
-    "reina": 61,
-    "magda": 71,
-    "law": 68,
-    "ordr": 59,
-    "cece": 62,
-    "cotton": 56,
-    "dante": 45
-   }
-  },
-  {
-   "t": 1797401024708,
-   "scores": {
-    "alpha-black": 43,
-    "epsilon-blue": 63,
-    "theta-gold": 51,
-    "saturn-light": 84,
-    "nightshade-violet": 62,
-    "maroon-red": 67,
-    "bi-colored-kandy": 76,
-    "antton": 64,
-    "florentino": 72,
-    "tethys": 63,
-    "reina": 61,
-    "magda": 71,
-    "law": 68,
-    "ordr": 59,
-    "cece": 62,
-    "cotton": 56,
-    "dante": 45
-   }
-  },
   {
    "t": 1797408219381,
    "scores": {
@@ -1687,6 +1643,28 @@
     "cotton": 57,
     "dante": 49
    }
+  },
+  {
+   "t": 1798013417134,
+   "scores": {
+    "alpha-black": 46,
+    "epsilon-blue": 64,
+    "theta-gold": 45,
+    "saturn-light": 81,
+    "nightshade-violet": 63,
+    "maroon-red": 56,
+    "bi-colored-kandy": 79,
+    "antton": 73,
+    "florentino": 73,
+    "tethys": 66,
+    "reina": 58,
+    "magda": 67,
+    "law": 71,
+    "ordr": 61,
+    "cece": 60,
+    "cotton": 57,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1797765153707,
@@ -1716,7 +1694,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798002876396,
+ "lastRun": 1798013417134,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1892,7 +1870,7 @@
    "tethys-report": 1796937368855,
    "tethys-lies": 1797612988886,
    "crowd-fight-poorly": 1796908529252,
-   "tethys-unsettling": 1797552719055,
+   "tethys-unsettling": 1798013417134,
    "gift-returned": 1797798622990
   },
   "bi-colored-kandy": {
