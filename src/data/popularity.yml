@@ -43,7 +43,7 @@ deity:
       aristocrats: -3.9
       servants: 1.5
   - slug: epsilon-blue
-    score: 62
+    score: 64
     previous: 64
     votes: 52329
     groups:
@@ -148,7 +148,7 @@ regents:
       servants: -2.9
   - slug: law
     score: 72
-    previous: 69
+    previous: 68
     votes: 6022
     groups:
       workers: 5
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-22'
+    who: epsilon-blue
+    change: +2
+    kind: small
+    text: A gem who testified in Epsilon's courtroom says she felt heard for the first time in her life.
   - date: '2026-12-22'
     who: epsilon-blue
     change: -1
@@ -1608,53 +1613,3 @@ log:
     change: -2
     kind: small
     text: A fight broke out in the line outside Club Imperious. Gems blame the club for letting it get that crowded.
-  - date: '2026-12-09'
-    who: law
-    change: 1
-    kind: small
-    text: Law ruled against one of his own court's gems in a dispute. Gems were surprised he didn't take her side.
-  - date: '2026-12-09'
-    who: epsilon-blue
-    change: -1
-    kind: small
-    text: A sentence handed down in Epsilon's court is being called too harsh by gems who knew the accused.
-  - date: '2026-12-09'
-    who: magda
-    change: -1
-    kind: small
-    text: A Holovision segment ranked the best-dressed rulers in the Gempire. Magda came in last, and the hosts had a lot to say about it.
-  - date: '2026-12-09'
-    who: theta-gold
-    change: -2
-    kind: small
-    text: After a dust storm hit a colony, it took Theta's court three days to send anyone. Gems there remember.
-  - date: '2026-12-09'
-    who: law
-    change: -1
-    kind: small
-    text: Gems who have dealt with Law say he is hard to please and harder to argue with. Not everyone means it as a compliment.
-  - date: '2026-12-09'
-    who: ordr
-    change: -1
-    kind: small
-    text: A Willemite who worked in Ordr's court quit and told everyone why. Most of it was about the hours.
-  - date: '2026-12-09'
-    who: nightshade-violet
-    change: -1
-    kind: small
-    text: Gems in District 1 have started covering their windows. They say they're tired of being watched.
-  - date: '2026-12-09'
-    who: bi-colored-kandy
-    change: -1
-    kind: arc
-    text: A group of gems filed a formal complaint against Kandy's court over their work hours.
-  - date: '2026-12-09'
-    who: maroon-red
-    change: -1
-    kind: small
-    text: Maroon's troops ran training drills next to a mining colony. The miners say the noise went on for days.
-  - date: '2026-12-09'
-    who: theta-gold
-    change: -1
-    kind: small
-    text: A new schedule from Theta's court means longer work hours at Solstice Kindergarten.

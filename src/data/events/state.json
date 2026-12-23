@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "epsilon-witness",
    "epsilon-strict-sentence",
    "kandy-gadget",
    "off-color-reported",
@@ -20,8 +21,7 @@
    "missed-storm",
    "old-promise",
    "old-promise-kept",
-   "confusing-rule",
-   "dante-rumor"
+   "confusing-rule"
   ],
   "big": [
    "big-turnout",
@@ -38,28 +38,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797372190639,
-   "scores": {
-    "alpha-black": 43,
-    "epsilon-blue": 64,
-    "theta-gold": 51,
-    "saturn-light": 85,
-    "nightshade-violet": 62,
-    "maroon-red": 67,
-    "bi-colored-kandy": 76,
-    "antton": 64,
-    "florentino": 73,
-    "tethys": 63,
-    "reina": 61,
-    "magda": 71,
-    "law": 69,
-    "ordr": 59,
-    "cece": 62,
-    "cotton": 56,
-    "dante": 45
-   }
-  },
   {
    "t": 1797379394252,
    "scores": {
@@ -1687,6 +1665,28 @@
     "cotton": 57,
     "dante": 49
    }
+  },
+  {
+   "t": 1797988477134,
+   "scores": {
+    "alpha-black": 46,
+    "epsilon-blue": 64,
+    "theta-gold": 45,
+    "saturn-light": 81,
+    "nightshade-violet": 63,
+    "maroon-red": 54,
+    "bi-colored-kandy": 79,
+    "antton": 73,
+    "florentino": 73,
+    "tethys": 67,
+    "reina": 58,
+    "magda": 67,
+    "law": 72,
+    "ordr": 61,
+    "cece": 60,
+    "cotton": 57,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1797765153707,
@@ -1716,7 +1716,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1797977720441,
+ "lastRun": 1797988477134,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1813,7 +1813,8 @@
    "missed-storm": 1797234644504,
    "help-after-storm": 1797241851117,
    "petition-rumor": 1797249055427,
-   "holo-interview-bad": 1797484249022
+   "holo-interview-bad": 1797484249022,
+   "epsilon-witness": 1797988477134
   },
   "nightshade-violet": {
    "nightshade-early-work": 1797535156701,
@@ -1841,7 +1842,6 @@
    "reina-couch": 1797874748793,
    "reina-sweetie": 1797150956867,
    "reina-drink": 1797817386168,
-   "petition-rumor": 1796769609223,
    "fake-quote-cold": 1797301384976,
    "reina-visor": 1797620176032,
    "crowd-silent": 1797791409375,
@@ -1876,7 +1876,6 @@
   "saturn-light": {
    "saturn-noise": 1797038295811,
    "saturn-healer": 1797052696831,
-   "misquoted-numbers": 1796776813755,
    "club-line": 1797956101198,
    "gift-ignored": 1797016669442,
    "quit-loudly": 1797133449129,
