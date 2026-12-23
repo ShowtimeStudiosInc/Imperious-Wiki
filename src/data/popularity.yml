@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-23'
-unrest: 36
+unrest: 38
 issue:
   text: Supply Shortage
   date: '2026-12-20'
@@ -43,7 +43,7 @@ deity:
       aristocrats: -3.9
       servants: 1.5
   - slug: epsilon-blue
-    score: 64
+    score: 62
     previous: 63
     votes: 52329
     groups:
@@ -103,7 +103,7 @@ ruling:
 regents:
   - slug: antton
     score: 75
-    previous: 64
+    previous: 66
     votes: 11636
     groups:
       workers: 5
@@ -151,7 +151,7 @@ regents:
     previous: 68
     votes: 6022
     groups:
-      workers: 5.1
+      workers: 5
       soldiers: -1.9
       aristocrats: -2.9
       servants: -4.8
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-23'
+    who: epsilon-blue
+    change: -2
+    kind: small
+    text: Gems in Epsilon's court were caught keeping supplies that were meant for a nearby colony.
   - date: '2026-12-23'
     who: nightshade-violet
     change: -1
