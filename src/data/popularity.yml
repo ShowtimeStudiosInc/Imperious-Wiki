@@ -92,14 +92,14 @@ ruling:
       servants: 1.4
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 79
+    score: 78
     previous: 75
     votes: 29927
     groups:
-      workers: 2.1
-      soldiers: 1.9
-      aristocrats: -3.8
-      servants: -2.1
+      workers: 0.8
+      soldiers: 2.6
+      aristocrats: -3.1
+      servants: -1.4
 regents:
   - slug: antton
     score: 74
@@ -109,10 +109,10 @@ regents:
       workers: 5
       soldiers: 1.1
       aristocrats: -4.4
-      servants: -5.8
+      servants: -5.7
   - slug: florentino
     score: 72
-    previous: 73
+    previous: 72
     votes: 11021
     groups:
       workers: -0.9
@@ -148,7 +148,7 @@ regents:
       servants: -2.9
   - slug: law
     score: 71
-    previous: 68
+    previous: 67
     votes: 6022
     groups:
       workers: 5
@@ -484,8 +484,13 @@ earlier_news:
         text: Reform paid off
 log:
   - date: '2026-12-24'
+    who: bi-colored-kandy
+    change: -1
+    kind: small
+    text: A new warp pad built by Kandy's crews broke down on its first day. It's fixed now, but people remember.
+  - date: '2026-12-24'
     who: maroon-red
-    change: +1
+    change: 1
     kind: small
     text: A colony sent Maroon's court a thank-you message signed by every gem living there.
   - date: '2026-12-24'
