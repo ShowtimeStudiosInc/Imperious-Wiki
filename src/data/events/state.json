@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "missed-storm",
    "misquoted-numbers",
    "colony-complaint",
    "wrong-name",
@@ -20,8 +21,7 @@
    "club-line",
    "epsilon-sees-through",
    "theta-defect-turned-away",
-   "late-shipment",
-   "kandy-coffee"
+   "late-shipment"
   ],
   "big": [
    "big-turnout",
@@ -39,50 +39,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797477042498,
-   "scores": {
-    "alpha-black": 44,
-    "epsilon-blue": 63,
-    "theta-gold": 51,
-    "saturn-light": 84,
-    "nightshade-violet": 60,
-    "maroon-red": 61,
-    "bi-colored-kandy": 75,
-    "antton": 66,
-    "florentino": 73,
-    "tethys": 63,
-    "reina": 61,
-    "magda": 69,
-    "law": 68,
-    "ordr": 59,
-    "cece": 62,
-    "cotton": 56,
-    "dante": 45
-   }
-  },
-  {
-   "t": 1797484249022,
-   "scores": {
-    "alpha-black": 44,
-    "epsilon-blue": 61,
-    "theta-gold": 51,
-    "saturn-light": 84,
-    "nightshade-violet": 60,
-    "maroon-red": 61,
-    "bi-colored-kandy": 75,
-    "antton": 66,
-    "florentino": 73,
-    "tethys": 63,
-    "reina": 61,
-    "magda": 69,
-    "law": 68,
-    "ordr": 59,
-    "cece": 62,
-    "cotton": 56,
-    "dante": 45
-   }
-  },
   {
    "t": 1797494441116,
    "scores": {
@@ -1666,6 +1622,28 @@
     "cotton": 57,
     "dante": 49
    }
+  },
+  {
+   "t": 1798100214007,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 62,
+    "theta-gold": 45,
+    "saturn-light": 78,
+    "nightshade-violet": 67,
+    "maroon-red": 54,
+    "bi-colored-kandy": 79,
+    "antton": 74,
+    "florentino": 72,
+    "tethys": 68,
+    "reina": 60,
+    "magda": 67,
+    "law": 71,
+    "ordr": 61,
+    "cece": 60,
+    "cotton": 57,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1798048665814,
@@ -1695,7 +1673,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798088880357,
+ "lastRun": 1798100214007,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1787,7 +1765,6 @@
    "epsilon-long-line": 1796957894541,
    "epsilon-sees-through": 1797943511256,
    "epsilon-strict-sentence": 1797977720441,
-   "skipped-appearance": 1796886920412,
    "confusing-rule": 1797186978400,
    "missed-storm": 1797234644504,
    "help-after-storm": 1797241851117,
@@ -1867,7 +1844,8 @@
    "court-supplies": 1797774231808,
    "old-promise-kept": 1797839397176,
    "late-shipment": 1797929100947,
-   "misquoted-numbers": 1798088880357
+   "misquoted-numbers": 1798088880357,
+   "missed-storm": 1798100214007
   },
   "tethys": {
    "tethys-library": 1797577682901,
