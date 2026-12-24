@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "misquoted-numbers",
    "colony-complaint",
    "wrong-name",
    "court-supplies",
@@ -20,8 +21,7 @@
    "epsilon-sees-through",
    "theta-defect-turned-away",
    "late-shipment",
-   "kandy-coffee",
-   "same-outfit"
+   "kandy-coffee"
   ],
   "big": [
    "big-turnout",
@@ -39,28 +39,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797469835738,
-   "scores": {
-    "alpha-black": 44,
-    "epsilon-blue": 63,
-    "theta-gold": 51,
-    "saturn-light": 84,
-    "nightshade-violet": 61,
-    "maroon-red": 61,
-    "bi-colored-kandy": 75,
-    "antton": 66,
-    "florentino": 73,
-    "tethys": 63,
-    "reina": 61,
-    "magda": 69,
-    "law": 68,
-    "ordr": 59,
-    "cece": 62,
-    "cotton": 56,
-    "dante": 45
-   }
-  },
   {
    "t": 1797477042498,
    "scores": {
@@ -1666,6 +1644,28 @@
     "cotton": 57,
     "dante": 49
    }
+  },
+  {
+   "t": 1798088880357,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 62,
+    "theta-gold": 45,
+    "saturn-light": 80,
+    "nightshade-violet": 67,
+    "maroon-red": 54,
+    "bi-colored-kandy": 79,
+    "antton": 74,
+    "florentino": 72,
+    "tethys": 68,
+    "reina": 60,
+    "magda": 67,
+    "law": 71,
+    "ordr": 61,
+    "cece": 60,
+    "cotton": 57,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1798048665814,
@@ -1695,7 +1695,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798081668613,
+ "lastRun": 1798088880357,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1866,7 +1866,8 @@
    "transfers-out": 1797750106845,
    "court-supplies": 1797774231808,
    "old-promise-kept": 1797839397176,
-   "late-shipment": 1797929100947
+   "late-shipment": 1797929100947,
+   "misquoted-numbers": 1798088880357
   },
   "tethys": {
    "tethys-library": 1797577682901,
