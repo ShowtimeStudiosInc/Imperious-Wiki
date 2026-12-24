@@ -53,7 +53,7 @@ deity:
       servants: 0.2
   - slug: theta-gold
     score: 45
-    previous: 51
+    previous: 50
     votes: 46880
     groups:
       workers: 0.8
@@ -109,7 +109,7 @@ regents:
       workers: 5
       soldiers: 1.1
       aristocrats: -4.4
-      servants: -5.6
+      servants: -5.5
   - slug: florentino
     score: 72
     previous: 72
@@ -165,7 +165,7 @@ regents:
       aristocrats: -4.9
       servants: -0.6
   - slug: cece
-    score: 60
+    score: 61
     previous: 61
     votes: 3143
     groups:
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-24'
+    who: cece
+    change: +1
+    kind: small
+    text: A Cobalt won a sculpture contest with a piece shaped like Cece. It's on display near the warp hub.
   - date: '2026-12-24'
     who: bi-colored-kandy
     change: -1

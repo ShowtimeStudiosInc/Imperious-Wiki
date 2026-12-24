@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "sculpture-contest",
    "kandy-lab-noise",
    "kandy-warp-broke",
    "colony-thanks",
@@ -20,8 +21,7 @@
    "maroon-fire",
    "pearl-complaint",
    "epsilon-witness",
-   "epsilon-strict-sentence",
-   "kandy-gadget"
+   "epsilon-strict-sentence"
   ],
   "big": [
    "big-turnout",
@@ -39,28 +39,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797535156701,
-   "scores": {
-    "alpha-black": 44,
-    "epsilon-blue": 61,
-    "theta-gold": 51,
-    "saturn-light": 83,
-    "nightshade-violet": 62,
-    "maroon-red": 60,
-    "bi-colored-kandy": 75,
-    "antton": 66,
-    "florentino": 72,
-    "tethys": 63,
-    "reina": 61,
-    "magda": 69,
-    "law": 67,
-    "ordr": 59,
-    "cece": 61,
-    "cotton": 56,
-    "dante": 45
-   }
-  },
   {
    "t": 1797542372637,
    "scores": {
@@ -1644,6 +1622,28 @@
     "cotton": 57,
     "dante": 49
    }
+  },
+  {
+   "t": 1798149662979,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 62,
+    "theta-gold": 45,
+    "saturn-light": 78,
+    "nightshade-violet": 67,
+    "maroon-red": 55,
+    "bi-colored-kandy": 77,
+    "antton": 74,
+    "florentino": 72,
+    "tethys": 68,
+    "reina": 60,
+    "magda": 67,
+    "law": 71,
+    "ordr": 61,
+    "cece": 61,
+    "cotton": 57,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1798048665814,
@@ -1673,7 +1673,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798142443383,
+ "lastRun": 1798149662979,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1849,7 +1849,6 @@
   },
   "tethys": {
    "tethys-library": 1797577682901,
-   "tethys-report": 1796937368855,
    "tethys-lies": 1797612988886,
    "tethys-unsettling": 1798013417134,
    "gift-returned": 1797798622990,
@@ -1881,7 +1880,8 @@
   },
   "cece": {
    "pearl-complaint": 1797205815161,
-   "empty-open-day": 1797501653120
+   "empty-open-day": 1797501653120,
+   "sculpture-contest": 1798149662979
   },
   "alpha-black": {
    "alpha-old-gem": 1797294163128,
