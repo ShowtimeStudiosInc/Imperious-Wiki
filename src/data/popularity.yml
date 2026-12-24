@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-23'
-unrest: 37
+unrest: 36
 issue:
   text: Supply Shortage
   date: '2026-12-20'
@@ -82,8 +82,8 @@ ruling:
       servants: 1.4
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 56
-    previous: 62
+    score: 54
+    previous: 61
     votes: 32868
     groups:
       workers: -1.1
@@ -106,10 +106,10 @@ regents:
     previous: 66
     votes: 11636
     groups:
-      workers: 5.5
+      workers: 5.4
       soldiers: 1.1
       aristocrats: -4.4
-      servants: -6.4
+      servants: -6.3
   - slug: florentino
     score: 72
     previous: 73
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-23'
+    who: maroon-red
+    change: -2
+    kind: small
+    text: A colony sent Maroon's court a list of complaints. It was nine pages long.
   - date: '2026-12-23'
     who: antton
     change: -1
