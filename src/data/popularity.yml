@@ -63,7 +63,7 @@ deity:
 ruling:
   - slug: saturn-light
     score: 78
-    previous: 84
+    previous: 83
     votes: 39854
     groups:
       workers: -3.6
@@ -82,14 +82,14 @@ ruling:
       servants: 1.4
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 53
+    score: 54
     previous: 60
     votes: 32868
     groups:
-      workers: -1.1
-      soldiers: 0.9
-      aristocrats: -1.1
-      servants: 1.9
+      workers: -1.6
+      soldiers: 2.4
+      aristocrats: -1.6
+      servants: 1.4
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 79
@@ -106,10 +106,10 @@ regents:
     previous: 66
     votes: 11636
     groups:
-      workers: 5.1
+      workers: 5
       soldiers: 1.1
       aristocrats: -4.4
-      servants: -6
+      servants: -5.9
   - slug: florentino
     score: 72
     previous: 73
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-24'
+    who: maroon-red
+    change: +1
+    kind: small
+    text: A Blue Quartz told a crowd that Maroon's court once helped her get a better assignment. The story spread fast.
   - date: '2026-12-24'
     who: maroon-red
     change: -1

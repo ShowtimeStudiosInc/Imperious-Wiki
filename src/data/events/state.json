@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "reassigned-story",
    "maroon-injuries",
    "missed-storm",
    "misquoted-numbers",
@@ -20,8 +21,7 @@
    "kandy-gadget",
    "off-color-reported",
    "club-line",
-   "epsilon-sees-through",
-   "theta-defect-turned-away"
+   "epsilon-sees-through"
   ],
   "big": [
    "big-turnout",
@@ -39,28 +39,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797501653120,
-   "scores": {
-    "alpha-black": 44,
-    "epsilon-blue": 61,
-    "theta-gold": 51,
-    "saturn-light": 84,
-    "nightshade-violet": 60,
-    "maroon-red": 60,
-    "bi-colored-kandy": 75,
-    "antton": 66,
-    "florentino": 73,
-    "tethys": 63,
-    "reina": 61,
-    "magda": 69,
-    "law": 68,
-    "ordr": 59,
-    "cece": 61,
-    "cotton": 56,
-    "dante": 45
-   }
-  },
   {
    "t": 1797508854180,
    "scores": {
@@ -1644,6 +1622,28 @@
     "cotton": 57,
     "dante": 49
    }
+  },
+  {
+   "t": 1798114629601,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 62,
+    "theta-gold": 45,
+    "saturn-light": 78,
+    "nightshade-violet": 67,
+    "maroon-red": 54,
+    "bi-colored-kandy": 79,
+    "antton": 74,
+    "florentino": 72,
+    "tethys": 68,
+    "reina": 60,
+    "magda": 67,
+    "law": 71,
+    "ordr": 61,
+    "cece": 60,
+    "cotton": 57,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1798048665814,
@@ -1673,7 +1673,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798107427449,
+ "lastRun": 1798114629601,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1791,7 +1791,6 @@
   },
   "antton": {
    "antton-contract": 1797784204979,
-   "fast-reply": 1796901327511,
    "reassigned-story": 1797059920846,
    "crowd-fight-handled": 1797453652220,
    "antton-prize": 1797664994778,
@@ -1831,7 +1830,8 @@
    "late-shipment": 1797737241599,
    "missed-storm": 1797853830526,
    "maroon-fire": 1798002876396,
-   "colony-complaint": 1798081668613
+   "colony-complaint": 1798081668613,
+   "reassigned-story": 1798114629601
   },
   "saturn-light": {
    "saturn-noise": 1797038295811,
