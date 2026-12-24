@@ -73,7 +73,7 @@ ruling:
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 67
-    previous: 60
+    previous: 61
     votes: 28649
     groups:
       workers: -3.6
@@ -82,7 +82,7 @@ ruling:
       servants: 1.4
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 54
+    score: 55
     previous: 60
     votes: 32868
     groups:
@@ -109,7 +109,7 @@ regents:
       workers: 5
       soldiers: 1.1
       aristocrats: -4.4
-      servants: -5.9
+      servants: -5.8
   - slug: florentino
     score: 72
     previous: 73
@@ -486,6 +486,11 @@ log:
   - date: '2026-12-24'
     who: maroon-red
     change: +1
+    kind: small
+    text: A colony sent Maroon's court a thank-you message signed by every gem living there.
+  - date: '2026-12-24'
+    who: maroon-red
+    change: 1
     kind: small
     text: A Blue Quartz told a crowd that Maroon's court once helped her get a better assignment. The story spread fast.
   - date: '2026-12-24'

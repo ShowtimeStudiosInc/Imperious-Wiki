@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "colony-thanks",
    "reassigned-story",
    "maroon-injuries",
    "missed-storm",
@@ -20,8 +21,7 @@
    "epsilon-strict-sentence",
    "kandy-gadget",
    "off-color-reported",
-   "club-line",
-   "epsilon-sees-through"
+   "club-line"
   ],
   "big": [
    "big-turnout",
@@ -39,28 +39,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797508854180,
-   "scores": {
-    "alpha-black": 44,
-    "epsilon-blue": 61,
-    "theta-gold": 51,
-    "saturn-light": 83,
-    "nightshade-violet": 60,
-    "maroon-red": 60,
-    "bi-colored-kandy": 75,
-    "antton": 66,
-    "florentino": 73,
-    "tethys": 63,
-    "reina": 61,
-    "magda": 69,
-    "law": 68,
-    "ordr": 59,
-    "cece": 61,
-    "cotton": 56,
-    "dante": 45
-   }
-  },
   {
    "t": 1797520745433,
    "scores": {
@@ -1644,6 +1622,28 @@
     "cotton": 57,
     "dante": 49
    }
+  },
+  {
+   "t": 1798128029232,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 62,
+    "theta-gold": 45,
+    "saturn-light": 78,
+    "nightshade-violet": 67,
+    "maroon-red": 55,
+    "bi-colored-kandy": 79,
+    "antton": 74,
+    "florentino": 72,
+    "tethys": 68,
+    "reina": 60,
+    "magda": 67,
+    "law": 71,
+    "ordr": 61,
+    "cece": 60,
+    "cotton": 57,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1798048665814,
@@ -1673,7 +1673,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798114629601,
+ "lastRun": 1798128029232,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1814,7 +1814,6 @@
   "theta-gold": {
    "theta-hours": 1797542372637,
    "statue-vandal": 1797559943626,
-   "help-after-storm": 1796915744257,
    "rule-clarified": 1797097432680,
    "supply-surplus": 1797104634533,
    "confusing-rule": 1797831804079,
@@ -1831,7 +1830,8 @@
    "missed-storm": 1797853830526,
    "maroon-fire": 1798002876396,
    "colony-complaint": 1798081668613,
-   "reassigned-story": 1798114629601
+   "reassigned-story": 1798114629601,
+   "colony-thanks": 1798128029232
   },
   "saturn-light": {
    "saturn-noise": 1797038295811,
@@ -1851,7 +1851,6 @@
    "tethys-library": 1797577682901,
    "tethys-report": 1796937368855,
    "tethys-lies": 1797612988886,
-   "crowd-fight-poorly": 1796908529252,
    "tethys-unsettling": 1798013417134,
    "gift-returned": 1797798622990,
    "holo-interview-good": 1798041452903
