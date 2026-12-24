@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "maroon-injuries",
    "missed-storm",
    "misquoted-numbers",
    "colony-complaint",
@@ -20,8 +21,7 @@
    "off-color-reported",
    "club-line",
    "epsilon-sees-through",
-   "theta-defect-turned-away",
-   "late-shipment"
+   "theta-defect-turned-away"
   ],
   "big": [
    "big-turnout",
@@ -39,28 +39,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797494441116,
-   "scores": {
-    "alpha-black": 44,
-    "epsilon-blue": 61,
-    "theta-gold": 51,
-    "saturn-light": 84,
-    "nightshade-violet": 60,
-    "maroon-red": 60,
-    "bi-colored-kandy": 75,
-    "antton": 66,
-    "florentino": 73,
-    "tethys": 63,
-    "reina": 61,
-    "magda": 69,
-    "law": 68,
-    "ordr": 59,
-    "cece": 62,
-    "cotton": 56,
-    "dante": 45
-   }
-  },
   {
    "t": 1797501653120,
    "scores": {
@@ -1644,6 +1622,28 @@
     "cotton": 57,
     "dante": 49
    }
+  },
+  {
+   "t": 1798107427449,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 62,
+    "theta-gold": 45,
+    "saturn-light": 78,
+    "nightshade-violet": 67,
+    "maroon-red": 53,
+    "bi-colored-kandy": 79,
+    "antton": 74,
+    "florentino": 72,
+    "tethys": 68,
+    "reina": 60,
+    "magda": 67,
+    "law": 71,
+    "ordr": 61,
+    "cece": 60,
+    "cotton": 57,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1798048665814,
@@ -1673,7 +1673,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798100214007,
+ "lastRun": 1798107427449,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1827,7 +1827,7 @@
    "famous-gem-leaves": 1797424821985,
    "ignored-question": 1797446435919,
    "worst-dressed": 1797494441116,
-   "maroon-injuries": 1797593539495,
+   "maroon-injuries": 1798107427449,
    "late-shipment": 1797737241599,
    "missed-storm": 1797853830526,
    "maroon-fire": 1798002876396,
@@ -1894,7 +1894,6 @@
   "florentino": {
    "florentino-race": 1797432026192,
    "florentino-crash": 1798020641502,
-   "parody-song": 1796894121633,
    "florentino-strays": 1796995060964,
    "florentino-honest": 1797372190639,
    "wall-crack": 1797393801580,
