@@ -92,7 +92,7 @@ ruling:
       servants: 1.4
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 77
+    score: 78
     previous: 75
     votes: 29927
     groups:
@@ -109,7 +109,7 @@ regents:
       workers: 5
       soldiers: 1.1
       aristocrats: -4.4
-      servants: -5.5
+      servants: -5.4
   - slug: florentino
     score: 72
     previous: 72
@@ -121,7 +121,7 @@ regents:
       servants: -1.9
   - slug: tethys
     score: 68
-    previous: 63
+    previous: 62
     votes: 2061
     groups:
       workers: 2.1
@@ -484,8 +484,13 @@ earlier_news:
         text: Reform paid off
 log:
   - date: '2026-12-24'
-    who: cece
+    who: bi-colored-kandy
     change: +1
+    kind: small
+    text: A small gadget from Kandy's labs that keeps warp pads clean is now in every hub. Gems love it.
+  - date: '2026-12-24'
+    who: cece
+    change: 1
     kind: small
     text: A Cobalt won a sculpture contest with a piece shaped like Cece. It's on display near the warp hub.
   - date: '2026-12-24'
@@ -1603,58 +1608,3 @@ log:
     change: 1
     kind: small
     text: Saturn stopped at an accident near a warp hub and patched up three gems himself before medics arrived.
-  - date: '2026-12-11'
-    who: magda
-    change: 1
-    kind: small
-    text: A Smoky Quartz won a sculpture contest with a piece shaped like Magda. It's on display near the warp hub.
-  - date: '2026-12-11'
-    who: saturn-light
-    change: -1
-    kind: small
-    text: Gems near District 4 are complaining that the music from Saturn's venues never seems to stop.
-  - date: '2026-12-11'
-    who: nightshade-violet
-    change: -2
-    kind: small
-    text: A gem says she found a listening device in her quarters. People are pointing at Nightshade's watchers.
-  - date: '2026-12-11'
-    who: alpha-black
-    change: 0
-    kind: small
-    text: Someone claims to have seen Alpha Black in District 0 late at night. Half the gems who hear it don't believe it.
-  - date: '2026-12-11'
-    who: saturn-light
-    change: -1
-    kind: small
-    text: A Cherry Quartz says she sent Saturn a gift months ago and never heard anything back.
-  - date: '2026-12-11'
-    who: bi-colored-kandy
-    change: -1
-    kind: small
-    text: Kandy's labs ran out of coffee for a whole day. District 3 is calling it the worst day of the year.
-  - date: '2026-12-11'
-    who: bi-colored-kandy
-    change: -1
-    kind: small
-    text: Warp pads in Kandy's territory ran hours behind all day. Most gems blamed the court, fair or not.
-  - date: '2026-12-11'
-    who: florentino
-    change: 1
-    kind: small
-    text: Word got out that Florentino has been taking in gems found alone in the colonies. Most gems like it. A few say it breaks the rules.
-  - date: '2026-12-11'
-    who: bi-colored-kandy
-    change: -1
-    kind: small
-    text: Someone painted over the face of a statue of Kandy in a colony square. It was cleaned off by morning.
-  - date: '2026-12-11'
-    who: reina
-    change: 1
-    kind: small
-    text: Reina threw her drink at a broken machine to fix it. It worked. Nobody knows how.
-  - date: '2026-12-11'
-    who: bi-colored-kandy
-    change: 0
-    kind: arc
-    text: The complaint against Kandy's court went to the Kyanites for a hearing.
