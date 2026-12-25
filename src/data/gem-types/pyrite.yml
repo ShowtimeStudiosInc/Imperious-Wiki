@@ -1,0 +1,71 @@
+name: Pyrite
+slug: pyrite
+rank: '3.3'
+side: null
+faction: gempire
+kind: standard
+parent: null
+components: null
+variant: null
+era: null
+species: gem
+status: []
+traits: []
+court: null
+threatClass: null
+height: null
+stats:
+  hp: 26
+  atk: 2
+  def: 3
+  spd: 7
+  int: 3
+  mag: 9
+abilities:
+  - section: Signature Ability
+    name: Fire & Acid Generation
+    tags:
+      - Base
+      - Elements
+    cost: null
+    text: Pyrite can make fire and acid come out of their body and use both against their enemies.
+    moves:
+      - name: Fire Throw
+        tags:
+          - 3 SP
+        cost: 3
+        category: offensive
+        text: Deals 1d4 Fire damage to one target. They resist with DEF or are Burned for 2 turns.
+      - name: Acid Lob
+        tags:
+          - 3 SP
+        cost: 3
+        category: debuffing
+        text: Deals 1d4 damage to one target. They resist with DEF or get Corrosion for 2 turns.
+    category: offensive
+  - section: Latent Ability
+    name: Toxflame Suffusion
+    tags:
+      - Enhanced
+      - Elements
+    cost: null
+    text: >-
+      Pyrite may learn to set their whole body on fire while giving off highly toxic acid at the same time. Its moves and
+      SP costs are set when it's unlocked.
+    moves: []
+    category: offensive
+role: >-
+  Pyrites used to do the job Lapis Lazulis do today, since their fire and acid were useful for terraforming. Once the
+  Lapises started terraforming, it was clear how much more they could do, and the Pyrites were slowly phased out. The
+  Empire made them soldiers instead, and their mix of fire and acid turned out to be a frightening weapon. It became
+  their pride and joy. Most Pyrites are fairly smart but easy to upset, and they have a hard time keeping up when
+  someone talks too much. Most Pyrites now fight with a weapon of their choice, but the best-known ones refuse weapons
+  and show off their natural strength with flames and toxins instead.
+interactions: null
+description: >-
+  Pyrite gems come in odd shapes. Some look like cubes mashed into each other, and some look like other gemstones. The
+  one thing that always gives them away is their shiny, metallic gold color.
+image: null
+gemstone: /images/gemstones/pyrite.svg
+credit: null
+updated: '2026-12-25'

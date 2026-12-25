@@ -79,7 +79,7 @@ const STATS = [
       <section id="ch4" class="panel">
         <h2><span>&#9654;</span> 4. STATS</h2>
         <p class="note">Start from the adult average and move each stat to fit them. Anything above average needs a short reason. Teens usually sit a point or two under on ATK and DEF. Bonuses from SKILLs and gear go in the last box, like <b>+1 Acrobatics, -1 Ballet</b>.</p>
-        <div class="hp">HP <b id="hp">--</b> <span>AGE x 2</span></div>
+        <div class="hp">HP <b id="hp">--</b> <span id="hp-how">AGE x 2, UP TO 35</span></div>
         <div class="stats">
           {STATS.map((s) => (
             <div class="stat" data-stat={s.k} data-avg={s.avg}>
@@ -165,7 +165,9 @@ const STATS = [
 
   function render() {
     const age = parseInt(v('age'), 10);
-    const hp = age > 0 ? age * 2 : NaN;
+    const hp = age > 0 ? (age <= 35 ? age * 2 : Math.max(1, 70 - (age - 35))) : NaN;
+    const hpHow = age > 35 ? `Age ${age}: 70 - ${age - 35}` : `Age ${age} x 2`;
+    const how = document.getElementById('hp-how'); if (how) how.textContent = age > 35 ? `70, MINUS ${age - 35} FOR YEARS PAST 35` : 'AGE x 2, UP TO 35';
     $('hp').textContent = isNaN(hp) ? '--' : String(hp);
     const st = Object.fromEntries(STATS.map((el) => {
       const s = statLine(el);
@@ -202,7 +204,7 @@ const STATS = [
 - _\`Weaknesses:\`_ ${v('weak')}
 - _\`Belongings:\`_ ${v('belongings')}
 ## *Stats*
-- _\`HP:\`_ ${isNaN(hp) ? '' : `${hp} (Age ${age} x 2)`}
+- _\`HP:\`_ ${isNaN(hp) ? '' : `${hp} (${hpHow})`}
 - _\`ATK:\`_ ${st.atk.line}
   - _\`Weapon 1:\`_ ${v('weapon1')}
   - _\`Weapon 2:\`_ ${v('weapon2')}
