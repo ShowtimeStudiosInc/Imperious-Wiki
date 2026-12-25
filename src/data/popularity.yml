@@ -34,7 +34,7 @@ crises:
 stories: []
 deity:
   - slug: alpha-black
-    score: 47
+    score: 46
     previous: 45
     votes: 53232
     groups:
@@ -93,7 +93,7 @@ ruling:
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 78
-    previous: 74
+    previous: 75
     votes: 29927
     groups:
       workers: 0.8
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-25'
+    who: alpha-black
+    change: -1
+    kind: small
+    text: Alpha Black's seat sat empty at another public ceremony. Gems are starting to ask what she's for.
   - date: '2026-12-25'
     who: nightshade-violet
     change: -1
