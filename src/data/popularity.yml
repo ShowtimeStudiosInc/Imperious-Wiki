@@ -83,7 +83,7 @@ ruling:
   - slug: maroon-red
     name: Maroon Red Diamond
     score: 55
-    previous: 60
+    previous: 59
     votes: 32868
     groups:
       workers: -1.6
@@ -102,14 +102,14 @@ ruling:
       servants: -1.4
 regents:
   - slug: antton
-    score: 74
+    score: 73
     previous: 66
     votes: 11636
     groups:
       workers: 5
       soldiers: 1.1
       aristocrats: -4.4
-      servants: -5
+      servants: -4.9
   - slug: florentino
     score: 72
     previous: 72
@@ -484,8 +484,13 @@ earlier_news:
         text: Reform paid off
 log:
   - date: '2026-12-25'
+    who: antton
+    change: -1
+    kind: small
+    text: A Rutile who worked in Antton's court quit and told everyone why. Most of it was about the hours.
+  - date: '2026-12-25'
     who: cece
-    change: +1
+    change: 1
     kind: small
     text: A new mural of Cece went up next to a busy warp pad. Gems keep stopping to look at it.
   - date: '2026-12-25'
