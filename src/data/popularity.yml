@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-25'
-unrest: 38
+unrest: 37
 issue:
   text: Supply Shortage
   date: '2026-12-20'
@@ -121,7 +121,7 @@ regents:
       servants: -1.9
   - slug: tethys
     score: 68
-    previous: 63
+    previous: 62
     votes: 2061
     groups:
       workers: 2.1
@@ -138,7 +138,7 @@ regents:
       aristocrats: -2.7
       servants: -3.7
   - slug: magda
-    score: 67
+    score: 66
     previous: 69
     votes: 9857
     groups:
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-25'
+    who: magda
+    change: -1
+    kind: small
+    text: A parody song about Magda is going around the colonies. It isn't kind, but it is catchy.
   - date: '2026-12-25'
     who: nightshade-violet
     change: -1
