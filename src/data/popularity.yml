@@ -35,7 +35,7 @@ stories: []
 deity:
   - slug: alpha-black
     score: 47
-    previous: 44
+    previous: 45
     votes: 53232
     groups:
       workers: 4
@@ -109,7 +109,7 @@ regents:
       workers: 5
       soldiers: 1.1
       aristocrats: -4.4
-      servants: -5.1
+      servants: -5
   - slug: florentino
     score: 72
     previous: 72
@@ -121,7 +121,7 @@ regents:
       servants: -1.9
   - slug: tethys
     score: 68
-    previous: 62
+    previous: 63
     votes: 2061
     groups:
       workers: 2.1
@@ -165,7 +165,7 @@ regents:
       aristocrats: -4.9
       servants: -0.6
   - slug: cece
-    score: 61
+    score: 62
     previous: 61
     votes: 3143
     groups:
@@ -484,8 +484,13 @@ earlier_news:
         text: Reform paid off
 log:
   - date: '2026-12-25'
-    who: alpha-black
+    who: cece
     change: +1
+    kind: small
+    text: A new mural of Cece went up next to a busy warp pad. Gems keep stopping to look at it.
+  - date: '2026-12-25'
+    who: alpha-black
+    change: 1
     kind: small
     text: A gem says she saw a dark ring high above the Throne of Homeworld. People are talking about Alpha Black again.
   - date: '2026-12-25'
