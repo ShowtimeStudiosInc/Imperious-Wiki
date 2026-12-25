@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "alpha-questions",
    "kandy-gadget",
    "sculpture-contest",
    "kandy-lab-noise",
@@ -20,8 +21,7 @@
    "florentino-crash",
    "tethys-unsettling",
    "maroon-fire",
-   "pearl-complaint",
-   "epsilon-witness"
+   "pearl-complaint"
   ],
   "big": [
    "big-turnout",
@@ -39,28 +39,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797552719055,
-   "scores": {
-    "alpha-black": 44,
-    "epsilon-blue": 61,
-    "theta-gold": 50,
-    "saturn-light": 83,
-    "nightshade-violet": 62,
-    "maroon-red": 60,
-    "bi-colored-kandy": 75,
-    "antton": 66,
-    "florentino": 72,
-    "tethys": 62,
-    "reina": 61,
-    "magda": 69,
-    "law": 67,
-    "ordr": 59,
-    "cece": 61,
-    "cotton": 56,
-    "dante": 45
-   }
-  },
   {
    "t": 1797559943626,
    "scores": {
@@ -1644,6 +1622,28 @@
     "cotton": 57,
     "dante": 49
    }
+  },
+  {
+   "t": 1798167740037,
+   "scores": {
+    "alpha-black": 46,
+    "epsilon-blue": 62,
+    "theta-gold": 45,
+    "saturn-light": 78,
+    "nightshade-violet": 67,
+    "maroon-red": 55,
+    "bi-colored-kandy": 78,
+    "antton": 74,
+    "florentino": 72,
+    "tethys": 68,
+    "reina": 60,
+    "magda": 67,
+    "law": 71,
+    "ordr": 61,
+    "cece": 61,
+    "cotton": 57,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1798048665814,
@@ -1673,7 +1673,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798160529397,
+ "lastRun": 1798167740037,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1762,7 +1762,6 @@
    "dante-sealed": 1797567131965
   },
   "epsilon-blue": {
-   "epsilon-long-line": 1796957894541,
    "epsilon-sees-through": 1797943511256,
    "epsilon-strict-sentence": 1797977720441,
    "confusing-rule": 1797186978400,
@@ -1887,7 +1886,7 @@
    "alpha-old-gem": 1797294163128,
    "alpha-empty-seat": 1797126246882,
    "alpha-sighting": 1797586323697,
-   "alpha-questions": 1797350572857,
+   "alpha-questions": 1798167740037,
    "wall-crack": 1797906128034,
    "song": 1798027834380
   },
