@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "theta-defect-turned-away",
    "alpha-questions",
    "kandy-gadget",
    "sculpture-contest",
@@ -20,8 +21,7 @@
    "song",
    "florentino-crash",
    "tethys-unsettling",
-   "maroon-fire",
-   "pearl-complaint"
+   "maroon-fire"
   ],
   "big": [
    "big-turnout",
@@ -39,28 +39,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797559943626,
-   "scores": {
-    "alpha-black": 44,
-    "epsilon-blue": 61,
-    "theta-gold": 49,
-    "saturn-light": 83,
-    "nightshade-violet": 62,
-    "maroon-red": 60,
-    "bi-colored-kandy": 75,
-    "antton": 66,
-    "florentino": 72,
-    "tethys": 62,
-    "reina": 61,
-    "magda": 69,
-    "law": 67,
-    "ordr": 59,
-    "cece": 61,
-    "cotton": 56,
-    "dante": 45
-   }
-  },
   {
    "t": 1797567131965,
    "scores": {
@@ -1644,6 +1622,28 @@
     "cotton": 57,
     "dante": 49
    }
+  },
+  {
+   "t": 1798174943900,
+   "scores": {
+    "alpha-black": 46,
+    "epsilon-blue": 62,
+    "theta-gold": 44,
+    "saturn-light": 78,
+    "nightshade-violet": 67,
+    "maroon-red": 55,
+    "bi-colored-kandy": 78,
+    "antton": 74,
+    "florentino": 72,
+    "tethys": 68,
+    "reina": 60,
+    "magda": 67,
+    "law": 71,
+    "ordr": 61,
+    "cece": 61,
+    "cotton": 57,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1798048665814,
@@ -1673,7 +1673,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798167740037,
+ "lastRun": 1798174943900,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1817,7 +1817,7 @@
    "supply-surplus": 1797104634533,
    "confusing-rule": 1797831804079,
    "hallway-argument": 1797889139645,
-   "theta-defect-turned-away": 1797936298832
+   "theta-defect-turned-away": 1798174943900
   },
   "maroon-red": {
    "maroon-drills": 1797469835738,
@@ -1859,7 +1859,6 @@
    "kandy-coffee": 1797921887884,
    "kandy-carvings": 1797706030993,
    "kandy-warp-broke": 1798135242780,
-   "misquoted-numbers": 1796965110385,
    "statue-vandal": 1797194189388,
    "warp-delay": 1797002260964,
    "empty-open-day": 1797286964134,

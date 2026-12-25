@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-24'
+updated: '2026-12-25'
 unrest: 36
 issue:
   text: Supply Shortage
@@ -52,7 +52,7 @@ deity:
       aristocrats: -0.8
       servants: 0.2
   - slug: theta-gold
-    score: 45
+    score: 44
     previous: 49
     votes: 46880
     groups:
@@ -109,7 +109,7 @@ regents:
       workers: 5
       soldiers: 1.1
       aristocrats: -4.4
-      servants: -5.3
+      servants: -5.2
   - slug: florentino
     score: 72
     previous: 72
@@ -184,7 +184,7 @@ regents:
       servants: 3.1
   - slug: dante
     score: 49
-    previous: 45
+    previous: 46
     votes: 916
     groups:
       workers: -0.9
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-25'
+    who: theta-gold
+    change: -1
+    kind: small
+    text: A defective gem from one of Theta's kindergartens was turned away from his court. Others saw it happen.
   - date: '2026-12-24'
     who: alpha-black
     change: -1
