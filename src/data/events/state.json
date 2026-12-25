@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "alpha-ring",
    "theta-defect-turned-away",
    "alpha-questions",
    "kandy-gadget",
@@ -20,8 +21,7 @@
    "holo-interview-good",
    "song",
    "florentino-crash",
-   "tethys-unsettling",
-   "maroon-fire"
+   "tethys-unsettling"
   ],
   "big": [
    "big-turnout",
@@ -1644,6 +1644,28 @@
     "cotton": 57,
     "dante": 49
    }
+  },
+  {
+   "t": 1798181639931,
+   "scores": {
+    "alpha-black": 47,
+    "epsilon-blue": 62,
+    "theta-gold": 44,
+    "saturn-light": 78,
+    "nightshade-violet": 67,
+    "maroon-red": 55,
+    "bi-colored-kandy": 78,
+    "antton": 74,
+    "florentino": 72,
+    "tethys": 68,
+    "reina": 60,
+    "magda": 67,
+    "law": 71,
+    "ordr": 61,
+    "cece": 61,
+    "cotton": 57,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1798048665814,
@@ -1673,7 +1695,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798174943900,
+ "lastRun": 1798181639931,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1887,7 +1909,8 @@
    "alpha-sighting": 1797586323697,
    "alpha-questions": 1798167740037,
    "wall-crack": 1797906128034,
-   "song": 1798027834380
+   "song": 1798027834380,
+   "alpha-ring": 1798181639931
   },
   "florentino": {
    "florentino-race": 1797432026192,

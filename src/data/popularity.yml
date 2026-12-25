@@ -34,7 +34,7 @@ crises:
 stories: []
 deity:
   - slug: alpha-black
-    score: 46
+    score: 47
     previous: 44
     votes: 53232
     groups:
@@ -109,7 +109,7 @@ regents:
       workers: 5
       soldiers: 1.1
       aristocrats: -4.4
-      servants: -5.2
+      servants: -5.1
   - slug: florentino
     score: 72
     previous: 72
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-25'
+    who: alpha-black
+    change: +1
+    kind: small
+    text: A gem says she saw a dark ring high above the Throne of Homeworld. People are talking about Alpha Black again.
   - date: '2026-12-25'
     who: theta-gold
     change: -1
