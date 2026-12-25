@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-25'
-unrest: 36
+unrest: 38
 issue:
   text: Supply Shortage
   date: '2026-12-20'
@@ -72,7 +72,7 @@ ruling:
       servants: 3.6
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 67
+    score: 66
     previous: 62
     votes: 28649
     groups:
@@ -93,7 +93,7 @@ ruling:
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 78
-    previous: 75
+    previous: 74
     votes: 29927
     groups:
       workers: 0.8
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-25'
+    who: nightshade-violet
+    change: -1
+    kind: small
+    text: A gem says she found a listening device in her quarters. People are pointing at Nightshade's watchers.
   - date: '2026-12-25'
     who: antton
     change: -1
