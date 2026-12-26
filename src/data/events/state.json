@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "off-color-reported",
    "lighter-load",
    "antton-prank",
    "alpha-empty-seat",
@@ -20,8 +21,7 @@
    "colony-thanks",
    "reassigned-story",
    "maroon-injuries",
-   "missed-storm",
-   "misquoted-numbers"
+   "missed-storm"
   ],
   "big": [
    "big-turnout",
@@ -39,28 +39,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797646030857,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 61,
-    "theta-gold": 49,
-    "saturn-light": 83,
-    "nightshade-violet": 62,
-    "maroon-red": 59,
-    "bi-colored-kandy": 74,
-    "antton": 66,
-    "florentino": 72,
-    "tethys": 62,
-    "reina": 61,
-    "magda": 69,
-    "law": 67,
-    "ordr": 59,
-    "cece": 61,
-    "cotton": 56,
-    "dante": 46
-   }
-  },
   {
    "t": 1797653234854,
    "scores": {
@@ -1644,6 +1622,28 @@
     "cotton": 57,
     "dante": 49
    }
+  },
+  {
+   "t": 1798261268768,
+   "scores": {
+    "alpha-black": 46,
+    "epsilon-blue": 62,
+    "theta-gold": 44,
+    "saturn-light": 76,
+    "nightshade-violet": 66,
+    "maroon-red": 55,
+    "bi-colored-kandy": 78,
+    "antton": 71,
+    "florentino": 72,
+    "tethys": 68,
+    "reina": 60,
+    "magda": 66,
+    "law": 71,
+    "ordr": 61,
+    "cece": 62,
+    "cotton": 57,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1798048665814,
@@ -1673,7 +1673,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798254066183,
+ "lastRun": 1798261268768,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1810,7 +1810,6 @@
    "off-color-reported": 1797963294647
   },
   "magda": {
-   "sculpture-contest": 1797045495876,
    "magda-quiet": 1797439238417,
    "magda-blunt": 1797861042803,
    "parody-song": 1798221513020
@@ -1847,7 +1846,8 @@
    "old-promise-kept": 1797839397176,
    "late-shipment": 1797929100947,
    "misquoted-numbers": 1798088880357,
-   "missed-storm": 1798100214007
+   "missed-storm": 1798100214007,
+   "off-color-reported": 1798261268768
   },
   "tethys": {
    "tethys-library": 1797577682901,
