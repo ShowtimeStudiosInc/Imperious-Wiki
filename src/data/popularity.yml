@@ -52,7 +52,7 @@ deity:
       aristocrats: -0.8
       servants: 0.2
   - slug: theta-gold
-    score: 44
+    score: 45
     previous: 49
     votes: 46880
     groups:
@@ -157,7 +157,7 @@ regents:
       servants: -4.8
   - slug: ordr
     score: 61
-    previous: 59
+    previous: 60
     votes: 5204
     groups:
       workers: 2.4
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-26'
+    who: theta-gold
+    change: +1
+    kind: small
+    text: More newly emerged gems than usual asked to be placed in Theta's court this month.
   - date: '2026-12-26'
     who: dante
     change: -1
