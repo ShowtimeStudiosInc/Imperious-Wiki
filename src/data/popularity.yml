@@ -73,7 +73,7 @@ ruling:
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 68
-    previous: 63
+    previous: 62
     votes: 28649
     groups:
       workers: -4
@@ -183,7 +183,7 @@ regents:
       aristocrats: -1.9
       servants: 3.1
   - slug: dante
-    score: 49
+    score: 48
     previous: 46
     votes: 916
     groups:
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-26'
+    who: dante
+    change: -1
+    kind: small
+    text: Older gems in the colonies have started using Grand Regent Dante's name to scare newly emerged gems into behaving.
   - date: '2026-12-26'
     who: maroon-red
     change: -1

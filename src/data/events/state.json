@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "dante-feared",
    "maroon-injuries",
    "law-hard",
    "law-lecture",
@@ -20,8 +21,7 @@
    "alpha-ring",
    "theta-defect-turned-away",
    "alpha-questions",
-   "kandy-gadget",
-   "sculpture-contest"
+   "kandy-gadget"
   ],
   "big": [
    "big-turnout",
@@ -39,28 +39,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797706030993,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 61,
-    "theta-gold": 49,
-    "saturn-light": 83,
-    "nightshade-violet": 63,
-    "maroon-red": 59,
-    "bi-colored-kandy": 76,
-    "antton": 71,
-    "florentino": 71,
-    "tethys": 62,
-    "reina": 61,
-    "magda": 69,
-    "law": 67,
-    "ordr": 59,
-    "cece": 61,
-    "cotton": 54,
-    "dante": 46
-   }
-  },
   {
    "t": 1797714800463,
    "scores": {
@@ -1644,6 +1622,28 @@
     "cotton": 57,
     "dante": 49
    }
+  },
+  {
+   "t": 1798319982348,
+   "scores": {
+    "alpha-black": 46,
+    "epsilon-blue": 62,
+    "theta-gold": 44,
+    "saturn-light": 76,
+    "nightshade-violet": 68,
+    "maroon-red": 53,
+    "bi-colored-kandy": 78,
+    "antton": 71,
+    "florentino": 72,
+    "tethys": 68,
+    "reina": 61,
+    "magda": 66,
+    "law": 69,
+    "ordr": 61,
+    "cece": 62,
+    "cotton": 57,
+    "dante": 48
+   }
   }
  ],
  "lastMedium": 1798048665814,
@@ -1673,7 +1673,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798312764669,
+ "lastRun": 1798319982348,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1758,7 +1758,7 @@
   },
   "dante": {
    "dante-rumor": 1797824589937,
-   "dante-feared": 1797337401641,
+   "dante-feared": 1798319982348,
    "dante-sealed": 1797567131965
   },
   "epsilon-blue": {
@@ -1816,7 +1816,6 @@
   "theta-gold": {
    "theta-hours": 1797542372637,
    "statue-vandal": 1797559943626,
-   "supply-surplus": 1797104634533,
    "confusing-rule": 1797831804079,
    "hallway-argument": 1797889139645,
    "theta-defect-turned-away": 1798174943900
