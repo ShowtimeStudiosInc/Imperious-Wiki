@@ -102,7 +102,7 @@ ruling:
       servants: -1.4
 regents:
   - slug: antton
-    score: 73
+    score: 71
     previous: 66
     votes: 11636
     groups:
@@ -130,7 +130,7 @@ regents:
       servants: -4.5
   - slug: reina
     score: 60
-    previous: 62
+    previous: 61
     votes: 11200
     groups:
       workers: 1.3
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-25'
+    who: antton
+    change: -2
+    kind: small
+    text: A prank on Antton's show went too far, and the contestant left in tears. Some viewers stopped watching.
   - date: '2026-12-25'
     who: alpha-black
     change: -1
@@ -1573,83 +1578,3 @@ log:
     change: -1
     kind: small
     text: A petitioner says Reina heard her whole case from her Couch without looking up once. The story is getting around.
-  - date: '2026-12-12'
-    who: saturn-light
-    change: -1
-    kind: small
-    text: A Cherry Quartz who worked in Saturn's court quit and told everyone why. Most of it was about the hours.
-  - date: '2026-12-12'
-    who: alpha-black
-    change: -1
-    kind: small
-    text: Alpha Black's seat sat empty at another public ceremony. Gems are starting to ask what she's for.
-  - date: '2026-12-12'
-    who: ordr
-    change: -1
-    kind: small
-    text: A short Holovision interview with Ordr was cut off early. Nobody has explained why, which only made gems talk more.
-  - date: '2026-12-12'
-    who: bi-colored-kandy
-    change: 3
-    kind: arc
-    text: The Kyanites ruled the complaint against Kandy's court was fair, and the court agreed to change the hours. Gems liked how it was handled.
-  - date: '2026-12-12'
-    who: cece
-    change: 1
-    kind: ripple
-    text: Kandy's news reached Cece's side of the court too.
-  - date: '2026-12-12'
-    who: cotton
-    change: 1
-    kind: ripple
-    text: Kandy's news reached Cotton's side of the court too.
-  - date: '2026-12-12'
-    who: theta-gold
-    change: 3
-    kind: medium
-    text: Theta's territory had a surplus this season, and the extra was sent to colonies that came up short.
-  - date: '2026-12-12'
-    who: ordr
-    change: 1
-    kind: ripple
-    text: Theta's news reached Ordr's side of the court too.
-  - date: '2026-12-12'
-    who: theta-gold
-    change: 1
-    kind: small
-    text: Theta's court cleared up a confusing rule with one plain announcement. Gems appreciated not having to guess.
-  - date: '2026-12-12'
-    who: ordr
-    change: -1
-    kind: small
-    text: A gem was sent home from a meeting with Ordr's office for arriving two minutes late. She's telling everyone.
-  - date: '2026-12-12'
-    who: law
-    change: -1
-    kind: small
-    text: Gems who have dealt with Law say he is hard to please and harder to argue with. Not everyone means it as a compliment.
-  - date: '2026-12-12'
-    who: nightshade-violet
-    change: 1
-    kind: small
-    text: Gems in a colony square polished a statue of Nightshade on their own time, just because.
-  - date: '2026-12-12'
-    who: nightshade-violet
-    change: 2
-    kind: small
-    text: Nightshade passed Maroon in one district's poll this week. Their courts are both pretending not to care.
-  - date: '2026-12-12'
-    who: maroon-red
-    change: -1
-    kind: small
-    text: 'Also part of this: Nightshade passed Maroon in one district''s poll this week. Their courts are both pretending not to care.'
-  - date: '2026-12-12'
-    who: antton
-    change: 1
-    kind: small
-    text: A Rose Quartz told a crowd that Antton's court once helped her get a better assignment. The story spread fast.
-  - date: '2026-12-12'
-    who: saturn-light
-    change: 1
-    kind: small
-    text: Saturn stopped at an accident near a warp hub and patched up three gems himself before medics arrived.
