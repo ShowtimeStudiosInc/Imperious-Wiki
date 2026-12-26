@@ -112,7 +112,7 @@ regents:
       servants: -4.9
   - slug: florentino
     score: 72
-    previous: 70
+    previous: 71
     votes: 11021
     groups:
       workers: -0.9
@@ -147,7 +147,7 @@ regents:
       aristocrats: 2.1
       servants: -2.9
   - slug: law
-    score: 70
+    score: 69
     previous: 67
     votes: 6022
     groups:
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-26'
+    who: law
+    change: -1
+    kind: small
+    text: Gems who have dealt with Law say he is hard to please and harder to argue with. Not everyone means it as a compliment.
   - date: '2026-12-26'
     who: law
     change: -1
