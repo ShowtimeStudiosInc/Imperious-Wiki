@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "confusing-rule",
    "kind-word-shift",
    "off-color-reported",
    "lighter-load",
@@ -20,8 +21,7 @@
    "kandy-lab-noise",
    "kandy-warp-broke",
    "colony-thanks",
-   "reassigned-story",
-   "maroon-injuries"
+   "reassigned-story"
   ],
   "big": [
    "big-turnout",
@@ -39,28 +39,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797664994778,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 61,
-    "theta-gold": 49,
-    "saturn-light": 83,
-    "nightshade-violet": 63,
-    "maroon-red": 59,
-    "bi-colored-kandy": 74,
-    "antton": 71,
-    "florentino": 70,
-    "tethys": 62,
-    "reina": 61,
-    "magda": 69,
-    "law": 67,
-    "ordr": 59,
-    "cece": 61,
-    "cotton": 56,
-    "dante": 46
-   }
-  },
   {
    "t": 1797672209455,
    "scores": {
@@ -1644,6 +1622,28 @@
     "cotton": 57,
     "dante": 49
    }
+  },
+  {
+   "t": 1798279478164,
+   "scores": {
+    "alpha-black": 46,
+    "epsilon-blue": 62,
+    "theta-gold": 44,
+    "saturn-light": 76,
+    "nightshade-violet": 68,
+    "maroon-red": 54,
+    "bi-colored-kandy": 78,
+    "antton": 71,
+    "florentino": 72,
+    "tethys": 68,
+    "reina": 60,
+    "magda": 66,
+    "law": 71,
+    "ordr": 61,
+    "cece": 62,
+    "cotton": 57,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1798048665814,
@@ -1673,7 +1673,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798272270228,
+ "lastRun": 1798279478164,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1776,7 +1776,6 @@
    "nightshade-early-work": 1797535156701,
    "nightshade-eyes-creepy": 1797714800463,
    "nightshade-bug": 1798211236602,
-   "poll-race": 1797067113066,
    "statue-polished": 1797075805937,
    "nightshade-rest": 1797757976885,
    "transfers-out": 1797256267987,
@@ -1834,7 +1833,8 @@
    "maroon-fire": 1798002876396,
    "colony-complaint": 1798081668613,
    "reassigned-story": 1798114629601,
-   "colony-thanks": 1798128029232
+   "colony-thanks": 1798128029232,
+   "confusing-rule": 1798279478164
   },
   "saturn-light": {
    "club-line": 1797956101198,
