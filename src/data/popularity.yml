@@ -147,7 +147,7 @@ regents:
       aristocrats: 2.1
       servants: -2.9
   - slug: law
-    score: 71
+    score: 70
     previous: 67
     votes: 6022
     groups:
@@ -175,7 +175,7 @@ regents:
       servants: -4.9
   - slug: cotton
     score: 57
-    previous: 55
+    previous: 54
     votes: 2912
     groups:
       workers: -2.9
@@ -484,8 +484,13 @@ earlier_news:
         text: Reform paid off
 log:
   - date: '2026-12-26'
+    who: law
+    change: -1
+    kind: small
+    text: Law gave a crowd a long lecture about following the rules. Most of them were only trying to get to the warp pad.
+  - date: '2026-12-26'
     who: reina
-    change: +1
+    change: 1
     kind: small
     text: A mobile game Reina was seen playing shot to the top of the Holovision charts overnight.
   - date: '2026-12-26'
