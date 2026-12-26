@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "kind-word-shift",
    "off-color-reported",
    "lighter-load",
    "antton-prank",
@@ -20,8 +21,7 @@
    "kandy-warp-broke",
    "colony-thanks",
    "reassigned-story",
-   "maroon-injuries",
-   "missed-storm"
+   "maroon-injuries"
   ],
   "big": [
    "big-turnout",
@@ -39,28 +39,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797653234854,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 61,
-    "theta-gold": 49,
-    "saturn-light": 83,
-    "nightshade-violet": 62,
-    "maroon-red": 59,
-    "bi-colored-kandy": 74,
-    "antton": 66,
-    "florentino": 70,
-    "tethys": 62,
-    "reina": 61,
-    "magda": 69,
-    "law": 67,
-    "ordr": 59,
-    "cece": 61,
-    "cotton": 56,
-    "dante": 46
-   }
-  },
   {
    "t": 1797664994778,
    "scores": {
@@ -1644,6 +1622,28 @@
     "cotton": 57,
     "dante": 49
    }
+  },
+  {
+   "t": 1798272270228,
+   "scores": {
+    "alpha-black": 46,
+    "epsilon-blue": 62,
+    "theta-gold": 44,
+    "saturn-light": 76,
+    "nightshade-violet": 68,
+    "maroon-red": 55,
+    "bi-colored-kandy": 78,
+    "antton": 71,
+    "florentino": 72,
+    "tethys": 68,
+    "reina": 60,
+    "magda": 66,
+    "law": 71,
+    "ordr": 61,
+    "cece": 62,
+    "cotton": 57,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1798048665814,
@@ -1673,7 +1673,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798261268768,
+ "lastRun": 1798272270228,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1788,11 +1788,11 @@
    "nightshade-theft-ring": 1798048665814,
    "empty-open-day": 1798055864721,
    "fake-quote-cold": 1798228711058,
-   "lighter-load": 1798254066183
+   "lighter-load": 1798254066183,
+   "kind-word-shift": 1798272270228
   },
   "antton": {
    "antton-contract": 1797784204979,
-   "reassigned-story": 1797059920846,
    "crowd-fight-handled": 1797453652220,
    "antton-prize": 1797664994778,
    "same-outfit": 1797914683425,
@@ -1837,7 +1837,6 @@
    "colony-thanks": 1798128029232
   },
   "saturn-light": {
-   "saturn-healer": 1797052696831,
    "club-line": 1797956101198,
    "quit-loudly": 1797133449129,
    "warp-delay": 1797508854180,

@@ -72,14 +72,14 @@ ruling:
       servants: 3.6
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 66
-    previous: 62
+    score: 68
+    previous: 63
     votes: 28649
     groups:
-      workers: -3.6
-      soldiers: 1.3
-      aristocrats: 3.4
-      servants: 1.4
+      workers: -4
+      soldiers: 0.9
+      aristocrats: 3
+      servants: 3
   - slug: maroon-red
     name: Maroon Red Diamond
     score: 55
@@ -103,7 +103,7 @@ ruling:
 regents:
   - slug: antton
     score: 71
-    previous: 66
+    previous: 71
     votes: 11636
     groups:
       workers: 5
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-26'
+    who: nightshade-violet
+    change: +2
+    kind: small
+    text: A Specialty Pearl on a night crew says Nightshade stopped to thank her crew by name. She hasn't stopped telling people.
   - date: '2026-12-26'
     who: saturn-light
     change: -2
