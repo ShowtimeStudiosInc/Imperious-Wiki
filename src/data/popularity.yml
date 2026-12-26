@@ -82,7 +82,7 @@ ruling:
       servants: 3
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 54
+    score: 53
     previous: 59
     votes: 32868
     groups:
@@ -93,7 +93,7 @@ ruling:
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 78
-    previous: 75
+    previous: 76
     votes: 29927
     groups:
       workers: 0.8
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-26'
+    who: maroon-red
+    change: -1
+    kind: small
+    text: Too many recruits came back cracked from a Court Maroon training camp. Gems are asking if the drills went too far.
   - date: '2026-12-26'
     who: law
     change: -1
