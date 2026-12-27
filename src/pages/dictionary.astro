@@ -1,4 +1,5 @@
 ---
+import BuilderSide from '../components/BuilderSide.astro';
 /**
  * The Dictionary: search every move, ability, stat line, modifier, status and item type on the wiki,
  * and copy any of them in the server's sheet format. Built from src/lib/dictionary.ts.
@@ -22,10 +23,17 @@ const count = (k: string) => entries.filter((e) => e.kind === k).length;
 const ranks = Object.entries(RANKS).map(([k, v]) => ({ k, name: v.name }));
 ---
 <Site title="Dictionary" description="Search every move, ability, stat line, modifier, status and item type on the wiki, and copy it straight into your sheet.">
+  <BuilderSide slot="head" />
   <main class="dict">
+    <nav class="sb-tabs side-only" aria-label="Builders">
+      <a href={url('/gem-builder/')}>Character Sheet</a>
+      <a href={url('/workshop/')}>SKILLs, Items &amp; Gem-Types</a>
+      <a href={url('/dictionary/')} aria-current="page">Dictionary</a>
+      <a href={url('/abilities/')}>Ability Browser</a>
+    </nav>
     <header class="masthead">
       <div class="mh-text">
-        <p class="kicker">Homeworld Records Terminal</p>
+        <p class="kicker"><span class="k-gem">Homeworld Records Terminal</span><span class="k-human">Holloway Public Library · Reference Desk</span></p>
         <h1>The Dictionary</h1>
         <p class="sub">Everything already made for the server, in one place. Find a move, a stat line or a status, then copy it straight into your sheet in the server's format.</p>
       </div>

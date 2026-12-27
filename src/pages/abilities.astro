@@ -1,4 +1,5 @@
 ---
+import BuilderSide from '../components/BuilderSide.astro';
 /**
  * The Ability Browser: every Gem-Type's Signature, Latent, Fusion and ACT Bonus abilities, grouped by Class and
  * Rating, with their moves. Built straight from src/data/gem-types, so new abilities show up on the next build.
@@ -109,7 +110,14 @@ const factions = [...new Set(gems.map((g) => g.faction))];
 const search = (r: Row) => [r.name, r.text, r.gem.name, fullName(r.gem), r.section, r.cls ?? '', r.rating ?? '', ...r.moves.flatMap((m) => [m.name ?? '', m.text])].join(' ').toLowerCase();
 ---
 <Site title="Ability Browser" description="Every Gem-Type ability on the wiki, sorted by Class and Rating, with all of their moves.">
+  <BuilderSide slot="head" />
   <main class="ab">
+    <nav class="sb-tabs side-only" aria-label="Builders">
+      <a href={url('/gem-builder/')}>Character Sheet</a>
+      <a href={url('/workshop/')}>SKILLs, Items &amp; Gem-Types</a>
+      <a href={url('/dictionary/')}>Dictionary</a>
+      <a href={url('/abilities/')} aria-current="page">Ability Browser</a>
+    </nav>
     <header class="masthead">
       <div class="mh-text">
         <p class="kicker">Gem-Types · Powers</p>

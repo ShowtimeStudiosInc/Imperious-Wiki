@@ -1,0 +1,58 @@
+/* Gem builder look (Homeworld intake terminal), carried onto the builder tabs when you come from the Gem builder. */
+:root[data-side][data-side="gem"] {
+  --bg-0: #040a12; --bg-1: #06141d; --bg-2: #0a1f2b;
+  --panel: rgba(6, 24, 34, 0.86); --panel-solid: #071a24; --panel-inset: rgba(2, 12, 20, 0.88);
+  --line: rgba(94, 242, 224, 0.26); --line-strong: rgba(94, 242, 224, 0.6);
+  --lav: #5ef2e0; --lav-2: #36c6b6; --violet: #36c6b6; --text: #dcfaf5; --muted: #84b9b2; --dim: #5a8f89;
+  --gold: #ff6fb5; --accent: #ff6fb5; --primary: #36c6b6; --primary-strong: #5ef2e0; --focus: #5ef2e0;
+  --serif: 'Chakra Petch', 'Share Tech Mono', sans-serif;
+  --a-high: #5ef2e0;
+  background: #040a12;
+}
+:root[data-side="gem"] body {
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(64, 220, 205, 0.16), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z M28 64 L28 97' fill='none' stroke='%2340dccd' stroke-opacity='0.07' stroke-width='1'/%3E%3C/svg%3E"),
+    #040a12 !important;
+  background-attachment: fixed !important;
+}
+:root[data-side="gem"] body::before, :root[data-side="gem"] .season-fx, :root[data-side="gem"] .season-decor, :root[data-side="gem"] .stars { display: none !important; }
+:root[data-side="gem"] header.header { background: rgba(4, 12, 20, 0.92) !important; border-bottom: 1px solid rgba(94, 242, 224, 0.3) !important; }
+:root[data-side="gem"] main :is(h1, h2, h3) { font-family: 'Chakra Petch', 'Share Tech Mono', sans-serif; letter-spacing: 0.04em; }
+:root[data-side="gem"] main h1 { text-transform: uppercase; color: #effffc; text-shadow: 0 0 18px rgba(94, 242, 224, 0.45); }
+:root[data-side="gem"] main :is(input, select, textarea) { background: rgba(2, 12, 20, 0.9); border-color: rgba(94, 242, 224, 0.32); color: #dcfaf5; border-radius: 3px; }
+:root[data-side="gem"] main :is(input, select, textarea):focus { outline: 1px solid #5ef2e0; border-color: #5ef2e0; }
+:root[data-side="gem"] .sb-tabs { border-bottom-color: rgba(94, 242, 224, 0.3) !important; }
+:root[data-side="gem"] .sb-tabs a { font-family: 'Share Tech Mono', ui-monospace, monospace !important; color: #84b9b2 !important; }
+:root[data-side="gem"] .sb-tabs a:hover { color: #dcfaf5 !important; }
+:root[data-side="gem"] .sb-tabs a[aria-current] { color: #5ef2e0 !important; border-bottom-color: #5ef2e0 !important; }
+:root[data-side="gem"] main a { color: #5ef2e0; }
+:root[data-side="gem"] ::selection { background: rgba(94, 242, 224, 0.35); }
+
+/* Panels on the Workshop, Dictionary and Ability Browser */
+:root[data-side="gem"] main :is(.form, .checks, .rail, .masthead, .bench > .form) {
+  background: linear-gradient(180deg, rgba(8, 30, 40, 0.92), rgba(4, 14, 22, 0.95)) !important;
+  border: 1px solid rgba(94, 242, 224, 0.32) !important; border-radius: 4px !important;
+  box-shadow: 0 0 28px rgba(94, 242, 224, 0.06), inset 0 0 40px rgba(94, 242, 224, 0.03) !important;
+}
+:root[data-side="gem"] main :is(.card, .cl, .benches button, .tally div, .kinds button.on, .pills button.on, .ladder button.on, .browse button.on) {
+  background: rgba(4, 18, 26, 0.88) !important; border-color: rgba(94, 242, 224, 0.22) !important; border-radius: 4px !important;
+}
+:root[data-side="gem"] main :is(.benches button[aria-selected='true'], .cl.on, .kinds button.on, .pills button.on, .ladder button.on, .browse button.on) {
+  border-color: #5ef2e0 !important; background: linear-gradient(160deg, rgba(94, 242, 224, 0.16), rgba(4, 18, 26, 0.9)) !important; color: #effffc !important;
+}
+:root[data-side="gem"] main :is(.form input, .form textarea, .form select, .search, #rank, select) { background: rgba(2, 10, 16, 0.95) !important; border-color: rgba(94, 242, 224, 0.3) !important; border-radius: 3px !important; }
+:root[data-side="gem"] main :is(.kicker) { color: #ff6fb5 !important; font-family: 'Share Tech Mono', ui-monospace, monospace; }
+:root[data-side="gem"] main :is(.kicker)::before { content: '// '; }
+:root[data-side="gem"] main :is(.tally dd, .kinds button.on b) { color: #5ef2e0 !important; }
+:root[data-side="gem"] main .search svg { stroke: #5ef2e0 !important; }
+:root[data-side="gem"] main .go { background: #5ef2e0 !important; color: #03141a !important; border-radius: 3px !important; font-family: 'Share Tech Mono', ui-monospace, monospace; }
+:root[data-side="gem"] main .go:hover { background: #8ff7ea !important; }
+:root[data-side="gem"] main .form .price { background: #ff6fb5 !important; }
+:root[data-side="gem"] main .form .pricer { border-top-color: rgba(94, 242, 224, 0.22) !important; }
+
+/* The tab bar, added to the Dictionary and Ability Browser only when you come from a builder */
+.sb-tabs.side-only { display: none; }
+:root[data-side="gem"] .sb-tabs.side-only { display: flex; gap: 4px; margin: 0 0 18px; border-bottom: 1px solid rgba(94, 242, 224, 0.3); }
+:root[data-side="gem"] .sb-tabs.side-only a { padding: 10px 16px; border-bottom: 2px solid transparent; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; }
+:root[data-side="gem"] main .benches button[aria-selected="true"] { box-shadow: inset 0 -2px 0 #5ef2e0 !important; }

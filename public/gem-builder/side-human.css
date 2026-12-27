@@ -1,0 +1,66 @@
+/* Human builder look (Mabel's Crossing VHS tape), carried onto the builder tabs when you come from the Human builder. */
+:root[data-side][data-side="human"] {
+  --bg-0: #060605; --bg-1: #0d0e0c; --bg-2: #161713;
+  --panel: rgba(20, 20, 17, 0.88); --panel-solid: #141411; --panel-inset: rgba(8, 8, 7, 0.9);
+  --line: #3a3a33; --line-strong: #6b675c;
+  --lav: #e6dcc4; --lav-2: #c9bfa6; --violet: #b3261e; --text: #d9d3c3; --muted: #8b877b; --dim: #6b675c;
+  --gold: #e0584d; --accent: #e0584d; --primary: #b3261e; --primary-strong: #e0584d; --focus: #e0584d;
+  --serif: 'Special Elite', 'Courier Prime', monospace; --sans: 'Courier Prime', 'Courier New', monospace;
+  --a-high: #e6dcc4;
+  --radius: 0;
+  background: #060605;
+}
+:root[data-side="human"] body { background: #090908 radial-gradient(ellipse at 50% 0%, #1c2019 0%, #0d0e0c 45%, #060605 100%) fixed !important; }
+:root[data-side="human"] body::before, :root[data-side="human"] .season-fx, :root[data-side="human"] .season-decor, :root[data-side="human"] .stars { display: none !important; }
+:root[data-side="human"] body::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.2) 2px 3px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.5) 100%);
+}
+:root[data-side="human"] header.header { background: rgba(6, 6, 5, 0.9) !important; border-bottom: 1px solid #2a2a24 !important; }
+:root[data-side="human"] main :is(h1, h2, h3) { font-family: 'Special Elite', monospace; font-weight: 400; letter-spacing: 0.02em; }
+:root[data-side="human"] main h1 { color: #ece6d6; text-shadow: 2px 0 0 rgba(179, 38, 30, 0.6), -2px 0 0 rgba(60, 140, 160, 0.35); }
+:root[data-side="human"] main :is(p, li, label, input, select, textarea, button, td, th, dd, dt, summary) { font-family: 'Courier Prime', 'Courier New', monospace; }
+:root[data-side="human"] main :is(input, select, textarea) { background: #0e0e0c; border: 1px solid #3a3a33; color: #d9d3c3; border-radius: 0; }
+:root[data-side="human"] main :is(input, select, textarea):focus { outline: 1px solid #e6dcc4; border-color: #e6dcc4; }
+:root[data-side="human"] main button { border-radius: 0; }
+:root[data-side="human"] .sb-tabs { border-bottom: 1px dashed #3a3a33 !important; }
+:root[data-side="human"] .sb-tabs a { font-family: 'Courier Prime', monospace !important; color: #8b877b !important; border-bottom-color: transparent !important; }
+:root[data-side="human"] .sb-tabs a:hover { color: #d9d3c3 !important; }
+:root[data-side="human"] .sb-tabs a[aria-current] { color: #1a1a16 !important; background: #e6dcc4 !important; }
+:root[data-side="human"] main a { color: #e0584d; }
+:root[data-side="human"] ::selection { background: rgba(224, 88, 77, 0.4); }
+
+/* Panels on the Workshop, Dictionary and Ability Browser */
+:root[data-side="human"] main :is(.form, .checks, .rail, .masthead) {
+  background: rgba(14, 14, 12, 0.92) !important; border: 1px solid #3a3a33 !important; border-radius: 0 !important; box-shadow: none !important;
+}
+:root[data-side="human"] main :is(.card, .cl, .benches button, .tally div) {
+  background: rgba(18, 18, 15, 0.92) !important; border-color: #3a3a33 !important; border-radius: 0 !important;
+}
+:root[data-side="human"] main :is(.benches button[aria-selected='true'], .cl.on, .kinds button.on, .pills button.on, .ladder button.on, .browse button.on) {
+  background: #e6dcc4 !important; border-color: #e6dcc4 !important; color: #1a1a16 !important; border-radius: 0 !important;
+}
+:root[data-side="human"] main :is(.benches button[aria-selected='true'], .kinds button.on, .pills button.on, .browse button.on) :is(b, span, small) { color: #1a1a16 !important; }
+:root[data-side="human"] main :is(.form input, .form textarea, .form select, .search, #rank, select) { background: #0e0e0c !important; border-color: #3a3a33 !important; border-radius: 0 !important; }
+:root[data-side="human"] main .kicker { color: #e0584d !important; font-family: 'Courier Prime', monospace; }
+:root[data-side="human"] main :is(.tally dd, .kinds button.on b) { color: #e6dcc4 !important; }
+:root[data-side="human"] main .search svg { stroke: #e6dcc4 !important; }
+:root[data-side="human"] main .go { background: #e6dcc4 !important; color: #1a1a16 !important; border-radius: 0 !important; }
+:root[data-side="human"] main .go:hover { background: #fff6dd !important; }
+:root[data-side="human"] main :is(.ghost, button) { border-radius: 0 !important; }
+:root[data-side="human"] main .form .price { background: #e0584d !important; color: #140605 !important; }
+:root[data-side="human"] main .form .pricer { border-top-color: #3a3a33 !important; }
+:root[data-side="human"] main .masthead::after { display: none; }
+
+/* The tab bar, added to the Dictionary and Ability Browser only when you come from a builder */
+:root[data-side="human"] .sb-tabs.side-only { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 18px; }
+:root[data-side="human"] .sb-tabs.side-only a { padding: 8px 14px; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+:root[data-side="human"] main .benches button[aria-selected="true"] { box-shadow: none !important; }
+
+/* Dictionary label: a 1990s library instead of a Homeworld terminal */
+.k-human { display: none; }
+:root[data-side="human"] .k-gem { display: none; }
+:root[data-side="human"] .k-human { display: inline; }

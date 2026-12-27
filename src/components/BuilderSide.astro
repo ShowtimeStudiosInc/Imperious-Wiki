@@ -1,0 +1,31 @@
+---
+/**
+ * Keeps the Human or Gem builder look on the builder tabs (Workshop, Dictionary, Ability Browser).
+ * The builder pages pass `side`; the tab pages read ?side= from the link that brought you there.
+ * Tab links carry ?side= forward, and "Character Sheet" goes back to the builder you came from.
+ */
+import { url } from '../lib/gems';
+interface Props { side?: 'gem' | 'human'; tabsOnly?: boolean }
+const { side, tabsOnly = false } = Astro.props;
+const base = url('/');
+---
+{!tabsOnly && <>
+<link rel="stylesheet" href={url('/gem-builder/side-gem.css')} />
+<link rel="stylesheet" href={url('/gem-builder/side-human.css')} />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Share+Tech+Mono&family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" />
+</>}
+<script is:inline define:vars={{ side, base, tabsOnly }}>
+  (() => {
+    const q = new URLSearchParams(location.search).get('side');
+    const s = side || (q === 'gem' || q === 'human' ? q : null);
+    if (!s) return;
+    if (!tabsOnly) document.documentElement.dataset.side = s;
+    const fix = () => document.querySelectorAll('.sb-tabs a').forEach((a) => {
+      const u = new URL(a.getAttribute('href'), location.href);
+      if (u.pathname.replace(/\/$/, '') === (base + 'gem-builder').replace(/\/+/g, '/')) { a.setAttribute('href', base + 'gem-builder/' + s + '/'); return; }
+      u.searchParams.set('side', s);
+      a.setAttribute('href', u.pathname + u.search + u.hash);
+    });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
+  })();
+</script>

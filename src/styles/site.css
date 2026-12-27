@@ -147,3 +147,4 @@ footer.site { border-top: 1px solid var(--line); color: var(--dim); font-size: 0
 /* Main menu: long labels get a short form on narrow screens (see src/lib/nav.ts). */
 .nl-short { display: none; }
 @media (max-width: 760px) { .nl-full { display: none; } .nl-short { display: inline; } }
+.k-human { display: none; }

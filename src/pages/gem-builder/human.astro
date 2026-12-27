@@ -1,4 +1,5 @@
 ---
+import BuilderSide from '../../components/BuilderSide.astro';
 import Site from '../../layouts/Site.astro';
 import { url } from '../../lib/gems';
 
@@ -11,6 +12,7 @@ const STATS = [
 ];
 ---
 <Site title="Human Submission Builder" description="Build a human character for Main Story Side-B: 1990s Earth and the town of Mabel's Crossing. Fill it in, check it against the rules, and copy it into Discord.">
+  <BuilderSide slot="head" side="human" tabsOnly />
   <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" />
   <main class="wrap vhs" data-pagefind-body>
     <nav class="sb-tabs" aria-label="Builders">

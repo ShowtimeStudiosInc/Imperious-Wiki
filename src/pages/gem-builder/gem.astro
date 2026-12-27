@@ -1,4 +1,5 @@
 ---
+import BuilderSide from '../../components/BuilderSide.astro';
 import Site from '../../layouts/Site.astro';
 import { builderDatabase } from '../../lib/builder-data';
 import { url } from '../../lib/gems';
@@ -20,6 +21,7 @@ const diamonds = [
 ];
 ---
 <Site title="Gem Submission Builder" description="Build your character submission for a single Gem or a fusion. Stats, abilities, Facet & Cut and the full Gem Template, saved on your device as you go.">
+  <BuilderSide slot="head" side="gem" tabsOnly />
   <link slot="head" rel="stylesheet" href={url('/gem-builder/builder.css')} />
   <link slot="head" rel="stylesheet" href={url('/gem-builder/terminal.css')} />
   <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Share+Tech+Mono&display=swap" />

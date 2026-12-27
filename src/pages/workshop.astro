@@ -1,4 +1,5 @@
 ---
+import BuilderSide from '../components/BuilderSide.astro';
 /**
  * The Workshop: builders for every submission template that isn't a character sheet
  * (SKILLs, Weapons and Shields, Armor and Accessories, Consumables, Gem-Types).
@@ -23,6 +24,7 @@ const TABS = [
 ];
 ---
 <Site title="The Workshop" description="Builders for SKILLs, weapons, shields, armor, accessories, consumables and Gem-Types. Fill in the form, see the rules checked as you go, and copy it into Discord.">
+  <BuilderSide slot="head" />
   <main class="ws">
     <nav class="sb-tabs" aria-label="Builders">
       <a href={url('/gem-builder/')}>Character Sheet</a>
