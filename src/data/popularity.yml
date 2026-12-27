@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-27'
-unrest: 38
+unrest: 39
 issue:
   text: Warp Pad Failures
   crisis: warp-failures
@@ -108,7 +108,7 @@ ruling:
 regents:
   - slug: antton
     score: 70
-    previous: 73
+    previous: 72
     votes: 11196
     groups:
       workers: 5
@@ -175,9 +175,9 @@ regents:
     votes: 2983
     groups:
       workers: -0.7
-      soldiers: 5.2
+      soldiers: 5.1
       aristocrats: 1.3
-      servants: -6.7
+      servants: -6.6
   - slug: cotton
     score: 62
     previous: 58
@@ -188,14 +188,14 @@ regents:
       aristocrats: -1.9
       servants: 3.1
   - slug: dante
-    score: 50
+    score: 49
     previous: 48
     votes: 865
     groups:
-      workers: -0.9
-      soldiers: -0.9
-      aristocrats: 4.6
-      servants: -1.9
+      workers: -2.2
+      soldiers: -0.2
+      aristocrats: 5.3
+      servants: -1.2
 rivalries:
   - a: epsilon-blue
     b: maroon-red
@@ -523,6 +523,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-27'
+    who: dante
+    change: -1
+    kind: small
+    text: Someone painted Dante's symbol on a wall in the Service Trade quarter with a crack drawn through it.
   - date: '2026-12-27'
     who: epsilon-blue
     change: -1
