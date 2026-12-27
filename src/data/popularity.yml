@@ -19,7 +19,9 @@ updated: '2026-12-27'
 unrest: 38
 issue:
   text: Warp Pad Failures
+  crisis: warp-failures
   date: '2026-12-27'
+  since: '2026-12-27'
 crises:
   - id: warp-failures
     name: Warp Pad Failures
@@ -194,6 +196,13 @@ regents:
       soldiers: -0.9
       aristocrats: 4.6
       servants: -1.9
+rivalries:
+  - a: epsilon-blue
+    b: maroon-red
+    text: A feud between the courts of Epsilon and Maroon has gone on for a week. Each side blames the other.
+    started: '2026-12-26'
+    a_start: 59
+    b_start: 50
 earlier_news:
   - title: The Gugungagap Disaster
     news: gugungagap-disaster

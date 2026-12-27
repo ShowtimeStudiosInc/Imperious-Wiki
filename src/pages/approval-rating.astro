@@ -1,7 +1,7 @@
 ---
 import Site from '../layouts/Site.astro';
 import { url } from '../lib/gems';
-import { groups, updated, logByDate, changeLabel, changeClass, votesLabel, unrest, unrestLevel, kindLabel, earlierNews, alert, decreeTypes, pendingDecrees, crises, stories, issue, gemGroups, courts, regentBoard, trend, ticker, topRiser, topFaller, colorFor } from '../lib/popularity';
+import { groups, updated, logDays, logPeople, groupReasons, issueInfo, rivalries, frontPage, decreeMissing, changeLabel, changeClass, votesLabel, unrest, unrestLevel, kindLabel, earlierNews, alert, decreeTypes, pendingDecrees, crises, stories, issue, gemGroups, courts, regentBoard, trend, ticker, topRiser, topFaller, colorFor } from '../lib/popularity';
 const boards = groups;
 // Sparkline points for a week of scores, drawn in a 100x28 box.
 const spark = (vals: number[]) => {
@@ -52,7 +52,9 @@ const GEM = 'M22 32 L36 12 H64 L78 32 L50 90 Z';
       <div class="st-card issue">
         <h2>Top issue</h2>
         <p class="big">{issue ? issue.text : 'The first weekly poll of the new system comes in on Sunday.'}</p>
-        <p class="st-sub">What gems named most in the latest weekly poll.</p>
+        <p class="st-sub">What gems named most in the latest weekly poll.{issueInfo && <> {issueInfo.weeks === 1 ? 'First week at the top.' : `At the top for ${issueInfo.weeks} weeks running.`}</>}</p>
+        {issueInfo && issueInfo.hurting.length > 0 && <p class="iss-hurt"><span>{issueInfo.hurtLabel}</span>{issueInfo.hurting.map((h, i) => <>{i > 0 && ', '}<b style={`color:${colorFor(h.slug)}`}>{h.short}</b></>)}</p>}
+        {issueInfo?.quote && <blockquote class="iss-q">“{issueInfo.quote.text}”<cite>{issueInfo.quote.by}</cite></blockquote>}
       </div>
       <div class="st-card movers">
         <h2>This week</h2>
@@ -63,10 +65,19 @@ const GEM = 'M22 32 L36 12 H64 L78 32 L50 90 Z';
       </div>
     </section>
 
+    {frontPage && (
+      <section class="front">
+        <p class="fr-kick">Homeworld Times · {frontPage.title}</p>
+        <h2 class="fr-head">{frontPage.headline}</h2>
+        {frontPage.changes.length > 0 && <ul class="chips">{frontPage.changes.map((c) => <li style={`--c:${colorFor(c.who)}`}><b>{c.person.short}</b> <i class={changeClass(c.change)}>{changeLabel(c.change)}</i>{c.text && <small>{c.text}</small>}</li>)}</ul>}
+        <p class="fr-more">The full broadcasts are on the <a href={url('/news/')}>Homeworld Times</a> page.</p>
+      </section>
+    )}
+
     {crises.length > 0 && (
       <section class="crises">
         <h2 class="sec"><span>Bulletin</span>Open Crises</h2>
-        <p class="sub">A crisis stays open until every ruler named on it answers with one of the right decrees. Each weekly report it's still open, the ones who haven't answered lose points. Answering earns points back.</p>
+        <p class="sub">A crisis stays open until every ruler named on it answers with one of the right decrees. Every weekly report it stays open, the rulers who haven't answered lose points.</p>
         <div class="cr-list">
           {crises.map((c) => (
             <article class="cr">
@@ -77,7 +88,27 @@ const GEM = 'M22 32 L36 12 H64 L78 32 L50 90 Z';
                 {c.done.length > 0 && <div><dt>Answered</dt><dd>{c.done.map((w) => w.short).join(', ')}</dd></div>}
                 <div><dt>Answer with</dt><dd>{c.answerNames.join(' or ')}</dd></div>
                 <div><dt>Opened</dt><dd>{c.opened} · {c.weeksLeft === 1 ? 'closes after this weekly report' : `${c.weeksLeft} weekly reports left`}</dd></div>
+                <div><dt>Each week</dt><dd>Anyone still waiting loses {-c.cost[1]} to {-c.cost[0]} points. Answering earns {c.reward[0]} to {c.reward[1]}.</dd></div>
+                <div><dt>If time runs out</dt><dd>The crisis closes, and anyone who never answered loses {-c.ignored[1]} to {-c.ignored[0]} more points.</dd></div>
               </dl>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {rivalries.length > 0 && (
+      <section class="rivals">
+        <h2 class="sec"><span>Feuds</span>Rivalries</h2>
+        <p class="sub">Feuds between courts stay on this board for three weeks. The numbers show how each side has done in the polls since the feud started.</p>
+        <div class="rv-list">
+          {rivalries.map((r) => (
+            <article class="rv">
+              <div class="rv-side" style={`--c:${colorFor(r.a.slug)}`}><b>{r.a.short}</b><span class={changeClass(r.da)}>{changeLabel(r.da)}</span></div>
+              <span class="rv-vs">vs</span>
+              <div class="rv-side" style={`--c:${colorFor(r.b.slug)}`}><b>{r.b.short}</b><span class={changeClass(r.db)}>{changeLabel(r.db)}</span></div>
+              <p>{r.text}</p>
+              <p class="rv-lead">Started {r.started}. {r.ahead ? <><b style={`color:${colorFor(r.ahead.slug)}`}>{r.ahead.short}</b> is ahead by {r.gap}.</> : 'Neither side is ahead yet.'}</p>
             </article>
           ))}
         </div>
@@ -109,6 +140,12 @@ const GEM = 'M22 32 L36 12 H64 L78 32 L50 90 Z';
                   {d.groups.map((gr) => <li><span>{gr.name}</span><i><b style={`width:${gr.value}%`} /></i><em>{gr.value}</em></li>)}
                 </ul>
               )}
+              {(() => { const why = groupReasons(d); return (why.best || why.worst) && (
+                <ul class="why">
+                  {why.best && <li class="up"><span>Up with {why.best.group}</span>{why.best.text}</li>}
+                  {why.worst && <li class="down"><span>Down with {why.worst.group}</span>{why.worst.text}</li>}
+                </ul>
+              ); })()}
               {d.regents.length > 0 && (
                 <div class="regs">
                   {d.regents.map((r) => (
@@ -169,36 +206,76 @@ const GEM = 'M22 32 L36 12 H64 L78 32 L50 90 Z';
     <section class="decrees">
       <h2 class="sec"><span>Players</span>Decrees</h2>
       <p class="sub">Once a week, the player of each Diamond or Grand Regent can issue one decree. Post it in Discord, and it takes effect with the Sunday weekly report. Some decrees also answer an open crisis.</p>
+      <div class="dc-clock">
+        <p><span>Next weekly report</span><b id="dc-count">Sunday morning</b></p>
+        {decreeMissing.length > 0 && <p><span>No decree yet</span>{decreeMissing.map((m, i) => <>{i > 0 && ', '}<b style={`color:${colorFor(m.slug)}`}>{m.short}</b></>)}</p>}
+      </div>
       <ul class="dc-types">
         {decreeTypes.map((t) => <li><strong>{t.name}</strong><span>{t.about}</span>{(t.likes.length > 0 || t.dislikes.length > 0) && <span class="dc-lean">{t.likes.length > 0 && <>Liked by {t.likes.join(', ')}.</>}{t.dislikes.length > 0 && <> Disliked by {t.dislikes.join(', ')}.</>}</span>}</li>)}
       </ul>
       {pendingDecrees.length > 0 && <>
         <h3>Announced for this Sunday</h3>
         <ul class="dc-pending">
-          {pendingDecrees.map((d) => <li><strong style={`color:${colorFor(d.who)}`}>{d.person!.name}</strong> · {d.type!.name}{d.note && <span> · {d.note}</span>}</li>)}
+          {pendingDecrees.map((d) => <li><strong style={`color:${colorFor(d.who)}`}>{d.person!.name}</strong> · {d.type!.name}{d.note && <span class="pnote"> · Player's note: “{d.note}”</span>}</li>)}
         </ul>
       </>}
     </section>
 
-    <section class="log">
+    <section class="log" id="pop-log">
       <h2 class="sec"><span>Last two weeks</span>What moved the numbers</h2>
-      {logByDate.map((g) => (
-        <div class="day">
-          <h3>{g.date}</h3>
-          <ul>
-            {g.items.map((l) => (
-              <li style={`--c:${colorFor(l.who)}`}>
-                <span class={`ch badge ${changeClass(l.change)}`}>{changeLabel(l.change)}</span>
-                <div>
-                  {l.person.href ? <a href={l.person.href}>{l.person.name}</a> : <span class="nolink">{l.person.name}</span>}
-                  <span class="kind">{kindLabel(l.kind)}</span>
-                  <p>{l.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      <div class="lf" role="group" aria-label="Show one ruler">
+        <button type="button" class="on" data-who="">Everyone</button>
+        {logPeople.map((p) => <button type="button" data-who={p.slug} style={`--c:${colorFor(p.slug)}`}>{p.short}</button>)}
+      </div>
+      {logDays.map((g, di) => {
+        const day = (
+          <div class="day">
+            <h3>{g.date}</h3>
+            <ul>
+              {g.events.map((e) => (
+                <li style={`--c:${e.kind === 'roll' ? '#b49bd0' : colorFor(e.who)}`} data-whos={e.whos.join(' ')}>
+                  {e.kind === 'roll' ? <span class="ch badge same">Poll</span> : <span class={`ch badge ${changeClass(e.change)}`}>{changeLabel(e.change)}</span>}
+                  <div>
+                    {e.kind === 'roll' ? <span class="nolink">Weekly poll</span> : e.person.href ? <a href={e.person.href}>{e.person.name}</a> : <span class="nolink">{e.person.name}</span>}
+                    <span class="kind">{e.kind === 'roll' ? 'Everyone' : kindLabel(e.kind)}</span>
+                    {e.text && <p>{e.text}</p>}
+                    {e.note && <p class="pnote">Player's note: “{e.note}”</p>}
+                    {e.also.length > 0 && <ul class="chips">{e.kind !== 'roll' && <li class="lab">Also hit</li>}{e.also.map((c) => <li style={`--c:${colorFor(c.who)}`} data-who={c.who}><b>{c.person.short}</b> <i class={changeClass(c.change)}>{changeLabel(c.change)}</i></li>)}</ul>}
+                    {e.spill.length > 0 && <ul class="chips"><li class="lab">Spilled onto</li>{e.spill.map((c) => <li style={`--c:${colorFor(c.who)}`} data-who={c.who}><b>{c.person.short}</b> <i class={changeClass(c.change)}>{changeLabel(c.change)}</i></li>)}</ul>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+        return di < 3 ? day : null;
+      })}
+      {logDays.length > 3 && (
+        <details class="older">
+          <summary>Show older days ({logDays.length - 3})</summary>
+          {logDays.slice(3).map((g) => (
+            <div class="day">
+              <h3>{g.date}</h3>
+              <ul>
+                {g.events.map((e) => (
+                  <li style={`--c:${e.kind === 'roll' ? '#b49bd0' : colorFor(e.who)}`} data-whos={e.whos.join(' ')}>
+                    {e.kind === 'roll' ? <span class="ch badge same">Poll</span> : <span class={`ch badge ${changeClass(e.change)}`}>{changeLabel(e.change)}</span>}
+                    <div>
+                      {e.kind === 'roll' ? <span class="nolink">Weekly poll</span> : e.person.href ? <a href={e.person.href}>{e.person.name}</a> : <span class="nolink">{e.person.name}</span>}
+                      <span class="kind">{e.kind === 'roll' ? 'Everyone' : kindLabel(e.kind)}</span>
+                      {e.text && <p>{e.text}</p>}
+                      {e.note && <p class="pnote">Player's note: “{e.note}”</p>}
+                      {e.also.length > 0 && <ul class="chips">{e.kind !== 'roll' && <li class="lab">Also hit</li>}{e.also.map((c) => <li style={`--c:${colorFor(c.who)}`} data-who={c.who}><b>{c.person.short}</b> <i class={changeClass(c.change)}>{changeLabel(c.change)}</i></li>)}</ul>}
+                      {e.spill.length > 0 && <ul class="chips"><li class="lab">Spilled onto</li>{e.spill.map((c) => <li style={`--c:${colorFor(c.who)}`} data-who={c.who}><b>{c.person.short}</b> <i class={changeClass(c.change)}>{changeLabel(c.change)}</i></li>)}</ul>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </details>
+      )}
+      <p class="lf-empty" hidden>Nothing on the log for them in the last two weeks.</p>
     </section>
 
     {earlierNews.length > 0 && (
@@ -241,6 +318,43 @@ const GEM = 'M22 32 L36 12 H64 L78 32 L50 90 Z';
       <strong>Out of character:</strong> these numbers are the Gempire's opinion, not a member vote. They update on their own: a small event every 2 hours, a medium one every few days, short stories that play out over a few days, and a weekly report with an update roll for everyone. Big news spills over onto the rest of a ruler's court, the same news twice in two weeks counts for less, and crises stay open until a player answers them with a decree. Staff can still adjust the numbers by hand after story events, and remove any random event that doesn't fit the story.
     </aside>
   </main>
+  <script>
+    // Countdown to the weekly report: Sunday, 6 AM Eastern.
+    const out = document.getElementById('dc-count');
+    const next = () => {
+      const now = new Date();
+      const et = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' }));
+      const t = new Date(et); t.setHours(6, 0, 0, 0);
+      t.setDate(t.getDate() + ((7 - t.getDay()) % 7));
+      if (t <= et) t.setDate(t.getDate() + 7);
+      return t.getTime() - et.getTime();
+    };
+    const tick = () => {
+      if (!out) return;
+      const ms = next(), d = Math.floor(ms / 864e5), h = Math.floor((ms % 864e5) / 36e5), m = Math.floor((ms % 36e5) / 6e4);
+      out.textContent = d > 0 ? `${d}d ${h}h ${m}m` : `${h}h ${m}m`;
+    };
+    tick(); setInterval(tick, 30000);
+
+    // Log filter: show only the events that touch one ruler.
+    const log = document.getElementById('pop-log');
+    log?.querySelectorAll<HTMLButtonElement>('.lf button').forEach((b) => b.addEventListener('click', () => {
+      const who = b.dataset.who || '';
+      log.querySelectorAll('.lf button').forEach((x) => x.classList.toggle('on', x === b));
+      let any = false;
+      log.querySelectorAll<HTMLElement>('.day').forEach((day) => {
+        let shown = 0;
+        day.querySelectorAll<HTMLElement>(':scope > ul > li').forEach((li) => {
+          const ok = !who || (li.dataset.whos || '').split(' ').includes(who);
+          li.hidden = !ok; if (ok) shown++;
+        });
+        day.hidden = shown === 0; if (shown) any = true;
+      });
+      const older = log.querySelector<HTMLDetailsElement>('details.older');
+      if (older && who) older.open = true;
+      log.querySelector<HTMLElement>('.lf-empty')!.hidden = any;
+    }));
+  </script>
 </Site>
 <style>
   .pop-page { --pink: #ff4fa3; --mint: #7fe0a8; --dim: #b49bd0; --line: rgba(201, 184, 255, 0.14); padding-bottom: 3rem; }
@@ -390,4 +504,64 @@ const GEM = 'M22 32 L36 12 H64 L78 32 L50 90 Z';
     .rboard .tr, .rboard .spark { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .tk-run, .rec { animation: none; } .tk-track { overflow-x: auto; } }
+
+  /* Top issue extras */
+  .iss-hurt { margin: 0.7rem 0 0; font-size: 0.85rem; color: #f3e8ff; }
+  .iss-hurt span { display: block; font: 600 0.66rem/1.4 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+  .iss-q { margin: 0.8rem 0 0; padding: 0.55rem 0.75rem; border-left: 3px solid var(--pink); background: rgba(255, 79, 163, 0.07); border-radius: 0 8px 8px 0; font-size: 0.86rem; color: #f3e8ff; }
+  .iss-q cite { display: block; margin-top: 0.3rem; font-style: normal; font-size: 0.74rem; color: var(--dim); }
+  .iss-q cite::before { content: '– '; }
+
+  /* Front page */
+  .front { margin: 1.6rem 0 0.6rem; padding: 1.1rem 1.3rem; border-radius: 12px; border: 1px solid rgba(242, 193, 78, 0.45); background: linear-gradient(180deg, rgba(242, 193, 78, 0.08), transparent 70%), rgba(18, 10, 30, 0.8); }
+  .fr-kick { margin: 0; font: 600 0.68rem/1.4 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: #f2c14e; }
+  .fr-head { margin: 0.4rem 0 0.7rem; font-size: clamp(1.15rem, 2.6vw, 1.55rem); line-height: 1.3; color: #fff4d6; letter-spacing: 0.02em; }
+  .fr-more { margin: 0.7rem 0 0; font-size: 0.82rem; color: var(--dim); }
+  .fr-more a { color: #f2c14e; }
+
+  /* Name chips, used on the front page and in the log */
+  .pop-page ul.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; margin: 0.45rem 0 0; padding: 0; }
+  .pop-page ul.chips li { display: inline-flex; align-items: baseline; gap: 0.3rem; padding: 0.2rem 0.55rem; border: 1px solid var(--line); border-left: 3px solid var(--c, var(--line)); border-radius: 6px; background: rgba(255, 255, 255, 0.03); font-size: 0.8rem; grid-template-columns: none; }
+  .pop-page ul.chips li b { font-weight: 600; color: #f3e8ff; }
+  .pop-page ul.chips li i { font-style: normal; font-size: 0.75rem; color: var(--dim); }
+  .pop-page ul.chips li i.up { color: var(--mint); } .pop-page ul.chips li i.down { color: #ff8a8a; }
+  .pop-page ul.chips li small { color: var(--dim); font-size: 0.72rem; }
+  .pop-page ul.chips li.lab { border: 0; background: none; padding-left: 0; font: 600 0.64rem/1.8 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+
+  /* Player notes */
+  .pnote { color: var(--dim); font-style: italic; }
+  .log p.pnote { margin-top: 0.25rem; font-size: 0.86rem; }
+
+  /* Rivalries */
+  .rv-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 0.8rem; }
+  .rv { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.5rem 0.8rem; padding: 0.9rem 1rem; border-radius: 10px; border: 1px solid var(--line); background: rgba(18, 10, 30, 0.75); }
+  .rv-side { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.5rem; border-radius: 8px; border-top: 3px solid var(--c); background: rgba(255, 255, 255, 0.03); }
+  .rv-side b { color: #f3e8ff; } .rv-side span { font-size: 0.85rem; color: var(--dim); }
+  .rv-side .up { color: var(--mint); } .rv-side .down { color: #ff8a8a; }
+  .rv-vs { font: 700 0.8rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--pink); }
+  .rv p { grid-column: 1 / -1; margin: 0; font-size: 0.88rem; color: #e6dcf5; }
+  .rv p.rv-lead { font-size: 0.8rem; color: var(--dim); }
+
+  /* Why a group likes or dislikes a ruler */
+  .why { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.35rem; text-align: left; }
+  .why li { font-size: 0.78rem; line-height: 1.4; color: #e6dcf5; padding-left: 0.55rem; border-left: 2px solid var(--line); }
+  .why li span { display: block; font: 600 0.62rem/1.5 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; }
+  .why li.up { border-color: var(--mint); } .why li.up span { color: var(--mint); }
+  .why li.down { border-color: #ff8a8a; } .why li.down span { color: #ff8a8a; }
+
+  /* Decree countdown */
+  .dc-clock { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; margin: 0 0 0.9rem; padding: 0.7rem 1rem; border: 1px dashed rgba(127, 224, 168, 0.4); border-radius: 10px; }
+  .dc-clock p { margin: 0; font-size: 0.9rem; color: #f3e8ff; }
+  .dc-clock span { display: block; font: 600 0.64rem/1.6 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mint); }
+  #dc-count { font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+
+  /* Log filter and older days */
+  .lf { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.6rem; }
+  .lf button { font: 500 0.78rem/1 var(--sans); padding: 0.4rem 0.65rem; border-radius: 999px; border: 1px solid var(--line); border-bottom: 2px solid var(--c, var(--line)); background: rgba(255, 255, 255, 0.03); color: #e6dcf5; cursor: pointer; }
+  .lf button:hover { border-color: var(--c, var(--pink)); }
+  .lf button.on { background: var(--pink); border-color: var(--pink); color: #1a0716; }
+  .older > summary { margin: 1.2rem 0 0.4rem; padding: 0.6rem 0.9rem; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; font: 600 0.75rem/1.2 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+  .older > summary:hover { color: var(--pink); border-color: var(--pink); }
+  .lf-empty { color: var(--dim); font-size: 0.9rem; }
+  .log li[hidden], .log .day[hidden] { display: none; }
 </style>

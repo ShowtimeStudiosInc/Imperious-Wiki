@@ -6,12 +6,13 @@ import { url } from './gems';
 
 type Row = { slug: string; name?: string; score: number; previous?: number; votes?: number; groups?: Record<string, number> };
 type News = { title: string; news?: string; link?: string; source?: string; weekly?: boolean; headline?: string; unrest?: number; unrest_text?: string; changes?: { who: string; change: number; text?: string }[] };
-type Log = { date: string | Date; who: string; change: number; kind: 'event' | 'roll' | 'small' | 'medium' | 'big' | 'decree' | 'crisis' | 'arc' | 'ripple'; text: string };
+type Log = { date: string | Date; who: string; change: number; kind: 'event' | 'roll' | 'small' | 'medium' | 'big' | 'decree' | 'crisis' | 'arc' | 'ripple'; text: string; note?: string };
+type Rivalry = { a: string; b: string; text: string; started: string | Date; a_start: number; b_start: number };
 type Alert = { level: string; date: string | Date; text: string; hooks: string[] };
 type Crisis = { id: string; name: string; text: string; who: string[]; answered: string[]; answers?: string[]; opened: string | Date; weeks?: number };
 type Story = { id: string; who: string; story: string[] };
 const raw = load(fs.readFileSync('src/data/popularity.yml', 'utf8')) as {
-  updated: string | Date; unrest?: number; alert?: Alert; issue?: { text: string; group?: string; date: string | Date }; crises?: Crisis[]; stories?: Story[]; earlier_news?: News[]; deity: Row[]; ruling: Row[]; regents: Row[]; log?: Log[];
+  updated: string | Date; unrest?: number; alert?: Alert; issue?: { text: string; group?: string; crisis?: string; date: string | Date; since?: string | Date }; rivalries?: Rivalry[]; crises?: Crisis[]; stories?: Story[]; earlier_news?: News[]; deity: Row[]; ruling: Row[]; regents: Row[]; log?: Log[];
 };
 
 const fmt = (d: string | Date) => new Date(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -36,7 +37,8 @@ export const personFor = (slug: string) => people.get(slug) ?? null;
 /** Gem groups, decree leanings, crises and arcs: src/data/events/dynamics.yml. */
 const dyn = (fs.existsSync('src/data/events/dynamics.yml') ? load(fs.readFileSync('src/data/events/dynamics.yml', 'utf8')) : {}) as {
   groups?: { id: string; name: string; about: string; share: number }[]; decrees?: Record<string, Record<string, number>>;
-  crises?: { id: string; answers: string[]; weekly_cost?: number[]; max_weeks?: number }[];
+  crises?: { id: string; answers: string[]; weekly_cost?: number[]; max_weeks?: number; answer?: number[]; ignored?: number[]; weekly_unrest?: number }[];
+  keywords?: Record<string, string[]>; issue_quotes?: Record<string, { by: string; text: string }[]>;
 };
 export const gemGroups = dyn.groups ?? [];
 const groupName = (id: string) => gemGroups.find((g) => g.id === id)?.name ?? id;
@@ -53,7 +55,7 @@ export const alert = raw.alert ?? null;
 
 /** Player decrees: the types, and the ones waiting for the next weekly report. */
 const decreeFile = (fs.existsSync('src/data/events/decrees.yml') ? load(fs.readFileSync('src/data/events/decrees.yml', 'utf8')) : {}) as {
-  types?: { id: string; name: string; about: string; cooldown?: number }[]; pending?: { who: string; decree: string; note?: string }[];
+  types?: { id: string; name: string; about: string; cooldown?: number; text?: string; bad_text?: string; follow_text?: string }[]; pending?: { who: string; decree: string; note?: string }[]; players?: Record<string, string[]>;
 };
 export const decreeTypes = (decreeFile.types ?? []).map((t) => {
   const lean = dyn.decrees?.[t.id] ?? {};
@@ -71,6 +73,9 @@ export const crises = (raw.crises ?? []).map((c) => {
     waiting: c.who.filter((s) => !c.answered.includes(s)).map((s) => people.get(s)).filter(Boolean) as Person[],
     done: c.answered.map((s) => people.get(s)).filter(Boolean) as Person[],
     weeksLeft: Math.max(0, (def?.max_weeks ?? 3) - (c.weeks ?? 0)),
+    cost: def?.weekly_cost ?? [-3, -1],
+    reward: def?.answer ?? [3, 5],
+    ignored: def?.ignored ?? [-5, -3],
   };
 });
 /** Story arcs still playing out. */
@@ -98,16 +103,68 @@ export const earlierNews = [...(raw.earlier_news ?? [])].reverse().map((n) => ({
   changes: (n.changes ?? []).map((c) => ({ ...c, change: Number(c.change), person: people.get(c.who)! })),
 }));
 
-/** Log grouped by date, newest first. */
-export const logByDate = (() => {
-  const byDate = new Map<string, (Log & { person: Person })[]>();
+/** A decree line, split into the in-world part and the player's own note. Older lines had the note glued on. */
+const splitDecree = (l: Log): { text: string; note: string | null } => {
+  if (l.kind !== 'decree') return { text: l.text, note: null };
+  const m = l.text.match(/^Decree, ([^:]+): ([\s\S]*)$/);
+  if (!m) return { text: l.text, note: l.note ?? null };
+  const t = (decreeFile.types ?? []).find((x) => x.name === m[1]);
+  // The script's short name can differ from the page's ("Theta" vs "Theta Gold"), so {short} matches any name.
+  const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const tpl of [t?.text, t?.bad_text, t?.follow_text]) {
+    if (!tpl) continue;
+    const pat = new RegExp('^' + esc(tpl.replaceAll('{note}', '').trim()).replaceAll(esc('{short}'), '(.+?)'));
+    const hit = m[2].match(pat);
+    if (hit) return { text: `${m[1]}: ${hit[0]}`, note: l.note ?? (m[2].slice(hit[0].length).trim() || null) };
+  }
+  return { text: `${m[1]}: ${m[2]}`, note: l.note ?? null };
+};
+
+export interface Chip { who: string; person: Person; change: number }
+export interface LogEvent { who: string; person: Person; change: number; kind: string; text: string; note: string | null; also: Chip[]; spill: Chip[]; whos: string[] }
+const same = (p: Person, src?: string) => !!src && (p.short === src || p.short.split(' ')[0] === src);
+const ALSO = /^Also part of (?:this week's headline|this): ([\s\S]*)$/;
+/** One day's log lines folded into events: a headline lists everyone it hit, court news sits under the news that caused it, and the weekly roll is one row. */
+const fold = (items: Log[]): LogEvent[] => {
+  const out: LogEvent[] = [];
+  let roll: LogEvent | null = null;
+  for (const l of items) {
+    const person = people.get(l.who);
+    if (!person) continue;
+    const chip = { who: l.who, person, change: Number(l.change) };
+    if (l.kind === 'roll') {
+      if (!roll) { roll = { who: '', person: { slug: '', name: 'Weekly poll', short: 'Weekly poll', href: null }, change: 0, kind: 'roll', text: '', note: null, also: [], spill: [], whos: [] }; out.push(roll); }
+      roll.also.push(chip); roll.whos.push(l.who); continue;
+    }
+    const also = l.text.match(ALSO);
+    if (also) {
+      const host = out.find((e) => e.text === also[1]);
+      if (host) { host.also.push(chip); host.whos.push(l.who); continue; }
+    }
+    if (l.kind === 'ripple') {
+      const src = l.text.match(/^(.+?)'s news reached/)?.[1];
+      const host = [...out].reverse().find((e) => e.kind !== 'roll' && (same(e.person, src) || e.also.some((c) => same(c.person, src))));
+      if (host) { host.spill.push(chip); host.whos.push(l.who); continue; }
+    }
+    const { text, note } = splitDecree({ ...l, text: also ? also[1] : l.text });
+    out.push({ who: l.who, person, change: chip.change, kind: l.kind, text, note, also: [], spill: [], whos: [l.who] });
+  }
+  for (const e of out) if (e.kind === 'roll') e.also.sort((a, b) => b.change - a.change);
+  return out;
+};
+
+/** Log grouped by date and folded into events, newest first. */
+export const logDays = (() => {
+  const byDate = new Map<string, Log[]>();
   for (const l of raw.log ?? []) {
     const key = new Date(l.date).toISOString().slice(0, 10);
     if (!byDate.has(key)) byDate.set(key, []);
-    byDate.get(key)!.push({ ...l, change: Number(l.change), person: people.get(l.who)! });
+    byDate.get(key)!.push(l);
   }
-  return [...byDate.entries()].sort((a, b) => (a[0] < b[0] ? 1 : -1)).map(([k, items]) => ({ date: fmt(k), items }));
+  return [...byDate.entries()].sort((a, b) => (a[0] < b[0] ? 1 : -1)).map(([k, items]) => ({ key: k, date: fmt(k), events: fold(items) }));
 })();
+/** Everyone who shows up in the log, for the filter buttons. */
+export const logPeople = [...new Set(logDays.flatMap((d) => d.events.flatMap((e) => e.whos)))].map((s) => people.get(s)!).filter(Boolean);
 
 export const changeLabel = (n: number) => (n > 0 ? `▲ ${n}` : n < 0 ? `▼ ${-n}` : '–');
 export const changeClass = (n: number) => (n > 0 ? 'up' : n < 0 ? 'down' : 'same');
@@ -139,9 +196,69 @@ export const courts = [groups[0], groups[1]].map((g) => ({
 export const regentBoard = regentRows.map((r) => ({ ...r, color: colorFor(r.slug), court: courtOf(r.slug) }));
 
 /** A short ticker of the latest log lines. */
-export const ticker = (raw.log ?? []).slice(0, 10).map((l) => ({ ...l, change: Number(l.change), person: people.get(l.who) })).filter((l) => l.person);
+export const ticker = logDays.flatMap((d) => d.events).filter((e) => e.kind !== 'roll').slice(0, 10).map((e) => ({ ...e, change: e.change }));
 
 /** The biggest mover this week, up and down. */
 const everyone = groups.flatMap((g) => g.rows);
 export const topRiser = [...everyone].sort((a, b) => b.change - a.change)[0] ?? null;
 export const topFaller = [...everyone].sort((a, b) => a.change - b.change)[0] ?? null;
+
+/** For each ruler, the latest news that explains their best and worst group, when the log has one. */
+const kw = dyn.keywords ?? {};
+const recentFor = (slug: string) => logDays.flatMap((d) => d.events).filter((e) => e.whos.includes(slug) && e.kind !== 'roll');
+const changeOf = (e: LogEvent, slug: string) => (e.who === slug ? e.change : [...e.also, ...e.spill].find((c) => c.who === slug)?.change ?? 0);
+const touches = (e: LogEvent, g: string, sign: number) => {
+  if (e.kind === 'decree') {
+    const id = (decreeFile.types ?? []).find((t) => e.text.startsWith(`${t.name}:`))?.id;
+    const v = id ? dyn.decrees?.[id]?.[g] ?? 0 : 0;
+    if (v) return Math.sign(v) === sign;
+  }
+  return (kw[g] ?? []).some((w) => new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(e.text));
+};
+export const groupReasons = (s: Standing) => {
+  const sorted = [...s.groups].sort((a, b) => b.value - a.value);
+  const best = sorted[0], worst = sorted.at(-1);
+  const find = (g: { id: string; name: string; value: number } | undefined, sign: number) => {
+    if (!g || Math.abs(g.value - s.score) < 2) return null;
+    const e = recentFor(s.slug).find((x) => Math.sign(changeOf(x, s.slug)) === sign && touches(x, g.id, sign));
+    return e ? { group: g.name, text: e.text } : null;
+  };
+  return { best: find(best, 1), worst: find(worst, -1) };
+};
+
+/** The top issue: how long it has led the poll, who it hurts, and one gem's words about it. */
+export const issueInfo = (() => {
+  const i = raw.issue;
+  if (!i) return null;
+  const since = new Date(i.since ?? i.date).getTime();
+  const weeks = Math.max(1, Math.floor((new Date(raw.updated).getTime() - since) / (7 * 864e5)) + 1);
+  const crisis = (raw.crises ?? []).find((c) => c.id === i.crisis || c.name === i.text);
+  let hurting: Person[] = [];
+  if (crisis) hurting = crisis.who.filter((w) => !crisis.answered.includes(w)).map((w) => people.get(w)!).filter(Boolean);
+  else if (i.group) hurting = [...groups[0].rows, ...groups[1].rows].map((r) => ({ r, v: r.groups.find((g) => g.id === i.group)?.value ?? r.score })).sort((a, b) => a.v - b.v).slice(0, 3).map((x) => people.get(x.r.slug)!);
+  const key = crisis?.id ?? i.crisis ?? (i.group ?? (/S\.T\.O\.R\.M/.test(i.text) ? 'storm' : ''));
+  const quotes = dyn.issue_quotes?.[key] ?? [];
+  const wk = Math.floor(new Date(raw.updated).getTime() / (7 * 864e5));
+  return { weeks, hurting, hurtLabel: crisis ? 'Still waiting on' : 'Hurting most', quote: quotes.length ? quotes[wk % quotes.length] : null };
+})();
+
+/** Feuds on the tracker, with how each side has done in the polls since it started. */
+export const rivalries = (raw.rivalries ?? []).map((r) => {
+  const now = new Map(everyone.map((e) => [e.slug, e.score]));
+  const a = people.get(r.a), b = people.get(r.b);
+  if (!a || !b) return null;
+  const da = (now.get(r.a) ?? r.a_start) - r.a_start, db = (now.get(r.b) ?? r.b_start) - r.b_start;
+  return { a, b, da, db, text: r.text, started: fmt(r.started), ahead: da === db ? null : da > db ? a : b, gap: Math.abs(da - db) };
+}).filter(Boolean) as { a: Person; b: Person; da: number; db: number; text: string; started: string; ahead: Person | null; gap: number }[];
+
+/** The latest weekly report, for the front page block. */
+export const frontPage = (() => {
+  const w = [...(raw.earlier_news ?? [])].reverse().find((n) => n.weekly);
+  if (!w) return null;
+  return { title: w.title, headline: w.headline ?? '', changes: (w.changes ?? []).map((c) => ({ who: c.who, person: people.get(c.who)!, change: Number(c.change), text: c.text ?? '' })).filter((c) => c.person) };
+})();
+
+/** Rulers with a player who haven't announced a decree for the next weekly report. */
+export const decreeMissing = Object.entries(decreeFile.players ?? {})
+  .filter(([slug, ids]) => (ids ?? []).length > 0 && !(decreeFile.pending ?? []).some((d) => d.who === slug))
+  .map(([slug]) => people.get(slug)!).filter(Boolean);

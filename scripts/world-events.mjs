@@ -37,6 +37,7 @@ const BIG_EVERY = 7 * DAY;
 // from 6 AM on takes it. If a whole week still passes with no report, the next run
 // catches up instead of skipping the week.
 const BIG_TZ = 'America/New_York';
+const RIVAL_DAYS = 21; // how long a feud stays on the rivalry tracker
 // Event dates follow Eastern time, so a run late at night in New York isn't filed under the next day.
 const dayOf = (t) => new Date(t).toLocaleDateString('en-CA', { timeZone: BIG_TZ });
 function weeklyDue(now, lastBig) {
@@ -264,7 +265,7 @@ function tick(pop, state, now, forceTier) {
     const when = new Date(now).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: BIG_TZ });
     pop.earlier_news = [...(pop.earlier_news || []), { title: `Weekly Report, ${when}`, weekly: true, headline: ev.text, unrest: ev.unrest || 0, changes: real.filter((c) => c.change) }];
     // Decrees from the players, and last week's Reforms paying off.
-    for (const l of applyDecrees(state, all, now, move)) pop.earlier_news.at(-1).changes.push(l);
+    for (const l of applyDecrees(state, all, now, move, lines)) pop.earlier_news.at(-1).changes.push(l);
     // Open crises: answered ones pay off, ignored ones cost points. Sometimes a new one opens.
     weeklyCrises(ctx);
     if (pop.crises.length < MAX_CRISES && Math.random() < (pop.unrest >= 45 ? 0.5 : 0.2)) {
@@ -277,7 +278,9 @@ function tick(pop, state, now, forceTier) {
       if (n) move(p, n, 'roll', n > 0 ? 'Their numbers went up a little in this week\'s poll.' : 'Their numbers dipped a little in this week\'s poll.');
     }
     for (const p of all) if (p.row.votes) p.row.votes = Math.max(500, Math.round(p.row.votes * (0.94 + Math.random() * 0.12)));
+    const prevIssue = pop.issue;
     pop.issue = topIssue(pop, all, date);
+    if (pop.issue) pop.issue.since = prevIssue && prevIssue.text === pop.issue.text ? (prevIssue.since || prevIssue.date) : date;
   } else {
     const p = weighted(candidates, (c) => tilt(c, leaning(ev)));
     let other = null;
@@ -297,6 +300,13 @@ function tick(pop, state, now, forceTier) {
     (state.seen[p.slug] ||= {})[ev.id] = now;
     move(p, n, tier, text, true, ev.lean);
     if (other) move(other, rand(ev.other[0], ev.other[1]), tier, `Also part of this: ${text}`, true, ev.lean);
+    // Feuds go on the rivalry tracker, so the page can show who comes out ahead in the polls.
+    if (other && (ev.rivalry || /feud/.test(ev.id))) {
+      const pair = [p.slug, other.slug].sort().join('|');
+      pop.rivalries = (pop.rivalries || []).filter((r) => [r.a, r.b].sort().join('|') !== pair);
+      pop.rivalries.unshift({ a: p.slug, b: other.slug, text, started: date, a_start: p.row.score, b_start: other.row.score });
+      pop.rivalries = pop.rivalries.slice(0, 4);
+    }
     if (ev.opens) openCrisis(ctx, ev.opens, p.slug);
     if (ev.sets) state.flags[ev.sets] = [...new Set([...(state.flags[ev.sets] || []), p.slug])];
     if (ev.needs) state.flags[ev.needs] = (state.flags[ev.needs] || []).filter((s) => s !== p.slug);
@@ -328,6 +338,7 @@ function finishTick(ctx, tier, ev) {
 
   pop.updated = date;
   pop.log = [...lines, ...(pop.log || [])].filter((l) => now - new Date(l.date).getTime() <= LOG_DAYS * DAY);
+  if (pop.rivalries) pop.rivalries = pop.rivalries.filter((r) => now - new Date(r.started).getTime() <= RIVAL_DAYS * DAY);
   return { tier, ev, lines, all, crisisOpened: ctx.opened || [] };
 }
 
@@ -434,7 +445,7 @@ function runArc(ctx, a) {
 // ── Weekly issue ─────────────────────────────────────────────────────────────
 function topIssue(pop, all, date) {
   const issues = dyn.issues || {};
-  if (pop.crises?.length) return { text: pop.crises[0].name, date };
+  if (pop.crises?.length) return { text: pop.crises[0].name, crisis: pop.crises[0].id, date };
   if (pop.unrest >= 60 && issues.storm) return { text: issues.storm, date };
   const rulers = all.filter((p) => p.group !== 'regent');
   let worst = null, low = Infinity;
@@ -447,7 +458,7 @@ function topIssue(pop, all, date) {
 
 // ── Decrees ──────────────────────────────────────────────────────────────────
 // Player decrees (src/data/events/decrees.yml) take effect with the weekly report. Returns {who, change, text} for the headline.
-function applyDecrees(state, all, now, move) {
+function applyDecrees(state, all, now, move, ctxLines = []) {
   const file = loadDecrees();
   const types = Object.fromEntries((file.types || []).map((t) => [t.id, t]));
   const done = [];
@@ -471,8 +482,12 @@ function applyDecrees(state, all, now, move) {
     (state.decreeUsed[p.slug] ||= {})[t.id] = now;
     const bad = t.risk && Math.random() < t.risk;
     const range = bad ? t.bad_change : t.change;
-    const text = `Decree, ${t.name}: ${fillD(bad ? t.bad_text : t.text, p, d.note)}`;
+    // The player's note is kept apart from the in-world line, so the page can show it as their own words.
+    const text = `Decree, ${t.name}: ${fillD(bad ? t.bad_text : t.text, p, '')}`;
+    const mark = ctxLines.length;
     const real = move(p, rand(range[0], range[1]), 'decree', text, true, bad ? null : (dyn.decrees || {})[t.id]);
+    const note = (d.note || '').trim();
+    if (note) { const line = ctxLines.slice(mark).find((l) => l.who === p.slug && l.kind === 'decree'); if (line) line.note = note; }
     (state.weekDecrees ||= []).push({ who: p.slug, id: t.id });
     if (t.unrest) state.pendingUnrest = (state.pendingUnrest || 0) + t.unrest;
     if (t.follow) state.reforms[p.slug] = { follow: t.follow, text: t.follow_text };
@@ -480,7 +495,8 @@ function applyDecrees(state, all, now, move) {
     done.push({ who: p.slug, change: real, text: `Decree: ${t.name}` });
   }
   // Clear the pending list now that it's been applied.
-  if ((file.pending || []).length) fs.writeFileSync(DECREES, fs.readFileSync(DECREES, 'utf8').replace(/^pending:[\s\S]*$/m, 'pending: []\n'));
+  // A --dry test run must never clear the real pending decrees.
+  if ((file.pending || []).length && !arg('--dry')) fs.writeFileSync(DECREES, fs.readFileSync(DECREES, 'utf8').replace(/^pending:[\s\S]*$/m, 'pending: []\n'));
   return done;
 }
 
@@ -616,7 +632,7 @@ function discordPost(pop, result) {
 // ── Saving ───────────────────────────────────────────────────────────────────
 const HEADER = fs.readFileSync(POP, 'utf8').split('\n').filter((l) => l.startsWith('#')).join('\n');
 function save(pop, state) {
-  const ordered = { updated: pop.updated, unrest: pop.unrest, ...(pop.alert ? { alert: pop.alert } : {}), ...(pop.issue ? { issue: pop.issue } : {}), crises: pop.crises || [], stories: pop.stories || [], deity: pop.deity, ruling: pop.ruling, regents: pop.regents, ...(pop.earlier_news ? { earlier_news: pop.earlier_news } : {}), log: pop.log };
+  const ordered = { updated: pop.updated, unrest: pop.unrest, ...(pop.alert ? { alert: pop.alert } : {}), ...(pop.issue ? { issue: pop.issue } : {}), crises: pop.crises || [], stories: pop.stories || [], deity: pop.deity, ruling: pop.ruling, regents: pop.regents, ...(pop.rivalries?.length ? { rivalries: pop.rivalries } : {}), ...(pop.earlier_news ? { earlier_news: pop.earlier_news } : {}), log: pop.log };
   fs.writeFileSync(POP, HEADER + '\n' + dump(ordered, { lineWidth: -1, quotingType: '"' }).replace(/^(\s+change: )'([+-]?\d+)'/gm, '$1$2'));
   fs.writeFileSync(STATE, JSON.stringify(state, null, 1) + '\n');
 }

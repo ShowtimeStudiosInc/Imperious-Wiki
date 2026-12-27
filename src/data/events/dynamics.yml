@@ -224,3 +224,37 @@ issues:
   soldiers: Safety in the colonies
   aristocrats: Order in the courts
   servants: Fair treatment of Pearls and serving gems
+
+# What gems said when they named the top issue in the weekly poll. The Approval Rating page shows one each week.
+# Keys match the `issues` above, or a crisis id when a crisis is the top issue.
+issue_quotes:
+  storm:
+    - { by: a Zircon clerk, text: "I look at who's standing next to me on the warp pad now. I never used to." }
+    - { by: an Agate in Court Maroon, text: "My Pearl asked me if S.T.O.R.M. is real. I didn't know what to tell her." }
+  workers:
+    - { by: a Bismuth on a forge crew, text: "I worked three shifts back to back last week, and nobody wrote any of them down." }
+    - { by: a Peridot at a kindergarten, text: "Our crew gets one rest day a month, if the Agate remembers to give it to us." }
+  soldiers:
+    - { by: an Amethyst on colony patrol, text: "Two patrols went past the colony line last month. One came back." }
+    - { by: a Ruby squad leader, text: "We're guarding three colonies with a squad meant for one." }
+  aristocrats:
+    - { by: a court Agate, text: "Hearings that used to take a day now take a month, and half the files go missing." }
+    - { by: a Sapphire's attendant, text: "Every office has its own copy of the rules, and no two of them match." }
+  servants:
+    - { by: a Pearl at court, text: "My owner traded me to another court and never told me why." }
+    - { by: a Pearl in District 2, text: "We stand at the door for twelve hours, and we're told to smile for all of it." }
+  warp-failures:
+    - { by: a Peridot on a relay crew, text: "My shift ended two days ago. I'm still waiting at the same pad." }
+    - { by: a Bismuth repair worker, text: "We carry parts between colonies on foot now. A trip that took a second takes a week." }
+  supply-shortage:
+    - { by: a worker at a colony depot, text: "The depot gave us half a crate and told us to make it last the month." }
+    - { by: a Bismuth in the outer colonies, text: "We trade tools with the next colony over so we can eat." }
+  walkout:
+    - { by: a Bismuth on the picket line, text: "We'll pick our tools back up when someone from the court comes down here and talks to us." }
+    - { by: a Peridot on strike, text: "They sent guards before they sent anyone to listen." }
+  storm-cells:
+    - { by: an Amethyst guard, text: "Somebody put up posters on our barracks overnight. Half of them were still up by the morning shift." }
+    - { by: a Ruby on patrol, text: "Our crew lead told us to stay off the lower levels after dark." }
+  outer-colonies-dark:
+    - { by: a Nephrite stuck at an outer colony, text: "We send a message to Homeworld every day, and nothing comes back." }
+    - { by: a Lapis at a relay station, text: "The relay's been dark for weeks. We don't know if anyone back home knows we're out here." }
