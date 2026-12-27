@@ -63,7 +63,7 @@ deity:
 ruling:
   - slug: saturn-light
     score: 76
-    previous: 83
+    previous: 82
     votes: 39854
     groups:
       workers: -3.6
@@ -165,7 +165,7 @@ regents:
       aristocrats: -4.9
       servants: -0.6
   - slug: cece
-    score: 62
+    score: 63
     previous: 61
     votes: 3143
     groups:
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-27'
+    who: cece
+    change: +1
+    kind: small
+    text: Cece came up as a question on a Holovision game show. The contestant got it right and the crowd went wild.
   - date: '2026-12-27'
     who: reina
     change: -1
