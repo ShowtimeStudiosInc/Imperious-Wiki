@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "tethys-lies",
    "crowd-silent",
    "wall-crack",
    "missed-storm",
@@ -20,8 +21,7 @@
    "off-color-reported",
    "lighter-load",
    "antton-prank",
-   "alpha-empty-seat",
-   "fake-quote-cold"
+   "alpha-empty-seat"
   ],
   "big": [
    "solar-flares",
@@ -40,28 +40,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797791409375,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 62,
-    "theta-gold": 49,
-    "saturn-light": 82,
-    "nightshade-violet": 65,
-    "maroon-red": 56,
-    "bi-colored-kandy": 77,
-    "antton": 72,
-    "florentino": 73,
-    "tethys": 66,
-    "reina": 60,
-    "magda": 68,
-    "law": 73,
-    "ordr": 61,
-    "cece": 60,
-    "cotton": 58,
-    "dante": 48
-   }
-  },
   {
    "t": 1797798622990,
    "scores": {
@@ -1667,6 +1645,28 @@
     "cotton": 62,
     "dante": 49
    }
+  },
+  {
+   "t": 1798407023167,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 58,
+    "theta-gold": 55,
+    "saturn-light": 78,
+    "nightshade-violet": 68,
+    "maroon-red": 50,
+    "bi-colored-kandy": 79,
+    "antton": 70,
+    "florentino": 73,
+    "tethys": 65,
+    "reina": 58,
+    "magda": 66,
+    "law": 71,
+    "ordr": 61,
+    "cece": 63,
+    "cotton": 62,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1798372515956,
@@ -1696,7 +1696,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798399799972,
+ "lastRun": 1798407023167,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1875,7 +1875,7 @@
   },
   "tethys": {
    "tethys-library": 1797577682901,
-   "tethys-lies": 1797612988886,
+   "tethys-lies": 1798407023167,
    "tethys-unsettling": 1798013417134,
    "gift-returned": 1797798622990,
    "holo-interview-good": 1798041452903
@@ -1886,7 +1886,6 @@
    "kandy-coffee": 1798343896922,
    "kandy-carvings": 1797706030993,
    "kandy-warp-broke": 1798135242780,
-   "statue-vandal": 1797194189388,
    "empty-open-day": 1797286964134,
    "slow-reply": 1797603618106,
    "crowd-fight-handled": 1797672209455,
