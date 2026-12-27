@@ -73,7 +73,7 @@ ruling:
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 68
-    previous: 62
+    previous: 63
     votes: 28649
     groups:
       workers: -4
@@ -82,7 +82,7 @@ ruling:
       servants: 3
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 50
+    score: 49
     previous: 57
     votes: 32868
     groups:
@@ -484,8 +484,13 @@ earlier_news:
         text: Reform paid off
 log:
   - date: '2026-12-27'
+    who: maroon-red
+    change: -1
+    kind: small
+    text: A report from Maroon's court had the wrong numbers in it. The fix came out quickly, but the first version spread further.
+  - date: '2026-12-27'
     who: cece
-    change: +1
+    change: 1
     kind: small
     text: Cece came up as a question on a Holovision game show. The contestant got it right and the crowd went wild.
   - date: '2026-12-27'

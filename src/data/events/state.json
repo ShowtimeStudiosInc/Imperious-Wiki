@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "misquoted-numbers",
    "game-show-mention",
    "reina-sweetie",
    "kandy-coffee",
@@ -20,8 +21,7 @@
    "fake-quote-cold",
    "parody-song",
    "nightshade-bug",
-   "quit-loudly",
-   "mural"
+   "quit-loudly"
   ],
   "big": [
    "big-turnout",
@@ -40,28 +40,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797750106845,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 61,
-    "theta-gold": 49,
-    "saturn-light": 82,
-    "nightshade-violet": 62,
-    "maroon-red": 57,
-    "bi-colored-kandy": 76,
-    "antton": 71,
-    "florentino": 71,
-    "tethys": 62,
-    "reina": 61,
-    "magda": 69,
-    "law": 67,
-    "ordr": 61,
-    "cece": 61,
-    "cotton": 54,
-    "dante": 46
-   }
-  },
   {
    "t": 1797757976885,
    "scores": {
@@ -1667,6 +1645,28 @@
     "cotton": 57,
     "dante": 48
    }
+  },
+  {
+   "t": 1798365304655,
+   "scores": {
+    "alpha-black": 46,
+    "epsilon-blue": 59,
+    "theta-gold": 45,
+    "saturn-light": 76,
+    "nightshade-violet": 68,
+    "maroon-red": 49,
+    "bi-colored-kandy": 79,
+    "antton": 71,
+    "florentino": 72,
+    "tethys": 67,
+    "reina": 60,
+    "magda": 65,
+    "law": 68,
+    "ordr": 61,
+    "cece": 63,
+    "cotton": 57,
+    "dante": 48
+   }
   }
  ],
  "lastMedium": 1798336698164,
@@ -1696,7 +1696,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798358093073,
+ "lastRun": 1798365304655,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1857,7 +1857,8 @@
    "colony-complaint": 1798081668613,
    "reassigned-story": 1798114629601,
    "colony-thanks": 1798128029232,
-   "confusing-rule": 1798279478164
+   "confusing-rule": 1798279478164,
+   "misquoted-numbers": 1798365304655
   },
   "saturn-light": {
    "club-line": 1797956101198,
