@@ -24,10 +24,10 @@
    "quit-loudly"
   ],
   "big": [
+   "solar-flares",
    "big-turnout",
    "ruling-trade-deal",
-   "regent-parade",
-   "regent-summit"
+   "regent-parade"
   ],
   "medium": [
    "court-feud",
@@ -40,28 +40,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797757976885,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 61,
-    "theta-gold": 49,
-    "saturn-light": 82,
-    "nightshade-violet": 63,
-    "maroon-red": 57,
-    "bi-colored-kandy": 76,
-    "antton": 71,
-    "florentino": 71,
-    "tethys": 62,
-    "reina": 61,
-    "magda": 69,
-    "law": 67,
-    "ordr": 61,
-    "cece": 61,
-    "cotton": 54,
-    "dante": 46
-   }
-  },
   {
    "t": 1797765153707,
    "scores": {
@@ -1667,12 +1645,50 @@
     "cotton": 57,
     "dante": 48
    }
+  },
+  {
+   "t": 1798372515956,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 59,
+    "theta-gold": 55,
+    "saturn-light": 78,
+    "nightshade-violet": 68,
+    "maroon-red": 50,
+    "bi-colored-kandy": 79,
+    "antton": 70,
+    "florentino": 73,
+    "tethys": 66,
+    "reina": 59,
+    "magda": 66,
+    "law": 71,
+    "ordr": 61,
+    "cece": 63,
+    "cotton": 62,
+    "dante": 50
+   }
   }
  ],
- "lastMedium": 1798336698164,
- "lastBig": 1797765153707,
- "nextMediumGap": 227818897,
- "post": null,
+ "lastMedium": 1798372515956,
+ "lastBig": 1798372515956,
+ "nextMediumGap": 291705513,
+ "post": {
+  "run": "52104645375",
+  "embeds": [
+   {
+    "title": "Weekly Approval Report",
+    "url": "https://showtimestudiosinc.github.io/Imperious-Wiki/approval-rating/",
+    "color": 16732067,
+    "description": "Solar flares knocked out warp pads across many colonies for days. Gems praised the courts that fixed theirs fast and blamed the ones that didn't.\n\n**Decrees**\n◈ Decree, Festival: Maroon threw a festival for their court. (Maroon +2)\n◈ Decree, Crackdown: Cece ordered a crackdown in their territory. (Cece +2)\n◈ Decree, Public Appearance: Saturn made a public appearance on Homeworld. (Saturn +4)\n◈ Decree, Send Aid: Theta sent supplies and crews to struggling colonies. To those colonies that are having a shortage or whatever (Theta +2)\n◈ Decree, Public Appearance: Cotton made a public appearance on Homeworld. Her therapist told her to go on a walk and meet some gems so she did exactly that (Cotton +3)\n\n**Crises**\n◈ Theta answered the supply shortage. Shipments are reaching the colonies again. (Theta +4)\n◈ Supply Shortage: The shortage is over. (Theta +0)\n◈ Theta answered the warp pad failures. Repair crews have the pads working again. (Theta +4)\n◈ Warp Pad Failures is still open, and gems are waiting on Maroon. (Maroon -2)\n\n**Still open**\n◈ Warp Pad Failures: waiting on Maroon\n\n**Top issue in this week's poll:** Warp Pad Failures\n\n**Deity Diamonds**\n1. Epsilon: 59 (▼ 3)\n2. Theta: 55 (▲ 6)\n3. Alpha: 48 (▲ 1)\n\n**Ruling Diamonds**\n1. Kandy: 79 (▲ 2)\n2. Saturn: 78 (▼ 6)\n3. Nightshade: 68 (▲ 3)\n4. Maroon: 50 (▼ 6)\n\n**Grand Regents**\n1. Florentino: 73 (–)\n2. Law: 71 (▼ 2)\n3. Antton: 70 (▼ 3)\n4. Tethys: 66 (–)\n5. Magda: 66 (▼ 2)\n6. Cece: 63 (▲ 3)\n7. Cotton: 62 (▲ 4)\n8. Ordr: 61 (–)\n9. Reina: 59 (▼ 2)\n10. Dante: 50 (▲ 2)\n\nUnrest: **39/100** (Uneasy)"
+   },
+   {
+    "title": "Crisis: Warp Pad Failures",
+    "url": "https://showtimestudiosinc.github.io/Imperious-Wiki/approval-rating/",
+    "color": 16751452,
+    "description": "Warp pads in Theta and Maroon's territory keep failing, and gems are stuck where they are.\n\n**Must answer:** Theta, Maroon\n**Answered by the decrees:** Send Aid or Reform\nUntil they answer, it costs them points every weekly report."
+   }
+  ]
+ },
  "appliedNews": [
   "regent-summit-and-reconnection",
   "tv:crystal-hour/2026-11-24-it-was-half-a-joke",
@@ -1696,7 +1712,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798365304655,
+ "lastRun": 1798372515956,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1718,7 +1734,7 @@
   },
   "theta-gold": {
    "festival": 1796006135757,
-   "aid": 1796557407652,
+   "aid": 1798372515956,
    "appearance": 1797165375818
   },
   "tethys": {
@@ -1729,14 +1745,15 @@
   "maroon-red": {
    "appearance": 1796006135757,
    "aid": 1796557407652,
-   "crackdown": 1797165375818
+   "crackdown": 1797165375818,
+   "festival": 1798372515956
   },
   "epsilon-blue": {
    "aid": 1796006135757,
    "crackdown": 1797165375818
   },
   "saturn-light": {
-   "appearance": 1796006135757,
+   "appearance": 1798372515956,
    "reform": 1796557407652,
    "crackdown": 1797165375818
   },
@@ -1757,10 +1774,11 @@
   },
   "cece": {
    "aid": 1796557407652,
-   "appearance": 1797165375818
+   "appearance": 1797165375818,
+   "crackdown": 1798372515956
   },
   "cotton": {
-   "appearance": 1796557407652,
+   "appearance": 1798372515956,
    "reform": 1797165375818
   },
   "bi-colored-kandy": {

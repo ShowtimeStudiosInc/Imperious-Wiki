@@ -89,26 +89,4 @@ players:
   cotton: ["788832095669452800"]
 
 # Keep `pending` as the last thing in this file. Astrid and the weekly run both expect it here.
-pending:
-  - who: "maroon-red"
-    decree: "festival"
-    by: "1020713744562651207"
-    at: "2026-12-20T14:07:21.960Z"
-  - who: "cece"
-    decree: "crackdown"
-    by: "1095119383367532594"
-    at: "2026-12-21T19:06:06.518Z"
-  - who: "saturn-light"
-    decree: "appearance"
-    by: "980092236417081347"
-    at: "2026-12-22T20:42:29.750Z"
-  - who: "theta-gold"
-    decree: "aid"
-    note: "To those colonies that are having a shortage or whatever"
-    by: "788832095669452800"
-    at: "2026-12-22T20:44:02.030Z"
-  - who: "cotton"
-    decree: "appearance"
-    note: "Her therapist told her to go on a walk and meet some gems so she did exactly that"
-    by: "788832095669452800"
-    at: "2026-12-25T23:27:34.067Z"
+pending: []
