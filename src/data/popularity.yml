@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-26'
+updated: '2026-12-27'
 unrest: 39
 issue:
   text: Supply Shortage
@@ -129,7 +129,7 @@ regents:
       aristocrats: -2.9
       servants: -4.5
   - slug: reina
-    score: 61
+    score: 60
     previous: 61
     votes: 11200
     groups:
@@ -483,9 +483,14 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-27'
+    who: reina
+    change: -1
+    kind: small
+    text: A senior gem in Court Nightshade did not enjoy being called "Sweetie" by Reina in front of her crew.
   - date: '2026-12-26'
     who: bi-colored-kandy
-    change: +1
+    change: 1
     kind: small
     text: Kandy's labs ran out of coffee for a whole day. District 3 is calling it the worst day of the year.
   - date: '2026-12-26'
