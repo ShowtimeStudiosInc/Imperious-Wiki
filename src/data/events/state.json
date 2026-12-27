@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "crowd-silent",
    "wall-crack",
    "missed-storm",
    "misquoted-numbers",
@@ -20,8 +21,7 @@
    "lighter-load",
    "antton-prank",
    "alpha-empty-seat",
-   "fake-quote-cold",
-   "parody-song"
+   "fake-quote-cold"
   ],
   "big": [
    "solar-flares",
@@ -40,28 +40,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797784204979,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 62,
-    "theta-gold": 49,
-    "saturn-light": 82,
-    "nightshade-violet": 65,
-    "maroon-red": 56,
-    "bi-colored-kandy": 77,
-    "antton": 72,
-    "florentino": 73,
-    "tethys": 66,
-    "reina": 61,
-    "magda": 68,
-    "law": 73,
-    "ordr": 61,
-    "cece": 60,
-    "cotton": 58,
-    "dante": 48
-   }
-  },
   {
    "t": 1797791409375,
    "scores": {
@@ -1667,6 +1645,28 @@
     "cotton": 62,
     "dante": 49
    }
+  },
+  {
+   "t": 1798399799972,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 58,
+    "theta-gold": 55,
+    "saturn-light": 78,
+    "nightshade-violet": 68,
+    "maroon-red": 50,
+    "bi-colored-kandy": 79,
+    "antton": 70,
+    "florentino": 73,
+    "tethys": 66,
+    "reina": 58,
+    "magda": 66,
+    "law": 71,
+    "ordr": 61,
+    "cece": 63,
+    "cotton": 62,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1798372515956,
@@ -1696,7 +1696,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798392600640,
+ "lastRun": 1798399799972,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1790,7 +1790,6 @@
   "epsilon-blue": {
    "epsilon-sees-through": 1797943511256,
    "epsilon-strict-sentence": 1797977720441,
-   "confusing-rule": 1797186978400,
    "missed-storm": 1798379631532,
    "help-after-storm": 1797241851117,
    "petition-rumor": 1797249055427,
@@ -1831,7 +1830,7 @@
    "reina-drink": 1797817386168,
    "fake-quote-cold": 1797301384976,
    "reina-visor": 1797620176032,
-   "crowd-silent": 1797791409375,
+   "crowd-silent": 1798399799972,
    "off-color-reported": 1797963294647,
    "reina-games": 1798286685354
   },
