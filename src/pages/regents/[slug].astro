@@ -1,4 +1,5 @@
 ---
+import ApprovalBox from '../../components/ApprovalBox.astro';
 import PresenceBadge from '../../components/PresenceBadge.astro';
 import { NAV, navKey } from '../../lib/nav';
 import SiteSearch from '../../components/SiteSearch.astro';
@@ -153,6 +154,7 @@ const nav = NAV;
                 {p.facts.map(([k, v]: [string, string]) => <tr><th>{k}</th><td class={v === '[REDACTED]' ? 'redact' : ''}>{v}</td></tr>)}
               </table>
             </section>
+            <ApprovalBox slug={slug} />
             <section class="facts-wrap" aria-label="Sibling">
               <h2>Sibling Diamond</h2>
               <span class="sibling">{sibling ? <a href={url(`/diamonds/${sibling.slug}/`)}>{p.diamondName}</a> : p.diamondName}</span>
@@ -263,6 +265,7 @@ const nav = NAV;
             )}
           </section>
 
+          <ApprovalBox slug={slug} />
           <section class="facts-wrap" aria-label="Sibling">
             <h2>Sibling Diamond</h2>
             <span class="sibling">

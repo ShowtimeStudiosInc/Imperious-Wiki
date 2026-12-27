@@ -43,7 +43,7 @@ const nav = NAV;
       </header>
     )}
     <slot />
-    {!bare && <footer class="site">Imperious Authorities Wiki · Stats are out-of-character mechanics. Gems can't see them in-world.</footer>}
+    {!bare && <footer class="site">Imperious Authorities Wiki · Stats are out-of-character mechanics. Gems can't see them in-world. · <a href={url('/whats-new/')}>What's New</a></footer>}
     <PresenceBadge />
     {glossary && <GlossaryTips root="main" />}
   </body>

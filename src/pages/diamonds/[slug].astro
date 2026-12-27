@@ -1,4 +1,5 @@
 ---
+import ApprovalBox from '../../components/ApprovalBox.astro';
 import PresenceBadge from '../../components/PresenceBadge.astro';
 import { NAV, navKey } from '../../lib/nav';
 import SiteSearch from '../../components/SiteSearch.astro';
@@ -237,6 +238,7 @@ const nav = NAV;
               {facts.map(([k, v]) => <tr><th>{k}</th><td set:html={v} /></tr>)}
             </table>
           </section>
+          <ApprovalBox slug={d.slug} />
 
           {regents.length > 0 && (
             <section class="facts-wrap" aria-label="Grand Regents">

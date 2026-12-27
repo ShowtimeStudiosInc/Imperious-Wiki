@@ -1,0 +1,21 @@
+# Approved human characters for Main Story Side-B, shown on /roster/humans/.
+# kind: student (yearbook photo) or adult (ID card). image: a path under /images/ or a full URL, or leave it out.
+people:
+  - name: Tessa Williams
+    kind: student
+    age: 16
+    role: Holloway Consolidated High School
+    player: Oliver
+    blurb: On the gymnastics team since she was six. Keeps a planner full of notes about the people around her.
+  - name: Adrian Morrison
+    kind: student
+    age: 17
+    role: Junior, Holloway Consolidated High School
+    player: Oliver
+    blurb: Runs track for the Miners. Adopted out of the Rising Sun Orphanage, and still carries a crest from parents he never met.
+  - name: Marisol Bennett
+    kind: adult
+    age: null
+    role: Teacher, Holloway Consolidated High School
+    player: Oliver
+    blurb: New in town, and living alone in a cabin outside of it.

@@ -1,0 +1,180 @@
+---
+/**
+ * Approved SKILLs: every SKILL staff have approved, with a search, filters and a copy button.
+ * Data: src/data/skills.yml (one entry per SKILL; `source` is the Discord text the copy button gives).
+ */
+import fs from 'node:fs';
+import { load } from 'js-yaml';
+import Site from '../layouts/Site.astro';
+import BuilderSide from '../components/BuilderSide.astro';
+import { url } from '../lib/gems';
+
+type Move = { name: string; expertise: string; types: string[]; cost: string; sp: number | null; text: string };
+type Skill = { name: string; slug: string; kind: string; complexity: string; parents: string[]; origin: string; description: string; passives: { name: string; text: string }[]; moves: Move[]; stats: string[]; held_stats: string[]; weaknesses: string; icon: string | null; source: string };
+const { skills } = load(fs.readFileSync('src/data/skills.yml', 'utf8')) as { skills: Skill[] };
+skills.sort((a, b) => a.name.localeCompare(b.name));
+const COMPLEX = ['Basic', 'Intermediate', 'Advanced', 'Complex'];
+const LEVELS = ['Basic', 'Standard', 'Advanced', 'Mastered'];
+const bySlug = new Map(skills.map((s) => [s.name.toLowerCase(), s.slug]));
+const children = (name: string) => skills.filter((s) => s.parents.some((p) => p.toLowerCase() === name.toLowerCase()));
+---
+<Site title="Approved SKILLs" description="Every SKILL staff have approved, with its passives, moves and stat changes. Search, filter, and copy one straight into your sheet.">
+  <BuilderSide slot="head" />
+  <main class="sk">
+    <nav class="sb-tabs side-only" aria-label="Builders">
+      <a href={url('/gem-builder/')}>Character Sheet</a>
+      <a href={url('/workshop/')}>SKILLs, Items &amp; Gem-Types</a>
+      <a href={url('/skills/')} aria-current="page">Approved SKILLs</a>
+      <a href={url('/dictionary/')}>Dictionary</a>
+      <a href={url('/abilities/')}>Ability Browser</a>
+    </nav>
+    <header class="masthead">
+      <p class="kicker">Learned Abilities</p>
+      <h1>Approved SKILLs</h1>
+      <p class="sub">Every SKILL that's already been approved. If the one you want is here, just name it on your sheet with your Expertise in brackets, like Stealth [Standard]. If it isn't, make it in the <a href={url('/workshop/#skill')}>Workshop</a> and submit it. The rules are on the <a href={url('/rules/skills/')}>SKILLs</a> page.</p>
+      <dl class="tally"><div><dt>SKILLs</dt><dd>{skills.length}</dd></div><div><dt>Moves</dt><dd>{skills.reduce((n, s) => n + s.moves.length, 0)}</dd></div><div><dt>Passive only</dt><dd>{skills.filter((s) => !s.moves.length).length}</dd></div></dl>
+    </header>
+
+    <div class="tools" role="search">
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg><input id="sk-q" type="search" placeholder="Search names, moves and effects" aria-label="Search SKILLs" /></label>
+      <div class="pills" data-f="kind"><button type="button" class="on" data-v="">Any kind</button><button type="button" data-v="Learned">Learned</button><button type="button" data-v="Condition">Condition</button></div>
+      <div class="pills" data-f="complexity"><button type="button" class="on" data-v="">Any complexity</button>{COMPLEX.map((c) => <button type="button" data-v={c}>{c}</button>)}</div>
+      <div class="pills" data-f="shape"><button type="button" class="on" data-v="">All</button><button type="button" data-v="moves">Has moves</button><button type="button" data-v="passive">Passives only</button></div>
+    </div>
+    <p class="count"><b id="sk-n">{skills.length}</b> SKILLs</p>
+
+    <div class="grid">
+      {skills.map((s) => (
+        <article class="card" id={s.slug} data-kind={s.kind} data-complexity={s.complexity} data-shape={s.moves.length ? 'moves' : 'passive'} data-text={[s.name, s.description, ...s.passives.map((p) => p.name + ' ' + p.text), ...s.moves.map((m) => m.name + ' ' + m.text), s.parents.join(' ')].join(' ').toLowerCase()}>
+          <header>
+            {s.icon ? <img class="ic" src={url(s.icon)} alt="" loading="lazy" width="44" height="44" /> : <span class="ic mono" aria-hidden="true">{s.name.slice(0, 2)}</span>}
+            <div>
+              <h2>{s.name}</h2>
+              <p class="tags"><span>{s.kind}</span><span>{s.complexity}</span></p>
+            </div>
+            <button type="button" class="copy" data-copy={s.source}>Copy</button>
+          </header>
+          <p class="desc">{s.description}</p>
+          <dl class="facts">
+            <div><dt>Parent SKILLs</dt><dd>{s.parents.length ? s.parents.map((p, i) => <>{i > 0 && ', '}{bySlug.get(p.toLowerCase()) ? <a href={`#${bySlug.get(p.toLowerCase())}`}>{p}</a> : p}</>) : 'None'}</dd></div>
+            {children(s.name).length > 0 && <div><dt>Leads to</dt><dd>{children(s.name).map((c, i) => <>{i > 0 && ', '}<a href={`#${c.slug}`}>{c.name}</a></>)}</dd></div>}
+            {s.origin && <div><dt>Origin</dt><dd>{s.origin}</dd></div>}
+            <div><dt>Stat changes</dt><dd>{s.stats.length && s.stats[0] !== 'N/A' ? s.stats.join(', ') : 'None'}{s.held_stats.length > 0 && <> · Holding a weapon: {s.held_stats.join(', ')}</>}</dd></div>
+          </dl>
+          {s.passives.length > 0 && (
+            <section>
+              <h3>Passives</h3>
+              <ul class="pas">{s.passives.map((p) => <li><b>{p.name}.</b> {p.text}</li>)}</ul>
+            </section>
+          )}
+          {s.moves.length > 0 && (
+            <details class="moves">
+              <summary>Moves <span>{s.moves.length}</span></summary>
+              <ul>
+                {[...s.moves].sort((a, b) => LEVELS.indexOf(a.expertise) - LEVELS.indexOf(b.expertise)).map((m) => (
+                  <li>
+                    <p class="mv-h"><b>{m.name}</b>{m.expertise && <span class={`lv lv-${m.expertise.toLowerCase()}`}>{m.expertise}</span>}{m.types.map((t) => <span class="ty">{t}</span>)}<span class="sp">{m.sp != null ? `${m.sp} SP` : m.cost}</span></p>
+                    <p>{m.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+          <p class="weak"><b>Weaknesses.</b> {s.weaknesses}</p>
+        </article>
+      ))}
+    </div>
+    <p class="empty" hidden>No SKILLs match that. Try fewer filters, or make a new one in the <a href={url('/workshop/#skill')}>Workshop</a>.</p>
+  </main>
+  <script>
+    const q = document.getElementById('sk-q') as HTMLInputElement;
+    const cards = [...document.querySelectorAll<HTMLElement>('.sk .card')];
+    const f: Record<string, string> = { kind: '', complexity: '', shape: '' };
+    const run = () => {
+      const t = q.value.trim().toLowerCase();
+      let n = 0;
+      for (const c of cards) {
+        const ok = (!t || (c.dataset.text || '').includes(t)) && (!f.kind || c.dataset.kind === f.kind) && (!f.complexity || c.dataset.complexity === f.complexity) && (!f.shape || c.dataset.shape === f.shape);
+        c.hidden = !ok; if (ok) n++;
+      }
+      document.getElementById('sk-n')!.textContent = String(n);
+      (document.querySelector('.sk .empty') as HTMLElement).hidden = n > 0;
+    };
+    q.addEventListener('input', run);
+    document.querySelectorAll<HTMLElement>('.sk .pills').forEach((g) => g.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => {
+      g.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+      f[g.dataset.f!] = b.dataset.v || ''; run();
+    })));
+    document.querySelectorAll<HTMLButtonElement>('.sk .copy').forEach((b) => b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy || ''); b.textContent = 'Copied'; } catch { b.textContent = 'Copy failed'; }
+      setTimeout(() => (b.textContent = 'Copy'), 1600);
+    }));
+    const hash = decodeURIComponent(location.hash.slice(1));
+    if (hash) document.getElementById(hash)?.querySelector('details')?.setAttribute('open', '');
+  </script>
+</Site>
+<style>
+  .sk { max-width: 1200px; margin: 0 auto; padding: 24px 20px 64px; }
+  .masthead { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: end; padding: 26px 30px; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 12px; background: radial-gradient(60% 120% at 0% 0%, rgba(201, 184, 255, 0.14), transparent 60%), linear-gradient(160deg, #150f28, #0a0818); }
+  .kicker { grid-column: 1 / -1; margin: 0; font: 600 11px/1 var(--sans); letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+  .masthead h1 { grid-column: 1; margin: 0; font: 400 clamp(2rem, 4.5vw, 2.8rem)/1.1 var(--serif); color: #f3eeff; }
+  .sub { grid-column: 1; margin: 0; max-width: 64ch; color: var(--muted); }
+  .sub a { color: var(--lav); }
+  .tally { grid-column: 2; grid-row: 2 / span 2; display: flex; gap: 8px; margin: 0; }
+  .tally div { min-width: 84px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: rgba(5, 4, 16, 0.6); }
+  .tally dt { font: 600 10px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .tally dd { margin: 6px 0 0; font: 600 1.5rem/1 var(--sans); color: var(--lav); }
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .search { flex: 1 1 260px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: #080612; }
+  .search svg { width: 16px; height: 16px; fill: none; stroke: var(--lav); stroke-width: 2; flex: none; }
+  .search input { width: 100%; padding: 10px 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; }
+  .pills { display: flex; flex-wrap: wrap; gap: 4px; }
+  .pills button { padding: 7px 10px; border: 1px solid var(--line); border-radius: 7px; background: transparent; color: var(--muted); font: inherit; font-size: 0.82rem; cursor: pointer; }
+  .pills button.on { border-color: var(--lav); background: rgba(201, 184, 255, 0.14); color: #fff; }
+  .count { margin: 6px 0 12px; font: 600 11px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; align-items: start; }
+  .card { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: rgba(16, 11, 32, 0.85); scroll-margin-top: 80px; }
+  .card[hidden] { display: none; }
+  .card:target { border-color: var(--gold); }
+  .card header { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; }
+  .ic { width: 44px; height: 44px; object-fit: contain; }
+  .ic.mono { display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; font: 600 0.9rem/1 var(--sans); color: var(--lav); text-transform: uppercase; }
+  .card h2 { margin: 0; font: 400 1.25rem/1.2 var(--serif); color: #f3eeff; }
+  .tags { display: flex; gap: 6px; margin: 4px 0 0; }
+  .tags span { font: 600 10px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding: 4px 6px; border: 1px solid var(--line); border-radius: 4px; }
+  .copy { padding: 7px 12px; border: 1px solid var(--lav); border-radius: 6px; background: transparent; color: var(--lav); font: 600 11px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+  .copy:hover { background: var(--lav); color: #120b20; }
+  .desc { margin: 0; color: var(--text); }
+  .facts { display: grid; gap: 4px; margin: 0; font-size: 0.86rem; }
+  .facts div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 8px; }
+  .facts dt { font: 600 10px/1.8 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .facts dd { margin: 0; color: var(--text); }
+  .facts a, .weak a { color: var(--lav); }
+  .card h3 { margin: 0 0 4px; font: 600 11px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+  .pas { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; font-size: 0.88rem; color: var(--text); }
+  .pas b { color: #f3eeff; }
+  .moves { border-top: 1px solid var(--line); padding-top: 8px; }
+  .moves summary { cursor: pointer; font: 600 11px/1.6 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+  .moves summary span { color: var(--muted); }
+  .moves ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+  .moves li { padding: 8px 10px; border-left: 2px solid var(--line); background: rgba(255, 255, 255, 0.02); }
+  .moves li p { margin: 0; font-size: 0.86rem; color: var(--text); }
+  .mv-h { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 4px !important; }
+  .mv-h b { color: #f3eeff; }
+  .lv, .ty, .sp { font: 600 10px/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); }
+  .lv-basic { color: #9fe3b8; border-color: rgba(159, 227, 184, 0.4); }
+  .lv-standard { color: #8ec5ff; border-color: rgba(142, 197, 255, 0.4); }
+  .lv-advanced { color: #e0a6ff; border-color: rgba(224, 166, 255, 0.4); }
+  .lv-mastered { color: #ffcf6e; border-color: rgba(255, 207, 110, 0.5); }
+  .sp { margin-left: auto; color: #ff9ad0; border-color: rgba(255, 154, 208, 0.4); }
+  .weak { margin: 0; font-size: 0.86rem; color: var(--muted); }
+  .weak b { color: #ff9a9a; }
+  .empty { color: var(--muted); }
+  .empty a { color: var(--lav); }
+  @media (max-width: 720px) {
+    .masthead { grid-template-columns: 1fr; padding: 20px; }
+    .tally { grid-column: 1; grid-row: auto; }
+    .grid { grid-template-columns: 1fr; }
+    .facts div { grid-template-columns: 6.5rem 1fr; }
+  }
+</style>

@@ -262,3 +262,14 @@ export const frontPage = (() => {
 export const decreeMissing = Object.entries(decreeFile.players ?? {})
   .filter(([slug, ids]) => (ids ?? []).length > 0 && !(decreeFile.pending ?? []).some((d) => d.who === slug))
   .map(([slug]) => people.get(slug)!).filter(Boolean);
+
+/** One ruler's standing for the small Approval box on their own page. */
+export const approvalFor = (slug: string) => {
+  const s = everyone.find((e) => e.slug === slug);
+  if (!s) return null;
+  const rank = [...everyone].filter((e) => groups.find((g) => g.rows.includes(s))?.rows.includes(e)).sort((a, b) => b.score - a.score).findIndex((e) => e.slug === slug) + 1;
+  const board = groups.find((g) => g.rows.includes(s))!;
+  const latest = logDays.flatMap((d) => d.events.map((e) => ({ ...e, date: d.date }))).find((e) => e.kind !== 'roll' && e.whos.includes(slug));
+  const mine = latest ? (latest.who === slug ? latest.change : [...latest.also, ...latest.spill].find((c) => c.who === slug)?.change ?? 0) : 0;
+  return { score: s.score, change: s.change, trend: trend(slug, s.score), rank, of: board.rows.length, board: board.title, latest: latest ? { text: latest.text, date: latest.date, change: mine } : null };
+};

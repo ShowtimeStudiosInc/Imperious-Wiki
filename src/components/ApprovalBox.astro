@@ -1,0 +1,36 @@
+---
+/** The ruler's Diamond Approval Rating standing, shown on their own Diamond or Regent page. */
+import { approvalFor, changeLabel, changeClass } from '../lib/popularity';
+import { url } from '../lib/gems';
+interface Props { slug: string }
+const a = approvalFor(Astro.props.slug);
+const spark = (vals: number[]) => {
+  const lo = Math.min(...vals) - 2, hi = Math.max(...vals) + 2;
+  return vals.map((v, i) => `${vals.length === 1 ? 50 : (i / (vals.length - 1)) * 100},${28 - ((v - lo) / (hi - lo)) * 28}`).join(' ');
+};
+---
+{a && (
+  <section class="facts-wrap approval-box" aria-label="Approval rating">
+    <h2>Approval rating</h2>
+    <p class="ab-score"><b>{a.score}</b><small>/100</small><span class={`ab-ch ${changeClass(a.change)}`}>{a.change ? `${changeLabel(a.change)} this week` : 'No change this week'}</span></p>
+    <svg class="ab-spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><polyline points={spark(a.trend)} /></svg>
+    <p class="ab-rank">#{a.rank} of {a.of} {a.board}</p>
+    {a.latest && <p class="ab-news"><span class={changeClass(a.latest.change)}>{changeLabel(a.latest.change)}</span> {a.latest.text}</p>}
+    <a class="ab-link" href={url('/approval-rating/')}>See the full rating</a>
+  </section>
+)}
+<style>
+  .approval-box > :not(h2) { margin-left: 18px !important; margin-right: 18px !important; }
+  .approval-box .ab-link { margin-bottom: 16px; }
+  .approval-box .ab-score { display: flex; align-items: baseline; gap: 6px; margin: 0.2rem 0 0; }
+  .approval-box .ab-score b { font-size: 2.2rem; line-height: 1; }
+  .approval-box .ab-score small { opacity: 0.7; }
+  .approval-box .ab-ch { margin-left: auto; font-size: 0.8rem; opacity: 0.85; }
+  .approval-box .up { color: #7fe0a8; } .approval-box .down { color: #ff8a8a; }
+  .approval-box .ab-spark { display: block; width: calc(100% - 36px); height: 34px; margin: 0.5rem 0 0.3rem; }
+  .approval-box .ab-spark polyline { fill: none; stroke: currentColor; stroke-width: 1.6; vector-effect: non-scaling-stroke; opacity: 0.8; }
+  .approval-box .ab-rank { margin: 0; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
+  .approval-box .ab-news { margin: 0.6rem 0 0; font-size: 0.85rem; line-height: 1.45; }
+  .approval-box .ab-news span { font-variant-numeric: tabular-nums; margin-right: 4px; }
+  .approval-box .ab-link { display: inline-block; margin-top: 0.6rem; font-size: 0.82rem; }
+</style>

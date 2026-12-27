@@ -1,0 +1,66 @@
+---
+/** What's New: everything added to or changed on the wiki lately, newest first. Built from the update log. */
+import Site from '../layouts/Site.astro';
+import { recentChanges } from '../lib/changes';
+const days = recentChanges(45);
+const total = days.reduce((n, d) => n + d.items.length, 0);
+---
+<Site title="What's New" description="Everything added to or changed on the wiki in the last few weeks, newest first.">
+  <main class="wrap wn" data-pagefind-body>
+    <p class="wn-kick">Update log</p>
+    <h1>What's New</h1>
+    <p class="wn-lede">Everything added to or changed on the wiki in the last six weeks, newest first. The same lines are posted in Discord after each update.</p>
+    <div class="wn-filter" role="group" aria-label="Show">
+      <button type="button" class="on" data-v="">Everything <b>{total}</b></button>
+      <button type="button" data-v="added">Added <b>{days.reduce((n, d) => n + d.items.filter((i) => i.verb === 'added').length, 0)}</b></button>
+      <button type="button" data-v="updated">Updated <b>{days.reduce((n, d) => n + d.items.filter((i) => i.verb === 'updated').length, 0)}</b></button>
+    </div>
+    {days.length === 0 && <p class="wn-empty">Nothing in the update log yet.</p>}
+    {days.map((d) => (
+      <section class="wn-day">
+        <h2>{d.label}</h2>
+        <ul>
+          {d.items.map((i) => (
+            <li data-verb={i.verb}>
+              <span class={`wn-tag ${i.verb}`}>{i.verb === 'added' ? 'New' : 'Updated'}</span>
+              <p>{i.what} <span class="wn-at">at</span> <a href={i.href}>{i.place}</a></p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </main>
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('.wn-filter button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.wn-filter button').forEach((x) => x.classList.toggle('on', x === b));
+      const v = b.dataset.v;
+      document.querySelectorAll<HTMLElement>('.wn-day').forEach((day) => {
+        let n = 0;
+        day.querySelectorAll<HTMLElement>('li').forEach((li) => { const ok = !v || li.dataset.verb === v; li.hidden = !ok; if (ok) n++; });
+        day.hidden = n === 0;
+      });
+    }));
+  </script>
+</Site>
+<style>
+  .wn { max-width: 860px; padding-bottom: 4rem; }
+  .wn-kick { margin: 2rem 0 0; font: 600 11px/1 var(--sans); letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+  h1 { margin: 0.4rem 0 0.3rem; font: 400 clamp(2rem, 5vw, 2.8rem)/1.1 var(--serif); color: #f3eeff; }
+  .wn-lede { color: var(--muted); margin: 0 0 1rem; }
+  .wn-filter { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.2rem; }
+  .wn-filter button { padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 0.85rem; cursor: pointer; }
+  .wn-filter button b { color: var(--gold); margin-left: 4px; }
+  .wn-filter button.on { border-color: var(--lav); color: #fff; background: rgba(201, 184, 255, 0.12); }
+  .wn-day { margin-top: 1.6rem; }
+  .wn-day[hidden], .wn-day li[hidden] { display: none; }
+  .wn-day h2 { margin: 0 0 0.5rem; font: 600 0.8rem/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--lav); }
+  .wn-day ul { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+  .wn-day li { display: flex; gap: 12px; align-items: baseline; padding: 0.55rem 0 0.55rem 1rem; border-bottom: 1px solid rgba(201, 184, 255, 0.08); }
+  .wn-day p { margin: 0; color: var(--text); }
+  .wn-at { color: var(--muted); }
+  .wn-day a { color: var(--lav); }
+  .wn-tag { flex: none; min-width: 4.6rem; text-align: center; font: 600 10px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); }
+  .wn-tag.added { color: #7fe0a8; border-color: rgba(127, 224, 168, 0.45); }
+  .wn-tag.updated { color: #8ec5ff; border-color: rgba(142, 197, 255, 0.4); }
+  .wn-empty { color: var(--muted); }
+</style>

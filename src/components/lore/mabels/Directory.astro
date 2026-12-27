@@ -1,0 +1,36 @@
+---
+// A page torn from the 1990s Mabel's Crossing phone book: the places players will hear about most.
+const entries = [
+  { name: 'Holloway Consolidated High School', addr: '210 School Road', phone: '555-0142', text: 'Built when the little country schools in the valley merged. Kids from the far ranches ride the bus an hour each way. Home of the Miners.' },
+  { name: 'Main Street Video', addr: '18 Main Street', phone: '555-0117', text: 'Open until midnight, with an after-hours drop box by the door. The owner is easier to reach on the answering machine than in person.' },
+  { name: 'Switchback Diner', addr: 'Highway 12 at Main', phone: '555-0163', text: 'Opens at 5 AM for the ranchers, and refills are free. Most of the news in town gets started at the counter.' },
+  { name: "Absaroka County Sheriff's Office", addr: '4 Courthouse Square', phone: '555-0100', text: 'One sheriff and two deputies cover the whole valley. The missing persons board hangs by the front desk.' },
+  { name: 'Holloway Mine', addr: 'North Peak Road', phone: 'No phone', text: 'Closed in 1971 and fenced off ever since. The county keeps the gate locked, and kids still dare each other to touch it.' },
+  { name: 'North Peak Turnouts', addr: 'North Peak Road', phone: '', text: 'Gravel pullouts along the switchbacks, numbered by the county. Half the town has parked at one on a Friday night. Past Turnout 9, the radio cuts out.' },
+];
+---
+<section class="mc-card mc-dir" style="--r:0.35deg">
+  <span class="mc-note">pg. 14</span>
+  <p class="mc-ex">MABEL'S CROSSING &amp; VALLEY TELEPHONE DIRECTORY &middot; 1994</p>
+  <h3>Around Town</h3>
+  <ul>
+    {entries.map((e) => (
+      <li>
+        <p class="d-line"><b>{e.name}</b><span class="d-dots" aria-hidden="true"></span><span class="d-ph">{e.phone}</span></p>
+        <p class="d-addr">{e.addr}</p>
+        <p class="d-text">{e.text}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  .mc-dir { background: #efe2a6 !important; }
+  .mc-dir ul { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.9rem 1.6rem; }
+  .mc-dir li { margin: 0; }
+  .mc-dir .d-line { display: flex; align-items: baseline; gap: 0.4rem; font-family: 'Courier Prime', 'Courier New', monospace; }
+  .mc-dir .d-line b { font-weight: 700; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.02em; }
+  .mc-dir .d-dots { flex: 1; border-bottom: 2px dotted #6b665a; transform: translateY(-3px); min-width: 1rem; }
+  .mc-dir .d-ph { font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+  .mc-dir .d-addr { font-family: 'Courier Prime', monospace; font-size: 0.8rem; color: #6b665a !important; margin-top: 0.1rem !important; }
+  .mc-dir .d-text { font-family: 'Courier Prime', monospace; font-size: 0.88rem; line-height: 1.5; margin-top: 0.25rem !important; }
+</style>

@@ -1,0 +1,89 @@
+---
+/** Side-B roster: approved human characters, as a 1990s yearbook page and staff ID cards. Data: src/data/side-b-roster.yml */
+import fs from 'node:fs';
+import { load } from 'js-yaml';
+import Site from '../../layouts/Site.astro';
+import Tape from '../../components/lore/mabels/Tape.astro';
+import { url } from '../../lib/gems';
+type P = { name: string; kind: 'student' | 'adult'; age: number | null; role: string; blurb: string; player?: string; image?: string };
+const { people } = load(fs.readFileSync('src/data/side-b-roster.yml', 'utf8')) as { people: P[] };
+const students = people.filter((p) => p.kind === 'student').sort((a, b) => a.name.split(' ').at(-1)!.localeCompare(b.name.split(' ').at(-1)!));
+const adults = people.filter((p) => p.kind !== 'student').sort((a, b) => a.name.localeCompare(b.name));
+const src = (i?: string) => (!i ? null : /^https?:/.test(i) ? i : url(i));
+---
+<Site title="Side-B Roster" description="The approved human characters of Main Story Side-B, in Mabel's Crossing, Absaroka.">
+  <main class="wrap hr" data-pagefind-body>
+    <Tape>
+      <p class="hr-back"><a href={url('/roster/')}>&#9664;&#9664; GEM ROSTER</a> &middot; <a href={url('/lore/earth/mabels-crossing/')}>MABEL'S CROSSING</a></p>
+      <h1>Side-B Roster</h1>
+      <p class="hr-lede">The approved human characters of Main Story Side-B. To add yours, build it in the <a href={url('/gem-builder/human/')}>Human Submission Builder</a> and get it approved in Discord.</p>
+
+      {students.length > 0 && (
+        <section class="mc-card hr-year" style="--r:-0.25deg">
+          <span class="mc-note">'94-'95</span>
+          <p class="mc-ex">THE HOLLOWAY MINER &middot; YEARBOOK</p>
+          <h3>Students</h3>
+          <ul class="hr-photos">
+            {students.map((p) => (
+              <li>
+                <div class="hr-pic">{src(p.image) ? <img src={src(p.image)!} alt={p.name} loading="lazy" /> : <svg viewBox="0 0 100 120" aria-hidden="true"><circle cx="50" cy="44" r="20" /><path d="M14 120 C14 86 30 68 50 68 C70 68 86 86 86 120 Z" /></svg>}</div>
+                <p class="hr-name">{p.name}</p>
+                <p class="hr-sub">{p.role.replace(/, Holloway Consolidated High School$|^Holloway Consolidated High School$/, '') || 'Student'}{p.age && ` · ${p.age}`}</p>
+                <p class="hr-blurb">{p.blurb}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {adults.length > 0 && (
+        <section class="hr-ids">
+          <h2>Adults</h2>
+          <div class="hr-idgrid">
+            {adults.map((p, i) => (
+              <article class="hr-id" style={`--r:${i % 2 ? 0.6 : -0.5}deg`}>
+                <p class="hr-id-top">ABSAROKA &middot; ID CARD</p>
+                <div class="hr-id-body">
+                  <div class="hr-pic sm">{src(p.image) ? <img src={src(p.image)!} alt={p.name} loading="lazy" /> : <svg viewBox="0 0 100 120" aria-hidden="true"><circle cx="50" cy="44" r="20" /><path d="M14 120 C14 86 30 68 50 68 C70 68 86 86 86 120 Z" /></svg>}</div>
+                  <dl>
+                    <div><dt>Name</dt><dd>{p.name}</dd></div>
+                    <div><dt>Work</dt><dd>{p.role}</dd></div>
+                    {p.age && <div><dt>Age</dt><dd>{p.age}</dd></div>}
+                  </dl>
+                </div>
+                <p class="hr-blurb">{p.blurb}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+    </Tape>
+  </main>
+</Site>
+<style>
+  .hr { max-width: 1050px; padding-bottom: 4rem; }
+  .hr-back { margin: 1.4rem 0 0; font-family: 'Courier Prime', monospace; font-size: 0.85rem; letter-spacing: 0.1em; }
+  .hr-back a { color: #e0584d; text-decoration: none; }
+  .hr h1 { font-family: 'Special Elite', monospace; font-weight: 400; font-size: clamp(2.2rem, 5.5vw, 3.2rem); color: #ece6d6; margin: 0.4rem 0 0.2rem; text-shadow: 2px 0 0 rgba(179, 38, 30, 0.6), -2px 0 0 rgba(60, 140, 160, 0.35); }
+  .hr-lede { font-family: 'Courier Prime', monospace; color: #d9d3c3; max-width: 62ch; line-height: 1.6; margin: 0 0 2rem; }
+  .hr-lede a { color: #e0584d; }
+  .hr-year { margin-bottom: 2.4rem; }
+  .hr-photos { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1.2rem 1rem; }
+  .hr-photos li { margin: 0; }
+  .hr-pic { aspect-ratio: 5 / 6; background: linear-gradient(180deg, #8fa3b4, #5d6f80); border: 4px solid #fbf6e8; box-shadow: 0 2px 6px rgba(0,0,0,0.35); overflow: hidden; display: grid; place-items: end center; }
+  .hr-pic img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.25) contrast(1.05); }
+  .hr-pic svg { width: 80%; fill: #3b4652; opacity: 0.9; }
+  .hr-pic.sm { width: 96px; flex: none; }
+  .hr-name { font-family: 'Courier Prime', monospace; font-weight: 700; text-transform: uppercase; font-size: 0.9rem; margin-top: 0.5rem !important; color: #14130f !important; }
+  .hr-sub { font-family: 'Courier Prime', monospace; font-size: 0.78rem; color: #6b665a !important; }
+  .hr-blurb { font-family: 'Courier Prime', monospace; font-size: 0.85rem; line-height: 1.45; margin-top: 0.3rem !important; }
+  .hr-ids h2 { font-family: 'Special Elite', monospace; font-weight: 400; color: #ece6d6; font-size: 1.6rem; }
+  .hr-idgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.4rem; }
+  .hr-id { background: #e9eef0; color: #1d1b16; border-radius: 10px; padding: 0.9rem 1rem 1rem; box-shadow: 0 10px 24px rgba(0,0,0,0.6); transform: rotate(var(--r)); border-top: 10px solid #2f5d7c; }
+  .hr-id-top { margin: 0 0 0.6rem; font: 700 0.72rem/1 'Courier Prime', monospace; letter-spacing: 0.2em; color: #2f5d7c; }
+  .hr-id-body { display: flex; gap: 0.9rem; }
+  .hr-id dl { margin: 0; display: grid; gap: 0.35rem; font-family: 'Courier Prime', monospace; }
+  .hr-id dt { font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: #6b665a; }
+  .hr-id dd { margin: 0; font-weight: 700; font-size: 0.9rem; }
+  .hr-id .hr-blurb { color: #2a2721; margin-top: 0.7rem !important; }
+</style>

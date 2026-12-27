@@ -1,0 +1,591 @@
+skills:
+- name: Acrobatics
+  slug: acrobatics
+  kind: Learned
+  complexity: Intermediate
+  parents: []
+  origin: Taught almost anywhere, or self taught through practice
+  description: Proper balance, flexibility, coordination, and control over one's own body.
+  passives:
+  - name: Safe Landing
+    text: The user knows how to roll and absorb a fall. Falls deal half damage, and being knocked back never deals damage.
+  - name: Momentum
+    text: If the user moved between Near, Far, or Behind this turn, their next FIGHT or physical move deals +2 damage.
+  moves: []
+  stats:
+  - +1 SPD
+  - -1 ATK
+  held_stats: []
+  weaknesses: Acrobatics needs room. In tight spaces, Momentum doesn't work. A user with SPD 3 or lower only gets +1 from Momentum, since they can't build up enough speed.
+  icon: /images/skills/acrobatics.png
+  source: "# *Information*\n- _`Name:`_ Acrobatics\n- _`Parent Ability:`_ N/A\n- _`Kind:`_ Learned\n- _`Complexity:`_ Intermediate\n- _`Origin:`_ Taught almost anywhere, or self taught through practice\n- _`Description:`_ Proper balance, flexibility, coordination, and control over one's own body.\n- _`Passives:`_\n  - **Safe Landing:** The user knows how to roll and absorb a fall. Falls deal half damage, and being knocked back never deals damage.\n  - **Momentum:** If the user moved between Near, Far, or Behind this turn, their next FIGHT or physical move deals +2 damage.\n- _`Stat Changes:`_\n  - +1 SPD\n  - -1 ATK\n- _`Weaknesses:`_ Acrobatics needs room. In tight spaces, Momentum doesn't work. A user with SPD 3 or lower only gets +1 from Momentum, since they can't build up enough speed."
+- name: Ambidexterity
+  slug: ambidexterity
+  kind: Learned
+  complexity: Intermediate
+  parents:
+  - Acrobatics
+  origin: Trained through long practice with both hands
+  description: Good coordination and control in both hands, letting either hand perform tasks with similar precision.
+  passives:
+  - name: Muscle Memory
+    text: Neither hand is the weaker one. The user can FIGHT with both equipped weapons at once. Roll to hit separately for each weapon, each with -2 to the roll. The user's ATK is only added once, to the total.
+  - name: Handswitching
+    text: Switching between the two equipped weapons never uses a turn, and losing the use of one hand doesn't stop the user from fighting.
+  moves: []
+  stats: []
+  held_stats: []
+  weaknesses: Ambidexterity doesn't make the user stronger or faster. It does nothing in situations where using both hands gives no advantage.
+  icon: /images/skills/ambidexterity.png
+  source: "# *Information*\n- _`Name:`_ Ambidexterity\n- _`Parent Ability:`_ Acrobatics\n- _`Kind:`_ Learned\n- _`Complexity:`_ Intermediate\n- _`Origin:`_ Trained through long practice with both hands\n- _`Description:`_ Good coordination and control in both hands, letting either hand perform tasks with similar precision.\n- _`Passives:`_\n  - **Muscle Memory:** Neither hand is the weaker one. The user can FIGHT with both equipped weapons at once. Roll to hit separately for each weapon, each with -2 to the roll. The user's ATK is only added once, to the total.\n  - **Handswitching:** Switching between the two equipped weapons never uses a turn, and losing the use of one hand doesn't stop the user from fighting.\n- _`Weaknesses:`_ Ambidexterity doesn't make the user stronger or faster. It does nothing in situations where using both hands gives no advantage."
+- name: Ballet
+  slug: ballet
+  kind: Learned
+  complexity: Intermediate
+  parents:
+  - Dance
+  - Acrobatics
+  origin: Ballet schools and Sardonyx companies across the United Frontier
+  description: A trained dance form built on balance, turns, and leaps. In a fight, a dancer uses it to stay hard to hit, cover distance in one jump, and kick several targets in a single spin.
+  passives:
+  - name: Poise
+    text: +1 to every resist roll made with SPD.
+  moves:
+  - name: Pirouette
+    expertise: Basic
+    types:
+    - Defensive
+    cost: 2 SP
+    sp: 2
+    text: The dancer spins out of the way. Until their next turn, the first attack against them has disadvantage.
+  - name: Grand Jeté
+    expertise: Standard
+    types:
+    - Mobility
+    cost: 2 SP
+    sp: 2
+    text: The dancer leaps from Far to Near, or from Near to Behind an enemy, and FIGHTs in the same turn.
+  - name: Fouetté
+    expertise: Advanced
+    types:
+    - Offensive
+    cost: 3 SP
+    sp: 3
+    text: The dancer spins on one foot and kicks out in a circle, making a FIGHT against every enemy who is Near. Roll to hit each one separately.
+  stats:
+  - SPD +1, MAG -1
+  held_stats: []
+  weaknesses: Ballet needs room and footing. While Stuck, Knocked Down, or fighting somewhere slippery or cramped, its moves can't be used.
+  icon: /images/skills/ballet.png
+  source: "# *Information*\n- _`Name:`_ Ballet\n- _`Parent Skill(s):`_ Dance, Acrobatics\n- _`Kind:`_ Learned\n- _`Complexity:`_ Intermediate\n- _`Origin:`_ Ballet schools and Sardonyx companies across the United Frontier\n- _`Description:`_ A trained dance form built on balance, turns, and leaps. In a fight, a dancer uses it to stay hard to hit, cover distance in one jump, and kick several targets in a single spin.\n- _`Passives:`_\n  - **Poise:** +1 to every resist roll made with SPD.\n- _`Moves:`_\n> - Pirouette (Basic)\n> - Grand Jeté (Standard)\n> - Fouetté (Advanced)\n- _`Stat Changes:`_ SPD +1, MAG -1\n- _`Weaknesses:`_ Ballet needs room and footing. While Stuck, Knocked Down, or fighting somewhere slippery or cramped, its moves can't be used.\n\n## *Pirouette*\n> [Defensive] The dancer spins out of the way. Until their next turn, the first attack against them has disadvantage.\n`Costs 2 SP.`\n## *Grand Jeté*\n> [Mobility] The dancer leaps from Far to Near, or from Near to Behind\
+    \ an enemy, and FIGHTs in the same turn.\n`Costs 2 SP.`\n## *Fouetté*\n> [Offensive] The dancer spins on one foot and kicks out in a circle, making a FIGHT against every enemy who is Near. Roll to hit each one separately.\n`Costs 3 SP.`"
+- name: Engineering
+  slug: engineering
+  kind: Learned
+  complexity: Intermediate
+  parents: []
+  origin: Schooling, Self Taught, Mentor
+  description: Engineering is the action of tinkering and experimenting with gem tech to varying degrees, given however much tech is available in the moment, such as crafting tools or supplies outside of battle.
+  passives: []
+  moves:
+  - name: Throw
+    expertise: Basic
+    types: []
+    cost: 2 SP
+    sp: 2
+    text: The user simply throws a hunk of machinery at the opponent. Deals 1d5 damage.
+  - name: Hotwire
+    expertise: Basic
+    types: []
+    cost: 2 SP
+    sp: 2
+    text: The user patches up one Gem Machine or item for 1d6, or jams one enemy machine so its next attack has disadvantage.
+  - name: Reinforce
+    expertise: Standard
+    types: []
+    cost: 3 SP
+    sp: 3
+    text: The user bolts extra plating onto one ally. They get +2 DEF for 2 turns.
+  - name: Booby Trap
+    expertise: Advanced
+    types: []
+    cost: 2 SP
+    sp: 2
+    text: The user sets a trap where they're standing. The next enemy who moves Near them resists with SPD, or they're Stuck for 1 turn.
+  - name: Scrap Bomb
+    expertise: Advanced
+    types: []
+    cost: 3 SP
+    sp: 3
+    text: The user throws a homemade explosive. Every enemy who is Near takes 2d6 damage and resists with SPD. Those who pass take half.
+  - name: Weaponise
+    expertise: Mastered
+    types: []
+    cost: 3 SP
+    sp: 3
+    text: The user takes 2 turns to build a blunt weapon for themselves if uninterrupted (Blunt, +2 ATK, Hit Count 2) that lasts until the end of the battle.
+  stats:
+  - +2 INT, -1 ATK, -1 SPD
+  held_stats: []
+  weaknesses: The process of engineering is slow and leaves the user entirely vulnerable to attack unless reasonably stated otherwise (closed space, in a party, etc.) As well as always having a risk of malfunctioning.
+  icon: null
+  source: '# *Information*
+
+    - _`Name:`_ Engineering
+
+    - _`Parent Ability:`_ N/A
+
+    - _`Kind:`_ Learned
+
+    - _`Complexity:`_ Intermediate
+
+    - _`Origin:`_ Schooling, Self Taught, Mentor
+
+    - _`Description:`_ Engineering is the action of tinkering and experimenting with gem tech to varying degrees, given however much tech is available in the moment, such as crafting tools or supplies outside of battle.
+
+    - _`Moves:`_
+
+    > - Throw (Basic)
+
+    > - Hotwire (Basic)
+
+    > - Reinforce (Standard)
+
+    > - Booby Trap (Advanced)
+
+    > - Scrap Bomb (Advanced)
+
+    > - Weaponise (Mastered)
+
+    - _`Stat Changes:`_ +2 INT, -1 ATK, -1 SPD
+
+    - _`Weaknesses:`_ The process of engineering is slow and leaves the user entirely vulnerable to attack unless reasonably stated otherwise (closed space, in a party, etc.) As well as always having a risk of malfunctioning.
+
+
+    ## *Throw*
+
+    > The user simply throws a hunk of machinery at the opponent. Deals 1d5 damage.
+
+    `Costs 2 SP.`
+
+    ## *Hotwire*
+
+    > The user patches up one Gem Machine or item for 1d6, or jams one enemy machine so its next attack has disadvantage.
+
+    `Costs 2 SP.`
+
+    ## *Reinforce*
+
+    > The user bolts extra plating onto one ally. They get +2 DEF for 2 turns.
+
+    `Costs 3 SP.`
+
+    ## *Booby Trap*
+
+    > The user sets a trap where they''re standing. The next enemy who moves Near them resists with SPD, or they''re Stuck for 1 turn.
+
+    `Costs 2 SP.`
+
+    ## *Scrap Bomb*
+
+    > The user throws a homemade explosive. Every enemy who is Near takes 2d6 damage and resists with SPD. Those who pass take half.
+
+    `Costs 3 SP.`
+
+    ## *Weaponise*
+
+    > The user takes 2 turns to build a blunt weapon for themselves if uninterrupted (Blunt, +2 ATK, Hit Count 2) that lasts until the end of the battle.
+
+    `Costs 3 SP.`'
+- name: Epitaxy
+  slug: epitaxy
+  kind: Condition
+  complexity: Advanced
+  parents: []
+  origin: Emergence complications
+  description: Epitaxy is the condition where two gemstones grow together, often due to many factors, not limited to exit holes too close together as well as too much diamond essence infused within the gemstone. This condition results in conjoined gems, which, while limiting some factors such as ATK or DEF, increases other factors such as INT
+  passives:
+  - name: Two Minds
+    text: Once per battle, the secondary gem can use a second ACT in battle
+  - name: Observance
+    text: An advantage on CHECKs due to both gems observing different parts of the environment
+  moves: []
+  stats:
+  - -1 ATK
+  - -1 DEF
+  - +2 INT
+  held_stats: []
+  weaknesses: Two heads do not always think alike. At the beginning of a battle, the user must roll 2d20, if the two rolls are more than 10 apart, they get -1 INT for the rest of the battle, this only happens once per battle. There may also be other complications due to how the gems are epitaxed, but that judgement is up to the user to decide and to make known/adjust accordingly
+  icon: /images/skills/epitaxy.png
+  source: "# *Information*\n- _`Name:`_ Epitaxy\n- _`Parent Ability:`_ N/A\n- _`Kind:`_ Condition\n- _`Complexity:`_ Advanced\n- _`Origin:`_ Emergence complications\n- _`Description:`_ Epitaxy is the condition where two gemstones grow together, often due to many factors, not limited to exit holes too close together as well as too much diamond essence infused within the gemstone. This condition results in conjoined gems, which, while limiting some factors such as ATK or DEF, increases other factors such as INT\n- _`Passives:`_\n  - **Two Minds:** Once per battle, the secondary gem can use a second ACT in battle\n  - **Observance:** An advantage on CHECKs due to both gems observing different parts of the environment\n- _`Stat Changes:`_\n  - -1 ATK\n  - -1 DEF\n  - +2 INT\n- _`Weaknesses:`_ Two heads do not always think alike. At the beginning of a battle, the user must roll 2d20, if the two rolls are more than 10 apart, they get -1 INT for the rest of the battle, this only happens once per\
+    \ battle. There may also be other complications due to how the gems are epitaxed, but that judgement is up to the user to decide and to make known/adjust accordingly"
+- name: Gemology
+  slug: gemology
+  kind: Learned
+  complexity: Advanced
+  parents: []
+  origin: Library Books
+  description: The scientific study of gemstones, covering how they form, how to identify them, and how to grade or value them.
+  passives:
+  - name: Trained Eye
+    text: Able to tell how much a gem or crystal is worth and their origin (+3)
+  moves: []
+  stats:
+  - N/A
+  held_stats: []
+  weaknesses: Has to see it real closely, won't work on anything that isn't a Rock or a Crystal, and he would need his books for really rare stuff
+  icon: /images/skills/gemology.png
+  source: "# *Information*\n- _`Name:`_ Gemology\n- _`Parent Ability:`_ N/A\n- _`Kind:`_ Learned\n- _`Complexity:`_ Advanced\n- _`Origin:`_ Library Books\n- _`Description:`_ The scientific study of gemstones, covering how they form, how to identify them, and how to grade or value them.\n- _`Passives:`_\n  - **Trained Eye:** Able to tell how much a gem or crystal is worth and their origin (+3)\n- _`Stat Changes:`_ N/A\n- _`Weaknesses:`_ Has to see it real closely, won't work on anything that isn't a Rock or a Crystal, and he would need his books for really rare stuff"
+- name: Kenjutsu
+  slug: kenjutsu
+  kind: Learned
+  complexity: Intermediate
+  parents:
+  - Swordsmanship
+  - Ambidexterity
+  origin: Taught by sword masters and private teachers across the empire
+  description: 'A disciplined sword art centered on the katana and other curved blades. Kenjutsu trains patience over aggression: the user reads their opponent, waits for the right moment, and builds focus with every clean strike until they can end a fight in one decisive cut.'
+  passives:
+  - name: Focus
+    text: 'The user builds Focus as they fight. They gain 1 Focus each time a FIGHT lands, and 2 when Steel Parry fully blocks a hit. Some moves spend Focus. Maximum Focus depends on Expertise: Basic 3, Standard 5, Advanced 7, Mastered 10. All Focus is lost if the user poofs, and when the battle ends.'
+  - name: Honored Slayer
+    text: While fighting two or more enemies with no allies, every hit on the user is reduced by 1 more. While fighting alongside allies against one enemy of the same level or lower, every hit on the user deals +1 damage.
+  - name: Battle Ready
+    text: When a battle starts, the user is already Defending, even before their first turn. This first Defend reduces damage by three quarters instead of half.
+  moves:
+  - name: Steel Parry
+    expertise: Basic
+    types:
+    - Defensive
+    - REACTION
+    cost: 1 SP
+    sp: 1
+    text: When a melee attack targets the user, they meet it with their blade. The hit deals half damage. If the user also rolls 10 or higher on 1d20, the hit deals no damage at all, and they gain 2 Focus.
+  - name: Pushback
+    expertise: Standard
+    types:
+    - Mobility
+    cost: 2 SP
+    sp: 2
+    text: The user drives one target back with a firm cut. Make one FIGHT roll. If it hits, the target takes the weapon's damage + ATK, is pushed Far, and can't move back Near until the end of their next turn.
+  - name: Iron Split
+    expertise: Standard
+    types:
+    - Offensive
+    cost: 2 SP
+    sp: 2
+    text: A heavy downward cut. Spend up to 5 Focus, then make one FIGHT roll. If it hits, it deals +2 damage for each Focus spent.
+  - name: Crossing Cut
+    expertise: Advanced
+    types:
+    - Offensive
+    cost: 3 SP
+    sp: 3
+    text: Requires two swords equipped. The user strikes with both blades at once. Make one FIGHT roll with no penalty from Ambidexterity. If it hits, roll both weapons' damage dice, add ATK once, and gain 1 Focus for each blade.
+  - name: Execute
+    expertise: Mastered
+    types:
+    - Offensive
+    cost: 4 SP
+    sp: 4
+    text: Requires at least 5 Focus. The user spends all of it on one decisive cut that can't miss, dealing 2d8 + ATK, plus 2 for each Focus spent. If this leaves the target at a quarter of their max HP or less, they skip Flickering and poof right away.
+  stats:
+  - +1 ATK
+  - +1 SPD
+  - -2 DEF
+  held_stats: []
+  weaknesses: Requires a sword, or something close enough to count as one. Easily countered by enemies who stay Far or who are faster than the user. Kenjutsu pushes its users toward stronger opponents, and actively punishes them for ganging up on weaker ones.
+  icon: /images/skills/kenjutsu.png
+  source: "# *Information*\n- _`Name:`_ Kenjutsu\n- _`Parent Ability:`_ Swordsmanship and Ambidexterity\n- _`Kind:`_ Learned\n- _`Complexity:`_ Intermediate\n- _`Origin:`_ Taught by sword masters and private teachers across the empire\n- _`Description:`_ A disciplined sword art centered on the katana and other curved blades. Kenjutsu trains patience over aggression: the user reads their opponent, waits for the right moment, and builds focus with every clean strike until they can end a fight in one decisive cut.\n- _`Passives:`_\n  - **Focus:** The user builds Focus as they fight. They gain 1 Focus each time a FIGHT lands, and 2 when Steel Parry fully blocks a hit. Some moves spend Focus. Maximum Focus depends on Expertise: Basic 3, Standard 5, Advanced 7, Mastered 10. All Focus is lost if the user poofs, and when the battle ends.\n  - **Honored Slayer:** While fighting two or more enemies with no allies, every hit on the user is reduced by 1 more. While fighting alongside allies against\
+    \ one enemy of the same level or lower, every hit on the user deals +1 damage.\n  - **Battle Ready:** When a battle starts, the user is already Defending, even before their first turn. This first Defend reduces damage by three quarters instead of half.\n- _`Moves:`_\n> - Steel Parry (Basic)\n> - Pushback (Standard)\n> - Iron Split (Standard)\n> - Crossing Cut (Advanced)\n> - Execute (Mastered)\n- _`Stat Changes:`_\n  - +1 ATK\n  - +1 SPD\n  - -2 DEF\n- _`Weaknesses:`_ Requires a sword, or something close enough to count as one. Easily countered by enemies who stay Far or who are faster than the user. Kenjutsu pushes its users toward stronger opponents, and actively punishes them for ganging up on weaker ones.\n\n## *Steel Parry*\n> [Defensive] [REACTION] When a melee attack targets the user, they meet it with their blade. The hit deals half damage. If the user also rolls 10 or higher on 1d20, the hit deals no damage at all, and they gain 2 Focus.\n`Costs 1 SP.`\n## *Pushback*\n> [Mobility]\
+    \ The user drives one target back with a firm cut. Make one FIGHT roll. If it hits, the target takes the weapon's damage + ATK, is pushed Far, and can't move back Near until the end of their next turn.\n`Costs 2 SP.`\n## *Iron Split*\n> [Offensive] A heavy downward cut. Spend up to 5 Focus, then make one FIGHT roll. If it hits, it deals +2 damage for each Focus spent.\n`Costs 2 SP.`\n## *Crossing Cut*\n> [Offensive] Requires two swords equipped. The user strikes with both blades at once. Make one FIGHT roll with no penalty from Ambidexterity. If it hits, roll both weapons' damage dice, add ATK once, and gain 1 Focus for each blade.\n`Costs 3 SP.`\n## *Execute*\n> [Offensive] Requires at least 5 Focus. The user spends all of it on one decisive cut that can't miss, dealing 2d8 + ATK, plus 2 for each Focus spent. If this leaves the target at a quarter of their max HP or less, they skip Flickering and poof right away.\n`Costs 4 SP.`"
+- name: Marksmanship
+  slug: marksmanship
+  kind: Learned
+  complexity: Intermediate
+  parents: []
+  origin: Taught to Gempire soldiers, enforcers, and police who carry firearms
+  description: Training in aiming, firing, and placing shots where they'll do the most good, whether that's ending a fight or keeping an ally alive.
+  passives:
+  - name: Trained Eye
+    text: If the user hasn't changed position this turn, their Ranged FIGHTs crit on a 16 or higher instead of 17.
+  - name: Sure Shot
+    text: The user's Ranged FIGHTs need 1 less to hit.
+  moves:
+  - name: Aimed Shot
+    expertise: Basic
+    types:
+    - Offensive
+    cost: 2 SP
+    sp: 2
+    text: The user takes a moment to line up the shot, then makes a Ranged FIGHT with advantage.
+  - name: Covering Fire
+    expertise: Basic
+    types:
+    - Defensive
+    cost: 2 SP
+    sp: 2
+    text: The user fires at an enemy to keep their head down. That enemy's next attack is made with disadvantage.
+  - name: Marked Shot
+    expertise: Standard
+    types:
+    - Buffing
+    cost: 3 SP
+    sp: 3
+    text: The user fires a single round that marks the target. For the next 2 turns, every ally attacking that target gets +2 to their damage rolls.
+  - name: Disarming Shot
+    expertise: Advanced
+    types:
+    - Debuffing
+    cost: 3 SP
+    sp: 3
+    text: The user shoots the weapon out of one target's hand for 1d4 damage. The target resists with SPD. If they fail, they're Disarmed.
+  - name: Pin Down
+    expertise: Advanced
+    types:
+    - Debuffing
+    cost: 3 SP
+    sp: 3
+    text: The user fires at one target's legs for 1d4 damage. The target resists with SPD. If they fail, they're Stuck for 1 turn.
+  - name: Dead Center
+    expertise: Mastered
+    types:
+    - Offensive
+    cost: 4 SP
+    sp: 4
+    text: The user makes one Ranged FIGHT that can't miss and counts as a critical hit.
+  stats:
+  - +1 ATK, -1 DEF
+  held_stats: []
+  weaknesses: 'Marksmanship needs a Ranged weapon to work. It''s also built for distance: all of its moves are made with disadvantage while an enemy is Near the user.'
+  icon: /images/skills/marksmanship.png
+  source: "# *Information*\n- _`Name:`_ Marksmanship\n- _`Parent Ability:`_ N/A\n- _`Kind:`_ Learned\n- _`Complexity:`_ Intermediate\n- _`Origin:`_ Taught to Gempire soldiers, enforcers, and police who carry firearms\n- _`Description:`_ Training in aiming, firing, and placing shots where they'll do the most good, whether that's ending a fight or keeping an ally alive.\n- _`Passives:`_\n  - **Trained Eye:** If the user hasn't changed position this turn, their Ranged FIGHTs crit on a 16 or higher instead of 17.\n  - **Sure Shot:** The user's Ranged FIGHTs need 1 less to hit.\n- _`Moves:`_\n> - Aimed Shot (Basic)\n> - Covering Fire (Basic)\n> - Marked Shot (Standard)\n> - Disarming Shot (Advanced)\n> - Pin Down (Advanced)\n> - Dead Center (Mastered)\n- _`Stat Changes:`_ +1 ATK, -1 DEF\n- _`Weaknesses:`_ Marksmanship needs a Ranged weapon to work. It's also built for distance: all of its moves are made with disadvantage while an enemy is Near the user.\n\n## *Aimed Shot*\n> [Offensive] The user\
+    \ takes a moment to line up the shot, then makes a Ranged FIGHT with advantage.\n`Costs 2 SP.`\n## *Covering Fire*\n> [Defensive] The user fires at an enemy to keep their head down. That enemy's next attack is made with disadvantage.\n`Costs 2 SP.`\n## *Marked Shot*\n> [Buffing] The user fires a single round that marks the target. For the next 2 turns, every ally attacking that target gets +2 to their damage rolls.\n`Costs 3 SP.`\n## *Disarming Shot*\n> [Debuffing] The user shoots the weapon out of one target's hand for 1d4 damage. The target resists with SPD. If they fail, they're Disarmed.\n`Costs 3 SP.`\n## *Pin Down*\n> [Debuffing] The user fires at one target's legs for 1d4 damage. The target resists with SPD. If they fail, they're Stuck for 1 turn.\n`Costs 3 SP.`\n## *Dead Center*\n> [Offensive] The user makes one Ranged FIGHT that can't miss and counts as a critical hit.\n`Costs 4 SP.`"
+- name: Medical Training
+  slug: medical-training
+  kind: Learned
+  complexity: Advanced
+  parents: []
+  origin: School
+  description: Medical Training is the collection of knowledge one has amassed through years of study and practice. The user is knowledgeable on how to treat the injuries of others, from minor first aid to major fractures and internal injuries requiring surgery.
+  passives:
+  - name: Anatomical
+    text: Every time an ally is healed during combat, gain 1 Blood Bank. Blood Bank can be expended to increase the healing received by a target by 3. Blood Bank maxes out at 5 points, and is reset after battle.
+  - name: Medic
+    text: The user can move to allies without expending a turn.
+  moves:
+  - name: First Aid
+    expertise: Basic
+    types:
+    - Buffing
+    cost: 3 SP
+    sp: 3
+    text: The user moves to provide immediate healthcare. In doing so, they heal the target for 3d6.
+  - name: Check Up
+    expertise: Standard
+    types:
+    - Utility
+    cost: 3 SP
+    sp: 3
+    text: The user moves to use medical knowledge to check what is wrong. By doing so, they heal the target for 1d6 and reveal the target's stats or abilities.
+  - name: Locate Vulnerability
+    expertise: Advanced
+    types:
+    - Buffing
+    cost: 3 SP
+    sp: 3
+    text: Checking their opponent, the user advises an ally on where to strike where it hurts, giving +2 to damage rolls for 3 turns.
+  stats:
+  - +2 INT, -1 ATK
+  held_stats: []
+  weaknesses: Disadvantage on FIGHTs using weapons
+  icon: null
+  source: "# *Information*\n- _`Name:`_ Medical Training\n- _`Parent Skills:`_ N/A\n- _`Kind:`_ Learned\n- _`Complexity:`_ Advanced\n- _`Origin:`_ School\n- _`Description:`_ Medical Training is the collection of knowledge one has amassed through years of study and practice. The user is knowledgeable on how to treat the injuries of others, from minor first aid to major fractures and internal injuries requiring surgery.\n- _`Passives:`_\n  - **Anatomical:** Every time an ally is healed during combat, gain 1 Blood Bank. Blood Bank can be expended to increase the healing received by a target by 3. Blood Bank maxes out at 5 points, and is reset after battle.\n  - **Medic:** The user can move to allies without expending a turn.\n- _`Moves:`_\n> - First Aid (Basic)\n> - Check Up (Standard)\n> - Locate Vulnerability (Advanced)\n- _`Stat Changes:`_ +2 INT, -1 ATK\n- _`Weaknesses:`_ Disadvantage on FIGHTs using weapons\n\n## *First Aid*\n> [Buffing] The user moves to provide immediate healthcare.\
+    \ In doing so, they heal the target for 3d6.\n`Costs 3 SP.`\n## *Check Up*\n> [Utility] The user moves to use medical knowledge to check what is wrong. By doing so, they heal the target for 1d6 and reveal the target's stats or abilities.\n`Costs 3 SP.`\n## *Locate Vulnerability*\n> [Buffing] Checking their opponent, the user advises an ally on where to strike where it hurts, giving +2 to damage rolls for 3 turns.\n`Costs 3 SP.`"
+- name: Near-Eidetic Memory
+  slug: near-eidetic-memory
+  kind: Condition
+  complexity: Advanced
+  parents: []
+  origin: A rare trait some Gems are born with, sharpened by every fight they survive
+  description: The user's mind automatically tracks an opponent's body, fighting style, and surroundings. Instead of only reacting in the moment, they learn their opponent's habits and start predicting attacks before they come. If they survive a fight, they remember those patterns, which makes them much harder to catch off guard a second time.
+  passives:
+  - name: Pattern Database
+    text: Each time an enemy attacks the user or uses a SKILL or SPELL, the user gains 1 PATTERN on that enemy, up to 5 per enemy. PATTERN lasts until the battle ends.
+  - name: Long-Term Memory
+    text: If the user has fought an enemy before, they start the battle with 3 PATTERN on that enemy.
+  - name: Sensory Overload
+    text: Taking a critical hit makes the user lose half their PATTERN on every enemy, rounded down.
+  moves:
+  - name: Telegraph
+    expertise: Basic
+    types:
+    - Defensive
+    cost: 1 SP
+    sp: 1
+    text: Uses 1 PATTERN on one enemy. The user calls out that enemy's tell, and their next attack against one ally is made with disadvantage.
+  - name: Step-by-Step
+    expertise: Standard
+    types:
+    - Defensive
+    cost: 2 SP
+    sp: 2
+    text: Uses 2 PATTERN on one enemy. The user's next Defend against that enemy dodges the attack completely instead of halving it.
+  - name: Muscle Mimicry
+    expertise: Advanced
+    types:
+    - Offensive
+    cost: the same SP as the copied move, +1
+    sp: null
+    text: The user copies a non-magical move they've seen used in this battle, using their own ATK and SPD. Starting with the second use in a battle, each use costs them 10% of their max HP and -1 DEF for the rest of the battle.
+  - name: Exploit Routine
+    expertise: Mastered
+    types:
+    - Offensive
+    cost: 3 SP
+    sp: 3
+    text: Uses 5 PATTERN on one enemy. The user strikes the moment that enemy's guard opens, making a FIGHT that deals 1.5x damage and ignores DEF. If it drops the target to 0 HP, they skip Flickering and Poof right away.
+  stats:
+  - +2 SPD, -1 ATK
+  held_stats: []
+  weaknesses: Enemies without a consistent fighting style, like wild animals or fighters running purely on instinct, never give PATTERN. Flashes of light or deafening noise also stop the user from gaining PATTERN until it clears.
+  icon: null
+  source: "# *Information*\n- _`Name:`_ Near-Eidetic Memory\n- _`Parent Ability:`_ N/A\n- _`Kind:`_ Condition\n- _`Complexity:`_ Advanced\n- _`Origin:`_ A rare trait some Gems are born with, sharpened by every fight they survive\n- _`Description:`_ The user's mind automatically tracks an opponent's body, fighting style, and surroundings. Instead of only reacting in the moment, they learn their opponent's habits and start predicting attacks before they come. If they survive a fight, they remember those patterns, which makes them much harder to catch off guard a second time.\n- _`Passives:`_\n  - **Pattern Database:** Each time an enemy attacks the user or uses a SKILL or SPELL, the user gains 1 PATTERN on that enemy, up to 5 per enemy. PATTERN lasts until the battle ends.\n  - **Long-Term Memory:** If the user has fought an enemy before, they start the battle with 3 PATTERN on that enemy.\n  - **Sensory Overload:** Taking a critical hit makes the user lose half their PATTERN on every enemy,\
+    \ rounded down.\n- _`Moves:`_\n> - Telegraph (Basic)\n> - Step-by-Step (Standard)\n> - Muscle Mimicry (Advanced)\n> - Exploit Routine (Mastered)\n- _`Stat Changes:`_ +2 SPD, -1 ATK\n- _`Weaknesses:`_ Enemies without a consistent fighting style, like wild animals or fighters running purely on instinct, never give PATTERN. Flashes of light or deafening noise also stop the user from gaining PATTERN until it clears.\n\n## *Telegraph*\n> [Defensive] Uses 1 PATTERN on one enemy. The user calls out that enemy's tell, and their next attack against one ally is made with disadvantage.\n`Costs 1 SP.`\n## *Step-by-Step*\n> [Defensive] Uses 2 PATTERN on one enemy. The user's next Defend against that enemy dodges the attack completely instead of halving it.\n`Costs 2 SP.`\n## *Muscle Mimicry*\n> [Offensive] The user copies a non-magical move they've seen used in this battle, using their own ATK and SPD. Starting with the second use in a battle, each use costs them 10% of their max HP and -1 DEF for\
+    \ the rest of the battle.\n`Costs the same SP as the copied move, +1.`\n## *Exploit Routine*\n> [Offensive] Uses 5 PATTERN on one enemy. The user strikes the moment that enemy's guard opens, making a FIGHT that deals 1.5x damage and ignores DEF. If it drops the target to 0 HP, they skip Flickering and Poof right away.\n`Costs 3 SP.`"
+- name: Stealth
+  slug: stealth
+  kind: Learned
+  complexity: Basic
+  parents: []
+  origin: Taught traditionally in specific situations, but can be self-taught
+  description: Self-body control, knowledge of surroundings, patience
+  passives:
+  - name: Sneak
+    text: The user can sneak up on an unsuspecting victim, allowing them to be the first turn in a combat setting. This also adds advantage to their first attack roll.
+  - name: Silent Footing
+    text: The user can move seemingly without making any noise at all, making their first move unpredictable without any foresight. This means that enemies cannot use reactions against the user's first attack with each battle.
+  moves: []
+  stats:
+  - +1 ATK
+  - -1 SPD
+  held_stats: []
+  weaknesses: Stealth becomes increasingly difficult the more space a user occupies (ie, larger gems are seen better). The faster you move, the more opportunity there is to know your location. Opponents with foresight abilities or any abilities related to sound or detection can decrease or even neutralize the effects of the skill.
+  icon: null
+  source: "# *Information*\n- _`Name:`_ Stealth\n- _`Parent Ability:`_ N/A\n- _`Kind:`_ Learned\n- _`Complexity:`_ Basic\n- _`Origin:`_ Taught traditionally in specific situations, but can be self-taught\n- _`Description:`_ Self-body control, knowledge of surroundings, patience\n- _`Passives:`_\n  - **Sneak:** The user can sneak up on an unsuspecting victim, allowing them to be the first turn in a combat setting. This also adds advantage to their first attack roll.\n  - **Silent Footing:** The user can move seemingly without making any noise at all, making their first move unpredictable without any foresight. This means that enemies cannot use reactions against the user's first attack with each battle.\n- _`Stat Changes:`_\n  - +1 ATK\n  - -1 SPD\n- _`Weaknesses:`_ Stealth becomes increasingly difficult the more space a user occupies (ie, larger gems are seen better). The faster you move, the more opportunity there is to know your location. Opponents with foresight abilities or any abilities\
+    \ related to sound or detection can decrease or even neutralize the effects of the skill."
+- name: Swordsmanship
+  slug: swordsmanship
+  kind: Learned
+  complexity: Intermediate
+  parents: []
+  origin: Taught by militia trainers, Onyxes, and private teachers across the empire
+  description: Proper knowledge and use of swords, letting the user attack with precision, deflect incoming attacks, and exploit openings in an opponent's stance.
+  passives:
+  - name: Blade Precision
+    text: While holding a sword, each hit of the user's FIGHTs deals +1 damage.
+  moves:
+  - name: Extension
+    expertise: Basic
+    types:
+    - Mobility
+    cost: Free. 2 turn cooldown
+    sp: null
+    text: The user closes the distance to one target, moving Near them, and makes a FIGHT right away.
+  - name: Surface Slash
+    expertise: Standard
+    types:
+    - Offensive
+    cost: 3 SP
+    sp: 3
+    text: A wide horizontal swing. Make one FIGHT roll. If it hits, up to 3 enemies who are Near take the weapon's damage + ATK.
+  - name: Riposte
+    expertise: Advanced
+    types:
+    - Offensive
+    cost: 2 SP
+    sp: 2
+    text: Can only be used the turn after Defending. Strikes back for 1d8 + ATK, plus half the damage the user took since their last turn.
+  - name: X-Slash
+    expertise: Advanced
+    types:
+    - Offensive
+    cost: 3 SP
+    sp: 3
+    text: Two rapid diagonal cuts. Make one FIGHT roll. If it hits, it lands 2 hits, each rolling the damage die twice.
+  - name: Guard Piercer
+    expertise: Mastered
+    types:
+    - Offensive
+    cost: 4 SP
+    sp: 4
+    text: A single powerful stab. Make one FIGHT roll. If it hits, roll the damage die twice, and the hit ignores the target's DEF. Defend still reduces it.
+  stats:
+  - +1 SPD
+  - -1 DEF
+  held_stats: []
+  weaknesses: Requires a sword, or something close enough to count as one. Easily countered by enemies who stay Far or who are faster than the user.
+  icon: /images/skills/swordsmanship.png
+  source: "# *Information*\n- _`Name:`_ Swordsmanship\n- _`Parent Ability:`_ N/A\n- _`Kind:`_ Learned\n- _`Complexity:`_ Intermediate\n- _`Origin:`_ Taught by militia trainers, Onyxes, and private teachers across the empire\n- _`Description:`_ Proper knowledge and use of swords, letting the user attack with precision, deflect incoming attacks, and exploit openings in an opponent's stance.\n- _`Passives:`_\n  - **Blade Precision:** While holding a sword, each hit of the user's FIGHTs deals +1 damage.\n- _`Moves:`_\n> - Extension (Basic)\n> - Surface Slash (Standard)\n> - Riposte (Advanced)\n> - X-Slash (Advanced)\n> - Guard Piercer (Mastered)\n- _`Stat Changes:`_\n  - +1 SPD\n  - -1 DEF\n- _`Weaknesses:`_ Requires a sword, or something close enough to count as one. Easily countered by enemies who stay Far or who are faster than the user.\n\n## *Extension*\n> [Mobility] The user closes the distance to one target, moving Near them, and makes a FIGHT right away.\n`Free. 2 turn cooldown.`\n##\
+    \ *Surface Slash*\n> [Offensive] A wide horizontal swing. Make one FIGHT roll. If it hits, up to 3 enemies who are Near take the weapon's damage + ATK.\n`Costs 3 SP.`\n## *Riposte*\n> [Offensive] Can only be used the turn after Defending. Strikes back for 1d8 + ATK, plus half the damage the user took since their last turn.\n`Costs 2 SP.`\n## *X-Slash*\n> [Offensive] Two rapid diagonal cuts. Make one FIGHT roll. If it hits, it lands 2 hits, each rolling the damage die twice.\n`Costs 3 SP.`\n## *Guard Piercer*\n> [Offensive] A single powerful stab. Make one FIGHT roll. If it hits, roll the damage die twice, and the hit ignores the target's DEF. Defend still reduces it.\n`Costs 4 SP.`"
+- name: Wrestling
+  slug: wrestling
+  kind: Learned
+  complexity: Advanced
+  parents:
+  - Ambidexterity
+  - Acrobatics
+  origin: Taught in militia training halls and fighting rings
+  description: A bare-handed fighting style built on control of the whole body, specializing in takedowns, attacks from unusual angles, and using an opponent's body against them.
+  passives:
+  - name: Safe Landing
+    text: Carried over from Acrobatics.
+  - name: Weaponized Hands
+    text: Wrestling only works bare-handed. While holding a weapon, its moves can't be used, and the second set of Stat Changes applies instead.
+  - name: Takedown
+    text: Some moves leave a target **Knocked Down**. A Knocked Down target can't FIGHT, move, or use moves that need them standing until they spend a turn getting up. They can still Defend.
+  moves:
+  - name: Lariat
+    expertise: Standard
+    types:
+    - Offensive
+    cost: 3 SP
+    sp: 3
+    text: The user charges an arm into one target for 1d6 + ATK. The target resists with SPD. If they fail, they're Knocked Down.
+  - name: Pin
+    expertise: Standard
+    types:
+    - Debuffing
+    cost: 2 SP
+    sp: 2
+    text: The user slams one target into a nearby surface. The target resists with DEF. If they fail, they're Stuck until the end of their next turn.
+  - name: Receipt
+    expertise: Advanced
+    types:
+    - Offensive
+    cost: 3 SP
+    sp: 3
+    text: Can only be used the turn after Defending. Strikes back for 2d6 + ATK. The target resists with DEF. If they fail, they're Knocked Down.
+  - name: Smart-Work
+    expertise: Advanced
+    types:
+    - Offensive
+    cost: 5 SP
+    sp: 5
+    text: The user throws one enemy, or a willing ally, into another enemy. The enemy struck takes 1d8 + ATK and is Knocked Down. A thrown enemy takes the same damage. A thrown ally takes none.
+  - name: Carpenter
+    expertise: Mastered
+    types:
+    - Buffing
+    cost: 3 SP
+    sp: 3
+    text: The user helps one ally with their next turn. That ally's next roll has advantage, and if it deals damage, it deals 1d8 more.
+  stats:
+  - +1 SPD, +1 DEF, -1 INT
+  held_stats:
+  - -1 SPD, -1 DEF
+  weaknesses: Wrestling is bare-handed and has a hard time reaching opponents who stay Far or fly.
+  icon: null
+  source: "# *Information*\n- _`Name:`_ Wrestling\n- _`Parent Ability:`_ Ambidexterity and Acrobatics\n- _`Kind:`_ Learned\n- _`Complexity:`_ Advanced\n- _`Origin:`_ Taught in militia training halls and fighting rings\n- _`Description:`_ A bare-handed fighting style built on control of the whole body, specializing in takedowns, attacks from unusual angles, and using an opponent's body against them.\n- _`Passives:`_\n  - **Safe Landing:** Carried over from Acrobatics.\n  - **Weaponized Hands:** Wrestling only works bare-handed. While holding a weapon, its moves can't be used, and the second set of Stat Changes applies instead.\n  - **Takedown:** Some moves leave a target **Knocked Down**. A Knocked Down target can't FIGHT, move, or use moves that need them standing until they spend a turn getting up. They can still Defend.\n- _`Moves:`_\n> - Lariat (Standard)\n> - Pin (Standard)\n> - Receipt (Advanced)\n> - Smart-Work (Advanced)\n> - Carpenter (Mastered)\n- _`Stat Changes:`_\n  - +1 SPD,\
+    \ +1 DEF, -1 INT\n_`While holding a weapon:`_\n  - -1 SPD, -1 DEF\n- _`Weaknesses:`_ Wrestling is bare-handed and has a hard time reaching opponents who stay Far or fly.\n\n## *Lariat*\n> [Offensive] The user charges an arm into one target for 1d6 + ATK. The target resists with SPD. If they fail, they're Knocked Down.\n`Costs 3 SP.`\n## *Pin*\n> [Debuffing] The user slams one target into a nearby surface. The target resists with DEF. If they fail, they're Stuck until the end of their next turn.\n`Costs 2 SP.`\n## *Receipt*\n> [Offensive] Can only be used the turn after Defending. Strikes back for 2d6 + ATK. The target resists with DEF. If they fail, they're Knocked Down.\n`Costs 3 SP.`\n## *Smart-Work*\n> [Offensive] The user throws one enemy, or a willing ally, into another enemy. The enemy struck takes 1d8 + ATK and is Knocked Down. A thrown enemy takes the same damage. A thrown ally takes none.\n`Costs 5 SP.`\n## *Carpenter*\n> [Buffing] The user helps one ally with their next turn.\
+    \ That ally's next roll has advantage, and if it deals damage, it deals 1d8 more.\n`Costs 3 SP.`"

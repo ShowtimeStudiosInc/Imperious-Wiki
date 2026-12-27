@@ -1,7 +1,7 @@
 ---
-import Site from '../layouts/Site.astro';
-import { RANKS, FACTION_LABEL, url } from '../lib/gems';
-import { ASTRID_URL } from '../lib/nav';
+import Site from '../../layouts/Site.astro';
+import { RANKS, FACTION_LABEL, url } from '../../lib/gems';
+import { ASTRID_URL } from '../../lib/nav';
 // The roster is read live from Astrid, so a character shows up as soon as
 // its owner ticks "Show this character on the wiki's roster" on Astrid.
 const feed = new URL('api/roster', ASTRID_URL).href;
@@ -13,7 +13,7 @@ const base = url('/');
     <header class="ro-head">
       <p class="ro-eyebrow">Imperious Authorities</p>
       <h1>The Roster</h1>
-      <p class="ro-lede">Characters played on the server. Players choose who appears here, from their character's Edit page on <a href={ASTRID_URL}>Astrid</a>.</p>
+      <p class="ro-lede">Characters played on the server. Players choose who appears here, from their character's Edit page on <a href={ASTRID_URL}>Astrid</a>. Human characters from Side-B are on the <a href={url('/roster/humans/')}>Side-B Roster</a>.</p>
       <div class="ro-tools">
         <input type="search" id="ro-find" placeholder="Find a character or Gem-Type" aria-label="Find a character or Gem-Type" />
         <select id="ro-sort" aria-label="Sort">
@@ -71,6 +71,7 @@ const base = url('/');
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((d) => { all = d.characters ?? []; render(); })
     .catch(() => { status.textContent = 'The roster could not be loaded from Astrid right now. Try again in a little while.'; });
+  const pre = new URLSearchParams(location.search).get('q'); if (pre) find.value = pre;
   find.addEventListener('input', render);
   sort.addEventListener('change', render);
 </script>

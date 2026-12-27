@@ -1,0 +1,56 @@
+---
+/** Gem-Types still missing art, a gemstone description or a height, for artists and writers who want to help. */
+import Site from '../../layouts/Site.astro';
+import { getGems, fullName, url, RANKS } from '../../lib/gems';
+const gems = await getGems();
+const sorted = (xs: typeof gems) => [...xs].sort((a, b) => (a.rank ?? '9').localeCompare(b.rank ?? '9') || fullName(a).localeCompare(fullName(b)));
+const lists = [
+  { id: 'art', title: 'Needs art', about: 'These pages show only the gemstone icon. Original art of a Gem of this type can go on the page, with credit to the artist.', rows: sorted(gems.filter((g) => !g.image)) },
+  { id: 'look', title: 'Needs a gemstone description', about: 'What the gemstone itself looks like: its color, its shape, and anything that sets it apart from similar gems. A sentence or two is enough.', rows: sorted(gems.filter((g) => !g.description)) },
+  { id: 'height', title: 'Needs a height', about: 'The standard height for the Gem-Type, used on the Height Chart.', rows: sorted(gems.filter((g) => !g.height)) },
+];
+---
+<Site title="Help Wanted: Gem-Types" description="Gem-Types that still need art, a gemstone description or a height. Pick one and send it to staff.">
+  <main class="wrap hw-page" data-pagefind-body>
+    <p class="crumbs"><a href={url('/gem-types/')}>Gem-Types</a> / Help Wanted</p>
+    <h1>Help Wanted</h1>
+    <p class="lede">Gem-Type pages that are still missing something. If you draw or write, pick one and send it to staff in Discord. Art has to be your own, and you'll be credited on the page.</p>
+    <nav class="jump">{lists.map((l) => <a href={`#${l.id}`}>{l.title} <b>{l.rows.length}</b></a>)}</nav>
+    {lists.filter((l) => l.rows.length).map((l) => (
+      <section id={l.id}>
+        <h2>{l.title} <span>{l.rows.length}</span></h2>
+        <p class="about">{l.about}</p>
+        <ul class="hw-grid">
+          {l.rows.map((g) => (
+            <li><a href={url(`/gem-types/${g.slug}/`)}>
+              {g.gemstone ? <img src={g.gemstone.startsWith('/') ? url(g.gemstone) : g.gemstone} alt="" loading="lazy" width="36" height="36" /> : <i />}
+              <span><b>{fullName(g)}</b><small>{g.rank ? `${g.rank} · ${RANKS[g.rank]?.name ?? ''}` : g.faction === 'united-frontier' ? 'United Frontier' : ''}</small></span>
+            </a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </main>
+</Site>
+<style>
+  .hw-page { max-width: 1100px; padding-bottom: 4rem; }
+  .crumbs { color: var(--muted); font-size: 0.85rem; margin: 1.6rem 0 0.4rem; }
+  .crumbs a { color: var(--lav); }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 5vw, 2.8rem); margin: 0; color: #f3eeff; }
+  .lede { color: var(--muted); max-width: 62ch; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 1rem 0 1.4rem; }
+  .jump a { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); text-decoration: none; font-size: 0.9rem; }
+  .jump a:hover { border-color: var(--lav); }
+  .jump b { color: var(--gold); margin-left: 4px; }
+  section { margin-top: 2rem; scroll-margin-top: 80px; }
+  h2 { font-family: var(--serif); font-weight: 400; color: var(--lav); margin: 0; }
+  h2 span { font: 600 0.8rem/1 var(--sans); color: var(--gold); vertical-align: middle; margin-left: 6px; }
+  .about { color: var(--muted); margin: 0.3rem 0 0.9rem; max-width: 70ch; }
+  .hw-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+  .hw-grid a { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: rgba(16, 11, 32, 0.7); color: var(--text); text-decoration: none; }
+  .hw-grid a:hover { border-color: var(--lav); }
+  .hw-grid img, .hw-grid i { width: 36px; height: 36px; flex: none; object-fit: contain; }
+  .hw-grid span { display: grid; }
+  .hw-grid b { font-weight: 500; }
+  .hw-grid small { color: var(--muted); font-size: 0.75rem; }
+</style>

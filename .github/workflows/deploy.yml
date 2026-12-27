@@ -23,6 +23,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
+          # The What's New page reads the update log lines from recent commits.
+          fetch-depth: 400
       - uses: actions/setup-node@v4
         with:
           node-version: 22

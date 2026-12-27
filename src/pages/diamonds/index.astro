@@ -98,7 +98,7 @@ function mosaic(slug: string, height: number, opts: { seed?: string; width?: num
     const flip = r() > 0.5;
     const a = flip ? [p1, p2, p3] : [p1, p2, p4];
     const b = flip ? [p1, p3, p4] : [p2, p3, p4];
-    for (const t of [a, b]) tris.push({ d: `M${t.map((p) => p.join(',')).join('L')}Z`, fill: palette[Math.floor(r() * palette.length)], op: opts.light ? 0.22 + r() * 0.3 : 0.55 + r() * 0.4 });
+    for (const t of [a, b]) tris.push({ d: `M${t.map((p) => p.join(',')).join('L')}Z`, fill: palette[Math.floor(r() * palette.length)], op: Math.round((opts.light ? 0.22 + r() * 0.3 : 0.55 + r() * 0.4) * 100) / 100 });
   }
   return tris;
 }
@@ -107,13 +107,13 @@ function mosaic(slug: string, height: number, opts: { seed?: string; width?: num
 function muralURI(slug: string, w: number, h: number, seed: string, paper = false) {
   const g = GLASS[slug];
   const tris = mosaic(slug, h, { seed, width: w, cell: paper ? 52 : 30, light: true });
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}' preserveAspectRatio='none'><rect width='${w}' height='${h}' fill='${paper ? '#f4efe6' : g.dark}'/><radialGradient id='h' cx='.5' cy='.38' r='.55'><stop offset='0' stop-color='${g.b}' stop-opacity='.55'/><stop offset='1' stop-color='${g.b}' stop-opacity='0'/></radialGradient>${tris.map((t) => `<path d='${t.d}' fill='${t.fill}' fill-opacity='${t.op.toFixed(2)}' stroke='%230c0913' stroke-opacity='${paper ? 0.15 : 1}' stroke-width='2'/>`).join('')}<rect width='${w}' height='${h}' fill='url(%23h)'/></svg>`;
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}' preserveAspectRatio='none'><rect width='${w}' height='${h}' fill='${paper ? '#f4efe6' : g.dark}'/><radialGradient id='h' cx='.5' cy='.38' r='.55'><stop offset='0' stop-color='${g.b}' stop-opacity='.55'/><stop offset='1' stop-color='${g.b}' stop-opacity='0'/></radialGradient><g stroke='%230c0913' stroke-opacity='${paper ? 0.15 : 1}' stroke-width='2'>${tris.map((t) => `<path d='${t.d}' fill='${t.fill}' fill-opacity='${t.op}'/>`).join('')}</g><rect width='${w}' height='${h}' fill='url(%23h)'/></svg>`;
   return `url("data:image/svg+xml,${svg.replace(/#/g, '%23').replace(/"/g, "'").replace(/</g, '%3C').replace(/>/g, '%3E')}")`;
 }
 const stripURI = (slug: string) => {
   const g = GLASS[slug];
   const tris = mosaic(slug, 14, { seed: 'strip', width: 600, cell: 16 });
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 14' preserveAspectRatio='none'><rect width='600' height='14' fill='${g.dark}'/>${tris.map((t) => `<path d='${t.d}' fill='${t.fill}' fill-opacity='${t.op.toFixed(2)}' stroke='%230c0913' stroke-width='1.4'/>`).join('')}</svg>`;
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 14' preserveAspectRatio='none'><rect width='600' height='14' fill='${g.dark}'/><g stroke='%230c0913' stroke-width='1.4'>${tris.map((t) => `<path d='${t.d}' fill='${t.fill}' fill-opacity='${t.op}'/>`).join('')}</g></svg>`;
   return `url("data:image/svg+xml,${svg.replace(/#/g, '%23').replace(/</g, '%3C').replace(/>/g, '%3E')}")`;
 };
 
@@ -168,12 +168,12 @@ const regentCourt = (r: any) => r.facts.find((f: any) => f[0] === 'Court')?.[1];
             </defs>
             <g clip-path={`url(#o-${w.d.slug})`}>
               <rect width="200" height={w.H} fill={w.g.dark} />
-              {w.tris.map((t) => <path d={t.d} fill={t.fill} fill-opacity={t.op} stroke="#0c0913" stroke-width="2.6" stroke-linejoin="round" />)}
+              <g stroke="#0c0913" stroke-width="2.6" stroke-linejoin="round">{w.tris.map((t) => <path d={t.d} fill={t.fill} fill-opacity={t.op} />)}</g>
             </g>
             <path d={w.inner} fill={w.art?.mode === 'paper' ? '#f4efe6' : w.art ? w.g.dark : '#06040b'} />
             <g clip-path={`url(#i-${w.d.slug})`} style="isolation:isolate">
               {w.art && <>
-                {w.mural.map((t) => <path d={t.d} fill={t.fill} fill-opacity={t.op} stroke="#0c0913" stroke-opacity={w.lead} stroke-width="1.6" stroke-linejoin="round" />)}
+                <g stroke="#0c0913" stroke-opacity={w.lead} stroke-width="1.6" stroke-linejoin="round">{w.mural.map((t) => <path d={t.d} fill={t.fill} fill-opacity={t.op} />)}</g>
                 <ellipse cx="100" cy={Math.round(w.H * 0.36)} rx="70" ry={Math.round(w.H * 0.3)} fill={`url(#h-${w.d.slug})`} />
               </>}
               <image href={artSrc(w.d.slug, w.d.art)} x="26" y="36" width="148" height={w.H - 62} preserveAspectRatio="xMidYMin slice" style={w.art?.mode === 'paper' ? 'mix-blend-mode:multiply' : undefined} />

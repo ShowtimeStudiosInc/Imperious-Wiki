@@ -13,7 +13,7 @@ status: []
 traits: []
 court: null
 threatClass: null
-height: null
+height: 5'4"
 stats:
   hp: 26
   atk: 2
@@ -61,7 +61,11 @@ role: >-
   their pride and joy. Most Pyrites are fairly smart but easy to upset, and they have a hard time keeping up when
   someone talks too much. Most Pyrites now fight with a weapon of their choice, but the best-known ones refuse weapons
   and show off their natural strength with flames and toxins instead.
-interactions: null
+interactions: >-
+  Pyrites fight in small squads beside Rubies and Eucryptites, and commanders often send them in first to burn and
+  melt through enemy cover. Most Pyrites still hold a grudge against Lapis Lazulis for taking their old job, so
+  officers try not to post the two on the same planet. Pyrites lose patience with long briefings, and the officers
+  who work well with them keep their orders short.
 description: >-
   Pyrite gems come in odd shapes. Some look like cubes mashed into each other, and some look like other gemstones. The
   one thing that always gives them away is their shiny, metallic gold color.
