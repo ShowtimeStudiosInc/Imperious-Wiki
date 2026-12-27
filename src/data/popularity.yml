@@ -83,7 +83,7 @@ ruling:
   - slug: maroon-red
     name: Maroon Red Diamond
     score: 50
-    previous: 59
+    previous: 57
     votes: 32868
     groups:
       workers: -1.6
@@ -92,7 +92,7 @@ ruling:
       servants: 1.4
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 78
+    score: 79
     previous: 76
     votes: 29927
     groups:
@@ -483,6 +483,11 @@ earlier_news:
         change: 5
         text: Reform paid off
 log:
+  - date: '2026-12-26'
+    who: bi-colored-kandy
+    change: +1
+    kind: small
+    text: Kandy's labs ran out of coffee for a whole day. District 3 is calling it the worst day of the year.
   - date: '2026-12-26'
     who: epsilon-blue
     change: -3

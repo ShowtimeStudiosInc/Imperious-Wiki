@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "kandy-coffee",
    "recruits-asked",
    "dante-feared",
    "maroon-injuries",
@@ -20,8 +21,7 @@
    "quit-loudly",
    "mural",
    "alpha-ring",
-   "theta-defect-turned-away",
-   "alpha-questions"
+   "theta-defect-turned-away"
   ],
   "big": [
    "big-turnout",
@@ -40,28 +40,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797729850918,
-   "scores": {
-    "alpha-black": 45,
-    "epsilon-blue": 61,
-    "theta-gold": 49,
-    "saturn-light": 83,
-    "nightshade-violet": 62,
-    "maroon-red": 59,
-    "bi-colored-kandy": 76,
-    "antton": 71,
-    "florentino": 71,
-    "tethys": 62,
-    "reina": 61,
-    "magda": 69,
-    "law": 67,
-    "ordr": 61,
-    "cece": 61,
-    "cotton": 54,
-    "dante": 46
-   }
-  },
   {
    "t": 1797737241599,
    "scores": {
@@ -1645,22 +1623,34 @@
     "cotton": 57,
     "dante": 48
    }
+  },
+  {
+   "t": 1798343896922,
+   "scores": {
+    "alpha-black": 46,
+    "epsilon-blue": 59,
+    "theta-gold": 45,
+    "saturn-light": 76,
+    "nightshade-violet": 68,
+    "maroon-red": 50,
+    "bi-colored-kandy": 79,
+    "antton": 71,
+    "florentino": 72,
+    "tethys": 67,
+    "reina": 61,
+    "magda": 65,
+    "law": 68,
+    "ordr": 61,
+    "cece": 62,
+    "cotton": 57,
+    "dante": 48
+   }
   }
  ],
  "lastMedium": 1798336698164,
  "lastBig": 1797765153707,
  "nextMediumGap": 227818897,
- "post": {
-  "run": "52041201100",
-  "embeds": [
-   {
-    "title": "Gempire News",
-    "url": "https://showtimestudiosinc.github.io/Imperious-Wiki/approval-rating/",
-    "color": 16732067,
-    "description": "A feud between the courts of Epsilon and Maroon has gone on for a week. Each side blames the other.\n\n**Epsilon** -3 · Tethys -1, Law -1, Maroon -3, Magda -1\nUnrest: **39/100** (Uneasy)"
-   }
-  ]
- },
+ "post": null,
  "appliedNews": [
   "regent-summit-and-reconnection",
   "tv:crystal-hour/2026-11-24-it-was-half-a-joke",
@@ -1684,7 +1674,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798336698164,
+ "lastRun": 1798343896922,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1849,7 +1839,6 @@
   },
   "saturn-light": {
    "club-line": 1797956101198,
-   "quit-loudly": 1797133449129,
    "warp-delay": 1797508854180,
    "transfers-out": 1797750106845,
    "court-supplies": 1797774231808,
@@ -1869,7 +1858,7 @@
   "bi-colored-kandy": {
    "same-outfit": 1797627408364,
    "kindergarten-short": 1797461109165,
-   "kandy-coffee": 1797921887884,
+   "kandy-coffee": 1798343896922,
    "kandy-carvings": 1797706030993,
    "kandy-warp-broke": 1798135242780,
    "statue-vandal": 1797194189388,
