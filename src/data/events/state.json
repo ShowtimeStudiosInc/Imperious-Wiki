@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "statue-polished",
    "hallway-argument",
    "saturn-noise",
    "old-promise",
@@ -20,8 +21,7 @@
    "misquoted-numbers",
    "game-show-mention",
    "reina-sweetie",
-   "kandy-coffee",
-   "recruits-asked"
+   "kandy-coffee"
   ],
   "big": [
    "solar-flares",
@@ -40,28 +40,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797881935201,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 62,
-    "theta-gold": 48,
-    "saturn-light": 83,
-    "nightshade-violet": 63,
-    "maroon-red": 54,
-    "bi-colored-kandy": 77,
-    "antton": 72,
-    "florentino": 73,
-    "tethys": 67,
-    "reina": 60,
-    "magda": 67,
-    "law": 73,
-    "ordr": 61,
-    "cece": 60,
-    "cotton": 58,
-    "dante": 49
-   }
-  },
   {
    "t": 1797889139645,
    "scores": {
@@ -1689,6 +1667,28 @@
     "cotton": 62,
     "dante": 49
    }
+  },
+  {
+   "t": 1798498538453,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 55,
+    "theta-gold": 55,
+    "saturn-light": 75,
+    "nightshade-violet": 67,
+    "maroon-red": 50,
+    "bi-colored-kandy": 78,
+    "antton": 69,
+    "florentino": 74,
+    "tethys": 64,
+    "reina": 58,
+    "magda": 66,
+    "law": 71,
+    "ordr": 61,
+    "cece": 63,
+    "cotton": 62,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1798372515956,
@@ -1718,7 +1718,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798491047830,
+ "lastRun": 1798498538453,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1818,7 +1818,8 @@
    "court-supplies": 1798063111883,
    "court-feud": 1798336698164,
    "epsilon-long-line": 1798455006095,
-   "old-promise": 1798476621694
+   "old-promise": 1798476621694,
+   "statue-polished": 1798498538453
   },
   "nightshade-violet": {
    "nightshade-early-work": 1797535156701,
@@ -1911,7 +1912,6 @@
    "kandy-coffee": 1798343896922,
    "kandy-carvings": 1797706030993,
    "kandy-warp-broke": 1798135242780,
-   "empty-open-day": 1797286964134,
    "slow-reply": 1797603618106,
    "crowd-fight-handled": 1797672209455,
    "kandy-gadget": 1798160529397,
