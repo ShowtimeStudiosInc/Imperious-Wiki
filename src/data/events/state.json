@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "ordr-tidy",
    "epsilon-long-line",
    "mural",
    "ignored-question",
@@ -20,8 +21,7 @@
    "dante-feared",
    "maroon-injuries",
    "law-hard",
-   "law-lecture",
-   "reina-games"
+   "law-lecture"
   ],
   "big": [
    "solar-flares",
@@ -40,28 +40,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797846622774,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 62,
-    "theta-gold": 48,
-    "saturn-light": 83,
-    "nightshade-violet": 62,
-    "maroon-red": 56,
-    "bi-colored-kandy": 77,
-    "antton": 72,
-    "florentino": 73,
-    "tethys": 67,
-    "reina": 61,
-    "magda": 68,
-    "law": 73,
-    "ordr": 61,
-    "cece": 60,
-    "cotton": 58,
-    "dante": 49
-   }
-  },
   {
    "t": 1797853830526,
    "scores": {
@@ -1667,6 +1645,28 @@
     "cotton": 62,
     "dante": 49
    }
+  },
+  {
+   "t": 1798462232783,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 55,
+    "theta-gold": 55,
+    "saturn-light": 78,
+    "nightshade-violet": 67,
+    "maroon-red": 50,
+    "bi-colored-kandy": 79,
+    "antton": 69,
+    "florentino": 74,
+    "tethys": 64,
+    "reina": 58,
+    "magda": 66,
+    "law": 71,
+    "ordr": 62,
+    "cece": 63,
+    "cotton": 62,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1798372515956,
@@ -1696,7 +1696,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798455006095,
+ "lastRun": 1798462232783,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1791,7 +1791,6 @@
    "epsilon-sees-through": 1797943511256,
    "epsilon-strict-sentence": 1798431875802,
    "missed-storm": 1798379631532,
-   "petition-rumor": 1797249055427,
    "holo-interview-bad": 1797484249022,
    "epsilon-witness": 1797988477134,
    "court-supplies": 1798063111883,
@@ -1899,7 +1898,8 @@
    "wrong-name": 1797279756931,
    "gift-ignored": 1797357779919,
    "ordr-schedules": 1797722806651,
-   "sports-day": 1797729850918
+   "sports-day": 1797729850918,
+   "ordr-tidy": 1798462232783
   },
   "cece": {
    "empty-open-day": 1797501653120,
