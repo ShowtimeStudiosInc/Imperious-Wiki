@@ -4,17 +4,39 @@
  * (logo, name, main menu), with Starlight's search kept on the right.
  */
 import Search from 'virtual:starlight/components/Search';
-import { NAV, navKey } from '../lib/nav';
+import { NAV, navKey, DISCORD_INVITE_URL } from '../lib/nav';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const link = (h: string) => (/^https?:\/\//.test(h) ? h : base + h.replace(/^\//, ''));
+const link = (h: string) => base + h.replace(/^\//, '');
 const here = navKey(Astro.url.pathname);
 ---
 <div class="ia-header">
   <a class="ia-brand" href={base}><img src={link('/images/brand/logo-white.png')} alt="" width="22" height="27" /> Imperious Authorities</a>
   <nav class="ia-nav" aria-label="Main">
-    {NAV.map((n) => <a href={link(n.href)} aria-current={here === n.key ? 'page' : undefined}>{n.short ? <><span class="nl-full">{n.label}</span><span class="nl-short">{n.short}</span></> : n.label}</a>)}
+    {NAV.map((n) => n.children ? (
+      <details class="nav-drop">
+        <summary class={here === n.key ? 'is-current' : undefined}>{n.label} ▾</summary>
+        <div class="nav-drop-menu">
+          {n.children.map((c) => <a href={link(c.href)} aria-current={here === c.key ? 'page' : undefined}>{c.label}</a>)}
+        </div>
+      </details>
+    ) : (
+      <a href={link(n.href)} aria-current={here === n.key ? 'page' : undefined}>{n.short ? <><span class="nl-full">{n.label}</span><span class="nl-short">{n.short}</span></> : n.label}</a>
+    ))}
   </nav>
+  <a class="ia-join" href={DISCORD_INVITE_URL} target="_blank" rel="noopener">Join the Discord</a>
   <div class="ia-search print:hidden"><Search /></div>
+  <details class="ia-phone">
+    <summary aria-label="Menu">☰</summary>
+    <div class="ia-phone-menu">
+      {NAV.map((n) => n.children ? (
+        <><span class="ia-phone-group">{n.label}</span>
+        {n.children.map((c) => <a href={link(c.href)}>{c.label}</a>)}</>
+      ) : (
+        <a href={link(n.href)}>{n.label}</a>
+      ))}
+      <a class="ia-phone-join" href={DISCORD_INVITE_URL} target="_blank" rel="noopener">Join the Discord</a>
+    </div>
+  </details>
 </div>
 
 <style>
@@ -25,5 +47,28 @@ const here = navKey(Astro.url.pathname);
   .ia-nav a { color: #a99fc7; text-decoration: none; }
   .ia-nav a:hover, .ia-nav a[aria-current] { color: #ece6ff; }
   .ia-search { margin-left: auto; }
-  @media (max-width: 62rem) { .ia-nav { display: none; } }
+  /* World dropdown: a plain details element, so it needs no script. */
+  .nav-drop { position: relative; }
+  .nav-drop > summary { list-style: none; cursor: pointer; color: #a99fc7; }
+  .nav-drop > summary::-webkit-details-marker { display: none; }
+  .nav-drop > summary:hover, .nav-drop > summary.is-current { color: #ece6ff; }
+  .nav-drop-menu { position: absolute; top: calc(100% + 0.6rem); left: 0; min-width: 230px; padding: 0.4rem; border-radius: 10px; z-index: 60;
+    background: linear-gradient(160deg, rgba(34, 22, 62, 0.97), rgba(12, 7, 24, 0.98)); border: 1px solid rgba(201, 184, 255, 0.45);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55); display: grid; }
+  .nav-drop-menu a { display: block; padding: 0.45rem 0.6rem; border-radius: 6px; color: #ece6ff; text-transform: none; letter-spacing: 0.02em; font-size: 0.86rem; }
+  .nav-drop-menu a:hover, .nav-drop-menu a[aria-current] { background: rgba(201, 184, 255, 0.14); color: #fff; }
+  .ia-join { padding: 0.4rem 0.85rem; border-radius: 999px; background: #c9b8ff; color: #160d2c; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em; text-decoration: none; white-space: nowrap; }
+  .ia-join:hover { background: #ece6ff; color: #160d2c; }
+  /* Phones: the menu and the Join button move into one ☰ menu. */
+  .ia-phone { display: none; position: relative; margin-left: auto; }
+  .ia-phone > summary { list-style: none; cursor: pointer; font-size: 1.3rem; line-height: 1; color: #ece6ff; padding: 0.2rem 0.4rem; }
+  .ia-phone > summary::-webkit-details-marker { display: none; }
+  .ia-phone-menu { position: absolute; right: 0; top: calc(100% + 0.6rem); min-width: 250px; padding: 0.5rem; border-radius: 12px; z-index: 60;
+    background: linear-gradient(160deg, rgba(34, 22, 62, 0.97), rgba(12, 7, 24, 0.98)); border: 1px solid rgba(201, 184, 255, 0.45);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55); display: grid; }
+  .ia-phone-menu a { display: block; padding: 0.5rem 0.6rem; border-radius: 6px; color: #ece6ff; text-decoration: none; font-size: 0.9rem; text-transform: none; letter-spacing: 0.02em; }
+  .ia-phone-menu a:hover { background: rgba(201, 184, 255, 0.14); }
+  .ia-phone-group { padding: 0.6rem 0.6rem 0.2rem; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: #a99fc7; }
+  .ia-phone-join { margin-top: 0.4rem; background: #c9b8ff; color: #160d2c !important; font-weight: 600; text-align: center; }
+  @media (max-width: 62rem) { .ia-nav, .ia-join { display: none; } .ia-phone { display: block; } }
 </style>

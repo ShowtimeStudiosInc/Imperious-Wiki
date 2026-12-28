@@ -9,21 +9,21 @@
 destinations:
   - id: start
     name: Start Here
-    href: /start-here/welcome/
-    blurb: New to the server? Begin here, then build your first Gem.
+    href: /start-here/
+    blurb: New? Join, make a character, and play, in five steps.
     x: 50
     y: 78
     size: 104
     color: '#a8f0e0'
     links:
-      - { label: Welcome, href: /start-here/welcome/ }
+      - { label: Welcome, href: /start-here/ }
       - { label: Making Things with Astrid, href: /start-here/making-things-with-astrid/ }
       - { label: Templates, href: /rules/templates/ }
 
   - id: gems
     name: Gem-Types
     href: /gem-types/
-    blurb: Every kind of Gem, by rank, with stats and powers.
+    blurb: All 201 types in the empire, by rank and faction.
     x: 50
     y: 29
     size: 112
@@ -36,7 +36,7 @@ destinations:
   - id: diamonds
     name: Know Your Diamond
     href: /diamonds/
-    blurb: The rulers of the Gempire, their courts and their Grand Regents.
+    blurb: Know Your Diamond, and the Grand Regents of each court.
     x: 31
     y: 40
     size: 104
@@ -48,7 +48,7 @@ destinations:
   - id: lore
     name: The Archive
     href: /lore/
-    blurb: How the world works, who lives in it, and what they believe.
+    blurb: Factions, Gempire life, and how Gems work.
     x: 69
     y: 40
     size: 104
@@ -66,7 +66,7 @@ destinations:
   - id: rules
     name: Rules
     href: /rules/overview/
-    blurb: Battles, stats, items, SKILLs and everything out of character.
+    blurb: Battles, stats, items, abilities, and every template.
     x: 33
     y: 61
     size: 92
@@ -81,7 +81,7 @@ destinations:
   - id: tv
     name: Holovision
     href: /tv/
-    blurb: Crystal Hour, the Homeworld Times, and what's on tonight.
+    blurb: Shows, news, and the Diamond Approval Rating.
     x: 50
     y: 52
     size: 96
@@ -106,15 +106,13 @@ destinations:
       - { label: The Dictionary, href: /dictionary/ }
 
 
-# The hex row along the bottom: small pages worth one click.
+# The hex row along the bottom: small pages worth one click. Labels always show.
 quick:
-  - { name: Calendar, href: /holidays/#calendar, icon: calendar }
-  - { name: Dictionary, href: /dictionary/, icon: search }
-  - { name: Imperial Library, href: /timeline/library/, icon: library }
+  - { name: Submission Builder, href: /gem-builder/, icon: bolt }
+  - { name: Templates, href: /rules/templates/, icon: sheet }
+  - { name: Events, href: /events/, icon: calendar }
+  - { name: Timeline, href: /timeline/, icon: timeline }
   - { name: Glossary, href: /lore/glossary/, icon: book }
+  - { name: Height Chart, href: /lore/height-chart/, icon: bars }
   - { name: Nuggets of Lore, href: /lore/nuggets/, icon: nugget }
-  - { name: Status Effects, href: /rules/status-effects/, icon: bolt }
-  - { name: The Roster, href: /roster/, icon: roster }
-  - { name: Galaxy Map, href: /galaxy-map/, icon: galaxy }
-  - { name: Break Room, href: /games/, icon: games }
-  - { name: Astrid, href: 'https://project-astrid-production.up.railway.app/', icon: astrid }
+  - { name: Homeworld Times, href: /news/, icon: library }

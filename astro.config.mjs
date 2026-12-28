@@ -8,7 +8,7 @@ const site = process.env.SITE || 'https://showtimestudiosinc.github.io';
 const base = process.env.BASE || '/';
 
 export default defineConfig({
-  redirects: { '/popularity': '/approval-rating', '/lore/overview': '/lore/' },
+  redirects: { '/popularity': '/approval-rating', '/lore/overview': '/lore/', '/start-here/welcome/': '/start-here/' },
   site,
   base,
   trailingSlash: 'always',
@@ -33,9 +33,13 @@ export default defineConfig({
       ],
       routeMiddleware: './src/routeData.ts',
       sidebar: [
+        { label: 'Start Here', items: [
+          { autogenerate: { directory: 'start-here' } },
+          { label: 'Templates', link: '/rules/templates/' },
+          { label: 'Submission Builder', link: '/gem-builder/' },
+        ] },
         { label: 'Gem-Types', link: '/gem-types/' },
         { label: 'Know Your Diamond', link: '/diamonds/' },
-        { label: 'Start Here', items: [{ autogenerate: { directory: 'start-here' } }] },
         { label: 'Rules', items: [{ autogenerate: { directory: 'rules' } }] },
         {
           label: 'Lore',
@@ -52,6 +56,13 @@ export default defineConfig({
             { label: 'Glossary', link: '/lore/glossary/' },
           ],
         },
+        { label: 'World', items: [
+          { label: 'Events', link: '/events/' },
+          { label: 'Timeline', link: '/timeline/' },
+          { label: 'Holovision', link: '/tv/' },
+          { label: 'The Homeworld Times', link: '/news/' },
+          { label: 'Diamond Approval Rating', link: '/approval-rating/' },
+        ] },
       ],
     }),
   ],

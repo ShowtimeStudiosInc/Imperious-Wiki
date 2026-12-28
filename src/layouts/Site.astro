@@ -1,5 +1,5 @@
 ---
-import { NAV, navKey } from '../lib/nav';
+import { NAV, navKey, DISCORD_INVITE_URL } from '../lib/nav';
 import SiteSearch from '../components/SiteSearch.astro';
 import PresenceBadge from '../components/PresenceBadge.astro';
 import '../styles/site.css';
@@ -12,6 +12,7 @@ const { title, description = 'The rulebook and setting wiki for the Imperious Au
 const ogImage = new URL(url(image || '/images/brand/og-logo.png'), Astro.site).href;
 const fullTitle = title === 'Imperious Authorities' ? title : `${title} | Imperious Authorities`;
 const nav = NAV;
+const here = current ?? navKey(Astro.url.pathname);
 ---
 <!doctype html>
 <html lang="en" data-theme="dark">
@@ -37,9 +38,31 @@ const nav = NAV;
       <header class="topbar">
         <a class="brand" href={url('/')}><img class="mark-logo" src={url('/images/brand/logo-white.png')} alt="" width="22" height="27" /> Imperious Authorities</a>
         <nav aria-label="Main">
-          {nav.map((n) => <a href={url(n.href)} aria-current={(current ?? navKey(Astro.url.pathname)) === n.key ? 'page' : undefined}>{n.short ? <><span class="nl-full">{n.label}</span><span class="nl-short">{n.short}</span></> : n.label}</a>)}
+          {nav.map((n) => n.children ? (
+            <details class="nav-drop">
+              <summary class={here === n.key ? 'is-current' : undefined}>{n.label} ▾</summary>
+              <div class="nav-drop-menu">
+                {n.children.map((c) => <a href={url(c.href)} aria-current={here === c.key ? 'page' : undefined}>{c.label}</a>)}
+              </div>
+            </details>
+          ) : (
+            <a href={url(n.href)} aria-current={here === n.key ? 'page' : undefined}>{n.short ? <><span class="nl-full">{n.label}</span><span class="nl-short">{n.short}</span></> : n.label}</a>
+          ))}
         </nav>
+        <a class="join-btn" href={DISCORD_INVITE_URL} target="_blank" rel="noopener">Join the Discord</a>
         <SiteSearch />
+        <details class="phone-menu">
+          <summary aria-label="Menu">☰</summary>
+          <div class="phone-menu-list">
+            {nav.map((n) => n.children ? (
+              <><span class="phone-menu-group">{n.label}</span>
+              {n.children.map((c) => <a href={url(c.href)}>{c.label}</a>)}</>
+            ) : (
+              <a href={url(n.href)}>{n.label}</a>
+            ))}
+            <a class="phone-menu-join" href={DISCORD_INVITE_URL} target="_blank" rel="noopener">Join the Discord</a>
+          </div>
+        </details>
       </header>
     )}
     <slot />
@@ -48,3 +71,34 @@ const nav = NAV;
     {glossary && <GlossaryTips root="main" />}
   </body>
 </html>
+
+<style>
+  /* World dropdown: a plain details element, so it needs no script. */
+  .nav-drop { position: relative; }
+  .nav-drop > summary { list-style: none; cursor: pointer; color: var(--muted); }
+  .nav-drop > summary::-webkit-details-marker { display: none; }
+  .nav-drop > summary:hover, .nav-drop > summary.is-current { color: var(--text); }
+  .nav-drop-menu { position: absolute; top: calc(100% + 0.6rem); left: 0; min-width: 230px; padding: 0.4rem; border-radius: 10px; z-index: 60;
+    background: linear-gradient(160deg, rgba(34, 22, 62, 0.97), rgba(12, 7, 24, 0.98)); border: 1px solid rgba(201, 184, 255, 0.45);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55); display: grid; }
+  .nav-drop-menu a { display: block; padding: 0.45rem 0.6rem; border-radius: 6px; color: #ece6ff; text-transform: none; letter-spacing: 0.02em; font-size: 0.86rem; }
+  .nav-drop-menu a:hover, .nav-drop-menu a[aria-current] { background: rgba(201, 184, 255, 0.14); color: #fff; }
+  .join-btn { padding: 0.4rem 0.85rem; border-radius: 999px; background: #c9b8ff; color: #160d2c; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em; text-decoration: none; white-space: nowrap; }
+  .join-btn:hover { background: #ece6ff; color: #160d2c; }
+  /* Phones: the menu and the Join button move into one ☰ menu. */
+  .phone-menu { display: none; position: relative; margin-left: auto; }
+  .phone-menu > summary { list-style: none; cursor: pointer; font-size: 1.3rem; line-height: 1; color: var(--text); padding: 0.2rem 0.4rem; }
+  .phone-menu > summary::-webkit-details-marker { display: none; }
+  .phone-menu-list { position: absolute; right: 0; top: calc(100% + 0.6rem); min-width: 250px; padding: 0.5rem; border-radius: 12px; z-index: 60;
+    background: linear-gradient(160deg, rgba(34, 22, 62, 0.97), rgba(12, 7, 24, 0.98)); border: 1px solid rgba(201, 184, 255, 0.45);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55); display: grid; }
+  .phone-menu-list a { display: block; padding: 0.5rem 0.6rem; border-radius: 6px; color: #ece6ff; text-decoration: none; font-size: 0.9rem; text-transform: none; letter-spacing: 0.02em; }
+  .phone-menu-list a:hover { background: rgba(201, 184, 255, 0.14); }
+  .phone-menu-group { padding: 0.6rem 0.6rem 0.2rem; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: #a99fc7; }
+  .phone-menu-join { margin-top: 0.4rem; background: #c9b8ff; color: #160d2c !important; font-weight: 600; text-align: center; }
+  @media (max-width: 640px) {
+    .topbar nav { display: none; }
+    .join-btn { display: none; }
+    .phone-menu { display: block; }
+  }
+</style>
