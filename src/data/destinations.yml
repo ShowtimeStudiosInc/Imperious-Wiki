@@ -116,3 +116,5 @@ quick:
   - { name: Height Chart, href: /lore/height-chart/, icon: bars }
   - { name: Nuggets of Lore, href: /lore/nuggets/, icon: nugget }
   - { name: Homeworld Times, href: /news/, icon: library }
+  - { name: Galaxy Map, href: /galaxy-map/, icon: galaxy }
+  - { name: Break Room, href: /games/, icon: games }

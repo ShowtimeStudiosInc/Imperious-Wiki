@@ -11,17 +11,9 @@ const nuggets = ((load(fs.readFileSync('src/data/nuggets.yml', 'utf8')) as any).
 }));
 const nuggetsHref = url('/lore/nuggets/');
 const repo = import.meta.env.PUBLIC_REPO || 'ShowtimeStudiosInc/Imperious-Wiki';
-const DISCORD_INVITE_URL = 'https://discord.gg/GQk56aysJA';
 ---
 <Site title="Imperious Authorities">
   <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&display=swap" />
-  <div class="hero-intro">
-    <p>A Steven Universe roleplay about the Gempire: its Diamonds, its Gem-Types, and the Gems who live under them. This wiki holds every rule and every piece of lore. The roleplay itself lives on Discord.</p>
-    <div class="hero-actions">
-      <a class="hero-primary" href={url('/start-here/')}>New here? Start Here</a>
-      <a class="hero-join" href={DISCORD_INVITE_URL} target="_blank" rel="noopener">Join the Discord</a>
-    </div>
-  </div>
   <StarMap>
     <HoloScreen slot="left" />
     <div slot="right" class="changes">
@@ -96,14 +88,6 @@ const DISCORD_INVITE_URL = 'https://discord.gg/GQk56aysJA';
     .catch(() => { log.innerHTML = '<li class="muted">Updates will show here as pages change.</li>'; });
 </script>
 <style>
-  .hero-intro { max-width: 760px; margin: 0 auto; padding: 2.2rem 1.25rem 0.4rem; text-align: center; }
-  .hero-intro p { margin: 0 0 1rem; font-size: 1.02rem; line-height: 1.55; color: #d9d0f2; }
-  .hero-actions { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
-  .hero-actions a { padding: 0.6rem 1.2rem; border-radius: 999px; text-decoration: none; font-weight: 600; }
-  .hero-primary { background: #c9b8ff; color: #160d2c; }
-  .hero-primary:hover { background: #ece6ff; }
-  .hero-join { border: 1px solid rgba(201, 184, 255, 0.6); color: #ece6ff; }
-  .hero-join:hover { background: rgba(201, 184, 255, 0.14); }
   .changes { position: relative; display: flex; flex-direction: column; padding: 0.9rem 1rem; border-radius: 14px;
     background: linear-gradient(160deg, rgba(42, 26, 78, 0.82), rgba(12, 7, 24, 0.9)); border: 1px solid rgba(201, 184, 255, 0.45);
     box-shadow: 0 0 0 1px rgba(7, 4, 15, 0.8), 0 0 26px rgba(150, 110, 255, 0.25); backdrop-filter: blur(6px); overflow: hidden; }
