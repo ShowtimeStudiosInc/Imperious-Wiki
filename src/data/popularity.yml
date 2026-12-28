@@ -68,7 +68,7 @@ deity:
 ruling:
   - slug: saturn-light
     score: 78
-    previous: 82
+    previous: 83
     votes: 40115
     groups:
       workers: -3.6
@@ -111,12 +111,12 @@ regents:
     previous: 72
     votes: 11196
     groups:
-      workers: 5.3
+      workers: 5.2
       soldiers: -0.6
       aristocrats: -4.1
       servants: -4.6
   - slug: florentino
-    score: 73
+    score: 74
     previous: 73
     votes: 11385
     groups:
@@ -177,7 +177,7 @@ regents:
       workers: -0.7
       soldiers: 5
       aristocrats: 1.3
-      servants: -6
+      servants: -5.9
   - slug: cotton
     score: 62
     previous: 58
@@ -523,6 +523,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-28'
+    who: florentino
+    change: +1
+    kind: small
+    text: A new mural of Florentino went up next to a busy warp pad. Gems keep stopping to look at it.
   - date: '2026-12-28'
     who: antton
     change: -1
