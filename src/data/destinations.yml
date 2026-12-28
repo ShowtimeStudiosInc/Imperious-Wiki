@@ -83,7 +83,7 @@ destinations:
     href: /tv/
     blurb: Shows, news, and the Diamond Approval Rating.
     x: 50
-    y: 52
+    y: 48
     size: 96
     color: '#ff6fae'
     links:
