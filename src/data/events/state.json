@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "hallway-argument",
    "saturn-noise",
    "old-promise",
    "statue-vandal",
@@ -20,8 +21,7 @@
    "game-show-mention",
    "reina-sweetie",
    "kandy-coffee",
-   "recruits-asked",
-   "dante-feared"
+   "recruits-asked"
   ],
   "big": [
    "solar-flares",
@@ -40,28 +40,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797874748793,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 62,
-    "theta-gold": 48,
-    "saturn-light": 83,
-    "nightshade-violet": 62,
-    "maroon-red": 54,
-    "bi-colored-kandy": 77,
-    "antton": 72,
-    "florentino": 73,
-    "tethys": 67,
-    "reina": 60,
-    "magda": 67,
-    "law": 73,
-    "ordr": 61,
-    "cece": 60,
-    "cotton": 58,
-    "dante": 49
-   }
-  },
   {
    "t": 1797881935201,
    "scores": {
@@ -1689,6 +1667,28 @@
     "cotton": 62,
     "dante": 49
    }
+  },
+  {
+   "t": 1798491047830,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 54,
+    "theta-gold": 55,
+    "saturn-light": 75,
+    "nightshade-violet": 67,
+    "maroon-red": 50,
+    "bi-colored-kandy": 78,
+    "antton": 69,
+    "florentino": 74,
+    "tethys": 64,
+    "reina": 58,
+    "magda": 66,
+    "law": 71,
+    "ordr": 61,
+    "cece": 63,
+    "cotton": 62,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1798372515956,
@@ -1718,7 +1718,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798483834336,
+ "lastRun": 1798491047830,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1894,7 +1894,8 @@
    "misquoted-numbers": 1798088880357,
    "missed-storm": 1798100214007,
    "off-color-reported": 1798261268768,
-   "saturn-noise": 1798483834336
+   "saturn-noise": 1798483834336,
+   "hallway-argument": 1798491047830
   },
   "tethys": {
    "tethys-library": 1797577682901,
@@ -1918,7 +1919,6 @@
    "statue-vandal": 1798469412560
   },
   "ordr": {
-   "wrong-name": 1797279756931,
    "gift-ignored": 1797357779919,
    "ordr-schedules": 1797722806651,
    "sports-day": 1797729850918,
