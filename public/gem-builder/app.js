@@ -35,6 +35,29 @@ const fusionAbilityExamples = gems.filter(record => record.fusion).flatMap(recor
 function option(value, label = value) { const node = document.createElement('option'); node.value = value; node.textContent = label; return node; }
 function choices(el, items, label = x => x, value = x => (typeof x === 'string' ? x : x.name)) { el.replaceChildren(...items.map(x => option(value(x), label(x)))); }
 function combine(...sources) { const out = {}; S.forEach(k => out[k] = sources.reduce((sum, source) => sum + (source?.[k] || 0), 0)); return out; }
+// One stat's addition, lined up the way the sheet shows it:
+// "6 base + 4 Zebra Jasper + 2 Perfect Cut". Parts worth 0 are left out,
+// and a part that takes away is written with a minus: "6 base - 1 Theta Gold Sole Essence".
+function partsText(parts) {
+  const shown = (parts || []).filter(p => p && p.value);
+  if (!shown.length) return '';
+  let out = '';
+  shown.forEach((p, i) => {
+    const n = Math.abs(p.value);
+    if (i === 0) out = p.value < 0 ? `-${n} ${p.label}` : `${n} ${p.label}`;
+    else out += p.value < 0 ? ` - ${n} ${p.label}` : ` + ${n} ${p.label}`;
+  });
+  return out;
+}
+// Weapon and Armor bonuses from Step 3, for the second () on the ATK and DEF lines.
+// They are shown apart from the base stats, not added into them: a weapon adds to ATK
+// in a FIGHT, and armor adds to DEF when soaking a hit, so the sheet keeps its own numbers.
+function gearBonus() {
+  const num = value => { const n = Number.parseInt(String(value ?? ''), 10); return Number.isNaN(n) ? 0 : n; };
+  const w1 = num(state.fields.weapon1Atk), w2 = num(state.fields.weapon2Atk), a = num(state.fields.armorDef);
+  const weapon = [w1 ? `${signed(w1)} Weapon 1` : '', w2 ? `${signed(w2)} Weapon 2` : ''].filter(Boolean).join(', ');
+  return { weapon, armor: a ? `${signed(a)} Armor` : '' };
+}
 function detailNames(details = []) { return [...new Set(details.flatMap(detail => detail.names?.length ? detail.names : [detail.name]).filter(Boolean))]; }
 function recordAbilities(record) { return record.abilities?.length ? record.abilities : detailNames(record.abilityDetails); }
 function levelGrowth(level, classification = 'Gem') {
@@ -426,6 +449,17 @@ function computeGem(cfg) {
   const adjustments = combine(modifier.stats, cutData.stats, growth, shift?.statModifier, defectPenalty);
   const raw = combine(base, modifier.stats, cutData.stats, growth, defectPenalty);
   const final = Object.fromEntries(S.map(k => [k, Math.max(0, raw[k])]));
+  // How each stat adds up, for the tiles and the sheet: the Gem-Type's base
+  // on its own, then the Prism shift, the Era or modifier, the cut, the level
+  // gains, and the Defective penalty. The parts add up to the final number.
+  const breakdown = Object.fromEntries(S.map(k => [k, partsText([
+    { value: record.stats?.[k] || 0, label: 'base' },
+    shift ? { value: shift.statModifier?.[k] || 0, label: shift.name } : null,
+    { value: modifier.stats?.[k] || 0, label: modifier.name },
+    { value: cutData.stats?.[k] || 0, label: cut },
+    { value: growth[k] || 0, label: 'level' },
+    { value: defectPenalty[k] || 0, label: 'Defective' }
+  ])]));
 
   const details = shift?.abilityDetails || record.abilityDetails || [];
   const signature = detailNames(details.filter(d => d.type === 'Signature Ability'));
@@ -447,7 +481,7 @@ function computeGem(cfg) {
     cfg, record, shift, modifier, cut, defA, defB, level, prismActive, metal, modifierOnly,
     name: shift ? shift.name : record.name,
     page: shift || record,
-    final, adjustments, abilities,
+    final, adjustments, breakdown, abilities,
     sheetAbilities: abilities.filter(a => !latent.has(a)),
     rank: record.rank || (record.faction === 'United Frontier' ? 'United Frontier' : ''),
     height: record.height && !/depends/i.test(record.height) ? record.height : '',
@@ -545,8 +579,15 @@ function renderSingle(g) {
   const next = expToNextLevel(g.level);
   metaCards(profile, [['Rank', g.rank.replace(/\//g, ' / ')], ['Height', g.height || g.heightNote], ['Level', `${g.level} / ${database.rules.levelCap}`], ['EXP to next level', next === null ? 'Level cap reached' : next.toLocaleString()]]);
   const stats = h('div', { class: 'stats' });
+  const gear = gearBonus();
   if (g.modifierOnly) statTiles(stats, Object.fromEntries(S.map(k => [k, signed(g.record.statModifier?.[k] || 0)])), () => 'Change only');
-  else statTiles(stats, g.final, k => g.adjustments[k] ? `${signed(g.adjustments[k])} from Era, cut and level` : 'Base value');
+  else statTiles(stats, g.final, k => {
+    const bits = [];
+    if (g.breakdown[k]) bits.push(`(${g.breakdown[k]})`);
+    const extra = k === 'ATK' ? gear.weapon : k === 'DEF' ? gear.armor : '';
+    if (extra) bits.push(`(${extra})`);
+    return bits.join(' ') || 'Base value';
+  });
   const abil = h('div', { class: 'abilities' }, h('h3', { text: 'Abilities' }), h('ul', {}, g.abilities.map(a => h('li', { text: a }))));
   card.replaceChildren(head, profile, stats, abil);
   $('notice-s').textContent = [...g.notes, 'Level gains follow the level-up rules on the Stats page.'].join(' ');
@@ -704,8 +745,11 @@ const FIELD_GROUPS = [
     { k: 'extraPowers', label: 'Other powers or SKILLs', ph: 'Optional. Added after her Gem-Type abilities' }]],
   ['Equipment', [
     { k: 'weapon1', label: 'Weapon 1', ph: 'Optional' },
+    { k: 'weapon1Atk', label: 'Weapon 1 ATK bonus', num: true, ph: 'e.g. 2' },
     { k: 'weapon2', label: 'Weapon 2', ph: 'Optional' },
+    { k: 'weapon2Atk', label: 'Weapon 2 ATK bonus', num: true, ph: 'e.g. 2' },
     { k: 'armor', label: 'Armor', ph: 'Optional' },
+    { k: 'armorDef', label: 'Armor DEF bonus', num: true, ph: 'e.g. 3' },
     { k: 'acc1', label: 'Accessory 1', ph: 'Optional' },
     { k: 'acc2', label: 'Accessory 2', ph: 'Optional' }]],
   ['Appearance', [
@@ -717,7 +761,7 @@ function buildFields() {
     h('legend', { text: title }),
     h('div', { class: 'fgrid' }, list.map(f => h('div', { class: `pf${f.area ? ' wide' : ''}` },
       h('label', { for: `fld-${f.k}` }, f.label, f.need ? h('span', { class: 'need', title: 'Needed', text: ' •' }) : null),
-      h(f.area ? 'textarea' : 'input', { id: `fld-${f.k}`, 'data-save': `fields.${f.k}`, placeholder: f.ph || '', autocomplete: 'off', ...(f.area ? { rows: 4 } : { type: 'text' }) })))))));
+      h(f.area ? 'textarea' : 'input', { id: `fld-${f.k}`, 'data-save': `fields.${f.k}`, placeholder: f.ph || '', autocomplete: 'off', ...(f.area ? { rows: 4 } : f.num ? { type: 'number', inputmode: 'numeric' } : { type: 'text' }) })))))));
 }
 
 // Inputs with data-save="a.b" read and write that path in state.
@@ -752,14 +796,33 @@ function buildSheet() {
   if (v('extraPowers')) powers = [...powers, v('extraPowers')];
   const height = v('height') || autoHeight;
   const st = k => (stats ? stats[k] : '');
+  // A fusion's stats are her halves added together, plus her own level gains.
+  const fusionBd = F ? Object.fromEntries(S.map(k => [k, partsText([
+    { value: F.A.final[k], label: F.A.name },
+    { value: F.B.final[k], label: F.B.name },
+    { value: F.growth[k], label: 'level' }
+  ])])) : {};
+  const bd = g ? g.breakdown : fusionBd;
+  const gear = gearBonus();
+  // One stat line, lined up: the total, then the base stats in one (),
+  // then the weapon or armor bonus in its own () beside it.
+  const statText = k => {
+    const val = st(k);
+    if (val === '') return '';
+    const bits = [];
+    if (bd[k]) bits.push(`(${bd[k]})`);
+    const extra = k === 'ATK' ? gear.weapon : k === 'DEF' ? gear.armor : '';
+    if (extra) bits.push(`(${extra})`);
+    return bits.length ? `${val} ${bits.join(' ')}` : `${val}`;
+  };
   const line = (label, value = '') => `- _\`${label}:\`_ ${value}`.trimEnd();
   const sub = (label, value = '') => `  - _\`${label}:\`_ ${value}`.trimEnd();
   const text = [
     '## Gem Information', line('Name', v('name')), line('Facet & Cut', noFacet ? '' : facet), line('Era', era), line('Nicknames', v('nicknames')), line('Pronouns', v('pronouns')), line('Affiliation', v('affiliation')),
     '## Behavior', line('Personality', v('personality')), line('Likes', v('likes')), line('Dislikes', v('dislikes')), line('Attraction towards(Male Presenting or Female Presenting Gems?)', v('attraction')), line('Relationships', v('relationships')), line('Fear', v('fear')), line('Alignment', v('alignment')),
     '## Capabilities', line('Gem Type', gemType), line('Gem Placement', v('placement')), line('Place of Birth', v('birthplace')), line('Powers & Abilities', powers.join(', ')),
-    '## Stats', line('HP', st('HP')), line('ATK', st('ATK')), sub('Weapon 1 (Optional)', v('weapon1')), sub('Weapon 2 (Optional)', v('weapon2')), line('DEF', st('DEF')), sub('Armor (Optional)', v('armor')), sub('Accessories 1 (Optional)', v('acc1')), sub('Accessories 2 (Optional)', v('acc2')),
-    line('SPD', st('SPD')), line('INT', st('INT')), line('MAG', st('MAG')), line('LVL', fusion ? (F ? F.level : 1) : lvl), sub('EXP', 0),
+    '## Stats', line('HP', statText('HP')), line('ATK', statText('ATK')), sub('Weapon 1 (Optional)', v('weapon1')), sub('Weapon 2 (Optional)', v('weapon2')), line('DEF', statText('DEF')), sub('Armor (Optional)', v('armor')), sub('Accessories 1 (Optional)', v('acc1')), sub('Accessories 2 (Optional)', v('acc2')),
+    line('SPD', statText('SPD')), line('INT', statText('INT')), line('MAG', statText('MAG')), line('LVL', fusion ? (F ? F.level : 1) : lvl), sub('EXP', 0),
     '## Appearance', line('Natural Height', height), line('Appearance (Image/Description)', v('appearance'))
   ].join('\n');
   const checks = [
