@@ -35,6 +35,27 @@ abilities:
         text: >-
           Zebra Jasper charges straight through the enemy line, moving from Near to Behind them or back. Every enemy who
           is Near when the charge starts takes 1d8 damage.
+  - section: Signature Ability
+    name: Ergokinetic Combat
+    tags:
+      - Physical
+    cost: null
+    category: offensive
+    text: >-
+      Zebra Jaspers channel kinetic energy directly into their limbs, loading up their strikes with extra force. Every
+      strike leaves behind a trail of black and white energy afterimages that fade a second later, like the motion
+      briefly splits into the two colors of their stone.
+    moves: []
+  - section: Signature Ability
+    name: Herd Bond
+    tags:
+      - PASSIVE
+    cost: null
+    category: buff
+    text: >-
+      As long as they're fighting alongside a bonded group, their ATK and DEF go up by 1 for every linked ally, up to
+      +5 maximum.
+    moves: []
 role: >-
   Zebra Jaspers are wilderness guides. They lead crews through caves, storms, open plains, badlands, and unmapped land,
   where wildlife or sudden weather can turn a trip dangerous. A Zebra Jasper watches the whole group's pace so nobody
@@ -55,4 +76,4 @@ modifiers:
   int: -3
   mag: -3
 shiftOf: clear-quartz
-updated: '2026-12-02'
+updated: '2026-12-28'
