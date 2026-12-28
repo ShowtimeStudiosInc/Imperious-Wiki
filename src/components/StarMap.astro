@@ -398,7 +398,11 @@ const lights = Array.from({ length: 50 }, () => { const x = rnd() * 1600; const 
   .medal::before { content: ''; position: absolute; inset: 0; background: var(--c); opacity: 0.55;
     clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%, 7% 25%, 10% 26.7%, 10% 73.3%, 50% 96.5%, 90% 73.3%, 90% 26.7%, 50% 3.5%, 10% 26.7%); }
   .medal svg { position: relative; width: 58%; height: 58%; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--c) 70%, transparent)); }
-  .dest-start .emblem::after { content: ''; position: absolute; inset: 14%; border-radius: 50%; border: 2px solid var(--c); animation: beacon 2.8s ease-out infinite; pointer-events: none; }
+  .dest-start .emblem::after { content: ''; position: absolute; inset: 14%; border-radius: 50%; border: 3px solid var(--c); animation: beacon 1.6s ease-out infinite; pointer-events: none; }
+  /* Start Here is the first thing a new member should spot: brighter medal, glow, and name. */
+  .dest-start .emblem { filter: drop-shadow(0 0 16px color-mix(in srgb, var(--c) 65%, transparent)); }
+  .dest-start .medal { filter: drop-shadow(0 0 14px var(--c)) brightness(1.3); background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 38%, #160d2c), #0c0718 75%); }
+  .dest-start .name { color: #ffffff; font-size: clamp(1rem, 1.15vw, 1.25rem); text-shadow: 0 0 12px var(--c), 0 1px 10px #07040f; }
   @keyframes beacon { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.7); opacity: 0; } }
 
   .name { font-family: var(--serif); font-weight: 400; font-size: clamp(0.82rem, 0.95vw, 1.05rem); letter-spacing: 0.24em; text-transform: uppercase; white-space: nowrap; color: #efe6ff; text-shadow: 0 1px 10px #07040f, 0 0 2px #07040f; transition: color 0.2s, letter-spacing 0.25s; }
@@ -474,6 +478,7 @@ const lights = Array.from({ length: 50 }, () => { const x = rnd() * 1600; const 
     .ltm { position: static; transform: none !important; order: -2; grid-column: 1 / -1; margin-bottom: 0.4rem; }
     .ltm-card { width: min(100%, 320px); height: 150px; }
     .emblem { width: 72px; height: 72px; }
+    .dest-start .emblem { width: 96px; height: 96px; }
     .name { font-size: 0.72rem; letter-spacing: 0.14em; white-space: normal; text-align: center; }
     .quick { position: static; transform: none; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; margin-top: 0.4rem; }
     .qname { position: static; opacity: 1; margin-top: 0.3rem; font-size: 0.54rem; white-space: normal; text-align: center; line-height: 1.25; }

@@ -13,8 +13,8 @@ destinations:
     blurb: New? Join, make a character, and play, in five steps.
     x: 50
     y: 78
-    size: 104
-    color: '#a8f0e0'
+    size: 136
+    color: '#7dffd4'
     links:
       - { label: Welcome, href: /start-here/ }
       - { label: Making Things with Astrid, href: /start-here/making-things-with-astrid/ }
