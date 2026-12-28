@@ -1,0 +1,20 @@
+---
+/**
+ * One numbered step on the Start Here page, styled like the preview:
+ * a mint number circle on the left, the step heading and body in a card.
+ * The heading itself lives in the page's MDX (inside this component's slot)
+ * so it still shows up in the page's table of contents.
+ */
+interface Props {
+  n: string;
+  eyebrow: string;
+}
+const { n, eyebrow } = Astro.props;
+---
+<section class="sh-step">
+  <span class="sh-num" aria-hidden="true">{n}</span>
+  <div class="sh-step-body">
+    <p class="sh-eyebrow">{eyebrow}</p>
+    <slot />
+  </div>
+</section>
