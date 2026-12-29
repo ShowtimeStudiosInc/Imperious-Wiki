@@ -57,7 +57,7 @@ deity:
       aristocrats: -0.8
       servants: 0.2
   - slug: theta-gold
-    score: 55
+    score: 54
     previous: 47
     votes: 48199
     groups:
@@ -153,7 +153,7 @@ regents:
       servants: -2.9
   - slug: law
     score: 71
-    previous: 73
+    previous: 72
     votes: 5742
     groups:
       workers: 5
@@ -177,7 +177,7 @@ regents:
       workers: -0.7
       soldiers: 5
       aristocrats: 1.3
-      servants: -5.2
+      servants: -5.1
   - slug: cotton
     score: 62
     previous: 57
@@ -524,8 +524,13 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2026-12-28'
+    who: theta-gold
+    change: -1
+    kind: small
+    text: A defective gem from one of Theta's kindergartens was turned away from his court. Others saw it happen.
+  - date: '2026-12-28'
     who: epsilon-blue
-    change: +1
+    change: 1
     kind: small
     text: Gems in a colony square polished a statue of Epsilon on their own time, just because.
   - date: '2026-12-28'
@@ -1553,58 +1558,3 @@ log:
     change: -1
     kind: small
     text: A fight broke out in the line outside Club Imperious. Gems blame the club for letting it get that crowded.
-  - date: '2026-12-15'
-    who: florentino
-    change: -1
-    kind: small
-    text: Someone painted Florentino's symbol on a wall in the Service Trade quarter with a crack drawn through it.
-  - date: '2026-12-15'
-    who: epsilon-blue
-    change: -1
-    kind: small
-    text: A sentence handed down in Epsilon's court is being called too harsh by gems who knew the accused.
-  - date: '2026-12-15'
-    who: law
-    change: -1
-    kind: small
-    text: Gems who have dealt with Law say he is hard to please and harder to argue with. Not everyone means it as a compliment.
-  - date: '2026-12-15'
-    who: florentino
-    change: -2
-    kind: small
-    text: Florentino told an Aristocrat to her face that she was lying to herself. Her friends are not happy about it.
-  - date: '2026-12-15'
-    who: bi-colored-kandy
-    change: -1
-    kind: small
-    text: A new warp pad built by Kandy's crews broke down on its first day. It's fixed now, but people remember.
-  - date: '2026-12-15'
-    who: ordr
-    change: -1
-    kind: small
-    text: A Pebbles says she sent Ordr a gift months ago and never heard anything back.
-  - date: '2026-12-15'
-    who: alpha-black
-    change: -1
-    kind: small
-    text: Younger gems keep asking why Alpha Black never shows herself anymore. Some of the answers going around aren't kind.
-  - date: '2026-12-15'
-    who: dante
-    change: -1
-    kind: small
-    text: Older gems in the colonies have started using Grand Regent Dante's name to scare newly emerged gems into behaving.
-  - date: '2026-12-15'
-    who: law
-    change: 1
-    kind: small
-    text: Gems are passing around a quote from Law that Law never actually said. It makes them sound kind, so nobody is correcting it.
-  - date: '2026-12-15'
-    who: tethys
-    change: -1
-    kind: small
-    text: Gems who met Tethys say they couldn't tell what Tethys was thinking, and it left them uneasy.
-  - date: '2026-12-15'
-    who: theta-gold
-    change: -1
-    kind: small
-    text: A new schedule from Theta's court means longer work hours at Solstice Kindergarten.
