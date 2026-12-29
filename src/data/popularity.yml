@@ -58,7 +58,7 @@ deity:
       servants: 0.2
   - slug: theta-gold
     score: 54
-    previous: 47
+    previous: 45
     votes: 48199
     groups:
       workers: 5
@@ -67,7 +67,7 @@ deity:
       servants: -4.9
 ruling:
   - slug: saturn-light
-    score: 75
+    score: 74
     previous: 82
     votes: 40115
     groups:
@@ -523,6 +523,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-29'
+    who: saturn-light
+    change: -1
+    kind: small
+    text: A fight broke out in the line outside Club Imperious. Gems blame the club for letting it get that crowded.
   - date: '2026-12-29'
     who: saturn-light
     change: -1
