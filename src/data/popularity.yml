@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-28'
+updated: '2026-12-29'
 unrest: 38
 issue:
   text: Warp Pad Failures
@@ -108,7 +108,7 @@ ruling:
 regents:
   - slug: antton
     score: 69
-    previous: 72
+    previous: 73
     votes: 11196
     groups:
       workers: 5
@@ -179,7 +179,7 @@ regents:
       aristocrats: 1.3
       servants: -4.9
   - slug: cotton
-    score: 62
+    score: 61
     previous: 57
     votes: 2987
     groups:
@@ -523,9 +523,14 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-29'
+    who: cotton
+    change: -1
+    kind: small
+    text: Gems are passing around a quote from Cotton that Cotton never actually said. It makes them sound cold, and it's spreading anyway.
   - date: '2026-12-28'
     who: saturn-light
-    change: +1
+    change: 1
     kind: small
     text: Saturn stopped at an accident near a warp hub and patched up three gems himself before medics arrived.
   - date: '2026-12-28'
