@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-29'
-unrest: 38
+unrest: 39
 issue:
   text: Warp Pad Failures
   crisis: warp-failures
@@ -97,7 +97,7 @@ ruling:
       servants: 3.1
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 78
+    score: 77
     previous: 77
     votes: 29124
     groups:
@@ -523,6 +523,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-29'
+    who: bi-colored-kandy
+    change: -1
+    kind: small
+    text: A shipment to one of Kandy's colonies showed up three weeks late. Gems there blame the court.
   - date: '2026-12-29'
     who: cece
     change: -1
