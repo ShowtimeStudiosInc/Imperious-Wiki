@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-28'
-unrest: 38
+unrest: 39
 issue:
   text: Warp Pad Failures
   crisis: warp-failures
@@ -40,7 +40,7 @@ stories: []
 deity:
   - slug: alpha-black
     score: 48
-    previous: 47
+    previous: 46
     votes: 52874
     groups:
       workers: 4
@@ -116,14 +116,14 @@ regents:
       aristocrats: -4.1
       servants: -4.6
   - slug: florentino
-    score: 74
+    score: 72
     previous: 73
     votes: 11385
     groups:
-      workers: -0.9
-      soldiers: 1.1
-      aristocrats: 2.1
-      servants: -1.9
+      workers: -0.4
+      soldiers: -0.4
+      aristocrats: 2.6
+      servants: -1.4
   - slug: tethys
     score: 64
     previous: 67
@@ -177,7 +177,7 @@ regents:
       workers: -0.7
       soldiers: 5
       aristocrats: 1.3
-      servants: -5.1
+      servants: -5
   - slug: cotton
     score: 62
     previous: 57
@@ -523,6 +523,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-28'
+    who: florentino
+    change: -2
+    kind: small
+    text: A fight broke out at an event in Florentino's name, and two gems were poofed before the guards stepped in.
   - date: '2026-12-28'
     who: theta-gold
     change: -1
