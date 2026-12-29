@@ -67,8 +67,8 @@ deity:
       servants: -4.9
 ruling:
   - slug: saturn-light
-    score: 76
-    previous: 83
+    score: 75
+    previous: 82
     votes: 40115
     groups:
       workers: -3.6
@@ -523,6 +523,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-29'
+    who: saturn-light
+    change: -1
+    kind: small
+    text: A colony sent Saturn's court a list of complaints. It was nine pages long.
   - date: '2026-12-29'
     who: cotton
     change: -1

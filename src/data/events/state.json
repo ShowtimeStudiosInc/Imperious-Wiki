@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "colony-complaint",
    "fake-quote-cold",
    "saturn-healer",
    "crowd-fight-poorly",
@@ -20,8 +21,7 @@
    "nightshade-eyes-creepy",
    "tethys-lies",
    "crowd-silent",
-   "wall-crack",
-   "missed-storm"
+   "wall-crack"
   ],
   "big": [
    "solar-flares",
@@ -40,50 +40,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797914683425,
-   "scores": {
-    "alpha-black": 46,
-    "epsilon-blue": 62,
-    "theta-gold": 47,
-    "saturn-light": 83,
-    "nightshade-violet": 63,
-    "maroon-red": 54,
-    "bi-colored-kandy": 77,
-    "antton": 73,
-    "florentino": 73,
-    "tethys": 67,
-    "reina": 60,
-    "magda": 67,
-    "law": 72,
-    "ordr": 61,
-    "cece": 60,
-    "cotton": 57,
-    "dante": 49
-   }
-  },
-  {
-   "t": 1797921887884,
-   "scores": {
-    "alpha-black": 46,
-    "epsilon-blue": 62,
-    "theta-gold": 47,
-    "saturn-light": 83,
-    "nightshade-violet": 63,
-    "maroon-red": 54,
-    "bi-colored-kandy": 77,
-    "antton": 73,
-    "florentino": 73,
-    "tethys": 67,
-    "reina": 60,
-    "magda": 67,
-    "law": 72,
-    "ordr": 61,
-    "cece": 60,
-    "cotton": 57,
-    "dante": 49
-   }
-  },
   {
    "t": 1797929100947,
    "scores": {
@@ -1711,6 +1667,28 @@
     "cotton": 61,
     "dante": 49
    }
+  },
+  {
+   "t": 1798535900897,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 55,
+    "theta-gold": 54,
+    "saturn-light": 75,
+    "nightshade-violet": 67,
+    "maroon-red": 50,
+    "bi-colored-kandy": 78,
+    "antton": 69,
+    "florentino": 72,
+    "tethys": 64,
+    "reina": 58,
+    "magda": 66,
+    "law": 71,
+    "ordr": 61,
+    "cece": 63,
+    "cotton": 61,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1798372515956,
@@ -1740,7 +1718,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798526203933,
+ "lastRun": 1798535900897,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1919,7 +1897,8 @@
    "off-color-reported": 1798261268768,
    "saturn-noise": 1798483834336,
    "hallway-argument": 1798491047830,
-   "saturn-healer": 1798518989417
+   "saturn-healer": 1798518989417,
+   "colony-complaint": 1798535900897
   },
   "tethys": {
    "tethys-library": 1797577682901,
