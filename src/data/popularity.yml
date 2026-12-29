@@ -49,7 +49,7 @@ deity:
       servants: 1.5
   - slug: epsilon-blue
     score: 55
-    previous: 62
+    previous: 63
     votes: 49907
     groups:
       workers: -2.8
@@ -170,7 +170,7 @@ regents:
       aristocrats: -4.9
       servants: -0.6
   - slug: cece
-    score: 63
+    score: 62
     previous: 60
     votes: 2983
     groups:
@@ -523,6 +523,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-29'
+    who: cece
+    change: -1
+    kind: small
+    text: A Holovision segment ranked the best-dressed rulers in the Gempire. Cece came in last, and the hosts had a lot to say about it.
   - date: '2026-12-29'
     who: saturn-light
     change: -1
