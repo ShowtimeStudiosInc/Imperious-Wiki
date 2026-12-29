@@ -68,7 +68,7 @@ deity:
 ruling:
   - slug: saturn-light
     score: 74
-    previous: 82
+    previous: 81
     votes: 40115
     groups:
       workers: -3.6
@@ -87,14 +87,14 @@ ruling:
       servants: 3
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 50
+    score: 51
     previous: 54
     votes: 31815
     groups:
-      workers: -0.9
-      soldiers: 2.1
-      aristocrats: -3.9
-      servants: 3.1
+      workers: -1.4
+      soldiers: 3.6
+      aristocrats: -4.4
+      servants: 2.6
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 77
@@ -523,6 +523,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-29'
+    who: maroon-red
+    change: +1
+    kind: small
+    text: Maroon's court set aside new quarters for gems retired from the Militia. Veterans are grateful.
   - date: '2026-12-29'
     who: bi-colored-kandy
     change: -1
