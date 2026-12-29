@@ -77,14 +77,14 @@ ruling:
       servants: 3.6
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 67
+    score: 66
     previous: 63
     votes: 29563
     groups:
-      workers: -4
-      soldiers: 0.9
-      aristocrats: 3
-      servants: 3
+      workers: -5.3
+      soldiers: 1.6
+      aristocrats: 3.7
+      servants: 3.7
   - slug: maroon-red
     name: Maroon Red Diamond
     score: 50
@@ -98,7 +98,7 @@ ruling:
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 77
-    previous: 77
+    previous: 79
     votes: 29124
     groups:
       workers: 0.8
@@ -523,6 +523,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-29'
+    who: nightshade-violet
+    change: -1
+    kind: small
+    text: A report says a kindergarten under Nightshade made fewer gems than planned this cycle.
   - date: '2026-12-29'
     who: maroon-red
     change: -1
