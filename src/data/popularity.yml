@@ -36,7 +36,11 @@ crises:
       - reform
     opened: '2026-12-27'
     weeks: 1
-stories: []
+stories:
+  - id: warp-network
+    who: maroon-red
+    story:
+      - Warp pads in Maroon's territory have been failing more often than usual.
 deity:
   - slug: alpha-black
     score: 48
@@ -78,7 +82,7 @@ ruling:
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 68
-    previous: 68
+    previous: 67
     votes: 29563
     groups:
       workers: -4.9
@@ -87,14 +91,14 @@ ruling:
       servants: 3.7
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 50
+    score: 49
     previous: 56
     votes: 31815
     groups:
-      workers: -0.9
-      soldiers: 2.1
-      aristocrats: -3.9
-      servants: 3.1
+      workers: -0.3
+      soldiers: 1.7
+      aristocrats: -4.3
+      servants: 2.7
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 77
@@ -167,7 +171,7 @@ regents:
     groups:
       workers: 1.8
       soldiers: 2.8
-      aristocrats: -5.2
+      aristocrats: -5.1
       servants: -1.2
   - slug: cece
     score: 62
@@ -523,6 +527,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-30'
+    who: maroon-red
+    change: -1
+    kind: arc
+    text: Warp pads in Maroon's territory have been failing more often than usual.
   - date: '2026-12-30'
     who: reina
     change: -1

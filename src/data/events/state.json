@@ -41,28 +41,6 @@
  },
  "history": [
   {
-   "t": 1798048665814,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 64,
-    "theta-gold": 45,
-    "saturn-light": 81,
-    "nightshade-violet": 68,
-    "maroon-red": 56,
-    "bi-colored-kandy": 79,
-    "antton": 75,
-    "florentino": 72,
-    "tethys": 68,
-    "reina": 60,
-    "magda": 67,
-    "law": 71,
-    "ordr": 61,
-    "cece": 60,
-    "cotton": 57,
-    "dante": 49
-   }
-  },
-  {
    "t": 1798055864721,
    "scores": {
     "alpha-black": 47,
@@ -1733,12 +1711,44 @@
     "cotton": 61,
     "dante": 49
    }
+  },
+  {
+   "t": 1798666820756,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 55,
+    "theta-gold": 55,
+    "saturn-light": 74,
+    "nightshade-violet": 68,
+    "maroon-red": 49,
+    "bi-colored-kandy": 77,
+    "antton": 70,
+    "florentino": 70,
+    "tethys": 64,
+    "reina": 58,
+    "magda": 65,
+    "law": 71,
+    "ordr": 61,
+    "cece": 62,
+    "cotton": 61,
+    "dante": 49
+   }
   }
  ],
- "lastMedium": 1798372515956,
+ "lastMedium": 1798666820756,
  "lastBig": 1798372515956,
- "nextMediumGap": 291705513,
- "post": null,
+ "nextMediumGap": 249573040,
+ "post": {
+  "run": "52845451609",
+  "embeds": [
+   {
+    "title": "Gempire News",
+    "url": "https://showtimestudiosinc.github.io/Imperious-Wiki/approval-rating/",
+    "color": 16732067,
+    "description": "Warp pads in Maroon's territory have been failing more often than usual.\n\n**Maroon** -1\nUnrest: **38/100** (Uneasy)"
+   }
+  ]
+ },
  "appliedNews": [
   "regent-summit-and-reconnection",
   "tv:crystal-hour/2026-11-24-it-was-half-a-joke",
@@ -1762,7 +1772,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798656178490,
+ "lastRun": 1798666820756,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1884,7 +1894,6 @@
   },
   "antton": {
    "antton-contract": 1798603521950,
-   "crowd-fight-handled": 1797453652220,
    "antton-prize": 1797664994778,
    "same-outfit": 1797914683425,
    "wrong-name": 1798074482763,
@@ -1998,8 +2007,19 @@
    "quit-loudly": 1798589083256
   }
  },
- "arcs": [],
+ "arcs": [
+  {
+   "id": "warp-network",
+   "slug": "maroon-red",
+   "step": 1,
+   "next": 1798829038704,
+   "story": [
+    "Warp pads in Maroon's territory have been failing more often than usual."
+   ]
+  }
+ ],
  "recentArcs": [
+  "warp-network",
   "work-hearing"
  ]
 }
