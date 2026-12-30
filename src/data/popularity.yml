@@ -78,7 +78,7 @@ ruling:
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 68
-    previous: 63
+    previous: 68
     votes: 29563
     groups:
       workers: -4.9
@@ -108,7 +108,7 @@ ruling:
 regents:
   - slug: antton
     score: 70
-    previous: 73
+    previous: 75
     votes: 11196
     groups:
       workers: 5
@@ -134,8 +134,8 @@ regents:
       aristocrats: -2.9
       servants: -4.5
   - slug: reina
-    score: 59
-    previous: 58
+    score: 58
+    previous: 60
     votes: 11214
     groups:
       workers: 1.3
@@ -167,7 +167,7 @@ regents:
     groups:
       workers: 1.8
       soldiers: 2.8
-      aristocrats: -5.3
+      aristocrats: -5.2
       servants: -1.2
   - slug: cece
     score: 62
@@ -524,8 +524,13 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2026-12-30'
+    who: reina
+    change: -1
+    kind: small
+    text: A senior gem in Court Nightshade did not enjoy being called "Sweetie" by Reina in front of her crew.
+  - date: '2026-12-30'
     who: nightshade-violet
-    change: +1
+    change: 1
     kind: small
     text: Gems in Nightshade's colonies say their workload got lighter this month.
   - date: '2026-12-30'
