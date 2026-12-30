@@ -49,7 +49,7 @@ deity:
       servants: 1.5
   - slug: epsilon-blue
     score: 55
-    previous: 63
+    previous: 62
     votes: 49907
     groups:
       workers: -2.8
@@ -81,7 +81,7 @@ ruling:
     previous: 63
     votes: 29563
     groups:
-      workers: -5.3
+      workers: -5.2
       soldiers: 1.6
       aristocrats: 3.7
       servants: 3.7
@@ -116,7 +116,7 @@ regents:
       aristocrats: -4.1
       servants: -4.6
   - slug: florentino
-    score: 72
+    score: 70
     previous: 73
     votes: 11385
     groups:
@@ -523,6 +523,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-29'
+    who: florentino
+    change: -2
+    kind: small
+    text: A Graphene who worked in Florentino's court quit and told everyone why. Most of it was about the hours.
   - date: '2026-12-29'
     who: nightshade-violet
     change: -1
@@ -1548,63 +1553,3 @@ log:
     change: -2
     kind: small
     text: A short Holovision interview with Epsilon was cut off early. Nobody has explained why, which only made gems talk more.
-  - date: '2026-12-16'
-    who: nightshade-violet
-    change: -1
-    kind: small
-    text: A new rule from Nightshade's court has gems confused. Three different offices gave three different answers about it.
-  - date: '2026-12-16'
-    who: maroon-red
-    change: -1
-    kind: small
-    text: Maroon's troops ran training drills next to a mining colony. The miners say the noise went on for days.
-  - date: '2026-12-16'
-    who: bi-colored-kandy
-    change: -1
-    kind: small
-    text: A report says a kindergarten under Kandy made fewer gems than planned this cycle.
-  - date: '2026-12-16'
-    who: antton
-    change: 2
-    kind: small
-    text: A fight broke out at an event in Antton's name, and their guards settled it without anyone getting poofed.
-  - date: '2026-12-16'
-    who: maroon-red
-    change: -1
-    kind: small
-    text: A Quartz asked Maroon a question in public and was walked past without an answer. The moment was caught on a recording.
-  - date: '2026-12-16'
-    who: magda
-    change: -1
-    kind: small
-    text: Magda left a Court Maroon gathering early after barely talking to anyone. Some took it as a snub.
-  - date: '2026-12-16'
-    who: florentino
-    change: 1
-    kind: small
-    text: Florentino raced a delivery crew across District 4 for fun and lost. He paid for their whole night out.
-  - date: '2026-12-16'
-    who: maroon-red
-    change: -4
-    kind: medium
-    text: A well-known performer quit Maroon's court and told Holovision why. It wasn't flattering.
-  - date: '2026-12-16'
-    who: magda
-    change: -1
-    kind: ripple
-    text: Maroon's news reached Magda's side of the court too.
-  - date: '2026-12-16'
-    who: nightshade-violet
-    change: -1
-    kind: small
-    text: Someone dug up a promise Nightshade made a long time ago and never kept. It's being passed around again.
-  - date: '2026-12-16'
-    who: alpha-black
-    change: 1
-    kind: small
-    text: Someone claims to have seen Alpha Black in District 0 late at night. Half the gems who hear it don't believe it.
-  - date: '2026-12-16'
-    who: saturn-light
-    change: -1
-    kind: small
-    text: A fight broke out in the line outside Club Imperious. Gems blame the club for letting it get that crowded.

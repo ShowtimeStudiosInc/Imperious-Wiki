@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "quit-loudly",
    "kindergarten-short",
    "maroon-drills",
    "maroon-veterans",
@@ -20,8 +21,7 @@
    "statue-vandal",
    "ordr-tidy",
    "epsilon-long-line",
-   "mural",
-   "ignored-question"
+   "mural"
   ],
   "big": [
    "solar-flares",
@@ -40,28 +40,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797970491657,
-   "scores": {
-    "alpha-black": 46,
-    "epsilon-blue": 63,
-    "theta-gold": 45,
-    "saturn-light": 81,
-    "nightshade-violet": 63,
-    "maroon-red": 54,
-    "bi-colored-kandy": 79,
-    "antton": 73,
-    "florentino": 73,
-    "tethys": 67,
-    "reina": 58,
-    "magda": 67,
-    "law": 72,
-    "ordr": 61,
-    "cece": 60,
-    "cotton": 57,
-    "dante": 49
-   }
-  },
   {
    "t": 1797977720441,
    "scores": {
@@ -1711,6 +1689,28 @@
     "cotton": 61,
     "dante": 49
    }
+  },
+  {
+   "t": 1798589083256,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 55,
+    "theta-gold": 54,
+    "saturn-light": 74,
+    "nightshade-violet": 66,
+    "maroon-red": 50,
+    "bi-colored-kandy": 77,
+    "antton": 69,
+    "florentino": 70,
+    "tethys": 64,
+    "reina": 58,
+    "magda": 66,
+    "law": 71,
+    "ordr": 61,
+    "cece": 62,
+    "cotton": 61,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1798372515956,
@@ -1740,7 +1740,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798579787063,
+ "lastRun": 1798589083256,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1967,13 +1967,13 @@
   "florentino": {
    "florentino-race": 1797432026192,
    "florentino-crash": 1798020641502,
-   "florentino-honest": 1797372190639,
    "wall-crack": 1797393801580,
    "hallway-argument": 1797527953939,
    "pearl-complaint": 1797653234854,
    "fast-reply": 1797697419773,
    "mural": 1798447795098,
-   "crowd-fight-poorly": 1798511785438
+   "crowd-fight-poorly": 1798511785438,
+   "quit-loudly": 1798589083256
   }
  },
  "arcs": [],
