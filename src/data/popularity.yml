@@ -81,7 +81,7 @@ ruling:
     previous: 63
     votes: 29563
     groups:
-      workers: -5.1
+      workers: -5
       soldiers: 1.6
       aristocrats: 3.7
       servants: 3.7
@@ -107,7 +107,7 @@ ruling:
       servants: -1.4
 regents:
   - slug: antton
-    score: 69
+    score: 68
     previous: 73
     votes: 11196
     groups:
@@ -153,7 +153,7 @@ regents:
       servants: -2.9
   - slug: law
     score: 71
-    previous: 72
+    previous: 71
     votes: 5742
     groups:
       workers: 5
@@ -523,6 +523,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-29'
+    who: antton
+    change: -1
+    kind: small
+    text: A contestant says she was tricked into signing something on Antton's show. Antton says that's the fun part.
   - date: '2026-12-29'
     who: magda
     change: -1
