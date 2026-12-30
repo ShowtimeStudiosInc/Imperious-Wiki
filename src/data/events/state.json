@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "kind-word-shift",
    "antton-twist",
    "reina-visor",
    "seen-together",
@@ -20,8 +21,7 @@
    "crowd-fight-poorly",
    "theta-defect-turned-away",
    "statue-polished",
-   "hallway-argument",
-   "saturn-noise"
+   "hallway-argument"
   ],
   "big": [
    "solar-flares",
@@ -40,28 +40,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1798020641502,
-   "scores": {
-    "alpha-black": 46,
-    "epsilon-blue": 64,
-    "theta-gold": 45,
-    "saturn-light": 81,
-    "nightshade-violet": 63,
-    "maroon-red": 56,
-    "bi-colored-kandy": 79,
-    "antton": 73,
-    "florentino": 72,
-    "tethys": 66,
-    "reina": 58,
-    "magda": 67,
-    "law": 71,
-    "ordr": 61,
-    "cece": 60,
-    "cotton": 57,
-    "dante": 49
-   }
-  },
   {
    "t": 1798027834380,
    "scores": {
@@ -1711,6 +1689,28 @@
     "cotton": 61,
     "dante": 49
    }
+  },
+  {
+   "t": 1798634548697,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 55,
+    "theta-gold": 55,
+    "saturn-light": 74,
+    "nightshade-violet": 67,
+    "maroon-red": 50,
+    "bi-colored-kandy": 77,
+    "antton": 70,
+    "florentino": 70,
+    "tethys": 64,
+    "reina": 59,
+    "magda": 65,
+    "law": 71,
+    "ordr": 62,
+    "cece": 62,
+    "cotton": 61,
+    "dante": 49
+   }
   }
  ],
  "lastMedium": 1798372515956,
@@ -1740,7 +1740,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798627359983,
+ "lastRun": 1798634548697,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1896,7 +1896,6 @@
   },
   "maroon-red": {
    "maroon-drills": 1798571929158,
-   "famous-gem-leaves": 1797424821985,
    "ignored-question": 1797446435919,
    "worst-dressed": 1797494441116,
    "maroon-injuries": 1798312764669,
@@ -1949,7 +1948,8 @@
   "ordr": {
    "ordr-schedules": 1797722806651,
    "sports-day": 1797729850918,
-   "ordr-tidy": 1798462232783
+   "ordr-tidy": 1798462232783,
+   "kind-word-shift": 1798634548697
   },
   "cece": {
    "empty-open-day": 1797501653120,
