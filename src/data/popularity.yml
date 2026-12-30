@@ -49,7 +49,7 @@ deity:
       servants: 1.5
   - slug: epsilon-blue
     score: 55
-    previous: 62
+    previous: 64
     votes: 49907
     groups:
       workers: -2.8
@@ -81,7 +81,7 @@ ruling:
     previous: 63
     votes: 29563
     groups:
-      workers: -5.2
+      workers: -5.1
       soldiers: 1.6
       aristocrats: 3.7
       servants: 3.7
@@ -143,7 +143,7 @@ regents:
       aristocrats: -2.7
       servants: -3.7
   - slug: magda
-    score: 66
+    score: 65
     previous: 67
     votes: 10361
     groups:
@@ -523,6 +523,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-29'
+    who: magda
+    change: -1
+    kind: small
+    text: Magda left a Court Maroon gathering early after barely talking to anyone. Some took it as a snub.
   - date: '2026-12-29'
     who: florentino
     change: -2
