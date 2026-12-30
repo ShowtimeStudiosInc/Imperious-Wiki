@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-30'
-unrest: 39
+unrest: 38
 issue:
   text: Warp Pad Failures
   crisis: warp-failures
@@ -77,7 +77,7 @@ ruling:
       servants: 3.6
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 67
+    score: 68
     previous: 63
     votes: 29563
     groups:
@@ -126,7 +126,7 @@ regents:
       servants: -1.4
   - slug: tethys
     score: 64
-    previous: 66
+    previous: 68
     votes: 2152
     groups:
       workers: 2.1
@@ -167,7 +167,7 @@ regents:
     groups:
       workers: 1.8
       soldiers: 2.8
-      aristocrats: -5.4
+      aristocrats: -5.3
       servants: -1.2
   - slug: cece
     score: 62
@@ -523,6 +523,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-30'
+    who: nightshade-violet
+    change: +1
+    kind: small
+    text: Gems in Nightshade's colonies say their workload got lighter this month.
   - date: '2026-12-30'
     who: ordr
     change: -1
