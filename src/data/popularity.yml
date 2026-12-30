@@ -107,7 +107,7 @@ ruling:
       servants: -1.4
 regents:
   - slug: antton
-    score: 68
+    score: 70
     previous: 73
     votes: 11196
     groups:
@@ -117,7 +117,7 @@ regents:
       servants: -4.6
   - slug: florentino
     score: 70
-    previous: 73
+    previous: 72
     votes: 11385
     groups:
       workers: -0.4
@@ -524,8 +524,13 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2026-12-30'
+    who: antton
+    change: +2
+    kind: small
+    text: Antton's game show had a surprise twist this week. It was the most watched episode of the season.
+  - date: '2026-12-30'
     who: reina
-    change: +1
+    change: 1
     kind: small
     text: A clip of Reina's visor flashing a reply mid-meeting is going around Court Nightshade. Gems think it's funny.
   - date: '2026-12-30'
