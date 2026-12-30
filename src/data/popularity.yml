@@ -126,7 +126,7 @@ regents:
       servants: -1.4
   - slug: tethys
     score: 64
-    previous: 67
+    previous: 66
     votes: 2152
     groups:
       workers: 2.1
@@ -134,7 +134,7 @@ regents:
       aristocrats: -2.9
       servants: -4.5
   - slug: reina
-    score: 58
+    score: 59
     previous: 58
     votes: 11214
     groups:
@@ -524,13 +524,18 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2026-12-30'
-    who: theta-gold
+    who: reina
     change: +1
+    kind: small
+    text: A clip of Reina's visor flashing a reply mid-meeting is going around Court Nightshade. Gems think it's funny.
+  - date: '2026-12-30'
+    who: theta-gold
+    change: 1
     kind: small
     text: Theta and Nightshade were seen talking for a long time at the same event. Gems are guessing what it was about.
   - date: '2026-12-30'
     who: nightshade-violet
-    change: +1
+    change: 1
     kind: small
     text: 'Also part of this: Theta and Nightshade were seen talking for a long time at the same event. Gems are guessing what it was about.'
   - date: '2026-12-29'
