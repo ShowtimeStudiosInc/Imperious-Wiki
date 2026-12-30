@@ -161,13 +161,13 @@ regents:
       aristocrats: -2.9
       servants: -4.8
   - slug: ordr
-    score: 62
+    score: 61
     previous: 61
     votes: 4989
     groups:
       workers: 1.8
       soldiers: 2.8
-      aristocrats: -5.5
+      aristocrats: -5.4
       servants: -1.2
   - slug: cece
     score: 62
@@ -525,7 +525,12 @@ earlier_news:
 log:
   - date: '2026-12-30'
     who: ordr
-    change: +1
+    change: -1
+    kind: small
+    text: A parody song about Ordr is going around the colonies. It isn't kind, but it is catchy.
+  - date: '2026-12-30'
+    who: ordr
+    change: 1
     kind: small
     text: A Quartz on a night crew says Ordr stopped to thank her crew by name. She hasn't stopped telling people.
   - date: '2026-12-30'
