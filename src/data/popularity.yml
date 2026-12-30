@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-29'
+updated: '2026-12-30'
 unrest: 39
 issue:
   text: Warp Pad Failures
@@ -57,7 +57,7 @@ deity:
       aristocrats: -0.8
       servants: 0.2
   - slug: theta-gold
-    score: 54
+    score: 55
     previous: 45
     votes: 48199
     groups:
@@ -77,18 +77,18 @@ ruling:
       servants: 3.6
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 66
+    score: 67
     previous: 63
     votes: 29563
     groups:
-      workers: -5
+      workers: -4.9
       soldiers: 1.6
       aristocrats: 3.7
       servants: 3.7
   - slug: maroon-red
     name: Maroon Red Diamond
     score: 50
-    previous: 54
+    previous: 56
     votes: 31815
     groups:
       workers: -0.9
@@ -523,6 +523,16 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-30'
+    who: theta-gold
+    change: +1
+    kind: small
+    text: Theta and Nightshade were seen talking for a long time at the same event. Gems are guessing what it was about.
+  - date: '2026-12-30'
+    who: nightshade-violet
+    change: +1
+    kind: small
+    text: 'Also part of this: Theta and Nightshade were seen talking for a long time at the same event. Gems are guessing what it was about.'
   - date: '2026-12-29'
     who: antton
     change: -1
