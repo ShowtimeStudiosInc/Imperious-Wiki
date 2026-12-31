@@ -72,7 +72,7 @@ deity:
 ruling:
   - slug: saturn-light
     score: 74
-    previous: 80
+    previous: 78
     votes: 40115
     groups:
       workers: -3.6
@@ -101,7 +101,7 @@ ruling:
       servants: 2.7
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 77
+    score: 76
     previous: 79
     votes: 29124
     groups:
@@ -527,6 +527,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-31'
+    who: bi-colored-kandy
+    change: -1
+    kind: small
+    text: A new rule from Kandy's court has gems confused. Three different offices gave three different answers about it.
   - date: '2026-12-31'
     who: florentino
     change: -1
