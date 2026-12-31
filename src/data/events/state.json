@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "reina-couch",
    "holo-interview-bad",
    "alpha-sighting",
    "confusing-rule",
@@ -20,8 +21,7 @@
    "magda-quiet",
    "quit-loudly",
    "kindergarten-short",
-   "maroon-drills",
-   "maroon-veterans"
+   "maroon-drills"
   ],
   "big": [
    "solar-flares",
@@ -1733,6 +1733,28 @@
     "cotton": 59,
     "dante": 48
    }
+  },
+  {
+   "t": 1798727909615,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 54,
+    "theta-gold": 55,
+    "saturn-light": 74,
+    "nightshade-violet": 69,
+    "maroon-red": 49,
+    "bi-colored-kandy": 76,
+    "antton": 70,
+    "florentino": 69,
+    "tethys": 64,
+    "reina": 57,
+    "magda": 65,
+    "law": 71,
+    "ordr": 61,
+    "cece": 62,
+    "cotton": 59,
+    "dante": 48
+   }
   }
  ],
  "lastMedium": 1798666820756,
@@ -1762,7 +1784,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798720703465,
+ "lastRun": 1798727909615,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1894,7 +1916,7 @@
    "antton-twist": 1798627359983
   },
   "reina": {
-   "reina-couch": 1797874748793,
+   "reina-couch": 1798727909615,
    "reina-sweetie": 1798656178490,
    "reina-drink": 1797817386168,
    "reina-visor": 1798620137115,
