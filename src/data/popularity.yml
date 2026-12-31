@@ -120,7 +120,7 @@ regents:
       aristocrats: -4.1
       servants: -4.6
   - slug: florentino
-    score: 69
+    score: 70
     previous: 72
     votes: 11385
     groups:
@@ -175,7 +175,7 @@ regents:
       servants: -1.2
   - slug: cece
     score: 62
-    previous: 60
+    previous: 61
     votes: 2983
     groups:
       workers: -0.7
@@ -527,6 +527,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-31'
+    who: florentino
+    change: +1
+    kind: small
+    text: A new mural of Florentino went up next to a busy warp pad. Gems keep stopping to look at it.
   - date: '2026-12-31'
     who: saturn-light
     change: -1
