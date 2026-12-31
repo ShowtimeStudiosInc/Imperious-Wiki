@@ -61,7 +61,7 @@ deity:
       aristocrats: -0.8
       servants: 0.2
   - slug: theta-gold
-    score: 55
+    score: 57
     previous: 45
     votes: 48199
     groups:
@@ -102,7 +102,7 @@ ruling:
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 76
-    previous: 79
+    previous: 78
     votes: 29124
     groups:
       workers: 0.8
@@ -528,8 +528,13 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2026-12-31'
-    who: alpha-black
+    who: theta-gold
     change: +2
+    kind: small
+    text: A new batch of Perfect Cut gems came out of one of Theta's kindergartens. His court made sure everyone knew.
+  - date: '2026-12-31'
+    who: alpha-black
+    change: 2
     kind: small
     text: An old Era 0 gem told a crowd that Alpha Black once saved her colony. She wouldn't say how.
   - date: '2026-12-31'

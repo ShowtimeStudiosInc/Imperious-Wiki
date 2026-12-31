@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "theta-perfect-batch",
    "alpha-old-gem",
    "reina-couch",
    "holo-interview-bad",
@@ -20,8 +21,7 @@
    "seen-together",
    "antton-contract",
    "magda-quiet",
-   "quit-loudly",
-   "kindergarten-short"
+   "quit-loudly"
   ],
   "big": [
    "solar-flares",
@@ -40,28 +40,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1798128029232,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 62,
-    "theta-gold": 45,
-    "saturn-light": 78,
-    "nightshade-violet": 67,
-    "maroon-red": 55,
-    "bi-colored-kandy": 79,
-    "antton": 74,
-    "florentino": 72,
-    "tethys": 68,
-    "reina": 60,
-    "magda": 67,
-    "law": 71,
-    "ordr": 61,
-    "cece": 60,
-    "cotton": 57,
-    "dante": 49
-   }
-  },
   {
    "t": 1798135242780,
    "scores": {
@@ -1755,6 +1733,28 @@
     "cotton": 59,
     "dante": 48
    }
+  },
+  {
+   "t": 1798742315802,
+   "scores": {
+    "alpha-black": 50,
+    "epsilon-blue": 54,
+    "theta-gold": 57,
+    "saturn-light": 74,
+    "nightshade-violet": 69,
+    "maroon-red": 49,
+    "bi-colored-kandy": 76,
+    "antton": 70,
+    "florentino": 69,
+    "tethys": 64,
+    "reina": 57,
+    "magda": 65,
+    "law": 71,
+    "ordr": 61,
+    "cece": 62,
+    "cotton": 59,
+    "dante": 48
+   }
   }
  ],
  "lastMedium": 1798666820756,
@@ -1784,7 +1784,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798735132477,
+ "lastRun": 1798742315802,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1935,7 +1935,8 @@
    "hallway-argument": 1797889139645,
    "theta-defect-turned-away": 1798505159642,
    "recruits-asked": 1798329486727,
-   "seen-together": 1798610708837
+   "seen-together": 1798610708837,
+   "theta-perfect-batch": 1798742315802
   },
   "maroon-red": {
    "maroon-drills": 1798571929158,
@@ -2009,7 +2010,6 @@
   },
   "florentino": {
    "florentino-crash": 1798020641502,
-   "hallway-argument": 1797527953939,
    "pearl-complaint": 1797653234854,
    "fast-reply": 1797697419773,
    "mural": 1798447795098,
