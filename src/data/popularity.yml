@@ -81,7 +81,7 @@ ruling:
       servants: 3.6
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 68
+    score: 69
     previous: 67
     votes: 29563
     groups:
@@ -92,7 +92,7 @@ ruling:
   - slug: maroon-red
     name: Maroon Red Diamond
     score: 49
-    previous: 56
+    previous: 54
     votes: 31815
     groups:
       workers: -0.3
@@ -527,6 +527,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-30'
+    who: nightshade-violet
+    change: +1
+    kind: small
+    text: Gems say Nightshade's office has been answering messages the same day. Nobody is sure what changed.
   - date: '2026-12-30'
     who: epsilon-blue
     change: -1
