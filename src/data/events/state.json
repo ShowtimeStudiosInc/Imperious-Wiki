@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "empty-open-day",
    "fast-reply",
    "crowd-silent",
    "dante-feared",
@@ -20,8 +21,7 @@
    "maroon-veterans",
    "late-shipment",
    "worst-dressed",
-   "club-line",
-   "colony-complaint"
+   "club-line"
   ],
   "big": [
    "solar-flares",
@@ -40,28 +40,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1798081668613,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 62,
-    "theta-gold": 45,
-    "saturn-light": 81,
-    "nightshade-violet": 67,
-    "maroon-red": 54,
-    "bi-colored-kandy": 79,
-    "antton": 74,
-    "florentino": 72,
-    "tethys": 68,
-    "reina": 60,
-    "magda": 67,
-    "law": 71,
-    "ordr": 61,
-    "cece": 60,
-    "cotton": 57,
-    "dante": 49
-   }
-  },
   {
    "t": 1798088880357,
    "scores": {
@@ -1733,6 +1711,28 @@
     "cotton": 61,
     "dante": 48
    }
+  },
+  {
+   "t": 1798695640136,
+   "scores": {
+    "alpha-black": 48,
+    "epsilon-blue": 54,
+    "theta-gold": 55,
+    "saturn-light": 74,
+    "nightshade-violet": 69,
+    "maroon-red": 49,
+    "bi-colored-kandy": 77,
+    "antton": 70,
+    "florentino": 69,
+    "tethys": 64,
+    "reina": 58,
+    "magda": 65,
+    "law": 71,
+    "ordr": 61,
+    "cece": 62,
+    "cotton": 61,
+    "dante": 48
+   }
   }
  ],
  "lastMedium": 1798666820756,
@@ -1762,7 +1762,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798688442512,
+ "lastRun": 1798695640136,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1857,7 +1857,6 @@
    "epsilon-sees-through": 1797943511256,
    "epsilon-strict-sentence": 1798431875802,
    "missed-storm": 1798379631532,
-   "holo-interview-bad": 1797484249022,
    "epsilon-witness": 1797988477134,
    "court-supplies": 1798063111883,
    "court-feud": 1798336698164,
@@ -1994,7 +1993,8 @@
    "fast-reply": 1797697419773,
    "mural": 1798447795098,
    "crowd-fight-poorly": 1798511785438,
-   "quit-loudly": 1798589083256
+   "quit-loudly": 1798589083256,
+   "empty-open-day": 1798695640136
   }
  },
  "arcs": [

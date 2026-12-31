@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-30'
+updated: '2026-12-31'
 unrest: 38
 issue:
   text: Warp Pad Failures
@@ -72,7 +72,7 @@ deity:
 ruling:
   - slug: saturn-light
     score: 74
-    previous: 81
+    previous: 80
     votes: 40115
     groups:
       workers: -3.6
@@ -120,7 +120,7 @@ regents:
       aristocrats: -4.1
       servants: -4.6
   - slug: florentino
-    score: 70
+    score: 69
     previous: 72
     votes: 11385
     groups:
@@ -527,9 +527,14 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-31'
+    who: florentino
+    change: -1
+    kind: small
+    text: Florentino's court held an open day for visitors. Far fewer gems showed up than they planned for.
   - date: '2026-12-30'
     who: nightshade-violet
-    change: +1
+    change: 1
     kind: small
     text: Gems say Nightshade's office has been answering messages the same day. Nobody is sure what changed.
   - date: '2026-12-30'
