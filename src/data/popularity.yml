@@ -92,7 +92,7 @@ ruling:
   - slug: maroon-red
     name: Maroon Red Diamond
     score: 49
-    previous: 53
+    previous: 54
     votes: 31815
     groups:
       workers: -0.3
@@ -183,7 +183,7 @@ regents:
       aristocrats: 1.3
       servants: -4.9
   - slug: cotton
-    score: 61
+    score: 59
     previous: 57
     votes: 2987
     groups:
@@ -528,8 +528,13 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2026-12-31'
+    who: cotton
+    change: -2
+    kind: small
+    text: A short Holovision interview with Cotton was cut off early. Nobody has explained why, which only made gems talk more.
+  - date: '2026-12-31'
     who: alpha-black
-    change: +0
+    change: 0
     kind: small
     text: Someone claims to have seen Alpha Black in District 0 late at night. Half the gems who hear it don't believe it.
   - date: '2026-12-31'
