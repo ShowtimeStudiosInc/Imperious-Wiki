@@ -52,7 +52,7 @@ deity:
       aristocrats: -3.9
       servants: 1.5
   - slug: epsilon-blue
-    score: 55
+    score: 54
     previous: 62
     votes: 49907
     groups:
@@ -112,7 +112,7 @@ ruling:
 regents:
   - slug: antton
     score: 70
-    previous: 75
+    previous: 74
     votes: 11196
     groups:
       workers: 5
@@ -171,7 +171,7 @@ regents:
     groups:
       workers: 1.8
       soldiers: 2.8
-      aristocrats: -5
+      aristocrats: -4.9
       servants: -1.2
   - slug: cece
     score: 62
@@ -527,6 +527,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-30'
+    who: epsilon-blue
+    change: -1
+    kind: small
+    text: When Epsilon passed through a busy warp hub, nobody said a word. Gems are reading a lot into that.
   - date: '2026-12-30'
     who: dante
     change: -1
@@ -1557,63 +1562,3 @@ log:
     change: 1
     kind: small
     text: Tethys opened part of Court Epsilon's library to the public. Gems lined up to read old court records.
-  - date: '2026-12-17'
-    who: dante
-    change: 1
-    kind: small
-    text: A gem says a HUNTER patrol with Dante's mark on it passed through her colony at night. Nobody else saw it.
-  - date: '2026-12-17'
-    who: theta-gold
-    change: -1
-    kind: small
-    text: Someone painted over the face of a statue of Theta in a colony square. It was cleaned off by morning.
-  - date: '2026-12-17'
-    who: tethys
-    change: -1
-    kind: small
-    text: Gems who met Tethys say they couldn't tell what Tethys was thinking, and it left them uneasy.
-  - date: '2026-12-17'
-    who: theta-gold
-    change: -1
-    kind: small
-    text: A new schedule from Theta's court means longer work hours at Solstice Kindergarten.
-  - date: '2026-12-17'
-    who: nightshade-violet
-    change: 1
-    kind: small
-    text: Every report Court Nightshade owed this month was handed in early. Again.
-  - date: '2026-12-17'
-    who: florentino
-    change: -1
-    kind: small
-    text: Florentino and Law were seen arguing in a hallway. The story gets bigger every time someone retells it.
-  - date: '2026-12-17'
-    who: law
-    change: -1
-    kind: small
-    text: 'Also part of this: Florentino and Law were seen arguing in a hallway. The story gets bigger every time someone retells it.'
-  - date: '2026-12-17'
-    who: nightshade-violet
-    change: 1
-    kind: small
-    text: Nightshade's court cleared up a confusing rule with one plain announcement. Gems appreciated not having to guess.
-  - date: '2026-12-17'
-    who: saturn-light
-    change: -1
-    kind: small
-    text: Warp pads in Saturn's territory ran hours behind all day. Most gems blamed the court, fair or not.
-  - date: '2026-12-17'
-    who: cece
-    change: -1
-    kind: small
-    text: Cece's court held an open day for visitors. Far fewer gems showed up than they planned for.
-  - date: '2026-12-17'
-    who: maroon-red
-    change: -1
-    kind: small
-    text: A Holovision segment ranked the best-dressed rulers in the Gempire. Maroon came in last, and the hosts had a lot to say about it.
-  - date: '2026-12-17'
-    who: epsilon-blue
-    change: -2
-    kind: small
-    text: A short Holovision interview with Epsilon was cut off early. Nobody has explained why, which only made gems talk more.
