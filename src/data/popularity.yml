@@ -44,7 +44,7 @@ stories:
 deity:
   - slug: alpha-black
     score: 50
-    previous: 47
+    previous: 46
     votes: 52874
     groups:
       workers: 4
@@ -147,7 +147,7 @@ regents:
       aristocrats: -2.7
       servants: -3.7
   - slug: magda
-    score: 65
+    score: 64
     previous: 67
     votes: 10361
     groups:
@@ -527,6 +527,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2026-12-31'
+    who: magda
+    change: -1
+    kind: small
+    text: Magda told a group of new recruits exactly what she thought of their form. Some of them are still recovering.
   - date: '2026-12-31'
     who: nightshade-violet
     change: -2
