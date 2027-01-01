@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "maroon-drills",
    "tethys-unsettling",
    "epsilon-strict-sentence",
    "florentino-honest",
@@ -20,8 +21,7 @@
    "fast-reply",
    "crowd-silent",
    "dante-feared",
-   "reina-sweetie",
-   "lighter-load"
+   "reina-sweetie"
   ],
   "big": [
    "solar-flares",
@@ -1755,6 +1755,28 @@
     "cotton": 59,
     "dante": 48
    }
+  },
+  {
+   "t": 1798815964819,
+   "scores": {
+    "alpha-black": 50,
+    "epsilon-blue": 53,
+    "theta-gold": 57,
+    "saturn-light": 73,
+    "nightshade-violet": 67,
+    "maroon-red": 48,
+    "bi-colored-kandy": 76,
+    "antton": 70,
+    "florentino": 68,
+    "tethys": 63,
+    "reina": 57,
+    "magda": 64,
+    "law": 71,
+    "ordr": 61,
+    "cece": 62,
+    "cotton": 59,
+    "dante": 48
+   }
   }
  ],
  "lastMedium": 1798666820756,
@@ -1784,7 +1806,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798808747305,
+ "lastRun": 1798815964819,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1936,7 +1958,7 @@
    "theta-perfect-batch": 1798742315802
   },
   "maroon-red": {
-   "maroon-drills": 1798571929158,
+   "maroon-drills": 1798815964819,
    "maroon-injuries": 1798312764669,
    "late-shipment": 1797737241599,
    "missed-storm": 1797853830526,
@@ -1974,7 +1996,6 @@
    "kandy-coffee": 1798343896922,
    "kandy-carvings": 1797706030993,
    "kandy-warp-broke": 1798135242780,
-   "slow-reply": 1797603618106,
    "crowd-fight-handled": 1797672209455,
    "kandy-gadget": 1798160529397,
    "kandy-lab-noise": 1798142443383,

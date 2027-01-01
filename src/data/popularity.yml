@@ -91,14 +91,14 @@ ruling:
       servants: 3.7
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 49
+    score: 48
     previous: 55
     votes: 31815
     groups:
-      workers: -0.3
-      soldiers: 1.7
-      aristocrats: -4.3
-      servants: 2.7
+      workers: 0.2
+      soldiers: 0.2
+      aristocrats: -3.8
+      servants: 3.2
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 76
@@ -527,6 +527,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2027-01-01'
+    who: maroon-red
+    change: -1
+    kind: small
+    text: Maroon's troops ran training drills next to a mining colony. The miners say the noise went on for days.
   - date: '2027-01-01'
     who: tethys
     change: -1
