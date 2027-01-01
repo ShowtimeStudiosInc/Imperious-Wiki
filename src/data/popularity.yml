@@ -41,6 +41,7 @@ stories:
     who: maroon-red
     story:
       - Warp pads in Maroon's territory have been failing more often than usual.
+      - Maroon's court brought in Bismuth crews to check every pad in the network.
 deity:
   - slug: alpha-black
     score: 50
@@ -91,14 +92,14 @@ ruling:
       servants: 3.7
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 48
+    score: 49
     previous: 55
     votes: 31815
     groups:
-      workers: 0.2
-      soldiers: 0.2
-      aristocrats: -3.8
-      servants: 3.2
+      workers: 1.5
+      soldiers: -0.5
+      aristocrats: -4.5
+      servants: 2.5
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 77
@@ -148,7 +149,7 @@ regents:
       servants: -3.7
   - slug: magda
     score: 64
-    previous: 67
+    previous: 66
     votes: 10361
     groups:
       workers: -4.7
@@ -528,8 +529,13 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2027-01-01'
-    who: bi-colored-kandy
+    who: maroon-red
     change: +1
+    kind: arc
+    text: Maroon's court brought in Bismuth crews to check every pad in the network.
+  - date: '2027-01-01'
+    who: bi-colored-kandy
+    change: 1
     kind: small
     text: One of Kandy's digs turned up an old Era 0 tool that still works. The find is on display in District 3.
   - date: '2027-01-01'

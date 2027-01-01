@@ -41,28 +41,6 @@
  },
  "history": [
   {
-   "t": 1798211236602,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 62,
-    "theta-gold": 44,
-    "saturn-light": 78,
-    "nightshade-violet": 66,
-    "maroon-red": 55,
-    "bi-colored-kandy": 78,
-    "antton": 73,
-    "florentino": 72,
-    "tethys": 68,
-    "reina": 60,
-    "magda": 67,
-    "law": 71,
-    "ordr": 61,
-    "cece": 62,
-    "cotton": 57,
-    "dante": 49
-   }
-  },
-  {
    "t": 1798221513020,
    "scores": {
     "alpha-black": 47,
@@ -1777,12 +1755,44 @@
     "cotton": 59,
     "dante": 48
    }
+  },
+  {
+   "t": 1798830380290,
+   "scores": {
+    "alpha-black": 50,
+    "epsilon-blue": 53,
+    "theta-gold": 57,
+    "saturn-light": 73,
+    "nightshade-violet": 67,
+    "maroon-red": 49,
+    "bi-colored-kandy": 77,
+    "antton": 70,
+    "florentino": 68,
+    "tethys": 63,
+    "reina": 57,
+    "magda": 64,
+    "law": 71,
+    "ordr": 61,
+    "cece": 62,
+    "cotton": 59,
+    "dante": 48
+   }
   }
  ],
  "lastMedium": 1798666820756,
  "lastBig": 1798372515956,
  "nextMediumGap": 249573040,
- "post": null,
+ "post": {
+  "run": "53185231629",
+  "embeds": [
+   {
+    "title": "Gempire News",
+    "url": "https://showtimestudiosinc.github.io/Imperious-Wiki/approval-rating/",
+    "color": 16732067,
+    "description": "Maroon's court brought in Bismuth crews to check every pad in the network.\n\n**Maroon** +1\nUnrest: **40/100** (Uneasy)"
+   }
+  ]
+ },
  "appliedNews": [
   "regent-summit-and-reconnection",
   "tv:crystal-hour/2026-11-24-it-was-half-a-joke",
@@ -1806,7 +1816,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798823161573,
+ "lastRun": 1798830380290,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -2041,10 +2051,11 @@
   {
    "id": "warp-network",
    "slug": "maroon-red",
-   "step": 1,
-   "next": 1798829038704,
+   "step": 2,
+   "next": 1798997921095,
    "story": [
-    "Warp pads in Maroon's territory have been failing more often than usual."
+    "Warp pads in Maroon's territory have been failing more often than usual.",
+    "Maroon's court brought in Bismuth crews to check every pad in the network."
    ]
   }
  ],
