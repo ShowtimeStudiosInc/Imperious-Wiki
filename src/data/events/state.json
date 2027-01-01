@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "epsilon-strict-sentence",
    "florentino-honest",
    "dante-rumor",
    "magda-blunt",
@@ -20,8 +21,7 @@
    "dante-feared",
    "reina-sweetie",
    "lighter-load",
-   "parody-song",
-   "kind-word-shift"
+   "parody-song"
   ],
   "big": [
    "solar-flares",
@@ -40,28 +40,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1798181639931,
-   "scores": {
-    "alpha-black": 47,
-    "epsilon-blue": 62,
-    "theta-gold": 44,
-    "saturn-light": 78,
-    "nightshade-violet": 67,
-    "maroon-red": 55,
-    "bi-colored-kandy": 78,
-    "antton": 74,
-    "florentino": 72,
-    "tethys": 68,
-    "reina": 60,
-    "magda": 67,
-    "law": 71,
-    "ordr": 61,
-    "cece": 61,
-    "cotton": 57,
-    "dante": 49
-   }
-  },
   {
    "t": 1798193829738,
    "scores": {
@@ -1755,6 +1733,28 @@
     "cotton": 59,
     "dante": 48
    }
+  },
+  {
+   "t": 1798801571271,
+   "scores": {
+    "alpha-black": 50,
+    "epsilon-blue": 53,
+    "theta-gold": 57,
+    "saturn-light": 73,
+    "nightshade-violet": 67,
+    "maroon-red": 49,
+    "bi-colored-kandy": 76,
+    "antton": 70,
+    "florentino": 68,
+    "tethys": 64,
+    "reina": 57,
+    "magda": 64,
+    "law": 71,
+    "ordr": 61,
+    "cece": 62,
+    "cotton": 59,
+    "dante": 48
+   }
   }
  ],
  "lastMedium": 1798666820756,
@@ -1784,7 +1784,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798794342660,
+ "lastRun": 1798801571271,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1877,7 +1877,7 @@
   },
   "epsilon-blue": {
    "epsilon-sees-through": 1797943511256,
-   "epsilon-strict-sentence": 1798431875802,
+   "epsilon-strict-sentence": 1798801571271,
    "missed-storm": 1798379631532,
    "epsilon-witness": 1797988477134,
    "court-supplies": 1798063111883,
