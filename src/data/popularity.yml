@@ -83,7 +83,7 @@ ruling:
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 67
-    previous: 66
+    previous: 65
     votes: 29563
     groups:
       workers: -4.9
@@ -139,7 +139,7 @@ regents:
       aristocrats: -2.9
       servants: -4.5
   - slug: reina
-    score: 57
+    score: 56
     previous: 60
     votes: 11214
     groups:
@@ -529,8 +529,13 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2027-01-01'
+    who: reina
+    change: -1
+    kind: small
+    text: A senior gem in Court Nightshade did not enjoy being called "Sweetie" by Reina in front of her crew.
+  - date: '2027-01-01'
     who: maroon-red
-    change: +1
+    change: 1
     kind: arc
     text: Maroon's court brought in Bismuth crews to check every pad in the network.
   - date: '2027-01-01'
