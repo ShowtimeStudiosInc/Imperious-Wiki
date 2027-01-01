@@ -15,7 +15,7 @@
 # or below the main score. `crises`, `stories` and `issue` are kept up by the script too; see
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
-updated: '2026-12-31'
+updated: '2027-01-01'
 unrest: 40
 issue:
   text: Warp Pad Failures
@@ -62,7 +62,7 @@ deity:
       servants: 0.2
   - slug: theta-gold
     score: 57
-    previous: 45
+    previous: 44
     votes: 48199
     groups:
       workers: 5
@@ -527,6 +527,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2027-01-01'
+    who: dante
+    change: +0
+    kind: small
+    text: Gems keep trading guesses about Grand Regent Dante. Nobody they know has seen him, and the guesses get stranger every week.
   - date: '2026-12-31'
     who: magda
     change: -1
