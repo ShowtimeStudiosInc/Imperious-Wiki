@@ -45,7 +45,7 @@ stories:
 deity:
   - slug: alpha-black
     score: 50
-    previous: 47
+    previous: 46
     votes: 52874
     groups:
       workers: 4
@@ -72,7 +72,7 @@ deity:
       servants: -4.9
 ruling:
   - slug: saturn-light
-    score: 73
+    score: 75
     previous: 78
     votes: 40115
     groups:
@@ -102,7 +102,7 @@ ruling:
       servants: 2.5
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 77
+    score: 76
     previous: 78
     votes: 29124
     groups:
@@ -528,6 +528,16 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2027-01-01'
+    who: saturn-light
+    change: +2
+    kind: small
+    text: Saturn passed Kandy in one district's poll this week. Their courts are both pretending not to care.
+  - date: '2027-01-01'
+    who: bi-colored-kandy
+    change: -1
+    kind: small
+    text: 'Also part of this: Saturn passed Kandy in one district''s poll this week. Their courts are both pretending not to care.'
   - date: '2027-01-01'
     who: reina
     change: -1
