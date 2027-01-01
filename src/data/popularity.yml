@@ -82,7 +82,7 @@ ruling:
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 67
-    previous: 67
+    previous: 66
     votes: 29563
     groups:
       workers: -4.9
@@ -101,7 +101,7 @@ ruling:
       servants: 3.2
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
-    score: 76
+    score: 77
     previous: 78
     votes: 29124
     groups:
@@ -527,6 +527,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2027-01-01'
+    who: bi-colored-kandy
+    change: +1
+    kind: small
+    text: One of Kandy's digs turned up an old Era 0 tool that still works. The find is on display in District 3.
   - date: '2027-01-01'
     who: maroon-red
     change: -1
