@@ -16,7 +16,7 @@
 # src/data/events/dynamics.yml. To open a crisis by hand, add it under `crises` with id, name, text, who,
 # answered: [], opened and weeks: 0.
 updated: '2026-12-31'
-unrest: 38
+unrest: 40
 issue:
   text: Warp Pad Failures
   crisis: warp-failures
@@ -81,7 +81,7 @@ ruling:
       servants: 3.6
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 69
+    score: 67
     previous: 67
     votes: 29563
     groups:
@@ -102,7 +102,7 @@ ruling:
   - slug: bi-colored-kandy
     name: Bi-Colored Kandy Diamond
     score: 76
-    previous: 77
+    previous: 78
     votes: 29124
     groups:
       workers: 0.8
@@ -528,8 +528,13 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2026-12-31'
+    who: nightshade-violet
+    change: -2
+    kind: small
+    text: Gems in Nightshade's court were caught keeping supplies that were meant for a nearby colony.
+  - date: '2026-12-31'
     who: florentino
-    change: +1
+    change: 1
     kind: small
     text: A new mural of Florentino went up next to a busy warp pad. Gems keep stopping to look at it.
   - date: '2026-12-31'
@@ -1562,53 +1567,3 @@ log:
     change: 1
     kind: ripple
     text: Antton's news reached Nightshade's side of the court too.
-  - date: '2026-12-18'
-    who: florentino
-    change: -2
-    kind: small
-    text: A Pearl who left Florentino's court says the hours were impossible. Other Pearls are passing the story along.
-  - date: '2026-12-18'
-    who: bi-colored-kandy
-    change: -1
-    kind: small
-    text: A new warp pad built by Kandy's crews broke down on its first day. It's fixed now, but people remember.
-  - date: '2026-12-18'
-    who: reina
-    change: -1
-    kind: small
-    text: A petitioner says Reina heard her whole case from her Couch without looking up once. The story is getting around.
-  - date: '2026-12-18'
-    who: bi-colored-kandy
-    change: 1
-    kind: small
-    text: Gems all over Homeworld have started copying an outfit Kandy wore last week.
-  - date: '2026-12-18'
-    who: reina
-    change: 1
-    kind: small
-    text: A clip of Reina's visor flashing a reply mid-meeting is going around Court Nightshade. Gems think it's funny.
-  - date: '2026-12-18'
-    who: tethys
-    change: -1
-    kind: small
-    text: Gems at court say Tethys can tell when they're lying. Some find that comforting. Others find it creepy.
-  - date: '2026-12-18'
-    who: bi-colored-kandy
-    change: -1
-    kind: small
-    text: Gems say messages sent to Kandy's office take weeks to get an answer.
-  - date: '2026-12-18'
-    who: maroon-red
-    change: -1
-    kind: small
-    text: Too many recruits came back cracked from a Court Maroon training camp. Gems are asking if the drills went too far.
-  - date: '2026-12-18'
-    who: alpha-black
-    change: 1
-    kind: small
-    text: Someone claims to have seen Alpha Black in District 0 late at night. Half the gems who hear it don't believe it.
-  - date: '2026-12-18'
-    who: tethys
-    change: 1
-    kind: small
-    text: Tethys opened part of Court Epsilon's library to the public. Gems lined up to read old court records.
