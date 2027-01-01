@@ -112,7 +112,7 @@ ruling:
 regents:
   - slug: antton
     score: 70
-    previous: 74
+    previous: 73
     votes: 11196
     groups:
       workers: 5
@@ -129,7 +129,7 @@ regents:
       aristocrats: 1
       servants: -1
   - slug: tethys
-    score: 64
+    score: 63
     previous: 68
     votes: 2152
     groups:
@@ -527,6 +527,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2027-01-01'
+    who: tethys
+    change: -1
+    kind: small
+    text: Gems who met Tethys say they couldn't tell what Tethys was thinking, and it left them uneasy.
   - date: '2027-01-01'
     who: epsilon-blue
     change: -1
