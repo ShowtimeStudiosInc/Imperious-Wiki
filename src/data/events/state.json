@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "florentino-honest",
    "dante-rumor",
    "magda-blunt",
    "court-supplies",
@@ -20,8 +21,7 @@
    "reina-sweetie",
    "lighter-load",
    "parody-song",
-   "kind-word-shift",
-   "antton-twist"
+   "kind-word-shift"
   ],
   "big": [
    "solar-flares",
@@ -40,28 +40,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1798174943900,
-   "scores": {
-    "alpha-black": 46,
-    "epsilon-blue": 62,
-    "theta-gold": 44,
-    "saturn-light": 78,
-    "nightshade-violet": 67,
-    "maroon-red": 55,
-    "bi-colored-kandy": 78,
-    "antton": 74,
-    "florentino": 72,
-    "tethys": 68,
-    "reina": 60,
-    "magda": 67,
-    "law": 71,
-    "ordr": 61,
-    "cece": 61,
-    "cotton": 57,
-    "dante": 49
-   }
-  },
   {
    "t": 1798181639931,
    "scores": {
@@ -1755,6 +1733,28 @@
     "cotton": 59,
     "dante": 48
    }
+  },
+  {
+   "t": 1798794342660,
+   "scores": {
+    "alpha-black": 50,
+    "epsilon-blue": 54,
+    "theta-gold": 57,
+    "saturn-light": 73,
+    "nightshade-violet": 67,
+    "maroon-red": 49,
+    "bi-colored-kandy": 76,
+    "antton": 70,
+    "florentino": 68,
+    "tethys": 64,
+    "reina": 57,
+    "magda": 64,
+    "law": 71,
+    "ordr": 61,
+    "cece": 62,
+    "cotton": 59,
+    "dante": 48
+   }
   }
  ],
  "lastMedium": 1798666820756,
@@ -1784,7 +1784,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798783036934,
+ "lastRun": 1798794342660,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1963,7 +1963,6 @@
    "colony-complaint": 1798535900897
   },
   "tethys": {
-   "tethys-library": 1797577682901,
    "tethys-lies": 1798407023167,
    "tethys-unsettling": 1798013417134,
    "gift-returned": 1797798622990,
@@ -2012,7 +2011,8 @@
    "mural": 1798761403828,
    "crowd-fight-poorly": 1798511785438,
    "quit-loudly": 1798589083256,
-   "empty-open-day": 1798695640136
+   "empty-open-day": 1798695640136,
+   "florentino-honest": 1798794342660
   }
  },
  "arcs": [

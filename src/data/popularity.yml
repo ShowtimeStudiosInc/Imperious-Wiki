@@ -44,7 +44,7 @@ stories:
 deity:
   - slug: alpha-black
     score: 50
-    previous: 46
+    previous: 47
     votes: 52874
     groups:
       workers: 4
@@ -120,14 +120,14 @@ regents:
       aristocrats: -4.1
       servants: -4.6
   - slug: florentino
-    score: 70
+    score: 68
     previous: 72
     votes: 11385
     groups:
-      workers: -0.4
-      soldiers: -0.4
-      aristocrats: 2.6
-      servants: -1.4
+      workers: -0.0
+      soldiers: -0.0
+      aristocrats: 1
+      servants: -1
   - slug: tethys
     score: 64
     previous: 68
@@ -528,8 +528,13 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2027-01-01'
+    who: florentino
+    change: -2
+    kind: small
+    text: Florentino told an Aristocrat to her face that she was lying to herself. Her friends are not happy about it.
+  - date: '2027-01-01'
     who: dante
-    change: +0
+    change: 0
     kind: small
     text: Gems keep trading guesses about Grand Regent Dante. Nobody they know has seen him, and the guesses get stranger every week.
   - date: '2026-12-31'
