@@ -92,8 +92,8 @@ ruling:
       servants: 3.7
   - slug: maroon-red
     name: Maroon Red Diamond
-    score: 49
-    previous: 55
+    score: 50
+    previous: 54
     votes: 31815
     groups:
       workers: 1.5
@@ -529,8 +529,13 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2027-01-02'
-    who: cece
+    who: maroon-red
     change: +1
+    kind: small
+    text: A crowd cheered when Maroon passed through a warp hub. Maroon looked surprised.
+  - date: '2027-01-02'
+    who: cece
+    change: 1
     kind: small
     text: A Holovision ad featuring Cece started playing between every show. Some gems like it. Some are very tired of it.
   - date: '2027-01-02'

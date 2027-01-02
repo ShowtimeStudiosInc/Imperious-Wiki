@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "crowd-cheer",
    "holo-ad",
    "theta-hours",
    "nightshade-early-work",
@@ -20,8 +21,7 @@
    "off-color-reported",
    "theta-perfect-batch",
    "alpha-old-gem",
-   "reina-couch",
-   "holo-interview-bad"
+   "reina-couch"
   ],
   "big": [
    "solar-flares",
@@ -40,28 +40,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1798272270228,
-   "scores": {
-    "alpha-black": 46,
-    "epsilon-blue": 62,
-    "theta-gold": 44,
-    "saturn-light": 76,
-    "nightshade-violet": 68,
-    "maroon-red": 55,
-    "bi-colored-kandy": 78,
-    "antton": 71,
-    "florentino": 72,
-    "tethys": 68,
-    "reina": 60,
-    "magda": 66,
-    "law": 71,
-    "ordr": 61,
-    "cece": 62,
-    "cotton": 57,
-    "dante": 49
-   }
-  },
   {
    "t": 1798279478164,
    "scores": {
@@ -1777,6 +1755,28 @@
     "cotton": 59,
     "dante": 48
    }
+  },
+  {
+   "t": 1798886269769,
+   "scores": {
+    "alpha-black": 50,
+    "epsilon-blue": 53,
+    "theta-gold": 55,
+    "saturn-light": 75,
+    "nightshade-violet": 69,
+    "maroon-red": 50,
+    "bi-colored-kandy": 76,
+    "antton": 70,
+    "florentino": 68,
+    "tethys": 63,
+    "reina": 56,
+    "magda": 64,
+    "law": 70,
+    "ordr": 61,
+    "cece": 63,
+    "cotton": 59,
+    "dante": 48
+   }
   }
  ],
  "lastMedium": 1798666820756,
@@ -1806,7 +1806,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798878455334,
+ "lastRun": 1798886269769,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1969,7 +1969,8 @@
    "colony-thanks": 1798128029232,
    "confusing-rule": 1798279478164,
    "misquoted-numbers": 1798365304655,
-   "maroon-veterans": 1798564706892
+   "maroon-veterans": 1798564706892,
+   "crowd-cheer": 1798886269769
   },
   "saturn-light": {
    "club-line": 1798543091591,
@@ -1997,7 +1998,6 @@
    "kandy-coffee": 1798343896922,
    "kandy-carvings": 1797706030993,
    "kandy-warp-broke": 1798135242780,
-   "crowd-fight-handled": 1797672209455,
    "kandy-gadget": 1798160529397,
    "kandy-lab-noise": 1798142443383,
    "statue-vandal": 1798469412560,
