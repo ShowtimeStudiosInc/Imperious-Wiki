@@ -113,7 +113,7 @@ ruling:
 regents:
   - slug: antton
     score: 70
-    previous: 73
+    previous: 71
     votes: 11196
     groups:
       workers: 5
@@ -157,7 +157,7 @@ regents:
       aristocrats: 2.1
       servants: -2.9
   - slug: law
-    score: 71
+    score: 70
     previous: 71
     votes: 5742
     groups:
@@ -529,8 +529,13 @@ earlier_news:
         text: 'Decree: Public Appearance'
 log:
   - date: '2027-01-01'
+    who: law
+    change: -1
+    kind: small
+    text: Law gave a crowd a long lecture about following the rules. Most of them were only trying to get to the warp pad.
+  - date: '2027-01-01'
     who: saturn-light
-    change: +2
+    change: 2
     kind: small
     text: Saturn passed Kandy in one district's poll this week. Their courts are both pretending not to care.
   - date: '2027-01-01'
@@ -1568,58 +1573,3 @@ log:
     change: -1
     kind: small
     text: A small group of gems asked to transfer out of Saturn's court this month. None of them said why.
-  - date: '2026-12-19'
-    who: maroon-red
-    change: -2
-    kind: small
-    text: A shipment to one of Maroon's colonies showed up three weeks late. Gems there blame the court.
-  - date: '2026-12-19'
-    who: ordr
-    change: 1
-    kind: small
-    text: A Carnelian from Ordr's court won a race at a Militia sports day. The whole court made a big deal of it.
-  - date: '2026-12-19'
-    who: ordr
-    change: 1
-    kind: small
-    text: Work schedules sent out by Ordr's office are clearer than the old ones. Gems in Court Theta noticed.
-  - date: '2026-12-19'
-    who: nightshade-violet
-    change: -1
-    kind: small
-    text: Gems in District 1 have started covering their windows. They say they're tired of being watched.
-  - date: '2026-12-19'
-    who: bi-colored-kandy
-    change: 1
-    kind: small
-    text: Kandy's dig team uncovered carvings on the wall of an old, abandoned kindergarten. Gems are trading guesses about what they mean.
-  - date: '2026-12-19'
-    who: florentino
-    change: 1
-    kind: small
-    text: Gems say Florentino's office has been answering messages the same day. Nobody is sure what changed.
-  - date: '2026-12-19'
-    who: cotton
-    change: -1
-    kind: small
-    text: Cotton's court held an open day for visitors. Far fewer gems showed up than they planned for.
-  - date: '2026-12-19'
-    who: cotton
-    change: -1
-    kind: small
-    text: A Holovision segment ranked the best-dressed rulers in the Gempire. Cotton came in last, and the hosts had a lot to say about it.
-  - date: '2026-12-19'
-    who: bi-colored-kandy
-    change: 1
-    kind: small
-    text: A fight broke out at an event in Kandy's name, and their guards settled it without anyone getting poofed.
-  - date: '2026-12-19'
-    who: antton
-    change: 5
-    kind: medium
-    text: Antton's show gave a whole Service Trade crew a week off as a prize. Viewers loved it.
-  - date: '2026-12-19'
-    who: nightshade-violet
-    change: 1
-    kind: ripple
-    text: Antton's news reached Nightshade's side of the court too.
