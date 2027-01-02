@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "theta-hours",
    "nightshade-early-work",
    "law-lecture",
    "poll-race",
@@ -20,8 +21,7 @@
    "alpha-old-gem",
    "reina-couch",
    "holo-interview-bad",
-   "alpha-sighting",
-   "confusing-rule"
+   "alpha-sighting"
   ],
   "big": [
    "solar-flares",
@@ -40,28 +40,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1798254066183,
-   "scores": {
-    "alpha-black": 46,
-    "epsilon-blue": 62,
-    "theta-gold": 44,
-    "saturn-light": 78,
-    "nightshade-violet": 66,
-    "maroon-red": 55,
-    "bi-colored-kandy": 78,
-    "antton": 71,
-    "florentino": 72,
-    "tethys": 68,
-    "reina": 60,
-    "magda": 66,
-    "law": 71,
-    "ordr": 61,
-    "cece": 62,
-    "cotton": 57,
-    "dante": 49
-   }
-  },
   {
    "t": 1798261268768,
    "scores": {
@@ -1777,6 +1755,28 @@
     "cotton": 59,
     "dante": 48
    }
+  },
+  {
+   "t": 1798869461439,
+   "scores": {
+    "alpha-black": 50,
+    "epsilon-blue": 53,
+    "theta-gold": 55,
+    "saturn-light": 75,
+    "nightshade-violet": 69,
+    "maroon-red": 49,
+    "bi-colored-kandy": 76,
+    "antton": 70,
+    "florentino": 68,
+    "tethys": 63,
+    "reina": 56,
+    "magda": 64,
+    "law": 70,
+    "ordr": 61,
+    "cece": 62,
+    "cotton": 59,
+    "dante": 48
+   }
   }
  ],
  "lastMedium": 1798666820756,
@@ -1806,7 +1806,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798862264401,
+ "lastRun": 1798869461439,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1956,7 +1956,8 @@
    "theta-defect-turned-away": 1798505159642,
    "recruits-asked": 1798329486727,
    "seen-together": 1798610708837,
-   "theta-perfect-batch": 1798742315802
+   "theta-perfect-batch": 1798742315802,
+   "theta-hours": 1798869461439
   },
   "maroon-red": {
    "maroon-drills": 1798815964819,
@@ -2029,7 +2030,6 @@
   },
   "florentino": {
    "florentino-crash": 1798020641502,
-   "pearl-complaint": 1797653234854,
    "fast-reply": 1797697419773,
    "mural": 1798761403828,
    "crowd-fight-poorly": 1798511785438,
