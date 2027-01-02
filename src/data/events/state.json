@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "sculpture-contest",
    "crowd-cheer",
    "holo-ad",
    "theta-hours",
@@ -20,8 +21,7 @@
    "mural",
    "off-color-reported",
    "theta-perfect-batch",
-   "alpha-old-gem",
-   "reina-couch"
+   "alpha-old-gem"
   ],
   "big": [
    "solar-flares",
@@ -40,28 +40,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1798279478164,
-   "scores": {
-    "alpha-black": 46,
-    "epsilon-blue": 62,
-    "theta-gold": 44,
-    "saturn-light": 76,
-    "nightshade-violet": 68,
-    "maroon-red": 54,
-    "bi-colored-kandy": 78,
-    "antton": 71,
-    "florentino": 72,
-    "tethys": 68,
-    "reina": 60,
-    "magda": 66,
-    "law": 71,
-    "ordr": 61,
-    "cece": 62,
-    "cotton": 57,
-    "dante": 49
-   }
-  },
   {
    "t": 1798286685354,
    "scores": {
@@ -1777,6 +1755,28 @@
     "cotton": 59,
     "dante": 48
    }
+  },
+  {
+   "t": 1798893493900,
+   "scores": {
+    "alpha-black": 50,
+    "epsilon-blue": 53,
+    "theta-gold": 55,
+    "saturn-light": 75,
+    "nightshade-violet": 69,
+    "maroon-red": 50,
+    "bi-colored-kandy": 76,
+    "antton": 70,
+    "florentino": 68,
+    "tethys": 64,
+    "reina": 56,
+    "magda": 64,
+    "law": 70,
+    "ordr": 61,
+    "cece": 63,
+    "cotton": 59,
+    "dante": 48
+   }
   }
  ],
  "lastMedium": 1798666820756,
@@ -1806,7 +1806,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798886269769,
+ "lastRun": 1798893493900,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1887,7 +1887,6 @@
    "pearl-complaint": 1797995678726
   },
   "cotton": {
-   "worst-dressed": 1797679424524,
    "empty-open-day": 1797690224051,
    "fake-quote-cold": 1798526203933,
    "holo-interview-bad": 1798720703465
@@ -1992,7 +1991,8 @@
    "tethys-unsettling": 1798808747305,
    "gift-returned": 1797798622990,
    "holo-interview-good": 1798041452903,
-   "slow-reply": 1798424672396
+   "slow-reply": 1798424672396,
+   "sculpture-contest": 1798893493900
   },
   "bi-colored-kandy": {
    "kandy-coffee": 1798343896922,
