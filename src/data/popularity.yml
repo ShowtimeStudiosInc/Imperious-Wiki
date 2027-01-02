@@ -83,7 +83,7 @@ ruling:
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
     score: 69
-    previous: 66
+    previous: 68
     votes: 29563
     groups:
       workers: -4.9
@@ -175,7 +175,7 @@ regents:
       aristocrats: -4.9
       servants: -1.2
   - slug: cece
-    score: 62
+    score: 63
     previous: 62
     votes: 2983
     groups:
@@ -528,6 +528,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2027-01-02'
+    who: cece
+    change: +1
+    kind: small
+    text: A Holovision ad featuring Cece started playing between every show. Some gems like it. Some are very tired of it.
   - date: '2027-01-02'
     who: theta-gold
     change: -2
