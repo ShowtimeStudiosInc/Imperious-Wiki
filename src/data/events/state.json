@@ -2,6 +2,7 @@
  "flags": {},
  "recent": {
   "small": [
+   "nightshade-early-work",
    "law-lecture",
    "poll-race",
    "reina-sweetie",
@@ -20,8 +21,7 @@
    "reina-couch",
    "holo-interview-bad",
    "alpha-sighting",
-   "confusing-rule",
-   "empty-open-day"
+   "confusing-rule"
   ],
   "big": [
    "solar-flares",
@@ -40,28 +40,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1798246854345,
-   "scores": {
-    "alpha-black": 46,
-    "epsilon-blue": 62,
-    "theta-gold": 44,
-    "saturn-light": 78,
-    "nightshade-violet": 65,
-    "maroon-red": 55,
-    "bi-colored-kandy": 78,
-    "antton": 71,
-    "florentino": 72,
-    "tethys": 68,
-    "reina": 60,
-    "magda": 66,
-    "law": 71,
-    "ordr": 61,
-    "cece": 62,
-    "cotton": 57,
-    "dante": 49
-   }
-  },
   {
    "t": 1798254066183,
    "scores": {
@@ -1777,6 +1755,28 @@
     "cotton": 59,
     "dante": 48
    }
+  },
+  {
+   "t": 1798862264401,
+   "scores": {
+    "alpha-black": 50,
+    "epsilon-blue": 53,
+    "theta-gold": 57,
+    "saturn-light": 75,
+    "nightshade-violet": 69,
+    "maroon-red": 49,
+    "bi-colored-kandy": 76,
+    "antton": 70,
+    "florentino": 68,
+    "tethys": 63,
+    "reina": 56,
+    "magda": 64,
+    "law": 70,
+    "ordr": 61,
+    "cece": 62,
+    "cotton": 59,
+    "dante": 48
+   }
   }
  ],
  "lastMedium": 1798666820756,
@@ -1806,7 +1806,7 @@
   "tv:crystal-hour/2026-12-08-glitter-is-not-a-weapon",
   "tv:crystal-hour/2026-12-09-we-saved-him-a-chair"
  ],
- "lastRun": 1798855073942,
+ "lastRun": 1798862264401,
  "unrestLevel": "Uneasy",
  "reforms": {},
  "decreeUsed": {
@@ -1923,7 +1923,8 @@
    "kind-word-shift": 1798272270228,
    "kindergarten-short": 1798579787063,
    "fast-reply": 1798688442512,
-   "court-supplies": 1798768606131
+   "court-supplies": 1798768606131,
+   "nightshade-early-work": 1798862264401
   },
   "antton": {
    "antton-contract": 1798603521950,

@@ -82,8 +82,8 @@ ruling:
       servants: 3.6
   - slug: nightshade-violet
     name: Nightshade Violet Diamond
-    score: 67
-    previous: 65
+    score: 69
+    previous: 66
     votes: 29563
     groups:
       workers: -4.9
@@ -528,6 +528,11 @@ earlier_news:
         change: 3
         text: 'Decree: Public Appearance'
 log:
+  - date: '2027-01-01'
+    who: nightshade-violet
+    change: +2
+    kind: small
+    text: Every report Court Nightshade owed this month was handed in early. Again.
   - date: '2027-01-01'
     who: law
     change: -1
